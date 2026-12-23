@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5166 |
+| translated | 5167 |
 | kept in English on purpose | 57 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 851 |
+| templates | 854 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
-| sentences translated as one unit | 134 |
+| sentences translated as one unit | 138 |
 | window titles | 39 |
 
 ## Strings
@@ -73,8 +73,8 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Copy setup log | Hide right panel |
 | [3](strings-03.md) | Hide source | Open settings |
 | [4](strings-04.md) | Open settings to add or manage bb server… | Send voice input |
-| [5](strings-05.md) | Sender thread unavailable | Usage not provided. |
-| [6](strings-06.md) | Usage not reported. | ⚡ agent |
+| [5](strings-05.md) | Sender thread unavailable | Usage machine: |
+| [6](strings-06.md) | Usage not provided. | ⚡ agent |
 
 ## Templates
 
@@ -896,6 +896,9 @@ examples of the numbers it is used for.
 | Revoke all (`{n}`) shared ports on `{name}` | Revocar todos los puertos compartidos en `{name}` (`{n}`) |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | Tu cuenta de `{name}` alcanzó su límite de dispositivos. Revoca en el panel un dispositivo que ya no uses para vincular este teléfono. |
 | · `{n}` viewing remotely | · `{n}` viendo en remoto |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | El host `{name}` se eliminó. Ejecuta \`bb connect unexpose `{n}` --host `{name}`\` para quitar este puerto compartido. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | No se puede compartir el puerto `{n}` desde el host «`{name}`» (`{name2}`): este host no tiene credencial de máquina de bb connect. Regístralo con Connect en Ajustes \> Máquinas. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | No se puede compartir el puerto `{n}` desde el host «`{name}`» (`{name2}`): este host no está conectado ahora. Conecta el host y vuelve a intentarlo. |
 | Failed to send to main thread: {message} | No se pudo enviar al hilo principal: {message} |
 | Failed to start side chat: {message} | No se pudo iniciar el chat lateral: {message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | Da a bb una dirección HTTPS privada en `{name}`. Solo los dispositivos de tu tailnet pueden abrirla. |
@@ -1428,6 +1431,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | Revocar todos ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | desde │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | No disponible — │ motivo desconocido | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | No disponible — │ La URL compartida aún no se ha resuelto. | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | No disponible — │ El host `{name}` se eliminó. Ejecuta \`bb connect unexpose `{n}` --host `{name2}`\` para quitar este puerto compartido. | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | No disponible — │ No se puede compartir el puerto `{n}` desde el host «`{name}`» (`{name2}`): este host no tiene credencial de máquina de bb connect. Regístralo con Connect en Ajustes \> Máquinas. | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | No disponible — │ No se puede compartir el puerto `{n}` desde el host «`{name}`» (`{name2}`): este host no está conectado ahora. Conecta el host y vuelve a intentarlo. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | No disponible — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

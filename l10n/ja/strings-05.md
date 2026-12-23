@@ -150,6 +150,7 @@
 | Setup runs again in the warm worktree after its folders moved | フォルダーが移動したため、準備済みワークツリーでセットアップを再実行します | plugin environment-git-worktree (report.step) | `src/bb-0.52-05.json` |
 | Setup steps | セットアップ手順 | OnboardingFirstRun (aria-label) | `src/bb-0.51-05.json` |
 | Share anonymous usage data | 匿名の利用データを共有 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
+| Share URL has not been resolved yet. | 共有 URL はまだ確定していません。 |  | `src/bb-0.52-connect.json` |
 | Shared | 共有 | plugin skills (label, text) | `src/bb-0.51-05.json` |
 | Shared ports | 共有中のポート | plugin connect (text) | `src/bb-0.52-03.json` |
 | Shared · project | 共有 · プロジェクト | plugin skills (shared-project) | `src/bb-0.51-05.json` |
@@ -1007,6 +1008,5 @@
 | Unread thread failed | 失敗した未読のスレッド | plugin-frontend (unread-error) | `src/bb-0.51-06.json` |
 | Unread thread succeeded | 成功した未読のスレッド | plugin-frontend (unread-success) | `src/bb-0.51-06.json` |
 | Unsaved changes | 未保存の変更 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
-| Unstar | スターを外す | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

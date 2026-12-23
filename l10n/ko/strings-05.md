@@ -86,6 +86,7 @@
 | Setup runs again in the warm worktree after its folders moved | 폴더가 이동되어 준비된 워크트리에서 설정을 다시 실행합니다 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 설정 단계 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | 익명 사용 데이터 공유 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Share URL has not been resolved yet. | 공유 URL이 아직 확인되지 않았습니다. |  | `src/bb-0.52-connect.json` |
 | Shared | 공유됨 | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | 공유된 포트 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | 공유됨 · 프로젝트 | plugin skills (shared-project) | `src/bb-0.51-06.json` |
@@ -1007,6 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

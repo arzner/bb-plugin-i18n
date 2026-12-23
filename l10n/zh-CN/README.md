@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6477 |
+| translated | 6478 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 848 |
+| templates | 851 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 118 |
+| sentences translated as one unit | 122 |
 | window titles | 40 |
 
 ## Strings
@@ -73,8 +73,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to edit the message | Mark as unread |
 | [4](strings-04.md) | Mark read | Preparing Worktree… |
 | [5](strings-05.md) | Presented plan | Set priority to… |
-| [6](strings-06.md) | Set priority, currently High | Unable to read clipboard. Use your keybo… |
-| [7](strings-07.md) | Unarchive | 🧠 Extended |
+| [6](strings-06.md) | Set priority, currently High | Unable to check for updates. You can sti… |
+| [7](strings-07.md) | Unable to read clipboard. Use your keybo… | 🧠 Extended |
 
 ## Templates
 
@@ -891,6 +891,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Revoke all (`{n}`) shared ports on `{name}` | 撤销 `{name}` 上的全部共享端口（`{n}` 个） |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | 你的 `{name}` 账号已达到设备数量上限。要配对这部手机，请在仪表板中撤销一台不再使用的设备。 |
 | · `{n}` viewing remotely | · 远程查看：`{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | 主机 `{name}` 已被移除。运行 \`bb connect unexpose `{n}` --host `{name}`\` 以清理此共享。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 无法从主机“`{name}`”（`{name2}`）共享端口 `{n}`：此主机没有 bb connect 机器凭据。请在“设置 \> 机器”中通过 Connect 注册它。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 无法从主机“`{name}`”（`{name2}`）共享端口 `{n}`：此主机当前未连接。请让主机上线后重试。 |
 | Failed to send to main thread: {message} | 无法发送到主对话：{message} |
 | Failed to start side chat: {message} | 无法开始侧边对话：{message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | 为 bb 提供私有 HTTPS 地址 `{name}`。只有你 tailnet 中的设备才能打开。 |
@@ -1385,6 +1388,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | 全部撤销（ │ \[…\] │ ） | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | 连接于 │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 不可用 — │ 未知原因 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | 不可用 — │ 共享 URL 尚未解析。 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | 不可用 — │ 主机 `{name}` 已被移除。运行 \`bb connect unexpose `{n}` --host `{name2}`\` 以清理此共享。 | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 不可用 — │ 无法从主机“`{name}`”（`{name2}`）共享端口 `{n}`：此主机没有 bb connect 机器凭据。请在“设置 \> 机器”中通过 Connect 注册它。 | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 不可用 — │ 无法从主机“`{name}`”（`{name2}`）共享端口 `{n}`：此主机当前未连接。请让主机上线后重试。 | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 不可用 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

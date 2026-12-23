@@ -271,6 +271,7 @@
 | Setup steps | Шаги настройки | OnboardingFirstRun (aria-label) | `src/bb-0.50.json` |
 | Shane Logsdon | *kept in English on purpose* |  | `src/wave2-04.json` |
 | Share anonymous usage data | Делиться анонимными данными об использовании | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
+| Share URL has not been resolved yet. | Адрес общего доступа ещё не получен. |  | `src/bb-0.52-connect.json` |
 | Shared | Общий | plugin skills (label, text) | `src/bb-0.51.json` |
 | Shared diff and syntax-highlighting code loads only for plugins that use it. | Общий код диффов и подсветки синтаксиса загружается только для плагинов, которые его используют. |  | `src/wave5.json` |
 | Shared in-flight promise | Общий выполняющийся промис |  | `src/wave3.json` |
@@ -1006,6 +1007,5 @@
 | This file type can't be previewed. | Превью для этого типа файлов недоступно. | FilePreview (text) | `src/bb-0.50.json` |
 | This file was deleted. | Этот файл был удалён. | TimelineFileDiffBlock, plugin git (text) | `core.json` |
 | This finding is no longer open. | Замечание уже закрыто. |  | `core.json` |
-| This folder is empty. | Эта папка пуста. | RemotePathBrowser (message) | `src/wave2-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

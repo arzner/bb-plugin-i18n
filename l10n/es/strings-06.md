@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage not provided. | Uso no proporcionado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | Uso no indicado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | Proveedor del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage refreshed | Uso actualizado | plugin account-pool (text) | `src/bb-0.52-04.json` |

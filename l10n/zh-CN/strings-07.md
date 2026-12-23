@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unable to read clipboard. Use your keyboard’s Paste action. | 无法读取剪贴板。请使用键盘的粘贴操作。 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Unarchive | 取消归档 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |
 | Unarchive the parent thread first or choose another parent. | 请先取消归档父对话，或选择其他父对话。 | index (body) | `src/bb-0.51-07.json` |
 | Unarchive the thread first. | 请先取消归档该对话。 | index (body) | `src/bb-0.51-07.json` |

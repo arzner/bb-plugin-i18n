@@ -3233,9 +3233,16 @@ section.
   ("Usage could not be refreshed. Showing last update."). bb connect's
   pieces are read as rows (#413): "Revoke all (3)", "since <time>" (its
   " · 2 viewing remotely" by its template) and a shared port's
-  "Unavailable — <reason>", whose reason stays as the server wrote it
-  ("Share URL has not been resolved yet."; bb's fallback "unknown reason"
-  is translated). The memory plugin's confirmation ("Delete memory “<name>”?")
+  "Unavailable — <reason>": the connect server's own reasons are
+  translated with the row (#421: "Share URL has not been resolved yet.",
+  a removed machine's with its `bb connect unexpose …` command as written,
+  a machine without its bb connect credential, a machine offline; the
+  machine's name and id and the port as written), and so is bb's fallback
+  "unknown reason"; a wrapped error ("Share URL unavailable: <error>",
+  "Cannot share port … : <error>") stays as written. The reason's
+  `title` is read by the same sentences' exact entry and templates, so a
+  reason over a label's 240 characters (a machine's name of 90 or more)
+  keeps its `title` English while the row is translated. The memory plugin's confirmation ("Delete memory “<name>”?")
   is the browser's own dialog and stays English.
 - The plugin servers and host daemons (#273, tier 3) mostly write for an
   agent, a terminal or a log; what bb shows of theirs is translated (the

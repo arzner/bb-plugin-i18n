@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5279 |
+| translated | 5280 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 843 |
+| templates | 846 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 120 |
+| sentences translated as one unit | 124 |
 | window titles | 40 |
 
 ## Strings
@@ -72,8 +72,8 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Copied to clipboard | Grant access… |
 | [3](strings-03.md) | Gray | Open file |
 | [4](strings-04.md) | Open file externally | Searching mentions… |
-| [5](strings-05.md) | Searching prompts | Unstar |
-| [6](strings-06.md) | Unsupported | ⚡ agent |
+| [5](strings-05.md) | Searching prompts | Unsaved changes |
+| [6](strings-06.md) | Unstar | ⚡ agent |
 
 ## Templates
 
@@ -885,6 +885,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Revoke all (`{n}`) shared ports on `{name}` | `{name}` の共有中のポートをすべて取り消す（`{n}`） |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | `{name}` アカウントのデバイス数が上限に達しました。このスマートフォンをペアリングするには、使わなくなったデバイスをダッシュボードで取り消してください。 |
 | · `{n}` viewing remotely | · リモートで閲覧中：`{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | ホスト `{name}` は削除されました。この共有を整理するには \`bb connect unexpose `{n}` --host `{name}`\` を実行してください。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストには bb connect のマシン認証情報がありません。設定 \> マシン の Connect から登録してください。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストは現在接続されていません。ホストをオンラインにしてから、もう一度お試しください。 |
 | Failed to send to main thread: {message} | メインのスレッドに送信できませんでした：{message} |
 | Failed to start side chat: {message} | サイドチャットを開始できませんでした：{message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | bb に `{name}` のプライベートな HTTPS アドレスを割り当てます。開けるのは tailnet 上のデバイスだけです。 |
@@ -1381,6 +1384,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | すべて取り消す（ │ \[…\] │ ） | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | 接続開始 │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 利用不可 — │ 不明な理由 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | 利用不可 — │ 共有 URL はまだ確定していません。 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | 利用不可 — │ ホスト `{name}` は削除されました。この共有を整理するには \`bb connect unexpose `{n}` --host `{name2}`\` を実行してください。 | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 利用不可 — │ ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストには bb connect のマシン認証情報がありません。設定 \> マシン の Connect から登録してください。 | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 利用不可 — │ ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストは現在接続されていません。ホストをオンラインにしてから、もう一度お試しください。 | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 利用不可 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

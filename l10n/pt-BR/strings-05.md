@@ -86,6 +86,7 @@
 | Setup runs again in the warm worktree after its folders moved | A configuração roda de novo no worktree pronto porque as pastas dele foram movidas | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Etapas da configuração | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | Compartilhar dados de uso anônimos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Share URL has not been resolved yet. | A URL compartilhada ainda não foi resolvida. |  | `src/bb-0.52-connect.json` |
 | Shared | Compartilhado | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | Portas compartilhadas | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | Compartilhado · projeto | plugin skills (shared-project) | `src/bb-0.51-06.json` |
@@ -1007,6 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
-| Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage has not been observed for this account. | 尚未觀察到此帳號的用量。 |  | `core.json` |
 | Usage has not been observed for this account. Showing last update. | 尚未觀察到此帳號的用量，顯示上次更新的資料。 |  | `core.json` |

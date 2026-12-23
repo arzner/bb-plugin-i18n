@@ -49,6 +49,7 @@
 | Setup runs again in the warm worktree after its folders moved | 预热工作树的文件夹已移动，设置将在其中重新运行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 设置步骤 | OnboardingFirstRun (aria-label) | `src/bb-0.51-07.json` |
 | Share anonymous usage data | 共享匿名使用数据 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
+| Share URL has not been resolved yet. | 共享 URL 尚未解析。 |  | `src/bb-0.52-connect.json` |
 | Shared | 共享 | plugin skills (label, text) | `src/bb-0.51-14.json` |
 | Shared diff and syntax-highlighting code loads only for plugins that use it. | 共享的差异和语法高亮代码只会为使用它的插件加载。 |  | `src/bb-0.51-04.json` |
 | Shared in-flight promise | 共享进行中的 Promise |  | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-08.json` |
 | Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | 无法检查更新。你仍然可以下载最新的 APK。 |  | `src/bb-0.51-13.json` |
-| Unable to read clipboard. Use your keyboard’s Paste action. | 无法读取剪贴板。请使用键盘的粘贴操作。 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

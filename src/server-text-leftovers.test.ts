@@ -15,6 +15,11 @@
  *   `homeLabel`, `audienceFor`, read by tools/extract-strings.mjs as
  *   `cardRow.*`) by exact entries and templates; a connection's address and
  *   the free names in a few common words (#375) as written.
+ * - #421: bb connect's share without a URL (connect `chunk-YYQHMQ4J.js`
+ *   `zn`: "Unavailable —", " ", the reason, its `title` the reason): the
+ *   connect server's own reasons in the language's words, in the row and
+ *   its `title`, the machine's name and id, the port and the command as
+ *   written; a wrapped error as written.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,7 +27,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { approvalLabelsFor, contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
-import { DICTIONARIES } from "./dictionaries/index.js";
+import { DICTIONARIES, ROWS } from "./dictionaries/index.js";
 import { readNotice, SETUP_BODY_LEADS } from "./name-hints.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
@@ -310,6 +315,46 @@ describe("the MCP gateway's card rows (#419)", () => {
   });
 });
 
+// ---------------------------------------------------------------------------
+// #421: bb 0.52.0's markup of bb connect's shared ports (connect `zn`), as in shown-english-leftovers.test.ts
+// ---------------------------------------------------------------------------
+
+/** A machine's shared ports, each without a URL: ":" + port, then "Unavailable —", " ", the reason, its `title` the reason. */
+function sharedPorts(reasons: readonly string[]): string {
+  const items = reasons
+    .map(
+      (reason, index) =>
+        `<li class="flex items-center gap-2"><span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">:${5173 + index}</span>` +
+        `<span id="share-${index}" class="min-w-0 flex-1 truncate text-xs text-muted-foreground" title="${escape(reason)}">Unavailable \u2014<!-- --> <!-- -->${escape(reason)}</span>` +
+        `<button type="button" class="text-destructive-text" aria-label="Stop sharing port ${5173 + index}"><svg data-icon="X"></svg></button></li>`,
+    )
+    .join("");
+  return (
+    `<div data-bb-plugin="connect"><div class="space-y-2.5 border-t border-border-seam pt-4">` +
+    `<div class="space-y-2.5"><div class="space-y-1"><ul class="space-y-1 pl-7">${items}</ul></div></div></div></div>`
+  );
+}
+
+/** The connect server's reasons (connect `server.js`: `seededListing`, `unavailableReason`, `urlFor`), English with their values. */
+const REASONS: readonly (readonly [en: string, values: Readonly<Record<string, string>>, english: string])[] = [
+  ["Share URL has not been resolved yet.", {}, "Share URL has not been resolved yet."],
+  [
+    "Host {name} was removed. Run `bb connect unexpose {n} --host {name2}` to prune this share.",
+    { name: "host_2b9", n: "5174", name2: "host_2b9" },
+    "Host host_2b9 was removed. Run `bb connect unexpose 5174 --host host_2b9` to prune this share.",
+  ],
+  [
+    'Cannot share port {n} from host "{name}" ({name2}): this host has no bb connect machine credential. Enroll it via Connect in Settings > Machines.',
+    { n: "5173", name: "studio-mac", name2: "host_7f3" },
+    'Cannot share port 5173 from host "studio-mac" (host_7f3): this host has no bb connect machine credential. Enroll it via Connect in Settings > Machines.',
+  ],
+  [
+    'Cannot share port {n} from host "{name}" ({name2}): this host is not connected right now. Bring the host online and try again.',
+    { n: "3000", name: "Build box (2)", name2: "host_9c1" },
+    'Cannot share port 3000 from host "Build box (2)" (host_9c1): this host is not connected right now. Bring the host online and try again.',
+  ],
+];
+
 describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (locale) => {
   const dictionary = dictionaryFor(locale);
   const hints = nameHintsFor(locale)!;
@@ -570,6 +615,78 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       for (const english of ["Project QA", "This project (QA)", "From Codex, ~/.codex/config.toml", "Sent as the Authorization header.", "Thread thr_42"]) {
         expect(translateValue(dictionary, english, templates), english).toBeNull();
       }
+    });
+  });
+  describe("bb connect's reasons after \"Unavailable —\" (#421)", () => {
+    const templates = patternsFor(locale);
+    /** An entry's English without its whitespace, as the build normalizes it. */
+    const flat = (value: string) => value.replace(/\s+/g, "");
+
+    /** The row of a share without a URL, its reason the connect server's `en` with `values`. */
+    function reasonRow(en: string, values: Readonly<Record<string, string>>): string {
+      const entry = ROWS[locale].find((found) => flat(found.en) === flat(`__BB_NODE_A__Unavailable — __BB_NODE_B__${en}`));
+      expect(entry, en).toBeDefined();
+      return entry!.text.replace(/__BB_NODE_[A-Z]__/g, "").replace(/\{(n|name2|name)\}/g, (_, slot: string) => values[slot]!);
+    }
+
+    it.each(REASONS)("translates the reason %j in the row and its title, the values as written", (en, values, english) => {
+      start(sharedPorts([english]));
+      const share = byId("share-0");
+      const row = reasonRow(en, values);
+      expect(share.textContent).toBe(row);
+      for (const value of Object.values(values)) expect(share.textContent).toContain(value);
+      // The `title` is the reason alone, by its exact entry or template: the same words.
+      const reason = translateValue(dictionary, english, templates);
+      expect(reason, english).not.toBeNull();
+      expect(share.getAttribute("title")).toBe(reason);
+      expect(row.endsWith(reason!)).toBe(true);
+    });
+
+    it("keeps bb connect's command whole in every reason that names it", () => {
+      start(sharedPorts([REASONS[1]![2]]));
+      expect(byId("share-0").textContent).toContain("`bb connect unexpose 5174 --host host_2b9`");
+      expect(byId("share-0").getAttribute("title")).toContain("`bb connect unexpose 5174 --host host_2b9`");
+    });
+
+    it.each([
+      // A wrapped error (`urlFor`, `unavailableReason`), the server's or the system's words after bb's.
+      'Cannot share port 5173 from host "studio-mac" (host_7f3): fetch failed',
+      "Share URL unavailable: connect ECONNREFUSED 127.0.0.1:443",
+    ])("keeps the wrapped reason %j as written, \"Unavailable —\" translated", (reason) => {
+      start(sharedPorts([reason]));
+      const unavailable = ROWS[locale].find((entry) => flat(entry.en) === flat("__BB_NODE_A__Unavailable — __BB_FIXED_B__"))!;
+      expect(byId("share-0").textContent).toBe(unavailable.text.replace("__BB_NODE_A__", "").replace("__BB_FIXED_B__", reason));
+      expect(byId("share-0").getAttribute("title")).toBe(reason);
+    });
+
+    it("follows bb's reason on the same node: the server's own, a wrapped error, bb's own again", async () => {
+      const [en, values, english] = REASONS[3]!;
+      const wrapped = 'Cannot share port 3000 from host "Build box (2)" (host_9c1): fetch failed';
+      start(sharedPorts([english]));
+      const share = byId("share-0");
+      const reasonNode = share.lastChild!;
+      expect(share.textContent).toBe(reasonRow(en, values));
+      reasonNode.textContent = wrapped;
+      share.setAttribute("title", wrapped);
+      await settle();
+      expect(share.textContent).toContain(wrapped);
+      expect(share.getAttribute("title")).toBe(wrapped);
+      reasonNode.textContent = english;
+      share.setAttribute("title", english);
+      await settle();
+      expect(share.textContent).toBe(reasonRow(en, values));
+      expect(share.getAttribute("title")).toBe(translateValue(dictionary, english, templates));
+    });
+
+    it("translates a reason of a long machine name in the row, its title past a label's 240 characters as written", () => {
+      // A machine's name may run to 100 characters (bb's server); the
+      // reason then passes the 240 characters a label of bb's may have.
+      const name = "m".repeat(100);
+      const english = `Cannot share port 5173 from host "${name}" (host_7f3): this host has no bb connect machine credential. Enroll it via Connect in Settings > Machines.`;
+      expect(english.length).toBeGreaterThan(240);
+      start(sharedPorts([english]));
+      expect(byId("share-0").textContent).toBe(reasonRow(REASONS[2]![0], { n: "5173", name, name2: "host_7f3" }));
+      expect(byId("share-0").getAttribute("title")).toBe(english);
     });
   });
 });

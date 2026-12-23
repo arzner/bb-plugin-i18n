@@ -86,6 +86,7 @@
 | Setup runs again in the warm worktree after its folders moved | 預熱工作樹的資料夾已移動，設定將在其中重新執行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 設定步驟 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | 分享匿名使用資料 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Share URL has not been resolved yet. | 共用 URL 尚未解析。 |  | `src/bb-0.52-connect.json` |
 | Shared | 共用 | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | 共用的連接埠 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | 共用 · 專案 | plugin skills (shared-project) | `src/bb-0.51-06.json` |
@@ -1007,6 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 無法收集此帳號的用量。請嘗試重新整理用量。顯示上次更新的資料。 |  | `core.json` |
 | Usage could not be collected. | 無法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 無法收集用量，顯示上次更新的資料。 |  | `core.json` |
-| Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

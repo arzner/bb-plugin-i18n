@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Too many sign-in attempts from this network. Wait a minute, then try again. | Zu viele Anmeldeversuche aus diesem Netzwerk. Warte eine Minute und versuche es dann erneut. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.50-28.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Zu viele falsche Codes. Warte ein paar Minuten und versuche es dann erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Tool-Argumente | plugin provider-codex (aria-label) | `src/bb-0.50-32.json` |
 | Tool calls | Tool-Aufrufe |  | `src/claude-code-context.json` |

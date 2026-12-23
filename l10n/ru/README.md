@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6542 |
+| translated | 6543 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 847 |
+| templates | 850 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
-| sentences translated as one unit | 123 |
+| sentences translated as one unit | 127 |
 | window titles | 40 |
 
 ## Strings
@@ -74,8 +74,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Expires in | Loading page |
 | [4](strings-04.md) | Loading PDF… | Paste the code here |
 | [5](strings-05.md) | Paste the contents of a .env file. Exist… | Scanning in the background. Large direct… |
-| [6](strings-06.md) | Scanning this machine | This folder is empty. |
-| [7](strings-07.md) | This form uses fields or constraints BB… | 🧠 Extended |
+| [6](strings-06.md) | Scanning this machine | This finding is no longer open. |
+| [7](strings-07.md) | This folder is empty. | 🧠 Extended |
 
 ## Templates
 
@@ -893,6 +893,9 @@ examples of the numbers it is used for.
 | Revoke all (`{n}`) shared ports on `{name}` | Отозвать все общие порты на `{name}` (`{n}`) |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | Твой аккаунт `{name}` достиг лимита устройств. Чтобы сопрячь этот телефон, отзови в панели управления устройство, которым больше не пользуешься. |
 | · `{n}` viewing remotely | · удалённо смотрят: `{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | Хост `{name}` удалён. Чтобы убрать этот общий доступ, выполни \`bb connect unexpose `{n}` --host `{name}`\`. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | Не удаётся открыть общий доступ к порту `{n}` с хоста «`{name}`» (`{name2}`): у этого хоста нет учётных данных машины bb connect. Подключи его через Connect в «Настройки \> Машины». |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | Не удаётся открыть общий доступ к порту `{n}` с хоста «`{name}`» (`{name2}`): этот хост сейчас не подключён. Подключи хост к сети и попробуй снова. |
 | Failed to send to main thread: {message} | Не удалось отправить в основной тред: {message} |
 | Failed to start side chat: {message} | Не удалось запустить сайд-чат: {message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | Даёт bb приватный HTTPS-адрес `{name}`. Открыть его могут только устройства в твоём tailnet. |
@@ -1414,6 +1417,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | Отозвать все ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | с │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | Недоступно — │ неизвестная причина | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | Недоступно — │ Адрес общего доступа ещё не получен. | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | Недоступно — │ Хост `{name}` удалён. Чтобы убрать этот общий доступ, выполни \`bb connect unexpose `{n}` --host `{name2}`\`. | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | Недоступно — │ Не удаётся открыть общий доступ к порту `{n}` с хоста «`{name}`» (`{name2}`): у этого хоста нет учётных данных машины bb connect. Подключи его через Connect в «Настройки \> Машины». | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | Недоступно — │ Не удаётся открыть общий доступ к порту `{n}` с хоста «`{name}`» (`{name2}`): этот хост сейчас не подключён. Подключи хост к сети и попробуй снова. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | Недоступно — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

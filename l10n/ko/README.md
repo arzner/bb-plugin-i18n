@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5218 |
+| translated | 5219 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 848 |
+| templates | 851 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 120 |
+| sentences translated as one unit | 124 |
 | window titles | 40 |
 
 ## Strings
@@ -72,8 +72,8 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Copy path | Hide from sidebar |
 | [3](strings-03.md) | Hide machines | Open PRs |
 | [4](strings-04.md) | Open quick palette | Send test notification |
-| [5](strings-05.md) | Send time removed | Usage could not be refreshed. |
-| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
+| [5](strings-05.md) | Send time removed | Usage could not be collected. Showing la… |
+| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
 
 ## Templates
 
@@ -890,6 +890,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Revoke all (`{n}`) shared ports on `{name}` | `{name}`의 공유된 포트 `{n}`개 모두 해지 |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | `{name}` 계정의 기기 수가 한도에 도달했습니다. 이 휴대폰을 페어링하려면 대시보드에서 더 이상 사용하지 않는 기기를 해지하세요. |
 | · `{n}` viewing remotely | · 원격으로 보는 중: `{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | 호스트가 제거되었습니다: `{name}`. 이 공유를 정리하려면 다음을 실행하세요: \`bb connect unexpose `{n}` --host `{name}`\` |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트에는 bb connect 머신 자격 증명이 없습니다. 설정 \> 머신의 Connect에서 등록하세요. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트는 지금 연결되어 있지 않습니다. 호스트를 온라인으로 전환한 뒤 다시 시도하세요. |
 | Failed to send to main thread: {message} | 메인 스레드로 보내지 못함: {message} |
 | Failed to start side chat: {message} | 사이드 채팅을 시작하지 못함: {message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | bb에 `{name}`의 비공개 HTTPS 주소를 제공합니다. tailnet의 기기에서만 열 수 있습니다. |
@@ -1386,6 +1389,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | 모두 해지 ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | 연결 시작: │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 사용할 수 없음 — │ 알 수 없는 이유 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | 사용할 수 없음 — │ 공유 URL이 아직 확인되지 않았습니다. | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | 사용할 수 없음 — │ 호스트가 제거되었습니다: `{name}`. 이 공유를 정리하려면 다음을 실행하세요: \`bb connect unexpose `{n}` --host `{name2}`\` | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 사용할 수 없음 — │ 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트에는 bb connect 머신 자격 증명이 없습니다. 설정 \> 머신의 Connect에서 등록하세요. | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 사용할 수 없음 — │ 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트는 지금 연결되어 있지 않습니다. 호스트를 온라인으로 전환한 뒤 다시 시도하세요. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 사용할 수 없음 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

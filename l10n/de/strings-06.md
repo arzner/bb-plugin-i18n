@@ -118,6 +118,7 @@
 | Setup runs again in the warm worktree after its folders moved | Die Einrichtung läuft im vorbereiteten Worktree erneut, nachdem seine Ordner verschoben wurden | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Einrichtungsschritte | OnboardingFirstRun (aria-label) | `src/bb-0.50-16.json` |
 | Share anonymous usage data | Anonyme Nutzungsdaten teilen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
+| Share URL has not been resolved yet. | Die URL der Freigabe wurde noch nicht ermittelt. |  | `src/bb-0.52-connect.json` |
 | Shared | Geteilt | plugin skills (label, text) | `src/bb-0.51.json` |
 | Shared diff and syntax-highlighting code loads only for plugins that use it. | Gemeinsamer Code für Diffs und Syntaxhervorhebung wird nur für Plugins geladen, die ihn verwenden. |  | `src/bb-0.50-13.json` |
 | Shared in-flight promise | Gemeinsames laufendes Promise |  | `src/bb-0.50-13.json` |
@@ -1006,6 +1007,5 @@
 | Token Usage \& Limits | Token-Nutzung \& Limits | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Tomorrow | Morgen | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Tomorrow morning | Morgen früh | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | Zu viele Anmeldeversuche aus diesem Netzwerk. Warte eine Minute und versuche es dann erneut. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.50-28.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

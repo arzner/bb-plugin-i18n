@@ -82,6 +82,7 @@
 | Setup runs again in the warm worktree after its folders moved | La configuración vuelve a ejecutarse en el worktree listo porque se movieron sus carpetas | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Pasos de configuración | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | Compartir datos de uso anónimos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Share URL has not been resolved yet. | La URL compartida aún no se ha resuelto. |  | `src/bb-0.52-connect.json` |
 | Shared | Compartido | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | Puertos compartidos | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | Compartido · proyecto | plugin skills (shared-project) | `src/bb-0.51-06.json` |
@@ -1008,6 +1009,5 @@
 | Usage limits | Límites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Máquina del uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not provided. | Uso no proporcionado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
