@@ -829,9 +829,10 @@ export function mergeReports(reports, expected = [], broken = []) {
       // the gate compares no pass of mixed modes with main.
       const mode = report.popovers.mode ?? null;
       const width = report.popovers.compact?.width ?? null;
+      // Against the first job's pass, which names the merged one; `mixed` keeps the gate from comparing.
       if (mode !== merged.popovers.mode || (width !== null && width !== merged.popovers.compact.width)) {
         merged.popovers.problems.push(`${tag}: popover pass ${mode}@${width}, not ${merged.popovers.mode}@${merged.popovers.compact.width}`);
-        merged.popovers.mode = "mixed";
+        merged.popovers.mixed = true;
       }
       for (const item of report.popovers.problems ?? []) {
         merged.popovers.problems.push(codes.some((code) => item.startsWith(`${code} `)) ? item : `${tag}: ${item}`);

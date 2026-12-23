@@ -172,6 +172,7 @@ export function englishOf(trigger, byText) {
   // What `aria-labelledby` names, and the whole of a long text: not a
   // label of the report, but what the skip list reads too.
   add(trigger.namedEnglish);
+  for (const text of english(trigger.named)) add(text);
   add(trigger.named);
   add(trigger.fullText);
   // What its `aria-label` and `title` were before the plugin wrote over them
@@ -189,8 +190,10 @@ export function englishOf(trigger, byText) {
  * "Maximize pane", whose menu opens on a hover); `link` (an `href` on it
  * or around it: it would leave the page); `submit` and `reset` (it would
  * submit or reset its form, which its `form` names wherever it stands);
- * `inside a control` (a button, a link, a menu item… around it: a click on
- * it is a click on that one too);
+ * `acts on a click` (a label, which passes the click to its control, a
+ * summary, a switch, a checkbox, a radio, a tab, anything checked or
+ * selected); `inside a control` (a button, a link, a menu item… around
+ * it: a click on it is a click on that one too);
  * `skip list` (`SKIP_LABEL` on any of its English, `englishOf`, or a label
  * of the language's skip list, `skipTexts`). An element of a context menu
  * (`signature`) is right-clicked only, which activates nothing: only its
@@ -208,13 +211,14 @@ export function skipReason(trigger, english, skipped = new Set()) {
     return own.some((text) => SKIP_LABEL.test(text)) || (trigger.aria && skipped.has(trigger.aria)) ? "skip list" : null;
   }
   if (trigger.item) return "menu item";
+  if (trigger.acts) return "acts on a click";
   if (trigger.inside) return "inside a control";
   if (trigger.toggle) return "toggle";
   if (trigger.href !== null && trigger.href !== undefined) return "link";
   if (trigger.submit) return "submit";
   if (trigger.reset) return "reset";
   if (english.some((text) => SKIP_LABEL.test(text))) return "skip list";
-  if ([trigger.aria, trigger.text, trigger.title, trigger.label].some((text) => text && skipped.has(text))) return "skip list";
+  if ([trigger.aria, trigger.text, trigger.title, trigger.label, trigger.named].some((text) => text && skipped.has(text))) return "skip list";
   return null;
 }
 
@@ -317,12 +321,14 @@ export const labelSlug = (label) =>
  * it (a button, a link, a menu item, a control's role, an `onclick`), whose
  * action a click on it sets off too. With `only` (an index), the element
  * marked so is described again as it is now and nothing is marked anew,
- * with `hit`: where a click at its centre lands now (`self`: on it or on
- * no control inside it; `a control inside`; `covered`): what a click is
- * about to hit (`sameTrigger`); [] when it is gone or no longer shown.
+ * with `point`, where a click is to land (`point` as given: where the
+ * pointer is; else the middle of its part in the window, scrolled into
+ * view), and `hit`, what is at that point now (`self`: it, or no control
+ * inside it; `a control inside`; `covered`): what a click is about to hit
+ * (`sameTrigger`); [] when it is gone or no longer shown.
  * Uses nothing outside its arguments and the page script.
  */
-export function listTriggers([selector, mark, within = null, context = false, only = null]) {
+export function listTriggers([selector, mark, within = null, context = false, only = null, point = null]) {
   const originals = window.__i18nOriginals;
   const labels = window.__livecheckLabels;
   const squeeze = (text) => (text ?? "").replace(/\s+/g, " ").trim();
@@ -361,7 +367,7 @@ export function listTriggers([selector, mark, within = null, context = false, on
     'button, a[href], input, select, textarea, summary, label, [contenteditable=""], [contenteditable="true"], ' +
     '[role="button"], [role="link"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], ' +
     '[role="option"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="combobox"], [onclick]';
-  const describe = (element, index, hit = false) => {
+  const describe = (element, index) => {
     const aria = squeeze(element.getAttribute("aria-label")) || null;
     const fullText = squeeze(element.innerText).slice(0, 500) || null;
     const text = fullText && fullText.length <= 80 ? fullText : null;
@@ -401,6 +407,14 @@ export function listTriggers([selector, mark, within = null, context = false, on
       submit: control && (type === "submit" || type === "image") && element.form !== null,
       reset: control && type === "reset",
       toggle: element.hasAttribute("aria-pressed"),
+      // A click on it acts by itself: a label passes it to its control, a
+      // summary opens its details, a switch, a checkbox, a radio or a tab
+      // changes.
+      acts:
+        ["label", "summary"].includes(element.tagName.toLowerCase()) ||
+        ["switch", "checkbox", "radio", "tab", "slider", "spinbutton"].includes(role ?? "") ||
+        element.hasAttribute("aria-checked") ||
+        element.hasAttribute("aria-selected"),
       item: ["menuitem", "menuitemradio", "menuitemcheckbox", "option"].includes(role ?? ""),
       editable: element.isContentEditable,
       disabled: element.matches(":disabled") || element.getAttribute("aria-disabled") === "true",
@@ -408,21 +422,31 @@ export function listTriggers([selector, mark, within = null, context = false, on
       signature: context
         ? [element.tagName.toLowerCase(), ...[...element.attributes].map(({ name }) => name).filter((name) => name !== mark && !name.startsWith("data-livecheck")).sort()].join(" ")
         : null,
-      // Where a click lands now (`only`): on the element, or on something
-      // inside it that is no control of its own; else what it would hit.
-      ...(hit ? { hit: hitOf(element) } : {}),
     };
   };
-  const hitOf = (element) => {
+  // Where a click is to land: `point` (where the pointer is), else the
+  // middle of the element's part inside the window, once it is scrolled
+  // into the middle of the window.
+  const pointOf = (element) => {
+    element.scrollIntoView({ block: "center", inline: "center" });
     const box = element.getBoundingClientRect();
-    const target = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    const left = Math.max(box.left, 0);
+    const right = Math.min(box.right, innerWidth);
+    const top = Math.max(box.top, 0);
+    const bottom = Math.min(box.bottom, innerHeight);
+    return right > left && bottom > top ? [Math.round((left + right) / 2), Math.round((top + bottom) / 2)] : null;
+  };
+  const hitOf = (element, at) => {
+    const target = at ? document.elementFromPoint(at[0], at[1]) : null;
     if (!target || !element.contains(target)) return "covered";
     const control = target.closest(CONTROLS);
     return control === null || control === element || !element.contains(control) ? "self" : "a control inside";
   };
   if (only !== null) {
     const element = document.querySelector(`[${mark}="${only}"]`);
-    return element && shown(element) ? [describe(element, Number(only), true)] : [];
+    if (!element || !shown(element)) return [];
+    const at = point ?? pointOf(element);
+    return [{ ...describe(element, Number(only)), point: at, hit: hitOf(element, at) }];
   }
   for (const old of document.querySelectorAll(`[${mark}]`)) old.removeAttribute(mark);
   const list = [];
@@ -459,8 +483,8 @@ export function sameTrigger(planned, now) {
   const lands = now?.hit === "self" || (Boolean(planned.signature) && now?.hit === "a control inside");
   if (!now || !lands) return false;
   const fields = [
-    "tag", "role", "haspopup", "aria", "fullText", "title", "named", "href", "submit", "reset", "toggle", "item",
-    "editable", "inside", "disabled", "region",
+    "tag", "role", "haspopup", "aria", "fullText", "title", "named", "href", "submit", "reset", "toggle", "acts",
+    "item", "editable", "inside", "disabled", "region",
   ];
   return fields.every((field) => planned[field] === now[field]);
 }
@@ -475,9 +499,9 @@ export function sameDocument(current, next) {
     const from = new URL(current);
     const to = new URL(next);
     from.hash = "";
-    const hash = to.hash;
     to.hash = "";
-    return hash !== "" && from.href === to.href;
+    // `#` alone is a fragment too ("" as `hash`): Chrome keeps the document.
+    return next.includes("#") && from.href === to.href;
   } catch {
     return false;
   }
@@ -582,7 +606,12 @@ export function findPopup([trigger, popups, seen, mark]) {
   // New: not marked itself (every popup shown before is, `markPopups`), so
   // a menu that opens inside a dialog or a section shown before is found.
   // A tooltip is no click's popup: its wrapper is left to the hover (TOOLTIPS).
-  const tooltipOnly = (element) => !element.matches('[role="tooltip"]') && element.querySelector('[role="tooltip"]') !== null;
+  const popupRoles = '[role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"]';
+  const tooltipOnly = (element) =>
+    !element.matches('[role="tooltip"]') &&
+    element.querySelector('[role="tooltip"]') !== null &&
+    !element.matches(popupRoles) &&
+    element.querySelector(popupRoles) === null;
   popup ??=
     [...document.querySelectorAll(popups)].find(
       (element) => !element.hasAttribute(seen) && !tooltipOnly(element) && shown(element) && !(button && element.contains(button)),

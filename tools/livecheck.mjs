@@ -1776,7 +1776,7 @@ async function checkPhoneMenus(page, code, menuThread, record, popovers = null) 
     await page.waitForTimeout(1000);
     await checkPopovers(popovers, "drawer", "/", '[role="dialog"] [data-sidebar="sidebar"]');
   } catch (error) {
-    popoverProblem(`${code} drawer@${width}: the drawer did not open for the popover pass: ${stepFailure(error)}`);
+    popoverProblem(`${code} drawer@${width}: the drawer did not open for the popover pass (${error?.name ?? "Error"})`);
   }
 }
 
@@ -2188,7 +2188,8 @@ async function checkPopovers(ctx, screen, route, within = null) {
     // The tooltips of the screen, by a hover.
     if (limits.hover > 0 && budget.left > 0) await hoverTooltips(page, ctx, screen, within);
   } catch (error) {
-    popoverProblem(`${code} ${screen}${suffix || `@${width}`}: ${stepFailure(error)}`);
+    // Its kind only: a page's own error may quote a label, which may be a name.
+    popoverProblem(`${code} ${screen}${suffix || `@${width}`}: the pass stopped on an error (${error?.name ?? "Error"}); the rest of the screen's pass is skipped`);
   } finally {
     await page.evaluate(clearMarks, [TRIGGER_MARK, POPUP_MARK, POPUP_SEEN_MARK, SUBMENU_MARK, ITEM_MARK]).catch(() => {});
     if (!reopened && !before) {
@@ -2282,35 +2283,46 @@ async function openPopover(page, trigger, ctx) {
     }
   };
   ctx.seen.add(trigger.key);
-  // What a click is about to hit is still what was planned, now that the
-  // pointer is on it (React may have given the element another purpose since
-  // the screen's triggers were listed, or on that hover): the same trigger,
-  // nothing that keeps it closed, and the click lands on it. Then what is
+  // The pointer goes onto the trigger, at the point a click will land (the
+  // middle of its part in the window). A popup the hover itself opens is
+  // scored and closed without a click. Else the trigger is read again at
+  // that same point: still what was planned (React may have given it
+  // another purpose since it was listed, or on that hover), nothing that
+  // keeps it closed, and what is at the point is the trigger. Then what is
   // shown is marked (a tooltip the hover brought too), and the button goes
-  // down and up where the pointer is, without another move.
+  // down and up there, without another move.
   let found = null;
+  let byHover = false;
   try {
-    try {
-      await page.locator(selector).hover({ timeout: POPUP_WAIT_MS });
-    } catch {
+    await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK, selector]);
+    const [before] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index)]);
+    if (!before?.point) {
       notOpened("not clickable");
       return true;
     }
+    const [x, y] = before.point;
+    await page.mouse.move(x, y);
     await page.waitForTimeout(HOVER_SETTLE_MS);
-    const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index)]);
-    if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped)) {
-      notOpened("changed");
-      return true;
+    found = await page.evaluate(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK]);
+    if (found) {
+      byHover = true;
+      ctx.budget.left -= 1;
+    } else {
+      const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index), [x, y]]);
+      if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped)) {
+        notOpened("changed");
+        return true;
+      }
+      ctx.budget.left -= 1;
+      await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK, selector]);
+      const button = context ? "right" : "left";
+      await page.mouse.down({ button });
+      await page.mouse.up({ button });
+      found = await page
+        .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
+        .then((handle) => handle.jsonValue())
+        .catch(() => null);
     }
-    ctx.budget.left -= 1;
-    await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK, selector]);
-    const button = context ? "right" : "left";
-    await page.mouse.down({ button });
-    await page.mouse.up({ button });
-    found = await page
-      .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
-      .then((handle) => handle.jsonValue())
-      .catch(() => null);
   } finally {
     // The popups marked before the click are no concern of the next attempt.
     if (!found) await page.evaluate(clearMarks, [POPUP_SEEN_MARK]).catch(() => {});
@@ -2324,6 +2336,7 @@ async function openPopover(page, trigger, ctx) {
     notOpened("opened nothing");
     return true;
   }
+  if (byHover) target.unopened["opened on a hover"] = (target.unopened["opened on a hover"] ?? 0) + 1;
   let name = null;
   let kind = found;
   try {

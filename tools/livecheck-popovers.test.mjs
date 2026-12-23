@@ -499,6 +499,55 @@ describe("the pass in the page", () => {
     });
   });
 
+  it("leaves closed a trigger that acts by itself: a label, a summary, a switch, one checked (review round 3 of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="r4"><form><button id="send">Send</button></form><label for="send" aria-haspopup="menu">Options</label>' +
+            '<details><summary aria-haspopup="menu">More</summary><p>x</p></details>' +
+            '<button type="button" role="switch" aria-haspopup="menu" aria-checked="false">Sync</button>' +
+            '<button type="button" aria-haspopup="menu" aria-checked="true">View</button></div>',
+        );
+      });
+      const own = (await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r4"])).filter(({ region }) => region === "main");
+      expect(own.map(({ acts }) => acts)).toEqual([true, true, true, true]);
+      const { open, skipped } = planTriggers(own, { byText: new Map(), seen: new Set(), limit: 10 });
+      expect(open).toEqual([]);
+      expect(skipped).toEqual({ "acts on a click": 4 });
+    });
+  });
+
+  it("reads what is at the very point a click will land, not at the middle it moved to (review round 3 of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="r5"><button type="button" aria-haspopup="menu" id="moving" style="position: fixed; left: 120px; top: 120px; width: 100px; height: 40px">Theme</button>' +
+            '<button type="button" id="under" style="position: fixed; left: 120px; top: 120px; width: 100px; height: 40px; z-index: -1">Send</button>' +
+            '<div role="combobox" aria-haspopup="listbox" id="wide" style="position: fixed; left: -100px; top: 300px; width: 300px; height: 40px">' +
+            '<span style="position: absolute; left: 0; width: 150px">x</span><div role="option" style="position: absolute; left: 160px; top: 0; width: 140px; height: 40px">One</div></div></div>',
+        );
+      });
+      const own = (await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r5"])).filter(({ region }) => region === "main");
+      const moving = own.find(({ text }) => text === "Theme");
+      const [before] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, String(moving.index)]);
+      expect(before).toMatchObject({ hit: "self", point: [170, 140] });
+      // It moves away after the hover: at the point the pointer is, "Send" is left.
+      await page.evaluate(() => (document.getElementById("moving").style.left = "300px"));
+      const [after] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, String(moving.index), before.point]);
+      expect(after.hit).toBe("covered");
+      expect(sameTrigger(moving, after)).toBe(false);
+      // Half outside the window: the middle of its visible part is an option inside it.
+      const wide = own.find(({ role }) => role === "combobox");
+      const [half] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, String(wide.index)]);
+      expect(half.hit).toBe("a control inside");
+      expect(sameTrigger(wide, half)).toBe(false);
+    });
+  });
+
   it("finds a menu that opens inside a section shown before, and leaves a tooltip to the hover", async (context) => {
     if (browser === null) context.skip();
     await withPage(async (page) => {

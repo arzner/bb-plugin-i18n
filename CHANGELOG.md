@@ -20,11 +20,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   says it acts (a skip list on bb's English, which the check keeps for
   every label the plugin writes over, on what `aria-labelledby` names and
   on a long text whole, and on the language's translations: delete, send,
-  sign in, install, turn on, maximize, leave bb, …), and when it sits
-  inside another control. The pointer goes onto a trigger first; one
-  that then changed, falls under the skip list or would take the click
-  elsewhere is left alone, else the button goes down and up where the
-  pointer is. Each trigger is opened once per layout (bb's frame and every
+  sign in, install, turn on, maximize, leave bb, …), when it acts on a
+  click by itself (a label, a summary, a switch, a checkbox, a tab) and
+  when it sits inside another control. The pointer goes onto a trigger
+  first, at the point the click is to land; a popup the hover opens is
+  scored without a click, and a trigger that then changed, falls under
+  the skip list or has something else at that point is left alone, else
+  the button goes down and up there. Each trigger is opened once per layout (bb's frame and every
   row's "More" once), at most 12 triggers per screen and 150 popups per
   layout, submenus (two per menu) and tooltips included (`--popovers
   sample`: 4 and 40; `--popovers off`, also through `livecheck:docker`). A

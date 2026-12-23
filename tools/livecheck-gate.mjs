@@ -199,9 +199,11 @@ export function evaluate(
   // main's baseline has it; its clipped labels fail only when asked to.
   // An optional part of the baseline: rows the gate cannot read are left
   // out, the rest still compared; a pass of another mode is not compared.
-  const basePopovers = new Map(
-    baseline?.popovers?.mode === undefined || baseline.popovers.mode === report.popovers?.mode ? popoverRows(baseline?.popovers) : [],
-  );
+  const sameMode =
+    !report.popovers?.mixed &&
+    !baseline?.popovers?.mixed &&
+    (baseline?.popovers?.mode === undefined || baseline.popovers.mode === report.popovers?.mode);
+  const basePopovers = new Map(sameMode ? popoverRows(baseline?.popovers) : []);
   for (const [code, data] of popoverLayouts(report.popovers)) {
     const before = basePopovers.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
@@ -332,6 +334,7 @@ export function summarize(report, { commit = null, run = null, date = null } = {
       );
     summary.popovers = {
       mode: report.popovers.mode ?? null,
+      ...(report.popovers.mixed ? { mixed: true } : {}),
       locales: numbers(report.popovers.locales),
       compact: { width: report.popovers.compact?.width ?? report.compact?.width ?? null, locales: numbers(report.popovers.compact?.locales) },
     };
@@ -493,6 +496,9 @@ export function comment({ failures, warnings = [], notes, rows, popovers = [], p
         if (data.fresh.length > NEW_STRINGS_LISTED) lines.push(`- … and ${data.fresh.length - NEW_STRINGS_LISTED} more in report.json`);
         lines.push("", "</details>", "");
       }
+    } else if (notOnMain.length) {
+      // main collected other languages than this run read.
+      lines.push(`Untranslated strings the plugin collected (#133): not compared, main's baseline has no collection of: ${notOnMain.join(", ")}.`, "");
     }
     if (missing.length) {
       lines.push(`> [!WARNING]`, `> The plugin's collection could not be read in ${missing.join(", ")}: see report.md (#133). It fails nothing.`, "");

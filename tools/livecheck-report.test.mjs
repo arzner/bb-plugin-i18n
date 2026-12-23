@@ -1039,7 +1039,12 @@ describe("the popover pass and the plugin's collection in the report", () => {
     de.popovers.mode = "sample";
     de.popovers.compact.width = 375;
     const merged = mergeReports([ru, de], ["de", "ru"]);
-    expect(merged.popovers.mode).toBe("mixed");
-    expect(merged.popovers.problems).toContain("de: popover pass sample@375, not full@390");
+    expect(merged.popovers).toMatchObject({ mode: "full", mixed: true });
+    expect(merged.popovers.problems).toEqual(["ru home~menu-x@1500: the popup did not close", "de: popover pass sample@375, not full@390", "de home~menu-x@1500: the popup did not close"]);
+    // A third job like the first is no problem.
+    const es = JSON.parse(JSON.stringify(ru).replaceAll('"ru"', '"es"').replaceAll("ru home", "es home"));
+    expect(mergeReports([ru, de, es], ["de", "es", "ru"]).popovers.problems.filter((item) => item.includes("popover pass"))).toEqual([
+      "de: popover pass sample@375, not full@390",
+    ]);
   });
 });

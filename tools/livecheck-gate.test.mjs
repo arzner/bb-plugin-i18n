@@ -670,6 +670,15 @@ describe("the popover pass and the plugin's collection", () => {
     full.popovers.mode = "full";
     expect(evaluate(full, baseline).popovers[0].before).toBeUndefined();
     expect(evaluate(withPopovers(), baseline).popovers[0].before).toBe(80);
+    // Mixed modes in this run or on main: not compared either.
+    const mixed = withPopovers();
+    mixed.popovers.mixed = true;
+    expect(evaluate(mixed, baseline).popovers[0].before).toBeUndefined();
+    expect(summarize(mixed).popovers.mixed).toBe(true);
+    expect(evaluate(withPopovers(), summarize(mixed)).popovers[0].before).toBeUndefined();
+    // main collected only another language than this run read: said, not dropped.
+    const deOnly = evaluate(withPopovers(), { ...summarize(report({ ru: 90 })), collected: { de: ["Codex"] } });
+    expect(comment(deOnly, "", null)).toContain("not compared, main's baseline has no collection of: ru");
     const gated = evaluate(withPopovers(), null, { failOnPopovers: true });
     expect(comment(gated, "", null)).toContain("Popover pass (#132): its clipped labels fail this check");
     expect(comment(evaluate(withPopovers(), null), "", null)).toContain("Popover pass (#132), not counted by this check yet");
