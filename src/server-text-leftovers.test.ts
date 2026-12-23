@@ -283,6 +283,10 @@ function mcpCard(
         `</dd></div>`,
     )
     .join("");
+  const optionValue = (option: string) =>
+    option.startsWith("This project")
+      ? "project"
+      : ({ "All projects": "all", "Every thread": "every", "This thread only": "thread", "Nobody until switched on": "none" } as Record<string, string>)[option] ?? option;
   const pickerMarkup = pickers
     .map(
       (picker) =>
@@ -291,8 +295,9 @@ function mcpCard(
         picker.options
           .map(
             (option, index) =>
-              `<div class="flex items-center gap-2"><button type="button" role="radio" aria-checked="${index === 0}" id="${picker.id}-${index}"></button>` +
-              `<label id="${picker.id}-option-${index}" for="${picker.id}-${index}" class="text-sm font-normal text-foreground">${escape(option)}</label></div>`,
+              // Each option's id is bb's (`ei`: the card's id, the picker's, its value: "all", "project"; "every", "thread", "none").
+              `<div class="flex items-center gap-2"><button type="button" role="radio" aria-checked="${index === 0}" id="mcp-approval-1-${picker.id}-${optionValue(option)}"></button>` +
+              `<label id="${picker.id}-option-${index}" for="mcp-approval-1-${picker.id}-${optionValue(option)}" class="text-sm font-normal text-foreground">${escape(option)}</label></div>`,
           )
           .join("") +
         `</div><span id="${picker.id}-detail" class="mt-1 block text-xs text-muted-foreground">${escape(picker.detail)}</span></dd></div>`,
@@ -588,8 +593,8 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("projects-detail")).toBe(label("Every project, now and later."));
       expect(text("threads-detail")).toBe(label("Every thread there can use it."));
       expect(text("projects-option-0")).toBe(label("All projects"));
-      // A free name in a few common words waits for a reading bound to its place (#375).
-      expect(text("projects-option-1")).toBe("This project (QA)");
+      // A free name in a few common words, read in its place (#375, part 3).
+      expect(text("projects-option-1")).toBe(hints.translate("mcp", "This project (QA)", "QA"));
       expect(text("reason")).toBe("Track the issues of this sprint");
     });
 
@@ -614,21 +619,21 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("key-value")).toBe(label("2 new keys, which you enter next"));
       expect(text("key-value")).toContain("2");
       expect(text("single-value")).toBe(label("A new API key, which you enter next"));
-      // The header a key is sent as: an agent's reason in the same card may say so (#375).
-      expect(text("key-detail")).toBe("Sent as the Authorization, X-Team headers.");
-      expect(text("single-detail")).toBe("Sent as the Authorization header.");
+      // The header a key is sent as, told by bb's value of its row (#375, part 3); an agent's reason in the same card stays as written.
+      expect(text("key-detail")).toBe(hints.translate("mcp", "Sent as the Authorization, X-Team headers.", "Authorization, X-Team"));
+      expect(text("single-detail")).toBe(hints.translate("mcp", "Sent as the Authorization header.", "Authorization"));
       expect(text("headers-value")).toBe(label("Delete every stored header"));
       expect(text("headers-detail")).toBe("Authorization, X-Team");
       expect(text("home-label")).toBe(label("Where it exists"));
       expect(text("home-value")).toBe(label("Every project"));
       expect(text("home-detail")).toBe(label("Every thread in every project can use it."));
-      expect(text("other-value")).toBe("Project QA");
+      expect(text("other-value")).toBe(hints.translate("mcp", "Project QA", "QA"));
       expect(text("other-detail")).toBe(label("Every thread in that project can use it."));
       expect(text("default-value")).toBe(label("On"));
       expect(text("default-detail")).toBe(label("Every project in its home gets it unless switched off there."));
       expect(text("thread-label")).toBe(label("This thread"));
       expect(text("thread-value")).toBe(label("Follow its project"));
-      expect(text("project-label")).toBe("This project (QA)");
+      expect(text("project-label")).toBe(hints.translate("mcp", "This project (QA)", "QA"));
       expect(text("project-value")).toBe(label("Follow the default"));
       expect(text("project-detail")).toBe(label("Every thread in the project is affected."));
       expect(text("tools-label")).toBe(label("Turn on tools"));

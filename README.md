@@ -606,9 +606,15 @@ are read only in their places, by one table of place and shape (#375,
 which of bb's own words beside it tell the place (`told`, read as bb's
 English, `{name}` there the label's own value; several must all stand
 there), and what the value may be
-(a line, a version, a date, an id of one word; one kind for each value
-where a label holds two). The value is read from the label by the
-entry's words, one way, and kept as written. In its place a label reads the
+(a line, a version, a date, an id of one word, a count, a release of bb
+(a version or a commit), a time without the year; one kind for each value
+where a label holds two). What holds the label is a text, a hint, or the
+text of a tooltip read in the place of its trigger (the composer's send
+button, wrapped while disabled; a list's folded search button); a tooltip
+that repeats its trigger's hint reads as the hint does. The value is read
+from the label by one shape's words, one way, and kept as written (or, for
+a catalog shelf's own label, as its heading shows it); a label two shapes
+of a row read ("A is not running: B is incompatible") stays English. In its place a label reads the
 user's own entry for the whole label first (#191), then the place's entry,
 else it stays English: no other entry reads it there, an exact one neither
 (a machine named "Machine" keeps its name in «Машина «Machine»
@@ -617,7 +623,8 @@ value of its own there (the titles of its built-in composer and thread
 list, `own`) does the label read its exact entry ("Composer crashed"). The label is read again
 when the words that tell its place come, change or go, whichever bb wrote
 first, and so is one whose neighbours no longer make it the place's (a
-description whose title went, a button no longer the footer's last). The places (bb 0.52):
+description whose title went, a button no longer the footer's last); a
+hint and an open tooltip too. The places (bb 0.52):
 
 | Place | Labels | Where, and what tells it |
 | --- | --- | --- |
@@ -637,6 +644,30 @@ description whose title went, a button no longer the footer's last). The places 
 | `plugin-crash` | "{name} crashed", "{name} stopped working." | a plugin's composer or thread list that crashed: the toast's title, told by bb's description in it ("The <plugin> plugin's composer stopped working."), and the placeholder bb draws instead (`[data-composer-placeholder="crashed"]`, `[data-thread-list-placeholder="crashed"]`). The registration's title as written; bb's own composer and thread list keep their exact entries |
 | `provider-cli-job` | "{name} install failed", "{name} update failed", "{name} install log", "{name} update log" | a provider CLI's install or update that failed: the toast's title, told by its action "View log"; the title of the dialog with the log (`pre`) |
 | `attachment` | "Remove {name}" | the composer's attachment chips (composer `hd`): the `aria-label` of the button that removes an image (`button.group/attachment-remove-image`, beside the image's own button) or a file (`button.group/attachment-remove-file`, in the file's chip), the attachment's name; the button's own class tells the place, which no other element of bb has. bb's other "Remove <name>" labels ("Remove the title", …) are no attachment's |
+| `tasks` | "Parent of {name}", "Rename folder {name}", "Delete folder {name}", "Edit label {name}", "Delete label {name}", "Edit preset {name}", "Delete preset {name}", "Detach {name}", "Notify {name}", "View {name}", "Retry upload of {name}", "Open {name}: {name2}", "Open {name} in Tasks" | Tasks (`[data-bb-plugin="tasks"]`): a folder's, a label's and a preset's buttons, the preset's button in the panel's list, a thread's Detach button and an upload's Retry, each told by the name its row shows; the comment box's notify switch, an image's button; a task's row, told by its key and title; the task tab's button around the key (one word) |
+| `provider-row` | "Actions for {name}" | Settings → Providers, a provider's menu, told by the name its row shows |
+| `project-variable` | "Override {name}", "Value for {name}", "Value for variable {name}" | Settings → Projects: a global variable's override button (its saved key, one word); a variable's value field around what its name field holds, bb's "variable 2" while that field is empty |
+| `project-machine` | "Set up on {name}" | a project's settings page, a machine's "Set up" button, told by the machine's link in its row |
+| `machine-route` | "Add {name}", "Copy {name}" | the dialog that adds a machine: the local network's "Add" button, told by the route's name; an address's copy button, told by the address before it |
+| `settings-button` | "Settings ({name})" | the sidebar's settings button (or its link in the list layout) with its shortcut, bb's or one a person recorded, kept as written |
+| `plugin-page` | "View all {name}", "{name} screenshots", "Update {name} to {name2}" | the Plugins page: a catalog shelf's link, told by its heading (bb's own label, in the language's words); a plugin's screenshots (the carousel, and the lightbox's title before the screenshot, which only a plugin's loads without a referrer); its update button in the page's Details (a version or a commit) |
+| `updates-failed` | "{name} failed" | Settings → Updates, a machine's status: the provider CLI that failed to update, or the count of several, in one wording ("Не удалось обновить: Codex", "… : 3") |
+| `automation-next` | "Next {name}" | a thread's info panel, the automations section: an automation's next run, a time without the year, where only bb's words of its state stand |
+| `plugin-crash` | "{name} ({name2}) stopped working." | a sidebar slot's plugin that crashed: the toast's description, told by bb's title ("Sidebar header plugin crashed", "Sidebar navigation plugin crashed"); the slot's title and the plugin's id |
+| `bb-update` | "Update to {name} failed" | the toast of bb's update that failed, told by its action "Details" (a version, or a source checkout's commit) |
+| `compose-blocked` | "Configure {name}", "Configure {name}." | the new thread's composer, the send button while a send is blocked: its hint and its tooltip, told by the environment picker showing that provider (`[data-promptbox-compact-label]` of the picker, not the project's); a provider's own reason stays as written |
+| `diff-file` | "Viewed {name}", "Expand {name} diff", "Collapse {name} diff" | a file's header in a diff: the Git plugin's checkbox, told by bb's "Viewed" beside it; the GitHub plugin's toggle, told by the path after it |
+| `plugin-warning` | "{name} is not running", "{name} is incompatible", the same with ": {name2}" | the sidebar's warning of a plugin that is not running: its link's hint, its text for screen readers and its tooltip; the plugin's name and its own detail as written |
+| `thread-project` | "In project {name}" | the thread list's icon of a thread from another project, its hint and tooltip |
+| `resource-search` | "Search: {name}" | a list's folded search button (`[data-resource-toolbar] form[role="search"]`): its tooltip, the query as typed |
+| `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`, `acp-registry`, `storage`, `shared-ports` | "Clear {name}"; "{name} in this thread", "{name} on for agents", "{name} needs more access", "Add {name}?", "Change {name}?", "This project ({name})", "Project {name}", "Sent as the {name} header(s).", "Keys for {name}"; "Sign in to another {name} account", "Sign in to {name} again", "Add an API key for {name}", "Use an API key for {name}", "Actions for {name}", "New {name} account", "{name} API key", "Name of {name}"; "Use {name}"; "Rendering {name}"; "Runs {name}"; "Select {name}", "Actions for {name}"; "{name}, {name2} shared ports" | rarer plugins, each in its own markup: a plugin form's clear button (MCP gateway, Claude Code and Codex settings), told by the field's label; the MCP gateway's switches, its sign-in heading and its approval card (the title told by bb's button "Add" or "Apply", a project's row told by bb's detail, the headers told by bb's value of the row; a form of several keys); bb harness's sign-in buttons, a new account's heading (no meta after it) and its fields; the checkout picker's row for the branch typed; the PDF viewer's status; the ACP registry's command of an agent; a BB development instance's checkbox and menu, told by its thread or folder; bb connect's group of a machine's shared ports, told by its name and count |
+
+A recent thread on a phone's home screen ("Open <title> — <status>") is
+read by the `thread` place, its title from the link, the status in the
+language's words where it is one of bb's own, a plugin's as written.
+`renderer-choice` reads Settings → File openers' choices too (".{name}
+files", the extensions after bb's dot; bb's own ".pdf files" by its exact
+entry; "Files named <name>" by its template).
 
 The button of the composer's notice of a machine provider that needs
 configuration is "Configure " and the provider's name, two texts (#428):
@@ -646,15 +677,30 @@ translated like any label. A marketplace's line in Settings → Plugin
 marketplaces, its count, " plugins ·" and its last refresh in texts of
 their own, is a row (`rows.json`): «12 плагинов · Обновлено <date>».
 
-The rest of #375's shapes wait for their places, ranked on the issue; some
-stay English on purpose (`dict/source/templates-excluded.json`): bb's build
-and its commits ahead (only a source checkout of bb shows them), the
-Modal plugin's size preset in the composer (only ru and uk would write it
-otherwise), an environment whose provider is not installed (one label of
-many places, the provider's id), the phone app's version with its build
-number, the thread list's drag chip of a group (a thread row's title), the
-MCP gateway's probe line of a server and the Monaco editor's error of a
-stylesheet that did not load (technical).
+Some of #375's shapes stay English on purpose
+(`dict/source/templates-excluded.json`): bb's build and its commits ahead
+(only a source checkout of bb shows them), the Modal plugin's size preset
+in the composer (only ru and uk would write it otherwise), an environment
+whose provider is not installed (one label of many places, the provider's
+id), the phone app's version with its build number, the thread list's drag
+chip of a group (a thread row's title), the MCP gateway's probe line of a
+server and the Monaco editor's error of a stylesheet that did not load
+(technical). Part 3: bb's toasts with no words of bb's beside them (a
+machine suspended or resumed, the Docs plugin's note deleted, moved or
+copied, a sidebar item's plugin switched off, a download that failed): bb's
+one toaster holds every plugin's toasts, and a name on the page does not
+tell whose a toast is. The MCP gateway's import card, a connection's
+projects and the source of an import, its sign-in row in a thread; the
+automations list's filter with projects and the skills list's with a
+provider (a list's own options after bb's group labels); GitHub PR
+Status's toast led
+by a machine's name; bb harness's server labels; the Modal plugin's fields
+of a named preset or image; storage retention's toast of space freed, led
+by a path; the browser lightbox's screenshot of a page (an image's `alt`).
+The inline-vis block's copy button ("Copy <file>") stands in a message's
+protected Markdown, where no label is read; the dialog that adds a machine
+reads the same shape. Settings → Updates' hints of a state and its action
+("Failed · Retry <provider> on <machine>") wait for #437.
 
 ### Words of an agent or its provider
 
@@ -3246,17 +3292,12 @@ section.
   "More actions" in the Info panel (a visually hidden heading of the sheet
   every menu opens on a phone, with nothing that tells the commit's apart).
 - Settings, the Plugins page, machines, the server's move and the
-  first-run guide (#273) keep a few labels English that wrap a free value
-  in common words: "Update <provider> to <version>", "Retry <provider> on
-  <machine>", "Set up on <machine>", "View all <shelf>", "Value for
-  <NAME>", "<extensions> files", "<machine> suspended" and the
-  like (#375; the install and update dialogs, "Currently using
-  <service>.", the cookie import's titles, the server move's steps and
-  titles, a marketplace's last refresh and the code block choices are read
-  in their places now, [Names you gave](#names-you-gave)). A plain template
-  would read a person's or an agent's sentence of the same shape where bb
-  shows one unprotected ("Update the README to mention pnpm"); they wait
-  for a reading bound to their place. Where bb joins sentences of its own
+  first-run guide (#273): the labels that wrap a free value in common
+  words are read in their places (#375, [Names you gave](#names-you-gave)),
+  but for the toasts of a machine suspended or resumed ("<machine>
+  suspended"), which stay English on purpose, and Settings → Updates'
+  hints of a state and its action ("Failed · Retry <provider> on
+  <machine>"), which wait for #437. Where bb joins sentences of its own
   with someone else's text in one string, that text stays as written and,
   where no template holds the whole, the string stays English: the AI
   services' description with a service's own status message, a plugin's
@@ -3269,20 +3310,17 @@ section.
   joined with ", " and stay as written in its hint ("Category: Design,
   Productivity").
 - The composer, bb's toasts, the sidebar and the plugin forms (#273, part
-  3) keep the same kind of labels English (#375): the composer's reason a
-  send is blocked, "Configure <provider>" (bb's composer shows it on its
-  send button, where a provider's own reason stands too), "<item>
-  disabled", "Failed to disable <item>", "Couldn't save <file>", "Update to
-  <version> failed", "<plugin> is not running", "<title> (<plugin>) stopped
-  working.", "Search: <query>" and the settings button's shortcut
-  ("Settings (<keys>)"; bb's own "Settings (⌘ ,)" and "Settings (Ctrl +
-  ,)" are translated); "<id> (not installed)", "<commit> (+3 commits)" and
-  "<version> (build 42)" stay English on purpose. A crashed plugin's
-  composer or thread list and a provider CLI's failed install are read in
-  their places ("<plugin> crashed", "<plugin> stopped working.",
-  "<provider> install failed" and its log's title). A phone's list of recent threads on the home
-  screen keeps its links' hint English ("Open <title> — <status>"): it
-  holds a thread's title and wants the `thread` place, not a template. A
+  3): the labels around one free value are read in their places (#375):
+  the composer's reason a send is blocked ("Configure <provider>", where
+  the environment picker shows that provider; a provider's own reason
+  stays as written), "Update to <version> failed", "<title> (<plugin>)
+  stopped working.", "<plugin> is not running", "Search: <query>", the
+  settings button's shortcut, a crashed plugin's composer or thread list,
+  a provider CLI's failed install, a phone's recent thread ("Open <title>
+  — <status>", the `thread` place). The toasts with no words of bb's
+  beside them stay English on purpose ("<item> disabled", "Failed to
+  disable <item>", "Couldn't save <file>"), and so do "<id> (not
+  installed)", "<commit> (+3 commits)" and "<version> (build 42)". A
   file a plugin attaches that is too large shows bb's size error after
   "Failed to attach <file>: ", which a `{message}` reads only where it is
   one of bb's exact messages: that part stays English ("Не удалось вложить
@@ -3306,30 +3344,26 @@ section.
   browser's number format: a row reads it as a template does ("1,000",
   "1.000", "1 000" of a Russian browser, "1’000" of a Swiss one, #400),
   and the wording agrees with no count («Найдено рабочих деревьев:
-  1 000»). A development instance's checkbox ("Select <thread or
-  folder>") and the toast after a worktree or an instance is removed
-  ("<path> · 12 MB freed") stay English (#375): a template around the
-  free name would read "Project: SDK · 12 MB freed" before "Project:
-  {name}". The toast that sums cleanups finished within five seconds
+  1 000»). A development instance's checkbox and menu ("Select <thread or
+  folder>") are read in their place (#375); the toast after a worktree or
+  an instance is removed ("<path> · 12 MB freed") stays English on
+  purpose: a template around the free name would read "Project: SDK · 12
+  MB freed" before "Project: {name}". The toast that sums cleanups finished within five seconds
   keeps its description English (the titles it lists with the size
   freed); its title, "3 storage actions completed", is translated. The external
   worktrees' confirmation with a worktree that has uncommitted changes, a
   lock or commits on no branch is one text of over 240 characters and
   stays English.
 - The Docs, Tasks, Git, GitHub and GitHub PR Status apps (#273, tier 2,
-  part 2) leave English the labels that wrap a free name in a few common
-  words (#375): the Tasks plugin's row buttons ("Delete folder <folder>",
-  "Edit label <label>", "Detach <thread>", "View <file>"), the Docs
-  plugin's toasts ("Deleted <path>", "Moved <path> to <folder>", "Saved a
-  copy as <path>"), the Git plugin's "Viewed <file>" and the GitHub
-  plugin's "Expand <path> diff" (the Git plugin's "<machine> is paused"
-  and GitHub PR Status's "Behind <branch>" and "Conflicts with <branch>"
-  are read in their places now, [Names you gave](#names-you-gave); so are
-  GitHub PR Status's labels that join a pull request's states by commas or
-  line breaks, piece by piece, #404).
-  The task tab's "Open <key> in Tasks" stays English with them: a
-  template would read the list's "Open QA-2: Follow up on GH-1 in Tasks"
-  of a task so titled. The cards that a message shows for a task or a
+  part 2): the labels that wrap a free name in a few common words are
+  read in their places (#375, [Names you gave](#names-you-gave)): the Tasks
+  plugin's row buttons, the Git plugin's "Viewed <file>" and "<machine> is
+  paused", the GitHub plugin's "Expand <path> diff", GitHub PR Status's
+  "Behind <branch>" and "Conflicts with <branch>", and GitHub PR Status's
+  labels that join a pull request's states by commas or line breaks,
+  piece by piece (#404); the Docs plugin's toasts ("Deleted <path>",
+  "Moved <path> to <folder>", "Saved a copy as <path>") stay English on
+  purpose, nothing of bb's beside them. The cards that a message shows for a task or a
   document are message content and are not read. A task's title in the
   list and on the board, a label's name in both and on the new task
   dialog's label button, and a pull request's title in GitHub PR Status's
@@ -3349,23 +3383,18 @@ section.
   label: with header names long enough to take it past 240 characters (two
   of 100 characters) it stays English.
 - The automations, thread list, MCP gateway, Modal sandbox, bb harness and
-  Account Pooler apps (#273, tier 2, part 3) leave English the labels that
-  wrap a free name in a few common words (#375): the thread list's "In
-  project <project>" and the drag chip "<environment> (3 threads)", the
-  filter button with a project chosen ("Filters: Projects: QA; Status:
-  Active"; statuses alone are translated), the MCP gateway's "Clear
-  <field>", "<connection> in this thread", "<connection> in <project>",
-  "<connection> needs more access", "<tool> on for agents" and "All
-  projects but <projects>", bb harness's "Name of <account>", "New
-  <provider> account", "<provider> API key", "Add an API key for
-  <provider>" and "Use an API key for <provider>", and the Modal plugin's
-  fields of a preset or an image a person named ("Large CPU", "Python
-  Dockerfile"; the fallback names "Preset 1 CPU", "Image 2 Dockerfile" are
-  translated). bb harness's sign-in buttons ("Sign in to another
-  <provider> account", "Sign in to <account> again") get no template of
-  their own: one would take the MCP gateway's "Sign in to <connection>"
-  for a connection named "Studio again"; "Sign in to {name}" reads them as
-  it did, with the rest as the name. Labels that start with a free name
+  Account Pooler apps (#273, tier 2, part 3): the labels that wrap a
+  free name in a few common words are read in their places (#375): the
+  thread list's "In project <project>", the MCP gateway's "Clear
+  <field>", "<connection> in this thread", "<connection> needs more
+  access" and "<tool> on for agents", bb harness's sign-in buttons, its
+  fields and a new account's heading. English on purpose: the thread
+  list's drag chip "<environment> (3 threads)", the filter button with a
+  project chosen ("Filters: Projects: QA; Status: Active"; statuses alone
+  are translated), the MCP gateway's "<connection> in <project>" and "All
+  projects but <projects>", and the Modal plugin's fields of a preset or
+  an image a person named ("Large CPU", "Python Dockerfile"; the fallback
+  names "Preset 1 CPU", "Image 2 Dockerfile" are translated). Labels that start with a free name
   before bb's words stay English too, so that "Project: {name}" keeps
   reading the composer's project button ("Project: SDK · off until turned
   on"): the MCP gateway's "<project> · off until turned on" and its
@@ -3387,14 +3416,14 @@ section.
   translated only as "Imported 3."; with a server it skipped or values to
   re-enter it stays English whole. German writes a Modal image's fallback
   name "Image 2" as English does.
-- The remaining built-in plugin apps (#273, tier 2, part 4) leave English
-  the labels that wrap a free value in a few common words (#375): the
-  checkout picker's typed branch ("Use <branch>"), the Monaco editor's
-  stylesheet that did not load ("Failed to load <url>"), the PDF viewer's
-  "Rendering <file>", an ACP registry agent's "Runs <command>" and the
-  browser lightbox's "Live view of <page title>" ("… of Headless browser",
-  bb's fallback, is translated); and bb connect's "<machine>, 2 shared
-  ports", led by a free name. The navigation's split mini-map, the menu of
+- The remaining built-in plugin apps (#273, tier 2, part 4): the
+  checkout picker's typed branch ("Use <branch>"), the PDF viewer's
+  "Rendering <file>", an ACP registry agent's "Runs <command>" and bb
+  connect's "<machine>, 2 shared ports" are read in their places (#375);
+  the Monaco editor's stylesheet that did not load ("Failed to load
+  <url>") and the browser lightbox's "Live view of <page title>" (an
+  image's `alt`; "… of Headless browser", bb's fallback, is translated)
+  stay English on purpose. The navigation's split mini-map, the menu of
   a panel and the More button with hidden items are translated for New
   thread and the built-in panels ("Docs, open in split", "Skills panel
   options", "More, Tasks: 3 open tasks"); a third-party panel or badge
@@ -3424,13 +3453,15 @@ section.
   Codex sign-in, the toast of a provider CLI's install or update that is no
   longer offered, bb harness's sign-in dialog and its "Read on <machine>"
   row, the MCP gateway's sign-in and key cards, GitHub PR Status's action
-  toasts, Tailscale Funnel's warning, …). They leave English the MCP
-  gateway's card titles around a connection's name ("Add <connection>?",
-  "Keys for <connection>"), its audience picker's "This project
-  (<project>)" (the same card quotes the agent's reason unprotected), bb
-  harness's "<provider> account" and "Enter <provider> API key", the rows
-  of its cards around a free name ("Project <project>", "From <agent>,
-  <path>", "Sent as the <header> header.") (#375), and
+  toasts, Tailscale Funnel's warning, …). The MCP gateway's
+  card titles around a connection's name ("Add <connection>?", "Change
+  <connection>?", "Keys for <connection>" of several keys), its audience
+  picker's "This project (<project>)" and the rows of its cards ("Project
+  <project>", "Sent as the <header> header.") are read in their places,
+  told by bb's words of the same card, the agent's quoted reason as
+  written (#375). They leave English the import card ("Import
+  <server>?"), the source of a server it imports ("From <agent>, <path>"),
+  bb harness's "<provider> account" and "Enter <provider> API key", and
   labels led by a free name before bb's words ("<command> install is not
   available on this host.", "<machine> isn't available. Start the machine
   and try again."), which a template would read before "Project: {name}"; a sign-in's failure with
