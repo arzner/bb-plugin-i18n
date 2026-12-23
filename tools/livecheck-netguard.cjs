@@ -1,26 +1,30 @@
+"use strict";
 /**
  * Keeps a Node process off the ports of the bb you work in (#346): every
  * TCP connection to one of them fails before it is made, at any address,
  * whatever makes it: fetch (also the next hop of a redirect, which fetch
- * follows by itself), http, a WebSocket.
+ * follows by itself), http, https, a WebSocket.
  *
- * `cliEnv` of tools/livecheck-report.mjs loads it with --import (NODE_OPTIONS)
- * into every bb process a live check starts, the bb CLI and the throwaway bb
- * with the Node processes it starts in turn; the ports come from
- * GUARD_ENV. The live check guards its own process with `guardNet`. Agents
- * that are no Node programs (Claude Code, Codex) do not read NODE_OPTIONS;
- * what they reach is the throwaway bb's business, not the CLI's.
+ * `guardEnv` of tools/livecheck-report.mjs preloads it with --require
+ * (NODE_OPTIONS) into every Node process a live check starts: the bb CLI,
+ * the throwaway bb and the Node processes it starts in turn, npm; the
+ * ports come from GUARD_ENV. --require, not --import: only that reaches a
+ * worker thread that runs CommonJS code (bb has some), and a CommonJS file
+ * loads on every Node. A process that sets NODE_OPTIONS of its own for a
+ * child leaves that child without it. Agents that are no Node programs
+ * (Claude Code, Codex) do not read NODE_OPTIONS. The live check guards its
+ * own process with `guardNet`.
  */
-import net from "node:net";
+const net = require("node:net");
 
 /** The variable with the ports to keep off, separated by commas. */
-export const GUARD_ENV = "LIVECHECK_GUARDED_PORTS";
+const GUARD_ENV = "LIVECHECK_GUARDED_PORTS";
 
 /** What a connection to a guarded port fails with. */
-export const GUARD_CODE = "ELIVECHECKGUARD";
+const GUARD_CODE = "ELIVECHECKGUARD";
 
 /** The ports of GUARD_ENV's value; throws on one that is no port, and on none. */
-export function parseGuarded(value) {
+function parseGuarded(value) {
   const ports = String(value ?? "")
     .split(",")
     .map((part) => part.trim())
@@ -34,13 +38,19 @@ export function parseGuarded(value) {
   return ports;
 }
 
-/** The port a call of net.Socket's connect asks for; null for a local socket (a path). */
+/**
+ * The port a call of net.Socket's connect asks for, as Node reads it
+ * (net's normalizeArgs and validatePort: `Number` of a string, so " 38886 "
+ * and "0x97e6" are 38886 too); null for a local socket (a path, which is a
+ * string that is no number).
+ */
 function portOfConnect(args) {
   // net.connect hands its arguments over normalized: [options, callback].
   const first = Array.isArray(args[0]) ? args[0][0] : args[0];
+  // A path makes it a local socket where it is truthy, as in net.Socket's connect.
   if (first !== null && typeof first === "object") return first.path ? null : Number(first.port);
-  if (typeof first === "number" || (typeof first === "string" && /^\d+$/.test(first))) return Number(first);
-  return null;
+  const port = Number(first);
+  return typeof first === "number" || (typeof first === "string" && port >= 0) ? port : null;
 }
 
 /** The ports kept off, and net.Socket's own connect; null while there is no guard. */
@@ -52,7 +62,7 @@ let connect = null;
  * error (code GUARD_CODE) before it is made; a later call adds its ports.
  * Returns a function that takes the guard away (for tests).
  */
-export function guardNet(ports) {
+function guardNet(ports) {
   if (!guarded) {
     guarded = new Set();
     connect = net.Socket.prototype.connect;
@@ -80,6 +90,8 @@ export function guardNet(ports) {
   };
 }
 
-// Loaded with --import into a process the live check starts (`cliEnv`):
-// a GUARD_ENV that names no port stops it, rather than leave it unguarded.
+module.exports = { GUARD_CODE, GUARD_ENV, guardNet, parseGuarded, portOfConnect };
+
+// Preloaded into a process the live check starts (`guardEnv`): a GUARD_ENV
+// that names no port stops it, rather than leave it unguarded.
 if (process.env[GUARD_ENV] !== undefined) guardNet(parseGuarded(process.env[GUARD_ENV]));

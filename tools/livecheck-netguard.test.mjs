@@ -4,6 +4,7 @@
 import { execFile } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createServer, get } from "node:http";
+import { createRequire } from "node:module";
 import { connect } from "node:net";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -11,8 +12,11 @@ import { fileURLToPath } from "node:url";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { GUARD_CODE, GUARD_ENV, guardNet, parseGuarded } from "./livecheck-netguard.mjs";
-import { LIVE_PORTS, cliEnv } from "./livecheck-report.mjs";
+import { LIVE_PORTS, cliEnv, guardEnv } from "./livecheck-report.mjs";
+
+const { GUARD_CODE, GUARD_ENV, guardNet, parseGuarded, portOfConnect } = createRequire(import.meta.url)(
+  "./livecheck-netguard.cjs",
+);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { bbApp } = JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8"));
@@ -39,7 +43,11 @@ let sitePort;
 /** What reached the trap: every connection, and every request. */
 const reached = [];
 
-/** Listens on a free port of 127.0.0.1 that is none of LIVE_PORTS; its port. */
+/**
+ * Listens on a free port of 127.0.0.1; its port. Neither it nor the next
+ * one (the host daemon cliEnv is given for a test bb there) is one of
+ * LIVE_PORTS.
+ */
 async function listen(server) {
   for (;;) {
     await new Promise((resolve, reject) => {
@@ -47,7 +55,7 @@ async function listen(server) {
       server.listen(0, "127.0.0.1", resolve);
     });
     const { port } = server.address();
-    if (!LIVE_PORTS.includes(port)) return port;
+    if (!LIVE_PORTS.includes(port) && !LIVE_PORTS.includes(port + 1)) return port;
     await new Promise((resolve) => server.close(resolve));
   }
 }
@@ -97,9 +105,10 @@ const httpGet = (url) =>
     request.on("error", reject);
   });
 
-const tcp = (options) =>
+/** A TCP connection made with `args` as net.connect takes them. */
+const tcp = (...args) =>
   new Promise((resolve, reject) => {
-    const socket = connect(options, () => {
+    const socket = connect(...args, () => {
       socket.destroy();
       resolve();
     });
@@ -127,6 +136,24 @@ describe("parseGuarded", () => {
   });
 });
 
+describe("portOfConnect", () => {
+  it("reads a port as Node does, the same in both forms of a call", () => {
+    // net.connect's normalized arguments ([options, callback]), a Socket's
+    // connect(options), connect(port, host).
+    for (const value of [38886, "38886", " 38886 ", "0x97e6", "38886.0"]) {
+      expect(portOfConnect([[{ port: value, host: "127.0.0.1" }, null]]), String(value)).toBe(38886);
+      expect(portOfConnect([{ port: value }]), String(value)).toBe(38886);
+      expect(portOfConnect([value, "127.0.0.1"]), String(value)).toBe(38886);
+    }
+  });
+
+  it("knows a local socket: a path, or a string that is no number", () => {
+    expect(portOfConnect([{ path: "/tmp/bb.sock" }])).toBeNull();
+    expect(portOfConnect(["/tmp/bb.sock"])).toBeNull();
+    expect(portOfConnect([{ path: "", port: 38886 }])).toBe(38886);
+  });
+});
+
 describe("guardNet (#346)", () => {
   it("keeps this process off a guarded port at any address, by fetch, a redirect, http, TCP and a WebSocket", async () => {
     reached.length = 0;
@@ -137,7 +164,9 @@ describe("guardNet (#346)", () => {
       expect(await outcome(() => fetch(`http://127.0.0.1:${sitePort}/hop`))).toBe(GUARD_CODE);
       expect(await outcome(() => httpGet(`http://127.0.0.1:${trapPort}/`))).toBe(GUARD_CODE);
       expect(await outcome(() => tcp({ host: "127.0.0.1", port: trapPort }))).toBe(GUARD_CODE);
-      expect(await outcome(() => tcp({ host: "127.0.0.1", port: String(trapPort) }))).toBe(GUARD_CODE);
+      expect(await outcome(() => tcp({ host: "127.0.0.1", port: ` ${trapPort} ` }))).toBe(GUARD_CODE);
+      expect(await outcome(() => tcp(` ${trapPort} `, "127.0.0.1"))).toBe(GUARD_CODE);
+      expect(await outcome(() => tcp(`0x${trapPort.toString(16)}`, "127.0.0.1"))).toBe(GUARD_CODE);
       expect(await outcome(() => webSocket(`ws://127.0.0.1:${trapPort}/`))).not.toBe("ok");
       // Other ports are not its business.
       expect(await outcome(() => fetch(`http://127.0.0.1:${sitePort}/own`))).toBe("ok");
@@ -203,6 +232,38 @@ describe("cliEnv's guard in a process it starts (#346)", () => {
     }
   });
 
+  it("reaches the worker threads of such a process, CommonJS and ESM ones alike", async () => {
+    const workers = `
+      const { Worker } = require("node:worker_threads");
+      const port = Number(process.argv[1]);
+      const body = "const { connect } = require('node:net'); const { parentPort, workerData } = require('node:worker_threads');" +
+        "const socket = connect(workerData, '127.0.0.1', () => { socket.destroy(); parentPort.postMessage('ok'); });" +
+        "socket.on('error', (error) => parentPort.postMessage(error.code));";
+      const esm = "import { connect } from 'node:net'; import { parentPort, workerData } from 'node:worker_threads';" +
+        "const socket = connect(workerData, '127.0.0.1', () => { socket.destroy(); parentPort.postMessage('ok'); });" +
+        "socket.on('error', (error) => parentPort.postMessage(error.code));";
+      const ask = (worker) => new Promise((resolve) => { worker.once("message", resolve); worker.once("error", (error) => resolve(String(error))); });
+      (async () => {
+        const cjs = await ask(new Worker(body, { eval: true, workerData: port }));
+        const module = await ask(new Worker(new URL("data:text/javascript," + encodeURIComponent(esm)), { workerData: port }));
+        console.log(JSON.stringify({ cjs, module }));
+      })();
+    `;
+    const start = (env) =>
+      new Promise((resolve) => {
+        execFile(process.execPath, ["-e", workers, String(trapPort)], { env, timeout: 30000 }, (error, stdout, stderr) =>
+          resolve({ error, stdout, stderr }),
+        );
+      });
+    reached.length = 0;
+    const guarded = await start(guardEnv(process.env, [trapPort]));
+    expect(guarded.error, guarded.stderr).toBeNull();
+    expect(JSON.parse(guarded.stdout)).toEqual({ cjs: GUARD_CODE, module: GUARD_CODE });
+    expect(reached).toEqual([]);
+    const plain = await start({ ...process.env, NODE_OPTIONS: "", [GUARD_ENV]: undefined });
+    expect(JSON.parse(plain.stdout)).toEqual({ cjs: "ok", module: "ok" });
+  }, 60000);
+
   // bb's CLI follows a redirect of the server it talks to by itself: the
   // start address of `cliEnv` alone would not keep it off the bb you work in.
   it.skipIf(!bbAppDir)(`keeps bb ${bbApp}'s CLI off the guarded ports when the test bb redirects it`, async () => {
@@ -227,7 +288,7 @@ describe("cliEnv's guard in a process it starts (#346)", () => {
     } finally {
       rmSync(dataDir, { recursive: true, force: true });
     }
-  });
+  }, 150000);
 
   it("stops a process whose list of ports is broken rather than leave it unguarded", async () => {
     const env = cliEnv(process.env, { base: `http://127.0.0.1:${sitePort}`, dataDir: tmpdir(), daemonPort: sitePort + 1 });

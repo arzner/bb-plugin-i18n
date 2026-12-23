@@ -14,10 +14,11 @@
  * so adding a language never needs a workflow edit.
  */
 import { readdirSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { GUARD_ENV } from "./livecheck-netguard.mjs";
+const { GUARD_ENV } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -127,8 +128,23 @@ export function resolveTarget({ port: portValue, base: baseValue }) {
   return { port, base, daemonPort };
 }
 
-/** tools/livecheck-netguard.mjs, as NODE_OPTIONS' --import takes it. */
-const NET_GUARD = new URL("./livecheck-netguard.mjs", import.meta.url).href;
+/** tools/livecheck-netguard.cjs. */
+const NET_GUARD = fileURLToPath(new URL("./livecheck-netguard.cjs", import.meta.url));
+
+/**
+ * `env` for a Node process a run starts (#346), and every Node process that
+ * one starts in turn: NODE_OPTIONS (after any of `env`'s own) preloads
+ * tools/livecheck-netguard.cjs, which keeps each off LIVE_PORTS and
+ * `guarded` (the smoke's stand-in for them, GUARD_ENV) at any address,
+ * whatever leads there. The path is quoted as NODE_OPTIONS reads it.
+ */
+export function guardEnv(env, guarded = LIVE_PORTS) {
+  return {
+    ...env,
+    [GUARD_ENV]: [...new Set([...LIVE_PORTS, ...guarded])].join(","),
+    NODE_OPTIONS: [env.NODE_OPTIONS, `--require=${JSON.stringify(NET_GUARD)}`].filter(Boolean).join(" "),
+  };
+}
 
 /**
  * The environment of every bb process of a run (#346), its bb CLI commands
@@ -143,10 +159,7 @@ const NET_GUARD = new URL("./livecheck-netguard.mjs", import.meta.url).href;
  * without any of the three.
  *
  * A start address is not all: bb's CLI follows a redirect by itself. So
- * NODE_OPTIONS loads tools/livecheck-netguard.mjs into every Node process
- * started with it, and that keeps each off LIVE_PORTS and `guarded` (the
- * smoke's stand-in for them, GUARD_ENV) at any address, whatever leads
- * there.
+ * the environment is also `guardEnv`'s, with `guarded`.
  */
 export function cliEnv(env, { base, dataDir, daemonPort, guarded = LIVE_PORTS }) {
   if (!base || !dataDir || !isPort(daemonPort)) {
@@ -162,9 +175,7 @@ export function cliEnv(env, { base, dataDir, daemonPort, guarded = LIVE_PORTS })
   result.BB_SERVER_URL = base;
   result.BB_DATA_DIR = dataDir;
   result.BB_HOST_DAEMON_PORT = String(daemonPort);
-  result[GUARD_ENV] = [...new Set([...LIVE_PORTS, ...guarded])].join(",");
-  result.NODE_OPTIONS = [env.NODE_OPTIONS, `--import=${NET_GUARD}`].filter(Boolean).join(" ");
-  return result;
+  return guardEnv(result, guarded);
 }
 
 /**

@@ -2573,11 +2573,13 @@ at any address (`--host-resolver-rules`, without a proxy): a page, the next
 hop of a redirect, a fetch, an image or a WebSocket that goes there fails as
 `net::ERR_NAME_NOT_RESOLVED` before a connection is made, and the log names
 it ("kept the browser off …"). The bb CLI follows a redirect of the test bb
-by itself, so the start address is not enough there either: every bb
-process of a run (the CLI, the throwaway bb and the Node processes it
-starts) gets `tools/livecheck-netguard.mjs` loaded through `NODE_OPTIONS`,
-and that makes each connection to either port fail before it is made,
-whatever leads there; the check's own process has it too. A route of the
+by itself, so the start address is not enough there either: every Node
+process a run starts (the CLI, the throwaway bb and the Node processes and
+worker threads it starts, npm) gets `tools/livecheck-netguard.cjs`
+preloaded through `NODE_OPTIONS` (`--require`), and that makes each
+connection to either port fail before it is made, whatever leads there;
+the check's own process has it too. A child whose parent sets
+`NODE_OPTIONS` of its own goes without it. A route of the
 command line that leaves the origin of the bb it is opened on is refused.
 
 Two of its screens are the settings of experiments, Settings → Plugins →

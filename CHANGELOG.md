@@ -14,11 +14,11 @@ Live check robustness; nothing the plugin ships changed.
   its host daemon's), so the CLI never reads your bb's config or token;
   Chrome is kept off both ports at any address, a redirect's next hop, a
   fetch and a WebSocket included (`--host-resolver-rules`, no proxy); so
-  are the bb CLI, which follows a redirect by itself, the throwaway bb and
-  the check's own process (`tools/livecheck-netguard.mjs`, loaded into
-  every bb process through `NODE_OPTIONS`); a route that leaves the bb's
-  origin is refused, and so are an empty `--base` and the ports fetch and
-  browsers refuse to use. The smoke has a `guard` scenario with a stand-in
+  are the bb CLI, which follows a redirect by itself, the throwaway bb, npm
+  and the check's own process (`tools/livecheck-netguard.cjs`, preloaded
+  into every Node process of a run through `NODE_OPTIONS`); a route that
+  leaves the bb's origin is refused, and so are an empty `--base` and the
+  ports fetch and browsers refuse to use. The smoke has a `guard` scenario with a stand-in
   port; a Chrome test and a test with bb's CLI cover the guard.
 - A dropped connection no longer loses the next screen (#85): after a
   failed navigation the next route opens in a fresh page; where a select's

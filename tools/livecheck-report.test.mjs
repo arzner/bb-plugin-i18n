@@ -1,12 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, it } from "vitest";
 
 import { evaluate, readReports } from "./livecheck-gate.mjs";
-import { GUARD_ENV } from "./livecheck-netguard.mjs";
 import {
   BAD_PORTS,
   LIVE_PORT,
@@ -16,6 +17,7 @@ import {
   cliEnv,
   commandFailure,
   coverage,
+  guardEnv,
   guardedPorts,
   mergeReports,
   newLocaleResult,
@@ -29,6 +31,10 @@ import {
   resolveTarget,
   selectLocales,
 } from "./livecheck-report.mjs";
+
+const { GUARD_ENV } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
+/** NODE_OPTIONS' preload of the guard, as guardEnv writes it. */
+const preload = `--require=${JSON.stringify(fileURLToPath(new URL("./livecheck-netguard.cjs", import.meta.url)))}`;
 
 const entry = (locale = {}) => ({
   coverage: 90,
@@ -196,7 +202,7 @@ describe("cliEnv (#346)", () => {
       BB_DATA_DIR: dataDir,
       BB_HOST_DAEMON_PORT: "40001",
       [GUARD_ENV]: "38886,38887",
-      NODE_OPTIONS: `--import=${new URL("./livecheck-netguard.mjs", import.meta.url).href}`,
+      NODE_OPTIONS: preload,
     });
   });
 
@@ -207,7 +213,13 @@ describe("cliEnv (#346)", () => {
       { base, dataDir: "/tmp/bb-livecheck-Abc123/cli", daemonPort, guarded: [38887, 39894] },
     );
     expect(env[GUARD_ENV]).toBe("38886,38887,39894");
-    expect(env.NODE_OPTIONS).toMatch(/^--max-old-space-size=4096 --import=file:\/\/\S+\/tools\/livecheck-netguard\.mjs$/);
+    expect(env.NODE_OPTIONS).toBe(`--max-old-space-size=4096 ${preload}`);
+  });
+
+  it("guards a Node process of the run that is no bb command the same way, its BB_* untouched (guardEnv)", () => {
+    const env = guardEnv({ PATH: "/usr/bin", BB_DATA_DIR: "/kept" }, [39894]);
+    expect(env).toEqual({ PATH: "/usr/bin", BB_DATA_DIR: "/kept", [GUARD_ENV]: "38886,38887,39894", NODE_OPTIONS: preload });
+    expect(guardEnv({}).LIVECHECK_GUARDED_PORTS).toBe("38886,38887");
   });
 
   it("names no data directory of the user's, and neither port of the bb you work in", () => {

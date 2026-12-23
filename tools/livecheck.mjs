@@ -13,10 +13,10 @@
  * run's temp directory, and the port after --base's as its host daemon's);
  * Chrome cannot reach either port at any address, by a redirect neither
  * (`browserArgs` of tools/livecheck-report.mjs; LIVECHECK_BLOCK_PORTS adds
- * ports, for the smoke); no more can the bb CLI, the throwaway bb or this
- * process, which are Node programs (tools/livecheck-netguard.mjs, loaded
- * into each by `cliEnv`); and a route that leaves the bb's origin is
- * refused.
+ * ports, for the smoke); no more can the bb CLI, the throwaway bb, npm or
+ * this process, which are Node programs (tools/livecheck-netguard.cjs,
+ * preloaded into each by `guardEnv`, which `cliEnv` applies); and a route
+ * that leaves the bb's origin is refused.
  *
  * Every language is checked at desktop widths and in the compact phone layout
  * of the bb mobile apps (390×844, touch), where it also opens the sidebar
@@ -121,6 +121,7 @@ import {
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -147,6 +148,7 @@ import {
   browserArgs,
   buildReport,
   cliEnv,
+  guardEnv,
   commandFailure,
   coverage,
   guardedPorts,
@@ -200,7 +202,8 @@ import {
   pageInputs,
 } from "./livecheck-screens.mjs";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
-import { guardNet } from "./livecheck-netguard.mjs";
+
+const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -361,7 +364,10 @@ const dialogProblem = (text) => {
 function findBbApp(version) {
   if (values["bb-app"]) return values["bb-app"];
   try {
-    const global = join(execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim(), "bb-app");
+    const global = join(
+      execFileSync("npm", ["root", "-g"], { encoding: "utf8", env: guardEnv(process.env, GUARDED) }).trim(),
+      "bb-app",
+    );
     if (JSON.parse(readFileSync(join(global, "package.json"), "utf8")).version === version) {
       return global;
     }
@@ -375,7 +381,8 @@ function findBbApp(version) {
     execFileSync(
       "npm",
       ["install", "--prefix", dir, `bb-app@${version}`, "--no-audit", "--no-fund", "--loglevel=error"],
-      { stdio: "inherit" },
+      // npm is a Node program of the run too (#346).
+      { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
     );
   }
   return pkg;
@@ -1379,18 +1386,19 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
-      // A select's reopen that failed (a dropped connection) leaves a fresh,
-      // empty page (`open`, #85): the route's steps after it are not
-      // checked, each a problem that says why, rather than fail on it.
+      // A select's reopen that failed leaves a fresh, empty page (a dropped
+      // connection, `open`, #85) or one without the app (no translated
+      // label): the route's steps after it are not checked, each a problem
+      // that says why, rather than fail on it.
       let lost = null;
       const reopen = async () => {
         try {
           await open(route);
+          if (!(await settle(page))) throw new Error("no translated label appeared");
         } catch (error) {
           lost = stepFailure(error);
           throw error;
         }
-        if (!(await settle(page))) throw new Error("no translated label appeared");
       };
       const notChecked = (step) =>
         problem(`${code} ${name}-${step.name}@${width}: not checked, the route did not load again (${lost})`);
