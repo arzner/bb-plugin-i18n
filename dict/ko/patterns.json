@@ -1100,6 +1100,14 @@
   { "en": "Its tools are named {name}__<tool>.", "ko": "도구 이름은 {name}__<tool> 형식입니다." },
   { "en": "Now {name}. Its sign-in is forgotten.", "ko": "현재: {name}. 로그인 정보는 삭제됩니다." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "ko": "프로젝트 {name}. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다." },
+  { "en": "its stored header ({name}), its sign-in, its switches", "ko": "저장된 헤더({name}), 로그인 정보, 스위치" },
+  { "en": "its stored headers ({name}), its sign-in, its switches", "ko": "저장된 헤더({name}), 로그인 정보, 스위치" },
+  { "en": "its stored header ({name}), its switches", "ko": "저장된 헤더({name}), 스위치" },
+  { "en": "its stored headers ({name}), its switches", "ko": "저장된 헤더({name}), 스위치" },
+  { "en": "The address has \"{name}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ko": "주소 경로에 \"{name}\" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
+  { "en": "The address has \"{name}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ko": "주소에 \"{name}\" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
+  { "en": "{name}: The address has \"{name2}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ko": "{name}: 주소 경로에 \"{name2}\" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
+  { "en": "{name}: The address has \"{name2}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ko": "{name}: 주소에 \"{name2}\" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
   { "en": "{n} keys, which you enter next", "ko": "키 {n}개(다음 단계에서 입력)" },
   { "en": "{n} new keys, which you enter next", "ko": "새 키 {n}개(다음 단계에서 입력)" },
   { "en": "Install {name}?", "ko": "“{name}” 플러그인을 설치할까요?", "place": "plugin-install" },
@@ -1132,5 +1140,11 @@
   { "en": "{name} install failed", "ko": "{name} 설치 실패", "place": "provider-cli-job" },
   { "en": "{name} update failed", "ko": "{name} 업데이트 실패", "place": "provider-cli-job" },
   { "en": "{name} install log", "ko": "{name} 설치 로그", "place": "provider-cli-job" },
-  { "en": "{name} update log", "ko": "{name} 업데이트 로그", "place": "provider-cli-job" }
+  { "en": "{name} update log", "ko": "{name} 업데이트 로그", "place": "provider-cli-job" },
+  { "en": "Remove {name}", "ko": "“{name}” 첨부 파일 제거", "place": "attachment" },
+  { "en": "Pull request #{name}, {label}", "ko": "풀 리퀘스트 #{name}, {label}", "place": "pull-request-label" },
+  { "en": "Pull request {name}: {label}", "ko": "풀 리퀘스트 {name}: {label}", "place": "pull-request-label" },
+  { "en": "Worktree {name}", "ko": "워크트리 {name}", "place": "pull-request-label" },
+  { "en": "conflicts with {name}", "ko": "{name} 브랜치와 충돌", "place": "pull-request-label" },
+  { "en": "behind {name}", "ko": "{name} 브랜치보다 뒤처짐", "place": "pull-request-label" }
 ]

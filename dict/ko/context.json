@@ -156,6 +156,36 @@
     "note": "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word"
   },
   {
+    "en": "Open",
+    "ko": "열림",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, the only \"Open\" the plugin writes (`Y.open.label`): the state pill of a thread's info row (`Ds`), the icon's title and tooltip line alone (`xo`, `Gs`), and the first piece of its joined labels (#404); the general \"Open\" is the action"
+  },
+  {
+    "en": "open",
+    "ko": "열림",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)"
+  },
+  {
+    "en": "draft",
+    "ko": "초안",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "merged",
+    "ko": "병합됨",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "closed",
+    "ko": "닫힘",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
     "en": "Get a new code",
     "ko": "Get a new code",
     "siblingText": "getbb.app rejected the new pairing.",

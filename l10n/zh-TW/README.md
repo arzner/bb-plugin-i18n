@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5218 |
+| translated | 5224 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 851 |
-| hints with the name their place shows | 272 |
+| templates | 859 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 28 |
+| context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
 | window titles | 40 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy on select |
-| [2](strings-02.md) | Copy pairing code | Hide from list |
-| [3](strings-03.md) | Hide from sidebar | Open preview |
-| [4](strings-04.md) | Open PRs | Send push messages to your registered ph… |
-| [5](strings-05.md) | Send test notification | Usage could not be collected. |
-| [6](strings-06.md) | Usage could not be collected. Showing la… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy Mermaid source |
+| [2](strings-02.md) | Copy message | Hide footer |
+| [3](strings-03.md) | Hide from | Open on GitHub |
+| [4](strings-04.md) | Open on GitHub ↗ | Send later |
+| [5](strings-05.md) | Send later… | Uploading |
+| [6](strings-06.md) | Uploading attachments... | ⚡ agent |
 
 ## Templates
 
@@ -938,6 +938,14 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Its tools are named `{name}`\_\_\<tool\>. | 其工具名稱為 `{name}`\_\_\<tool\>。 |
 | Now `{name}`. Its sign-in is forgotten. | 目前為 `{name}`。其登入資訊將被清除。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 專案 `{name}`。只複製定義：不複製金鑰，也不執行任何內容。 |
+| its stored header (`{name}`), its sign-in, its switches | 其已儲存的標頭（`{name}`）、登入資訊和開關 |
+| its stored headers (`{name}`), its sign-in, its switches | 其已儲存的標頭（`{name}`）、登入資訊和開關 |
+| its stored header (`{name}`), its switches | 其已儲存的標頭（`{name}`）和開關 |
+| its stored headers (`{name}`), its switches | 其已儲存的標頭（`{name}`）和開關 |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 位址的路徑中包含「`{name}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 位址中包含「`{name}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：位址的路徑中包含「`{name2}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：位址中包含「`{name2}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
 | `{n}` keys, which you enter next | `{n}` 個金鑰（接下來輸入） |
 | `{n}` new keys, which you enter next | `{n}` 個新金鑰（接下來輸入） |
 
@@ -1225,6 +1233,12 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 更新失敗 |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 安裝記錄 |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 更新記錄 |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | 移除附件「`{name}`」 |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request #`{name}`，{label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request `{name}`：{label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 工作樹 `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 與 `{name}` 衝突 |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 落後於 `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1290,6 +1304,10 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | （共耗時） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 來自 | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | 映像 | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| open | in the plugin "bb--github-pr-status" | 開啟 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | 草稿 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | 已合併 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | 已關閉 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
 
 ## Sentences translated as one unit

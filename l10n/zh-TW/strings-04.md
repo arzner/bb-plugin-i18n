@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
+| Open on skills.sh | 在 skills.sh 上開啟 | plugin skills (text) | `src/bb-0.51-04.json` |
+| Open or close the focused composer's model picker. | 開啟或關閉目前輸入框的模型選擇器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open plugin | 開啟外掛 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
+| Open preview | 開啟預覽 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open PRs | 未合併的 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | 開啟快速面板 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | 開啟伺服器設定 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1003,10 +1008,5 @@
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | 傳送匿名使用資料（例如應用程式啟動、設定進度和功能使用情況），協助改進 bb。關閉後對此伺服器立即生效。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Send BB introduction | 傳送 BB 介紹 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | 稍後傳送 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
-| Send later… | 稍後傳送… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
-| Send now | 立即傳送 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send one message to several threads | 向多個對話傳送同一則訊息 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | 傳送選項 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
-| Send push messages to your registered phones and tablets. | 向你已註冊的手機和平板電腦傳送推播訊息。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

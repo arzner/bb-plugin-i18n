@@ -17,6 +17,13 @@
  *   "Active", the state) are a `flex` row without wrapping, each
  *   `shrink-0`; on a phone the translated state left the drawer. The row
  *   wraps instead.
+ * - GitHub PR Status's pull request in a thread's info row (`Ds` in the
+ *   SDK's `DetailRow`, #404): a row of 20 px with the link (bb's GitHub
+ *   icon, the number, the state's pill, the next step) and "Auto-merge on"
+ *   after it. The pill is `shrink-0`, so the state in the language's words
+ *   («Abierta», オープン, longer than "Open") cut the next step and
+ *   "Auto-merge on" beside it, and in the narrowest panels the pill
+ *   itself. The row and the link wrap instead, a line of 20 px each.
  */
 import { ACCOUNT_DIALOG_SELECTOR } from "./translate.js";
 
@@ -30,10 +37,17 @@ export const ACCOUNT_ROW_STATE_SELECTOR =
 /** The badges of an account's details dialog: the plan first, then "Active" and the state. */
 export const ACCOUNT_DIALOG_BADGES_SELECTOR = `${ACCOUNT_DIALOG_SELECTOR} div.flex.items-center.gap-2:has(> span.rounded-sm:first-child)`;
 
+/** GitHub PR Status's pull request in a thread's info row (`Ds`): the row, and the link in it. */
+export const PULL_REQUEST_INFO_ROW_SELECTOR =
+  '[data-bb-plugin="bb--github-pr-status"] dd > span.flex:has(> a > svg[data-icon="GithubFavicon"])';
+export const PULL_REQUEST_INFO_LINK_SELECTOR =
+  '[data-bb-plugin="bb--github-pr-status"] dd > span.flex > a:has(> svg[data-icon="GithubFavicon"])';
+
 export const LAYOUT_CSS =
   `/* bb-plugin-i18n: room for translated labels */\n` +
   `${ACCOUNT_ROW_STATE_SELECTOR} { max-width: 100%; }\n` +
-  `${ACCOUNT_DIALOG_BADGES_SELECTOR} { flex-wrap: wrap; }\n`;
+  `${ACCOUNT_DIALOG_BADGES_SELECTOR} { flex-wrap: wrap; }\n` +
+  `${PULL_REQUEST_INFO_ROW_SELECTOR}, ${PULL_REQUEST_INFO_LINK_SELECTOR} { height: auto; flex-wrap: wrap; row-gap: 2px; }\n`;
 
 /** The stylesheet of each document and how many translators use it. */
 const installed = new WeakMap<Document, { style: HTMLStyleElement; users: number }>();

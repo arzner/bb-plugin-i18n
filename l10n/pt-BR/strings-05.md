@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later… | Enviar depois… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
+| Send now | Enviar agora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send one message to several threads | Enviar uma mensagem a várias conversas | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
+| Send options | Opções de envio | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
+| Send push messages to your registered phones and tablets. | Enviar mensagens push para seus celulares e tablets registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Enviar notificação de teste | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | Horário de envio removido | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | Enviar para a conversa principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
@@ -495,6 +500,7 @@
 | The agent cancelled context compaction | O agente cancelou a compactação do contexto |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | O agente se recusou a continuar | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | O agente encerrou o turno sem responder | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | Quem pede é o agente desta conversa. |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | O agente nunca recebeu esta mensagem. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | O agente atingiu o limite de solicitações ao modelo em um só turno. |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | O agente não relatou erro e não devolveu nada. Se isso continuar acontecendo, verifique se o agente está em execução e conectado na máquina que hospeda a conversa. |  | `src/bb-0.52-notices.json` |
@@ -1002,11 +1008,5 @@
 | Updating… | Atualizando… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
 | Upgrade command copied | Comando de atualização copiado | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | Enviando | plugin composer (text) | `src/bb-0.51-10.json` |
-| Uploading attachments... | Enviando anexos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage could not be collected for this account. Try refreshing usage. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. Mostrando a última atualização. |  | `core.json` |
-| Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

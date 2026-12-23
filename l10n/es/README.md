@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5167 |
+| translated | 5173 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 854 |
-| hints with the name their place shows | 272 |
+| templates | 862 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 34 |
+| context-dependent translations | 39 |
 | sentences translated as one unit | 140 |
 | window titles | 39 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy path |
-| [2](strings-02.md) | Copy relative path | Hide notifications |
-| [3](strings-03.md) | Hide right panel | Open server settings |
-| [4](strings-04.md) | Open settings | Send to main thread |
-| [5](strings-05.md) | Send voice input | Usage machine |
-| [6](strings-06.md) | Usage machine: | ⚡ agent |
+| [1](strings-01.md) | % left | Copy notification |
+| [2](strings-02.md) | Copy on select | Hide from list |
+| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
+| [4](strings-04.md) | Open plugin | Send one message to several threads |
+| [5](strings-05.md) | Send options | Usage could not be refreshed. |
+| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
 
 ## Templates
 
@@ -944,6 +944,14 @@ examples of the numbers it is used for.
 | Its tools are named `{name}`\_\_\<tool\>. | Sus herramientas se llaman `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Ahora `{name}`. Se olvida su inicio de sesión. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Proyecto `{name}`. Solo se copian las definiciones: sin claves, y no se ejecuta nada. |
+| its stored header (`{name}`), its sign-in, its switches | su encabezado guardado (`{name}`), su inicio de sesión y sus interruptores |
+| its stored headers (`{name}`), its sign-in, its switches | sus encabezados guardados (`{name}`), su inicio de sesión y sus interruptores |
+| its stored header (`{name}`), its switches | su encabezado guardado (`{name}`) y sus interruptores |
+| its stored headers (`{name}`), its switches | sus encabezados guardados (`{name}`) y sus interruptores |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | La dirección tiene «`{name}`» en su ruta, que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | La dirección tiene «`{name}`», que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: La dirección tiene «`{name2}`» en su ruta, que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: La dirección tiene «`{name2}`», que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
 | `{n}` keys, which you enter next | **1:** `{n}` clave, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves, que introduces a continuación |
 | `{n}` new keys, which you enter next | **1:** `{n}` clave nueva, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves nuevas, que introduces a continuación |
 
@@ -1231,6 +1239,12 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | No se pudo actualizar `{name}` |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de instalación de `{name}` |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de actualización de `{name}` |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | Quitar el adjunto «`{name}`» |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull request #`{name}`, {label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull request `{name}`: {label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Worktree `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | conflictos con `{name}` |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | por detrás de `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1317,6 +1331,11 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | de ejecución | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | en total | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | De | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| Open | in the plugin "bb--github-pr-status" | Abierta | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | abierta | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | borrador | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | fusionada | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | cerrada | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | and try again. | next to "getbb.app rejected the new pairing." | y volver a intentarlo. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit

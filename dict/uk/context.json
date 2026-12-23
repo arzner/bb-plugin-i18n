@@ -192,6 +192,36 @@
     "note": "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)"
   },
   {
+    "en": "Open",
+    "uk": "Відкрито",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, the only \"Open\" the plugin writes (`Y.open.label`): the state pill of a thread's info row (`Ds`), the icon's title and tooltip line alone (`xo`, `Gs`), and the first piece of its joined labels (#404); the general \"Open\" is the action"
+  },
+  {
+    "en": "open",
+    "uk": "відкрито",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)"
+  },
+  {
+    "en": "draft",
+    "uk": "чернетка",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "merged",
+    "uk": "злито",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "closed",
+    "uk": "закрито",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
     "en": "and try again.",
     "uk": "і спробувати знову.",
     "siblingText": "getbb.app rejected the new pairing.",

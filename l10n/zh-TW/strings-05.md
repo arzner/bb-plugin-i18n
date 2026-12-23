@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later… | 稍後傳送… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
+| Send now | 立即傳送 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send one message to several threads | 向多個對話傳送同一則訊息 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
+| Send options | 傳送選項 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
+| Send push messages to your registered phones and tablets. | 向你已註冊的手機和平板電腦傳送推播訊息。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 傳送測試通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | 已移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | 傳送到主對話 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
@@ -495,6 +500,7 @@
 | The agent cancelled context compaction | 代理程式取消了上下文壓縮 |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | 代理程式拒絕繼續 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 代理程式未回覆就結束了這個回合 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | 此對話中的代理程式提出了請求。 |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | 代理程式從未收到這則訊息。 | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | 代理程式達到了單一回合的模型請求上限。 |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | 代理程式未回報錯誤，也沒有傳回任何內容。如果持續發生，請確認託管此對話的機器上代理程式正在執行且已登入。 |  | `src/bb-0.52-notices.json` |
@@ -1002,11 +1008,5 @@
 | Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
 | Upgrade command copied | 已複製升級命令 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | 正在上傳 | plugin composer (text) | `src/bb-0.51-10.json` |
-| Uploading attachments... | 正在上傳附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage could not be collected for this account. Try refreshing usage. | 無法收集此帳號的用量。請嘗試重新整理用量。 |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 無法收集此帳號的用量。請嘗試重新整理用量。顯示上次更新的資料。 |  | `core.json` |
-| Usage could not be collected. | 無法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

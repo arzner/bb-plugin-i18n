@@ -782,11 +782,9 @@
     ]
   },
   {
-    "why": "Screen-reader labels and a tooltip of GitHub PR Status that join a pull request's number or title with bb's state words by \", \" or line breaks (#273, tier 2, part 2; #404): the status icon (`Gs`: \"Pull request #12, open, checks failing\"), the badge's link (`Ss`, `O`: \"Pull request 12: Open, Conflicts with main, auto-merge on\") and the row's `title` (`Ce`: \"#12 <title>\", \"<head> → <base>\", \"Worktree <tag>\" and the states, one per line). Each combination would need a template of its own, and pieces hold branch names; they stay English until such a label is read piece by piece.",
+    "why": "The first piece of a label GitHub PR Status joins by \", \" (#273, tier 2, part 2; #404): the status icon's screen-reader label (`Gs`: \"Pull request #12, open, checks failing\"), bb's number and its states, which the translator reads piece by piece on that element only (pull-request-labels.ts), the head by the name hint \"Pull request #{name}, {label}\" of the place `pull-request-label`. The extractor files the first piece of bb's list as a template of its own; it is never shown alone.",
     "shapes": [
-      "Pull request #{}",
-      "Pull request {}: {}",
-      "Worktree {}"
+      "Pull request #{}"
     ]
   },
   {

@@ -106,5 +106,21 @@
  {
   "en": "Someone switched these off. They come back for every agent.",
   "ja": "誰かがこれらをオフにしました。すべてのエージェントで再び使えるようになります。"
+ },
+ {
+  "en": "its switches",
+  "ja": "スイッチ"
+ },
+ {
+  "en": "its sign-in, its switches",
+  "ja": "サインイン情報とスイッチ"
+ },
+ {
+  "en": "The agent in this thread asks.",
+  "ja": "このスレッドのエージェントからの依頼です。"
+ },
+ {
+  "en": "A bb mcp-gateway command run in this thread asks.",
+  "ja": "このスレッドで実行された bb mcp-gateway コマンドからの依頼です。"
  }
 ]

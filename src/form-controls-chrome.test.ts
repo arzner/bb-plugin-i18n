@@ -316,6 +316,20 @@ const PAGE =
   `<div><form><input name="{parentElement}"><span>Sent to</span></form> <a data-prompt-mention="true" href="/t">Support</a></div>` +
   `<div role="listbox"><form role="option" data-value="machine:host_1" aria-label="${label}"><input name="{id}"></form></div></div>`;
 
+/**
+ * GitHub PR Status's joined labels (#404) on forms of the plugin's: a form
+ * that is a row of a menu (its `title` a row's tooltip, read through
+ * `dom.matches` and `dom.closest`), a form around the tooltip's states,
+ * and the status icon beside them.
+ */
+const PR_PAGE =
+  `<div data-bb-plugin-root="" data-bb-plugin="bb--github-pr-status" class="contents">` +
+  `<form role="menuitem" title="#12 Fix&#10;feat \u2192 main&#10;Open, Checks failing"><span>#12</span></form>` +
+  `<form aria-label="Pull request 12: Open, Checks failing"><div class="text-primary-foreground/75">Open, Checks failing</div></form>` +
+  `<span role="img" aria-label="Pull request #12, open, checks failing" data-pull-request-badge="open"><span>#12</span></span></div>`;
+/** The states of `PR_PAGE` in the language's words. */
+const PR_STATES: Record<string, string> = { de: "Offen, Checks schlagen fehl", ru: "Открыт, Проверки не пройдены" };
+
 describe("the form a page's own code reads (#432's review)", () => {
   it("is left as it was: the translator asks no form for a name, which the form would keep after its control is renamed", async (context) => {
     if (browser === null) context.skip();
@@ -373,6 +387,25 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
         // A machine's name in a picker's option stays as written.
         expect(plain.page, scenario).toContain(`data-value="machine:host_1" aria-label="${label}"`);
         const hiding = await run(page, PAGE, locale, scenario, "every");
+        expect(hiding.errors, scenario).toEqual([]);
+        expect(hiding.page, scenario).toBe(plain.page);
+      }
+    });
+  }, 60_000);
+
+  it("reads GitHub PR Status's joined labels on and in such forms as where the controls hide nothing (#404)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      for (const scenario of ["start", "added", "rewritten"] as const) {
+        const plain = await run(page, PR_PAGE, locale, scenario, []);
+        expect(plain.errors, scenario).toEqual([]);
+        // The menu's row reads line by line, the tooltip's states piece by piece.
+        expect(plain.page, scenario).toContain(`title="#12 Fix\nfeat \u2192 main\n${PR_STATES[locale]}"`);
+        expect(plain.page, scenario).toContain(`<div class="text-primary-foreground/75">${PR_STATES[locale]}</div>`);
+        // A form is no link of the plugin's: its hint stays as written.
+        expect(plain.page, scenario).toContain(`aria-label="Pull request 12: Open, Checks failing"`);
+        expect(plain.page, scenario).not.toContain(`aria-label="Pull request #12, open, checks failing"`);
+        const hiding = await run(page, PR_PAGE, locale, scenario, "every");
         expect(hiding.errors, scenario).toEqual([]);
         expect(hiding.page, scenario).toBe(plain.page);
       }

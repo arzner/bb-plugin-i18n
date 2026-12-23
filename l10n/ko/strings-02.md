@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
+| Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
+| Copy on select | 선택 시 복사 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | 페어링 코드 복사 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | 경로 복사 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 상대 경로 복사 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
@@ -393,6 +396,7 @@
 | Downloaded | 다운로드됨 | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | 초안 | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
 | draft | 초안<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | 초안<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft saved | 임시 메시지 저장됨 | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | 임시 보관함 | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Drag to reorder. | 끌어서 순서를 바꾸세요. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1010,8 +1014,5 @@
 | Hide details | 세부 정보 숨기기 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | 파일 숨기기 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | 바닥글 숨기기 | index (text) | `src/bb-0.51-03.json` |
-| Hide from | 숨길 위치: | plugin navigation (text) | `src/bb-0.51-09.json` |
-| Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | 목록에서 숨기기 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

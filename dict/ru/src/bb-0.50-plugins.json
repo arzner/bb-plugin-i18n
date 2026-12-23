@@ -596,7 +596,7 @@
  },
  {
   "en": "Blocked by rules",
-  "ru": "Заблокировано правилами",
+  "ru": "Заблокирован правилами",
   "context": "plugin:github-pr-status/app · text"
  },
  {

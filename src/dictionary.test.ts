@@ -45,6 +45,13 @@ const FRAGMENT_STARTERS = new Set([
   "by",
 ]);
 
+/**
+ * Whole values bb writes that start with such a word: the MCP gateway's
+ * remove card joins its "Also deleted" value from "its …" pieces and shows
+ * it whole in the row's value (#427), never inside a sentence.
+ */
+const WHOLE_VALUES = new Set(["its switches", "its sign-in, its switches"]);
+
 for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
   describe(`dictionary ${locale}`, () => {
     it("matches its declared size", () => {
@@ -69,7 +76,7 @@ for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
     it("has no sentence fragments starting in lowercase", () => {
       const offenders = Object.keys(dictionary).filter((key) => {
         const first = key.split(" ")[0] ?? "";
-        return first === first.toLowerCase() && FRAGMENT_STARTERS.has(first);
+        return first === first.toLowerCase() && FRAGMENT_STARTERS.has(first) && !WHOLE_VALUES.has(key);
       });
       expect(offenders).toEqual([]);
     });

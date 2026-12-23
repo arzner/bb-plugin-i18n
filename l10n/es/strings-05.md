@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send options | Opciones de envío | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
+| Send push messages to your registered phones and tablets. | Envía mensajes push a tus teléfonos y tabletas registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
+| Send test notification | Enviar notificación de prueba | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Send time removed | Hora de envío quitada | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | Enviar al hilo principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Hilo remitente no disponible | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Se enviará cuando bb se actualice | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -489,6 +494,7 @@
 | The agent cancelled context compaction | El agente canceló la compactación del contexto |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | El agente se negó a continuar | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | El agente terminó el turno sin responder | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | Lo pide el agente de este hilo. |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | El agente nunca recibió este mensaje. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | El agente alcanzó su límite de solicitudes al modelo en un solo turno. |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | El agente no informó de ningún error ni devolvió nada. Si sigue pasando, comprueba que el agente se ejecuta y tiene la sesión iniciada en la máquina que aloja el hilo. |  | `src/bb-0.52-notices.json` |
@@ -1003,11 +1009,5 @@
 | Usage could not be collected. | No se pudo recoger el uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | No se pudo recoger el uso. Se muestra la última actualización. |  | `core.json` |
 | Usage could not be refreshed. | No se pudo actualizar el uso. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | No se pudo actualizar el uso. Se muestra la última actualización. |  | `core.json` |
-| Usage has not been observed for this account. | Aún no se ha observado el uso de esta cuenta. |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | Aún no se ha observado el uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
-| Usage limit | Límite de uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage limits | Límites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
-| Usage machine | Máquina del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

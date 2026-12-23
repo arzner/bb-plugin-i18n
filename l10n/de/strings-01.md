@@ -67,6 +67,7 @@
 | 7 day | 7 Tage | plugin account-pool (long) | `src/bb-0.50-27.json` |
 | 9 open | 9 offen | ToolsView (text) | `src/bb-0.50-24.json` |
 | A BB environment now uses this worktree | Eine BB-Umgebung verwendet jetzt diesen Worktree | plugin storage-retention (inUseByBb) | `src/bb-0.50-32.json` |
+| A bb mcp-gateway command run in this thread asks. | Ein in diesem Thread ausgeführter Befehl bb mcp-gateway fragt. |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | Eine geänderte Dienst-URL muss getestet werden, bevor sie gespeichert werden kann. |  | `src/bb-0.50-05.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Kurzname oder ID einer Verbindung aus \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Eine dunkle Palette der Monokai-Familie für bb: eine Bedeutung pro Farbton, eine einzige Textabstufung und ein passendes Terminal. |  | `src/bb-0.50-05.json` |
@@ -470,6 +471,7 @@
 | Auto Free | Auto (kostenlos) |  | `src/bb-0.50-06.json` |
 | Auto-merge | Auto-Merge | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
 | Auto-merge on | Auto-Merge an | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| auto-merge on | Auto-Merge an |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Puffer für automatisches Komprimieren |  | `src/bb-0.50-06.json` |
 | Automatic | Automatisch | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.50-19.json` |
 | Automatic (Markdown PRO) | Auto (Markdown PRO) |  | `src/bb-0.50-06.json` |
@@ -606,6 +608,7 @@
 | Blocked by a plugin | Von einem Plugin blockiert | index (title) | `src/bb-0.50-02.json` |
 | Blocked by hooks | Von Hooks blockiert |  | `src/bb-0.50-06.json` |
 | Blocked by rules | Durch Regeln blockiert | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| blocked by rules | durch Regeln blockiert |  | `src/bb-0.52-pr-status.json` |
 | Blog | *same as English* |  | `src/bb-0.50-06.json` |
 | Blog — bb | *same as English* |  | `src/bb-0.50-06.json` |
 | Blue | Blau | SettingsView, plugin tasks (blue, label) | `src/bb-0.50-21.json` |
@@ -1007,11 +1010,5 @@
 | Close video preview | Videovorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
 | Close voice preferences | Spracheinstellungen schließen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
 | CLOSED | GESCHLOSSEN | plugin github (closed) | `src/bb-0.50-31.json` |
-| Closed | Geschlossen | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.50-31.json` |
-| Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
-| closed | geschlossen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
-| closed | geschl.<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ | `context.json` |
-| Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

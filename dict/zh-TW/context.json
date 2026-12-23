@@ -162,6 +162,30 @@
     "note": "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)"
   },
   {
+    "en": "open",
+    "zh-TW": "開啟",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)"
+  },
+  {
+    "en": "draft",
+    "zh-TW": "草稿",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "merged",
+    "zh-TW": "已合併",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "closed",
+    "zh-TW": "已關閉",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
     "en": "Get a new code",
     "zh-TW": "Get a new code",
     "siblingText": "getbb.app rejected the new pairing.",

@@ -2050,6 +2050,35 @@ export const PROMPT_SNIPPET_SELECTOR = [
   '[data-bb-plugin="bb--prompt-library"] [role="region"] > div[class~="border-b"][class~="px-3"] > button > span[class~="min-w-0"][class~="flex-1"][class~="truncate"]',
 ].join(", ");
 
+/**
+ * The agent's own reason that an MCP gateway's card quotes after who asks
+ * (bb 0.52 mcp-gateway app `oi`: "The agent in this thread asks. It says:
+ * <q>…</q>", #427). The quote is the agent's words, also where they read
+ * like one of bb's ("Settings", a value of the card, a whole warning); the
+ * line around it is bb's.
+ */
+export const MCP_CARD_REASON_SELECTOR = '[data-bb-plugin="bb--mcp-gateway"] section > p[class~="text-xs"][class~="text-muted-foreground"] > q[class~="text-foreground"]';
+
+/**
+ * An attachment's name in the composer's chips (bb 0.52 composer `hd`,
+ * #343), which reads like a label of bb's where a file is named so
+ * ("Settings", "README"):
+ * - an image's or a video's chip: its button (`block cursor-zoom-in
+ *   rounded-md bg-surface-recessed`, the first child of the chip's
+ *   `div.relative`), whose `aria-label` is the name, and the image's `alt`
+ *   inside it;
+ * - a file's chip, and a file's while it uploads (`yR`, `bR`): the name,
+ *   the chip's first child (a `truncate` button or span). The chip's class
+ *   set is the composer's own; the chip itself is not protected, its
+ *   remove button is bb's.
+ * The remove buttons' "Remove <name>" is the table place `attachment`
+ * (name-hints.ts `LABEL_PLACES`), the name as written there too.
+ */
+export const ATTACHMENT_NAME_SELECTOR = [
+  'div.relative > button[class~="block"][class~="cursor-zoom-in"][class~="rounded-md"][class~="bg-surface-recessed"]:first-child',
+  'span[class~="max-w-full"][class~="rounded-full"][class~="bg-surface-recessed"][class~="px-2"] > [class~="truncate"]:first-child',
+].join(", ");
+
 export const USER_CONTENT_SELECTOR = [
   // bb's ThreadTitle: sidebar rows, the thread header, the command palette,
   // the phone's recent threads, child and archived threads. The class is
@@ -2183,6 +2212,10 @@ export const USER_CONTENT_SELECTOR = [
   // A prompt's text and a starred prompt's title in the Prompt Library's
   // list (#273, tier 2, part 4).
   PROMPT_SNIPPET_SELECTOR,
+  // An attachment's name in the composer's chips (#343).
+  ATTACHMENT_NAME_SELECTOR,
+  // The agent's reason that an MCP gateway's card quotes (#427).
+  MCP_CARD_REASON_SELECTOR,
 ].join(",");
 
 /**

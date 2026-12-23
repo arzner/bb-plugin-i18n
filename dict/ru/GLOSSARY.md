@@ -86,6 +86,7 @@ across the whole interface.
 | revoke (a signed-in device) | отозвать; «Отозвать», «Отзыв» |
 | MCP connection (an MCP server connected to bb) | MCP-подключение |
 | header (HTTP request header) | заголовок |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | его переключатели (in a list: «его вход и переключатели») |
 | script (bb harness, background script) | скрипт; «Фоновый скрипт» |
 | gateway (MCP gateway) | шлюз |
 | Early access (tag after a plugin name) | Бета-доступ |
@@ -712,6 +713,7 @@ note ends with words, not with the count («… из 12 000 в файле.»).
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | открыт |
 | draft (a pull request's state; `markup: github-pr-state`) | черновик |
 | merged (a pull request's state; `markup: github-pr-state`) | влит |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | Открыт (lowercase «открыт» in the icon's screen-reader label) |
 | closed (a pull request's state; `markup: github-pr-state`) | закрыт |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | открыта |
 | closed (an issue's state; `markup: github-issue-state`) | закрыта |

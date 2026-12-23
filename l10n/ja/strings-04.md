@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open browser | ブラウザーを開く | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-04.json` |
+| Open data directory | データディレクトリを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open diff | 差分を開く | plugin git (label) | `src/bb-0.51-08.json` |
+| Open DNS settings | DNS 設定を開く | plugin tailscale (text) | `src/bb-0.51-08.json` |
+| Open externally | 外部で開く | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open file | ファイルを開く |  | `src/bb-0.52-04.json` |
 | Open file externally | ファイルを外部で開く | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Open file in tab | タブでファイルを開く | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
@@ -1003,10 +1008,5 @@
 | Searched the web | Web を検索しました | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Searched tools | ツールを検索しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Searching | 検索中 | plugin provider-acp, thread-detail (pending, text) | `src/bb-0.51-05.json` |
-| Searching bb tools | bb ツールを検索中 | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
-| Searching commands… | コマンドを検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
-| Searching files | ファイルを検索中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Searching files... | ファイルを検索中… | NewTabPage (message) | `src/bb-0.51-05.json` |
-| Searching MCP tools | MCP ツールを検索中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

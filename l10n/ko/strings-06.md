@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uploading attachments... | 첨부 파일 업로드하는 중… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
+| Urgent | 긴급 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
+| Usage | 사용량 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |

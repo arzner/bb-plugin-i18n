@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6477 |
+| translated | 6483 |
 | kept in English on purpose | 7 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 851 |
-| hints with the name their place shows | 272 |
+| templates | 859 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 27 |
+| context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex account |
-| [2](strings-02.md) | Codex account could not be saved. Start… | Failed to edit message |
-| [3](strings-03.md) | Failed to edit queued message | Mark a file Viewed at a revision returne… |
-| [4](strings-04.md) | Mark as unread | Preparing Project checkout… |
-| [5](strings-05.md) | Preparing Worktree… | Set priority |
-| [6](strings-06.md) | Set priority to… | Ultrafast mode |
-| [7](strings-07.md) | Unable to check for updates. You can sti… | 🧠 Extended |
+| [1](strings-01.md) | % left | Code theme JSON must include a non-empty… |
+| [2](strings-02.md) | Code theme names may use letters, digits… | Failed to delete threads. |
+| [3](strings-03.md) | Failed to disable plugin | Manual |
+| [4](strings-04.md) | Manual compact buffer | Preparing a reconnect command… |
+| [5](strings-05.md) | Preparing an enrollment command… | Session Mode: Plan |
+| [6](strings-06.md) | Set a goal — keep working until the cond… | Type: Included in plugin |
+| [7](strings-07.md) | Type: Included in plugin, BB Official | 🧠 Extended |
 
 ## Templates
 
@@ -939,6 +939,14 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Its tools are named `{name}`\_\_\<tool\>. | 其工具名称为 `{name}`\_\_\<tool\>。 |
 | Now `{name}`. Its sign-in is forgotten. | 当前为 `{name}`。其登录信息将被清除。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 项目 `{name}`。只复制定义：不复制密钥，也不运行任何内容。 |
+| its stored header (`{name}`), its sign-in, its switches | 其已保存的请求头（`{name}`）、登录信息和开关 |
+| its stored headers (`{name}`), its sign-in, its switches | 其已保存的请求头（`{name}`）、登录信息和开关 |
+| its stored header (`{name}`), its switches | 其已保存的请求头（`{name}`）和开关 |
+| its stored headers (`{name}`), its switches | 其已保存的请求头（`{name}`）和开关 |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 地址的路径中包含“`{name}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 地址中包含“`{name}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：地址的路径中包含“`{name2}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：地址中包含“`{name2}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
 | `{n}` keys, which you enter next | `{n}` 个密钥（接下来输入） |
 | `{n}` new keys, which you enter next | `{n}` 个新密钥（接下来输入） |
 
@@ -1226,6 +1234,12 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 更新失败 |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 安装日志 |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 更新日志 |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | 移除附件“`{name}`” |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request #`{name}`，{label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request `{name}`：{label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 工作树 `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 与 `{name}` 冲突 |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 落后于 `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1290,6 +1304,10 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 来自 | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | 镜像 | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| open | in the plugin "bb--github-pr-status" | 打开 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | 草稿 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | 已合并 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | 已关闭 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
 
 ## Sentences translated as one unit

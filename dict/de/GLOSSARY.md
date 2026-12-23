@@ -92,6 +92,7 @@ interface.
 | revoke (a signed-in device) | widerrufen | |
 | MCP connection (an MCP server connected to bb) | MCP-Verbindung | |
 | header (HTTP request header) | Header | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | ihre Schalter (the connection's: „ihre Anmeldung und ihre Schalter“) | |
 | script (bb harness, background script) | Skript; „Hintergrundskript“ | |
 | gateway (MCP gateway) | Gateway | |
 | Early access (tag after a plugin name) | Vorabzugang | |
@@ -691,6 +692,7 @@ ersten Zeilen werden angezeigt: 5.000 von 12.000 insgesamt.“
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | offen |
 | draft (a pull request's state; `markup: github-pr-state`) | Entwurf |
 | merged (a pull request's state; `markup: github-pr-state`) | gemergt |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | Offen |
 | closed (a pull request's state; `markup: github-pr-state`) | geschlossen |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | offen |
 | closed (an issue's state on its button in the list; `markup: github-issue-state`; abbreviated for the button's column, #254) | geschl. |

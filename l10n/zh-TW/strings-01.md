@@ -46,6 +46,7 @@
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.52-04.json` |
 | 9 open | 9 個未完成 | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | 現在有一個 BB 環境正在使用此工作樹 | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | 此對話中執行的 bb mcp-gateway 命令提出了請求。 |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 連線的簡短名稱或 ID，來自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | 為 bb 調校的執行框架，以 pi-durable 為基礎：在 bb 伺服器內執行的代理程式，沒有自己的機器。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | 隨每個要求傳送的標頭，格式為 "Name: value"。可重複以新增多個。權杖建議使用 --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -376,6 +377,7 @@
 | Auto allows one thread per available processor. | 「自動」為每個可用處理器允許一個對話。 | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | 自動合併 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | 自動合併已開啟 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| auto-merge on | 自動合併已開啟 |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | 自動壓縮緩衝區 |  | `src/claude-code-context.json` |
 | Automatic | 自動 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic context compaction was interrupted | 自動上下文壓縮被中斷 |  | `src/bb-0.52-notices.json` |
@@ -487,6 +489,7 @@
 | Blocked | 已封鎖 | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | 已被外掛封鎖 | index (title) | `src/bb-0.51-01.json` |
 | Blocked by rules | 被規則封鎖 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| blocked by rules | 被規則封鎖 |  | `src/bb-0.52-pr-status.json` |
 | Blue | 藍色 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | 看板 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | 粗體 | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -806,6 +809,7 @@
 | Closed | 已關閉<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | 已關閉<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | 已關閉<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | 已關閉<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | 已關閉代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | 正在關閉代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | 雲端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -1010,8 +1014,5 @@
 | Copy markdown | 複製 Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | 複製外掛市集連結 | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | 複製 Mermaid 原始碼 | thread-detail (label) | `src/bb-0.51-02.json` |
-| Copy message | 複製訊息 | thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
-| Copy on select | 選取即複製 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

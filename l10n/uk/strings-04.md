@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open or close the focused composer's model picker. | Відкрити або закрити вибір моделі в полі введення у фокусі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open plugin | Відкрити плагін | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
+| Open preview | Відкрити перегляд | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open PRs | Відкриті PR | ToolsView (label) | `src/bb-0.51-04.json` |
+| Open quick palette | Відкрити швидку палітру | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | Відкрити налаштування серверів | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | Відкрити налаштування | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 | Open settings to add or manage bb servers. | Відкрити налаштування, щоб додати сервери bb або керувати ними. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1003,10 +1008,5 @@
 | Send later | Надіслати пізніше | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | Надіслати пізніше… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Надіслати зараз | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send one message to several threads | Надіслати одне повідомлення в кілька тредів | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | Параметри надсилання | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
-| Send push messages to your registered phones and tablets. | Надсилай push-повідомлення на свої зареєстровані телефони й планшети. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Send test notification | Надіслати тестове сповіщення | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | Час надсилання прибрано | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

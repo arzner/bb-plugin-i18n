@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy message | 複製訊息 | thread-detail (label, title) | `src/bb-0.51-02.json` |
+| Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
+| Copy on select | 選取即複製 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | 複製配對碼 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | 複製路徑 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 複製相對路徑 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
@@ -393,6 +396,7 @@
 | Downloaded | 已下載 | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | 草稿 | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
 | draft | 草稿<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | 草稿<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft saved | 草稿已儲存 | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | 草稿 | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Drag to reorder. | 拖曳以重新排序。 | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1010,8 +1014,5 @@
 | Hide details | 隱藏詳細資訊 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | 隱藏檔案 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | 隱藏頁尾 | index (text) | `src/bb-0.51-03.json` |
-| Hide from | 隱藏自 | plugin navigation (text) | `src/bb-0.51-09.json` |
-| Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

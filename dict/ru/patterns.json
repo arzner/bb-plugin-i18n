@@ -1102,6 +1102,14 @@
   { "en": "Its tools are named {name}__<tool>.", "ru": "Его инструменты называются {name}__<tool>." },
   { "en": "Now {name}. Its sign-in is forgotten.", "ru": "Сейчас {name}. Вход будет забыт." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "ru": "Проект {name}. Копируются только определения: без ключей, и ничего не запускается." },
+  { "en": "its stored header ({name}), its sign-in, its switches", "ru": "его сохранённый заголовок ({name}), вход и переключатели" },
+  { "en": "its stored headers ({name}), its sign-in, its switches", "ru": "его сохранённые заголовки ({name}), вход и переключатели" },
+  { "en": "its stored header ({name}), its switches", "ru": "его сохранённый заголовок ({name}) и переключатели" },
+  { "en": "its stored headers ({name}), its switches", "ru": "его сохранённые заголовки ({name}) и переключатели" },
+  { "en": "The address has \"{name}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ru": "В пути адреса есть «{name}» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь." },
+  { "en": "The address has \"{name}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ru": "В адресе есть «{name}» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь." },
+  { "en": "{name}: The address has \"{name2}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ru": "{name}: В пути адреса есть «{name2}» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь." },
+  { "en": "{name}: The address has \"{name2}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "ru": "{name}: В адресе есть «{name2}» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь." },
   { "en": "{n} keys, which you enter next", "ru": "{n} ключ — введёшь их следующим шагом|{n} ключа — введёшь их следующим шагом|{n} ключей — введёшь их следующим шагом" },
   { "en": "{n} new keys, which you enter next", "ru": "{n} новый ключ — введёшь их следующим шагом|{n} новых ключа — введёшь их следующим шагом|{n} новых ключей — введёшь их следующим шагом" },
   { "en": "Install {name}?", "ru": "Установить плагин «{name}»?", "place": "plugin-install" },
@@ -1134,5 +1142,11 @@
   { "en": "{name} install failed", "ru": "Не удалось установить {name}", "place": "provider-cli-job" },
   { "en": "{name} update failed", "ru": "Не удалось обновить {name}", "place": "provider-cli-job" },
   { "en": "{name} install log", "ru": "Лог установки {name}", "place": "provider-cli-job" },
-  { "en": "{name} update log", "ru": "Журнал обновления {name}", "place": "provider-cli-job" }
+  { "en": "{name} update log", "ru": "Журнал обновления {name}", "place": "provider-cli-job" },
+  { "en": "Remove {name}", "ru": "Убрать вложение «{name}»", "place": "attachment" },
+  { "en": "Pull request #{name}, {label}", "ru": "Пул-реквест #{name}, {label}", "place": "pull-request-label" },
+  { "en": "Pull request {name}: {label}", "ru": "Пул-реквест {name}: {label}", "place": "pull-request-label" },
+  { "en": "Worktree {name}", "ru": "Рабочее дерево {name}", "place": "pull-request-label" },
+  { "en": "conflicts with {name}", "ru": "конфликты с {name}", "place": "pull-request-label" },
+  { "en": "behind {name}", "ru": "позади {name}", "place": "pull-request-label" }
 ]

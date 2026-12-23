@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
+| Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
+| Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
 | Copied text; image could not be copied | テキストをコピーしました。画像はコピーできませんでした | index, thread-detail (text) | `src/bb-0.51-01.json` |
 | Copied to clipboard | クリップボードにコピーしました | FilePreview (successMessage) | `src/bb-0.51-01.json` |
 | Copy | コピー | AddMachineDialog, NotificationCenterPanel, SettingsView +6 (actionIcon, text, label) | `src/bb-0.51-01.json` |
@@ -426,6 +429,7 @@
 | Downloaded | ダウンロード済み | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | 下書き | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-07.json` |
 | draft | 下書き<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | 下書き<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft saved | 下書きを保存しました | plugin drafts (text) | `src/bb-0.51-07.json` |
 | Drafts | 下書き | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Drag to reorder. | ドラッグして並べ替えます。 | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1009,8 +1013,5 @@
 | Goal controls | 「目標」のコントロール |  | `src/bb-0.52-04.json` |
 | Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
 | Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
-| Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
-| Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

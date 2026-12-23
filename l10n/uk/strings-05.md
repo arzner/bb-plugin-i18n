@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send one message to several threads | Надіслати одне повідомлення в кілька тредів | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
+| Send options | Параметри надсилання | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
+| Send push messages to your registered phones and tablets. | Надсилай push-повідомлення на свої зареєстровані телефони й планшети. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
+| Send test notification | Надіслати тестове сповіщення | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Send time removed | Час надсилання прибрано | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | Надіслати в основний тред | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Надіслати голосове введення | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Тред відправника недоступний | index (text) | `src/bb-0.51-06.json` |
@@ -490,6 +495,7 @@
 | The agent cancelled context compaction | Агент скасував стиснення контексту |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | Агент відмовився продовжувати | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | Агент завершив хід без відповіді | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | Просить агент у цьому треді. |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | Агент так і не отримав це повідомлення. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | Агент вичерпав ліміт запитів до моделі за один хід. |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | Агент не повідомив про помилку й нічого не повернув. Якщо це повторюється, перевір, що агент запущено і в ньому виконано вхід на машині, де працює тред. |  | `src/bb-0.52-notices.json` |
@@ -1003,11 +1009,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. Показано останнє оновлення. |  | `core.json` |
 | Usage could not be collected. | Не вдалося зібрати дані про використання. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | Не вдалося зібрати дані про використання. Показано останнє оновлення. |  | `core.json` |
-| Usage could not be refreshed. | Не вдалося оновити дані про використання. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | Не вдалося оновити дані про використання. Показано останнє оновлення. |  | `core.json` |
-| Usage has not been observed for this account. | Дані про використання цього облікового запису ще не отримано. |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | Дані про використання цього облікового запису ще не отримано. Показано останнє оновлення. |  | `core.json` |
-| Usage limit | Ліміт використання | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage limits | Ліміти використання | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
+| Failed to edit | 编辑失败 |  | `core.json` |
+| Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 | Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message | 无法编辑消息 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message. | 无法编辑消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
@@ -680,7 +683,7 @@
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被编辑删除，或因清空上下文而被隐藏。 | thread-detail (description) | `src/bb-0.51-13.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | 它可能包含不兼容的更改，因此在你审阅之前 bb 不会安装它。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | It runs on your machine, and is waiting for you when you’re back. | 它运行在你的机器上，你回来时它仍在等你。 |  | `src/bb-0.51-02.json` |
-| It says: | 服务器消息： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | 理由： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 它是在另一台计算机上的 bb 中打开的。 | BrowserTabDeck (body) | `src/bb-0.51-05.json` |
 | It's saved in its composer so you can retry. | 它已保存在其输入框中，你可以重试。 | thread-and-compose (description) | `src/bb-0.51-08.json` |
 | Italic | 斜体 | plugin tasks (label) | `src/bb-0.51-11.json` |
@@ -688,6 +691,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 它上面不属于任何分支或标签的提交将变得不可达，git 会在之后的清理中删除它们。 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 其开发服务器正在运行。BB 会先停止它，然后删除其数据库、日志和对话文件。源工作副本会保留。此操作无法撤销。 | plugin storage-retention (detail) | `src/bb-0.51-10.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | 其优先级、启用状态和置顶的对话保持不变。 | plugin account-pool (text) | `src/bb-0.51-02.json` |
+| its sign-in, its switches | 其登录信息和开关 |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | 其开关 |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | 其未提交和未跟踪的更改将被删除。 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
 | Join Discord | 加入 Discord | SettingsView (openLabel) | `src/bb-0.51-12.json` |
 | Join iOS TestFlight | 加入 iOS TestFlight | SettingsView (text) | `src/bb-0.51-12.json` |
@@ -1007,10 +1012,5 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨项目和文件夹管理计划的 bb 工作。自动化无需手动输入提示词即可运行周期性或一次性任务。 | plugin automations (description) | `src/bb-0.51-03.json` |
 | Managed in | 管理于 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Manual | 手动 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-05.json` |
-| Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
-| Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
-| Manually | 手动 |  | `src/bb-0.51-03.json` |
-| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。 |  | `src/bb-0.51-03.json` |
-| Mark a file Viewed at a revision returned by files. | 按 files 返回的修订版本将文件标记为“已查看”。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

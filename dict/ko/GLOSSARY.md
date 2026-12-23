@@ -160,6 +160,7 @@ Decided before translating, and binding for every string:
 | revoke (a signed-in device) | 해지 (not 취소, which is Cancel) | |
 | MCP connection (an MCP server connected to bb) | MCP 연결 | |
 | header (HTTP request header) | 헤더 | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | 스위치 | |
 | script (bb harness, background script) | 스크립트; "백그라운드 스크립트" | |
 | gateway (MCP gateway) | 게이트웨이 | |
 | Early access (tag after a plugin name) | 얼리 액세스 | |
@@ -847,6 +848,7 @@ name (typography rule 5).
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | 열림 |
 | draft (a pull request's state; `markup: github-pr-state`) | 초안 |
 | merged (a pull request's state; `markup: github-pr-state`) | 병합됨 |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | 열림 |
 | closed (a pull request's state; `markup: github-pr-state`) | 닫힘 |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | 열림 |
 | closed (an issue's state; `markup: github-issue-state`) | 닫힘 |

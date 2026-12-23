@@ -106,5 +106,21 @@
  {
   "en": "Someone switched these off. They come back for every agent.",
   "de": "Jemand hat diese ausgeschaltet. Sie kommen für jeden Agenten zurück."
+ },
+ {
+  "en": "its switches",
+  "de": "ihre Schalter"
+ },
+ {
+  "en": "its sign-in, its switches",
+  "de": "ihre Anmeldung und ihre Schalter"
+ },
+ {
+  "en": "The agent in this thread asks.",
+  "de": "Der Agent in diesem Thread fragt."
+ },
+ {
+  "en": "A bb mcp-gateway command run in this thread asks.",
+  "de": "Ein in diesem Thread ausgeführter Befehl bb mcp-gateway fragt."
  }
 ]

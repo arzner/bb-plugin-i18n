@@ -168,6 +168,8 @@ Matches are exact and only outside protected subtrees:
 | code and command output | `pre`, `code`, `kbd`, `samp`; but the body of an error's, a warning's or an operation's row in a thread's timeline, its detail whole (#385, #394, the `pre` of thread-detail `QU` in a row `…:error:<seq>`, `…:op:warning:<seq>`, `…:op:operation:<seq>` or `…:op:provider-turn-watchdog:<seq>`, outside any other protected area and without another mark of one on itself), where only bb's own details and its sentences around a provider's values are read, each row kind by its own entries, and the body of a thread's setup row (#418, `…:op:thread-provisioning:<seq>`), where only bb's steps are read, line by line, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | what you type | `textarea`, `input`, `contenteditable` |
 | your prompts in the Prompt Library (bb 0.52, #273): a prompt's text and a starred prompt's title in its row of the list, and the title again at the top of the preview; the row's meta beside them ("Starred 3m ago", "Used 2d ago") and the hint "Edit title" are bb's and translated | `span.w-full.truncate` but the meta's `text-2xs` in the row's button, `[data-bb-plugin="bb--prompt-library"] [role="option"] > button`; the preview's title, the span in the button of the region's `div.border-b.px-3` (`PROMPT_SNIPPET_SELECTOR`) |
+| the names of your attachments in the composer's chips (bb 0.52, #343): an image's or a video's chip (its button's `aria-label` and the image's `alt`), a file's chip and a file's while it uploads; the chips' remove buttons are bb's, "Remove <name>" read in its place (`attachment`, below) with the name as written | the chip's `div.relative > button.block.cursor-zoom-in.rounded-md.bg-surface-recessed`, the first `.truncate` child of the file chip's `span.max-w-full.rounded-full.bg-surface-recessed.px-2` (`ATTACHMENT_NAME_SELECTOR`) |
+| the agent's reason that an MCP gateway's card quotes after who asks (bb 0.52, #427); the line around it ("The agent in this thread asks. It says:") is bb's | `q.text-foreground` in the card's `section > p.text-xs.text-muted-foreground` in `[data-bb-plugin="bb--mcp-gateway"]` (`MCP_CARD_REASON_SELECTOR`) |
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
@@ -208,12 +210,15 @@ even to put back the English of a hint it translated elsewhere.
 Where bb's layout has no room for a longer translation, a second stylesheet
 (`<style data-bb-i18n-layout>`, `src/layout-style.ts`) lets bb's own boxes
 wrap or keep to their container while the plugin translates, and is taken out
-when translation is off. It holds two rules, both for the Account Pooler
+when translation is off. It holds three rules, two for the Account Pooler
 (#300): its row's state (`max-width: 100%`, so "Exhausted · resets in 2h 5m"
 in a longer language stays in its column instead of running into the
 windows' percentages) and its details dialog's badges (`flex-wrap: wrap`, so
-the state does not leave a phone's drawer). Labels that already fit keep
-their layout. Translators of one page share the stylesheet, and it leaves
+the state does not leave a phone's drawer); and one for GitHub PR Status's
+pull request in a thread's info row (#404: the row and its link wrap, so a
+state longer than "Open", «Abierta», オープン, in its `shrink-0` pill does
+not cut the next step and "Auto-merge on" beside it). Labels that already
+fit keep their layout. Translators of one page share the stylesheet, and it leaves
 with the last of them.
 
 The grey placeholder of the prompt editor ("Ask anything.") is translated
@@ -631,6 +636,7 @@ description whose title went, a button no longer the footer's last). The places 
 | `renderer-choice` | "{name} code blocks", "{name} plugin. {name2}" | Settings → Markdown, the plugins that draw code blocks: a choice's label (the languages), told by the card's description; a plugin's description in the choice's menu (its id, one word, then its own description), in a menu whose first item is bb's "Automatic" ("Chooses …") or "Not chosen" |
 | `plugin-crash` | "{name} crashed", "{name} stopped working." | a plugin's composer or thread list that crashed: the toast's title, told by bb's description in it ("The <plugin> plugin's composer stopped working."), and the placeholder bb draws instead (`[data-composer-placeholder="crashed"]`, `[data-thread-list-placeholder="crashed"]`). The registration's title as written; bb's own composer and thread list keep their exact entries |
 | `provider-cli-job` | "{name} install failed", "{name} update failed", "{name} install log", "{name} update log" | a provider CLI's install or update that failed: the toast's title, told by its action "View log"; the title of the dialog with the log (`pre`) |
+| `attachment` | "Remove {name}" | the composer's attachment chips (composer `hd`): the `aria-label` of the button that removes an image (`button.group/attachment-remove-image`, beside the image's own button) or a file (`button.group/attachment-remove-file`, in the file's chip), the attachment's name; the button's own class tells the place, which no other element of bb has. bb's other "Remove <name>" labels ("Remove the title", …) are no attachment's |
 
 The button of the composer's notice of a machine provider that needs
 configuration is "Configure " and the provider's name, two texts (#428):
@@ -1358,6 +1364,19 @@ the import card ("Import …?") every row but bb's machine row (the last
 before the audience picker's) and the picker's, each a server's
 (translator.ts `mcpCardShowsName`, told by the row's label in English and
 its place).
+Three more of the cards' texts come from elsewhere in the server and are
+entries by hand, tested on the card's markup (#427): the remove card's
+"Also deleted" value, a list the server joins with ", " of "its stored
+header (<names>)" or "its stored headers (<names>)", "its sign-in" and
+"its switches" (two exact entries and four templates, one per
+combination bb writes, the header names as written); the line under the
+rows of who asks ("The agent in this thread asks.", "A bb mcp-gateway
+command run in this thread asks.", `askedBy`), before the agent's own
+reason, which is the agent's own words and stays as written
+(`MCP_CARD_REASON_SELECTOR`); and the warnings about a part of the address
+that looks like a credential (`credentialWarnings`) in the add and change
+cards (two templates, the part as bb masks it, "sk-1…") and in the import
+card, after the server's name (two templates more, the name as written).
 
 ### Strings seen at runtime
 
@@ -1981,6 +2000,33 @@ lists the places):
   same with 95%, bb's two thresholds, `{name}` the provider's name as the
   tab's `aria-label` holds it. A tab's `title` without the warning is the
   name and stays as written, as does its `aria-label`.
+- `"pull-request-label"` (#404) holds the words around GitHub PR Status's
+  labels that join a pull request's number, title or branches with bb's
+  words of its state by ", " or line breaks (bb 0.52
+  `plugin:github-pr-status/app`), read piece by piece only on the
+  plugin's own elements (`src/pull-request-labels.ts`; the plugin is the
+  nearest `data-bb-plugin`): the status icon's `aria-label` in a thread's
+  row ("Pull request #{name}, {label}": "Pull request #12, open, checks
+  failing"), the `aria-label` of the badge's link in the composer and of
+  the thread's info row ("Pull request {name}: {label}": "Pull request 12:
+  Open, Conflicts with main, auto-merge on"), the `title` of a pull
+  request's row in a thread's menu, card and info section (one line each:
+  "#12 <title>", "<head> → <base>", "Worktree {name}", the states), the
+  `title` of the one pull request's card row ("<title> (Open, Checks
+  failing)", read where a bracket splits the title from bb's states), the
+  `title` of the icon inside the badge's link and the states on the second
+  line of the icon's tooltip. `{name}` is the number or the worktree's
+  tag, `{label}` the states: each piece one of bb's words by its exact or
+  context entry ("Open" there is the state, a context entry of the plugin,
+  also where the plugin shows it alone: the info row's pill, the icon's
+  title), or an attention label around the base branch, the branch as
+  written ("Conflicts with {name}", "Behind {name}" of the table place
+  `pull-request-status`; the status icon's lowercased "conflicts with
+  {name}" and "behind {name}" of this place), joined as the language
+  writes a list ("、" after Chinese or Japanese). The title, the branches
+  and the number stay as written; a title holding ", " stays whole. A
+  label with a piece that is none of bb's, or one the language lacks,
+  stays English whole.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -3278,10 +3324,9 @@ section.
   copy as <path>"), the Git plugin's "Viewed <file>" and the GitHub
   plugin's "Expand <path> diff" (the Git plugin's "<machine> is paused"
   and GitHub PR Status's "Behind <branch>" and "Conflicts with <branch>"
-  are read in their places now, [Names you gave](#names-you-gave)). GitHub PR
-  Status's screen-reader labels and its row's tooltip, which join a pull
-  request's number or title with bb's states by commas or line breaks
-  ("Pull request #12, open, checks failing"), stay English too (#404).
+  are read in their places now, [Names you gave](#names-you-gave); so are
+  GitHub PR Status's labels that join a pull request's states by commas or
+  line breaks, piece by piece, #404).
   The task tab's "Open <key> in Tasks" stays English with them: a
   template would read the list's "Open QA-2: Follow up on GH-1 in Tasks"
   of a task so titled. The cards that a message shows for a task or a
@@ -3300,6 +3345,9 @@ section.
   Russian and Ukrainian (a column of tasks to do, also in the Plugins
   page's kanban picture), no longer «Задачи» and «Завдання», the
   plugin's name.
+- The MCP gateway's remove card (#427) reads its "Also deleted" value as one
+  label: with header names long enough to take it past 240 characters (two
+  of 100 characters) it stays English.
 - The automations, thread list, MCP gateway, Modal sandbox, bb harness and
   Account Pooler apps (#273, tier 2, part 3) leave English the labels that
   wrap a free name in a few common words (#375): the thread list's "In

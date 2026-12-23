@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.115 (bb 0.52.0)
+## 0.12.116 (bb 0.52.0)
 
 - A work summary of two concepts fits a phone's timeline row (#396). bb
   0.52's two- and three-concept summaries of common work (exploring,
@@ -47,6 +47,32 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   sentence, the line stays English whole. " and try again." leaves
   `dict/exclude.json` for empty values. The machine-limit line stays
   English whole, as documented in every glossary.
+
+## 0.12.115 (bb 0.52.0)
+
+- The MCP gateway's cards translate the rest of bb's words (#427): the
+  remove card's "Also deleted" value ("its stored header (Authorization),
+  its sign-in, its switches" in every combination bb writes, the header
+  names as written), the line of who asks ("The agent in this thread
+  asks.", "A bb mcp-gateway command run in this thread asks."), and the
+  warnings about a part of the address that looks like a credential, in
+  the add, change and import cards (the masked part and the server's name
+  as written). "It says:" before the agent's reason names it the reason
+  («Причина:», „Begründung:“), no longer an answer or the server's
+  message; the agent's quoted reason stays as written.
+- GitHub PR Status's labels that join a pull request's states by commas
+  or line breaks are read piece by piece (#404): the status icon's and the
+  badge's screen-reader labels ("Pull request #12, open, checks
+  failing"), the rows' tooltips ("#12 <title>", "<head> → <base>",
+  "Worktree <tag>", the states), the card row's "<title> (Open, Checks
+  failing)" and the states in the icon's tooltip. The number, the title,
+  the branches and the worktree stay as written. "Open" there is the
+  pull request's state («Открыт», „Offen“), no longer the action, also on
+  the thread's info row.
+- The composer's attachment chips (#343): "Remove <file>" is translated
+  with the file's name as written, and the chips keep an attachment's
+  name as written where it reads like one of bb's labels ("Settings",
+  "README").
 
 ## 0.12.114 (bb 0.52.0)
 
