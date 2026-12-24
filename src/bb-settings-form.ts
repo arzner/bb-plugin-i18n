@@ -58,7 +58,7 @@ function ensureStyle(document: Document): void {
   const style = dom.createElement(document, "style");
   style.id = STYLE_ID;
   style.textContent = hidingRule();
-  dom.head(document)!.appendChild(style);
+  dom.append(dom.head(document) ?? dom.documentElement(document), style);
 }
 
 /** bb 0.52's settings search: its location state and the flash of the target. */
