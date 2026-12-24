@@ -206,12 +206,13 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
     });
 
     it("gives the title its English back on revert, and a flush after it reads nothing", () => {
-      start(timelineRow("git", "Ran git status", [["Ran", false], ["git status", true]]));
-      expect(title("git")).not.toBe("Ran git status");
+      // bb's summary: its whole title has an entry, which a flush would read again.
+      start(timelineRow("sum", "Ran 2 commands", [["Ran", false], ["2 commands", true]]));
+      expect(title("sum")).not.toBe("Ran 2 commands");
       translator!.revert();
       translator!.flush();
-      expect(title("git")).toBe("Ran git status");
-      expect(byId("git-0").textContent).toBe("Ran");
+      expect(title("sum")).toBe("Ran 2 commands");
+      expect(byId("sum-0").textContent).toBe("Ran");
     });
 
     it("reads the title again when bb changes a piece after its title", async () => {
@@ -302,6 +303,40 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
         expect(byId("_r_2k_").textContent, name).toBe(hint("machine-menu"));
         expect(byId("_r_2k_").textContent, name).toContain(name);
       }
+    });
+
+    it("stays English for a machine named like a group of bb's whose button stays English", () => {
+      start(`<div translate="no">${machineRow("Pinned")}</div>` + drawer("Pinned actions"));
+      expect(hint("machine-menu")).toBe("Pinned actions");
+      expect(byId("_r_2k_").textContent).toBe("Pinned actions");
+    });
+
+    it("reads the title again when the open buttons change", async () => {
+      const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        translator!.flush();
+      };
+      // An open button bb adds after the drawer.
+      start(drawer("studio-mac actions"));
+      expect(byId("_r_2k_").textContent).toBe("studio-mac actions");
+      document.body.insertAdjacentHTML("beforeend", machineRow("studio-mac"));
+      await settle();
+      expect(byId("_r_2k_").textContent).toBe(hint("machine-menu"));
+      // Two open buttons, then one closes.
+      start(machineRow("studio-mac") + machineRow("studio-mac").replace("machine-menu", "machine-menu-2") + drawer("studio-mac actions"));
+      expect(byId("_r_2k_").textContent).toBe("studio-mac actions");
+      byId("machine-menu-2").setAttribute("aria-expanded", "false");
+      await settle();
+      expect(byId("_r_2k_").textContent).toBe(hint("machine-menu"));
+      // The button's hint names a machine before its row shows that name.
+      start(machineRow("studio-mac") + drawer("studio-pc actions"));
+      byId("machine-menu").setAttribute("aria-label", "studio-pc actions");
+      await settle();
+      expect(byId("_r_2k_").textContent).toBe("studio-pc actions");
+      document.querySelector("[data-machine-row] span.min-w-0.truncate")!.textContent = "studio-pc";
+      await settle();
+      expect(hint("machine-menu")).toBe(hints.translate("machine", "studio-pc actions", "studio-pc"));
+      expect(byId("_r_2k_").textContent).toBe(hint("machine-menu"));
     });
 
     it("reads the button first where the drawer comes before it, and when the menu opens later", async () => {

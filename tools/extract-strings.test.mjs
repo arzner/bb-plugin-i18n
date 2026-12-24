@@ -227,6 +227,9 @@ describe("extract", () => {
         "var same=[{description:`Fixture description as itself`}].map(e=>({description:e.description}));",
         // A list's name a function binds again: its `map` is of another value.
         "var sh=[{brief:`Fixture brief of a shadowed list`}];function menu(sh){return sh.map(e=>({description:e.brief}))}",
+        // A list assigned again, by destructuring or by a loop: no telling which value is mapped.
+        "let ra=[{brief:`Fixture brief of a list destructured again`}];({items:ra}=config);ra.map(e=>({description:e.brief}));",
+        "let rb=[{brief:`Fixture brief of a list a loop assigns`}];for(rb of menus)rb.map(e=>({description:e.brief}));",
         // One property shown twice: as a description and as a label.
         "var two=[{note:`Fixture note shown two ways`}];var t1=two.map(e=>({description:e.note}));var t2=two.map(e=>({label:e.note}));",
       ].join("\n"),
@@ -711,6 +714,8 @@ describe("extract", () => {
     expect(byText.get("Fixture twice summary")?.as).toEqual(["summary"]);
     expect(byText.get("Fixture description as itself")?.as).toEqual(["description"]);
     expect(byText.get("Fixture brief of a shadowed list")?.as).toEqual(["brief"]);
+    expect(byText.get("Fixture brief of a list destructured again")?.as).toEqual(["brief"]);
+    expect(byText.get("Fixture brief of a list a loop assigns")?.as).toEqual(["brief"]);
     expect(byText.get("Fixture note shown two ways")?.as).toEqual(["description", "label", "note"]);
   });
 

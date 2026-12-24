@@ -908,16 +908,33 @@ const SHOWN_AS = new Set(["description", "label", "title"]);
  * literal, also behind parentheses or a `return`. Each list with what its
  * entries' properties are shown as: `brief` → {`description`}. A name the
  * bundle binds again anywhere (a parameter, a function, a destructured
- * name) or assigns is no such list: the `map` may be of another value. A property
+ * name, an import) or assigns (also by destructuring, a loop or `++`) is
+ * no such list: the `map` may be of another value. A property
  * mapped to itself is no news, and one only passed on into the prompt
  * (`fu(e)`) is not shown.
  */
 export function shownAsProperties(file) {
   // A name bound once in the bundle (a variable, a parameter, a function, a
-  // class, a destructured name) and never assigned again: its list.
+  // class, a destructured name, an import) and never assigned again: its list.
   const bindings = new Map();
   const initializers = new Map();
   const bind = (name) => bindings.set(name, (bindings.get(name) ?? 0) + 1);
+  // The targets of an assignment, also inside a destructuring target, of a
+  // loop that declares nothing and of `++` or `--` (as `stringConstants`).
+  const assigned = (target) => {
+    if (ts.isIdentifier(target)) bind(target.text);
+    else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
+    else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
+    else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
+    else if (ts.isObjectLiteralExpression(target))
+      for (const property of target.properties) {
+        if (ts.isPropertyAssignment(property)) assigned(property.initializer);
+        else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
+        else if (ts.isSpreadAssignment(property)) assigned(property.expression);
+      }
+    else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken) assigned(target.left);
+  };
+  const STEPS = [ts.SyntaxKind.PlusPlusToken, ts.SyntaxKind.MinusMinusToken];
   const visitDeclarations = (node) => {
     if (
       (ts.isVariableDeclaration(node) ||
@@ -925,7 +942,11 @@ export function shownAsProperties(file) {
         ts.isFunctionDeclaration(node) ||
         ts.isFunctionExpression(node) ||
         ts.isClassLike(node) ||
-        ts.isBindingElement(node)) &&
+        ts.isBindingElement(node) ||
+        ts.isImportSpecifier(node) ||
+        ts.isImportClause(node) ||
+        ts.isNamespaceImport(node) ||
+        ts.isImportEqualsDeclaration(node)) &&
       node.name
     ) {
       for (const name of bindingNames(node.name)) bind(name);
@@ -933,10 +954,13 @@ export function shownAsProperties(file) {
     } else if (
       ts.isBinaryExpression(node) &&
       node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
-      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment &&
-      ts.isIdentifier(node.left)
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
     ) {
-      bind(node.left.text);
+      assigned(node.left);
+    } else if ((ts.isForOfStatement(node) || ts.isForInStatement(node)) && !ts.isVariableDeclarationList(node.initializer)) {
+      assigned(node.initializer);
+    } else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) && STEPS.includes(node.operator)) {
+      assigned(node.operand);
     }
     ts.forEachChild(node, visitDeclarations);
   };

@@ -2150,6 +2150,14 @@ export class Translator {
    * show (`rowTitleHint`, #451).
    */
   private readonly rowTitlesDue = new Set<Element>();
+  /**
+   * Whether the titles of the drawers on the page are to be read again once
+   * the walk or the flush is done (`rereadDrawerTitles`, #451): a menu's
+   * button opened, closed or came while a drawer is open, or its hint of
+   * ours changed; a drawer's title says what its open button says
+   * (`openTriggerHint`).
+   */
+  private drawersDue = false;
   /** The tools the asks of the approval cards this pass read name (`askedTool`), by card. */
   private readonly askedTools = new Map<Element, string | null>();
   /**
@@ -2498,10 +2506,9 @@ export class Translator {
             if (filter !== undefined) filter.open = true;
             this.queue.add(target);
           }
-          // Any menu's button: a phone's drawer says what it says (#451, `openTriggerHint`).
-          if (places !== null && dom.attribute(target, "aria-expanded") === "true" && dom.matches(target, 'button[aria-haspopup="menu"]')) {
-            places.groups = true;
-          }
+          // Any menu's button opened or closed: a phone's drawer says what
+          // the one open button says (#451, `openTriggerHint`).
+          if (places !== null && dom.matches(target, 'button[aria-haspopup="menu"]')) this.drawersDue = true;
           continue;
         }
         this.queue.add(record.target);
@@ -2529,8 +2536,8 @@ export class Translator {
         // changed: a touch sheet it titles is read again.
         if (places !== null && !places.groups && dom.matches(record.target as Element, MACHINE_SHEET_NAMERS)) places.groups = true;
         // So does an open menu's button that names another (#451).
-        if (places !== null && !places.groups && record.attributeName === "aria-label" && dom.matches(record.target as Element, OPEN_MENU_TRIGGER)) {
-          places.groups = true;
+        if (places !== null && record.attributeName === "aria-label" && dom.matches(record.target as Element, OPEN_MENU_TRIGGER)) {
+          this.drawersDue = true;
         }
       } else {
         // A phone's recent thread whose title bb changed in place (#375, part 3).
@@ -2539,6 +2546,10 @@ export class Translator {
         this.noteRowTitle(record.target);
         for (const added of record.addedNodes) {
           this.queue.add(added);
+          // An open menu's button came while a drawer is open (#451).
+          if (places !== null && !this.drawersDue && dom.isElement(added) && this.drawerOpen()) {
+            if (dom.matches(added, OPEN_MENU_TRIGGER) || dom.querySelector(added, OPEN_MENU_TRIGGER) !== null) this.drawersDue = true;
+          }
           if (this.rows !== null) this.added.add(added);
           this.queueThreadLink(added);
           places?.touched(added, true);
@@ -2555,6 +2566,8 @@ export class Translator {
             this.queueToolCard(added);
           }
         }
+        // An open menu's button went: another may be the one open now (#451).
+        if (places !== null && !this.drawersDue && record.removedNodes.length > 0 && this.drawerOpen()) this.drawersDue = true;
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
           if (places !== null) this.queueProviderNotice(record.target);
@@ -3114,8 +3127,9 @@ export class Translator {
         this.staleRows = new Set();
         this.rereadRowsSurviving(lateStale, late);
       }
-      // The titles of the rows read again around bb's changes (#451).
+      // The titles of the rows read again around bb's changes, and the drawers' (#451).
       this.rereadRowTitles();
+      this.rereadDrawerTitles();
     } finally {
       this.spareTouched.clear();
       this.endPass();
@@ -3199,8 +3213,11 @@ export class Translator {
       this.walkDepth -= 1;
       // What the walk knew of names holds for that walk only.
       if (this.walkDepth === 0 && this.clearOfNames.size > 0) this.clearOfNames.clear();
-      // The rows' titles, once their pieces are read (#451).
-      if (this.walkDepth === 0) this.rereadRowTitles();
+      // The rows' titles, once their pieces are read, and the drawers' (#451).
+      if (this.walkDepth === 0) {
+        this.rereadRowTitles();
+        this.rereadDrawerTitles();
+      }
     }
   }
 
@@ -4146,7 +4163,7 @@ export class Translator {
     const translation =
       name !== null
         ? this.nameHints.translate("group", whole, name)
-        : this.openTriggerHint(whole) ?? resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output;
+        : this.titleBesideTrigger(whole, node, title);
     return { texts, english, translation };
   }
 
@@ -4165,6 +4182,16 @@ export class Translator {
    * again when a menu's button opens or names another
    * (`queueNamedPlaces`, `groups`).
    */
+  /**
+   * A sheet's title without a group's name (`sheetTitle`): what its open
+   * menu button says (`openTriggerHint`), English where that button stays
+   * English; without such a button, bb's own title by its exact entry.
+   */
+  private titleBesideTrigger(whole: string, node: Text, title: Element): string | null {
+    const trigger = this.openTriggerHint(whole);
+    return trigger !== undefined ? trigger : resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output;
+  }
+
   private openTriggerHint(title: string): string | null | undefined {
     const document = this.root.ownerDocument ?? globalThis.document;
     const open = [...document.querySelectorAll(OPEN_MENU_TRIGGER)];
@@ -9415,6 +9442,31 @@ export class Translator {
    * Reads the `title` of each timeline row whose pieces we changed
    * (`rowTitlesDue`) again, once the pieces are as the pass leaves them.
    */
+  /**
+   * Reads the title of each drawer on the page again (`drawersDue`): its
+   * heading, which its `aria-labelledby` names (`sheetTitle`).
+   */
+  private rereadDrawerTitles(): void {
+    if (!this.drawersDue) return;
+    this.drawersDue = false;
+    const document = this.root.ownerDocument ?? globalThis.document;
+    for (const sheet of document.querySelectorAll(GROUP_SHEET)) {
+      try {
+        const id = sheet.getAttribute("aria-labelledby");
+        const heading = id === null || id.length === 0 ? null : document.getElementById(id);
+        if (heading === null || !sheet.contains(heading)) continue;
+        for (const child of [...heading.childNodes]) if (dom.isText(child)) this.translateTextNode(child);
+      } catch (error) {
+        this.survive(error, sheet);
+      }
+    }
+  }
+
+  /** Whether a drawer is on the page (`GROUP_SHEET`). */
+  private drawerOpen(): boolean {
+    return (this.root.ownerDocument ?? globalThis.document).querySelector(GROUP_SHEET) !== null;
+  }
+
   private rereadRowTitles(): void {
     if (this.rowTitlesDue.size === 0) return;
     const due = [...this.rowTitlesDue];
@@ -9436,6 +9488,8 @@ export class Translator {
     // After the write, and whatever a custom element's callback did with it (`pageEpoch`).
     this.pageEpoch += 1;
     this.settleWrite(element, "attributes", attribute);
+    // An open menu's button says something else now: the drawers say it too (#451).
+    if (attribute === "aria-label" && dom.matches(element, OPEN_MENU_TRIGGER)) this.drawersDue = true;
   }
 
   /**

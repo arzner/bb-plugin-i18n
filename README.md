@@ -594,11 +594,15 @@ timeline row's tooltip whose pieces it holds whole does (#451, see
 [Words of an agent or its provider](#words-of-an-agent-or-its-provider)).
 On a phone a menu opens in a drawer whose title (for screen readers)
 repeats its button's hint: "Workflows actions" on a plugin's page,
-"<machine> actions" in Settings → Machines. Where no group's sheet and no
-exact entry reads it, the title says what the page's one open menu
-button (`button[aria-haspopup="menu"][aria-expanded="true"]`) says, when
-that button's hint as bb wrote it is the title: the button's place gives
-the name as written; otherwise it stays English (#451). The hint of the focusable wrapper bb puts
+"<machine> actions" in Settings → Machines. Where no group's sheet reads
+it, the title says what the page's one open menu button
+(`button[aria-haspopup="menu"][aria-expanded="true"]`) says, when that
+button's hint as bb wrote it is the title, before any exact entry (a
+machine named "Pinned" is no "Pinned actions" of bb's): the button's
+place gives the name as written, and a button that stays English leaves
+the title English. Without such a button bb's own title reads its exact
+entry. The title is read again when a menu's button opens, closes, comes
+or goes while a drawer is open, or its hint changes (#451). The hint of the focusable wrapper bb puts
 around an automation's switch it turned off with a reason ("Disable
 <name>. Already ran. Edit to reschedule.") is the switch's entry with
 bb's reason as its `{label}` ("Disable {name}. {label}", #208; ja and zh
