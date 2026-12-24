@@ -350,6 +350,35 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
       expect(byId("_r_2k_").textContent).toBe(hint("machine-menu"));
     });
 
+    it("gives the title its English back on revert, and a flush after it reads nothing", () => {
+      start(machineRow("studio-mac") + drawer("studio-mac actions"));
+      expect(byId("_r_2k_").textContent).not.toBe("studio-mac actions");
+      translator!.revert();
+      translator!.flush();
+      expect(hint("machine-menu")).toBe("studio-mac actions");
+      expect(byId("_r_2k_").textContent).toBe("studio-mac actions");
+    });
+
+    it("looks for a drawer once a batch of bb's changes", async () => {
+      start(`<div id="list"></div>`);
+      const original = document.querySelector.bind(document);
+      let looks = 0;
+      document.querySelector = ((selector: string) => {
+        if (selector.includes("data-persistent-drawer-content")) looks += 1;
+        return original(selector);
+      }) as typeof document.querySelector;
+      try {
+        const list = byId("list");
+        for (let index = 0; index < 100; index += 1) list.appendChild(document.createElement("span"));
+        for (let index = 0; index < 50; index += 1) list.firstChild!.remove();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        translator!.flush();
+      } finally {
+        document.querySelector = original;
+      }
+      expect(looks).toBeLessThanOrEqual(1);
+    });
+
     it("keeps bb's own titles of a drawer by their exact entry", () => {
       start(machineRow("studio-mac") + drawer("More footer actions"));
       expect(byId("_r_2k_").textContent).toBe(translateValue(dictionary, "More footer actions") ?? "More footer actions");

@@ -2158,6 +2158,8 @@ export class Translator {
    * (`openTriggerHint`).
    */
   private drawersDue = false;
+  /** Whether a drawer is on the page, read once a batch of bb's changes (`drawerOpen`); `null` before. */
+  private drawerSeen: boolean | null = null;
   /** The tools the asks of the approval cards this pass read name (`askedTool`), by card. */
   private readonly askedTools = new Map<Element, string | null>();
   /**
@@ -2377,6 +2379,7 @@ export class Translator {
     // it for the rows is read again, and what a walk knew of names
     // (`clearOfNames`).
     this.pageEpoch += 1;
+    this.drawerSeen = null;
     if (this.rowReadCache.size > 0) this.rowReadCache.clear();
     if (this.rowLocks.size > 0) this.rowLocks.clear();
     if (this.onePieceRows.size > 0) this.onePieceRows.clear();
@@ -4168,6 +4171,16 @@ export class Translator {
   }
 
   /**
+   * A sheet's title without a group's name (`sheetTitle`): what its open
+   * menu button says (`openTriggerHint`), English where that button stays
+   * English; without such a button, bb's own title by its exact entry.
+   */
+  private titleBesideTrigger(whole: string, node: Text, title: Element): string | null {
+    const trigger = this.openTriggerHint(whole);
+    return trigger !== undefined ? trigger : resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output;
+  }
+
+  /**
    * The translation of `title`, bb's English title of a drawer that a
    * menu opens in on a touch screen (index `vL`'s `mobileTitle`, the
    * `srLabel` of the drawer: "Workflows actions" on a plugin's page,
@@ -4179,19 +4192,8 @@ export class Translator {
    * `null` (English: the button's hint stays English, a name);
    * `undefined` where no such button is open. The button's hints are read
    * first: it may come after the drawer in the page. The drawer is read
-   * again when a menu's button opens or names another
-   * (`queueNamedPlaces`, `groups`).
+   * again when the open menu buttons or their hints change (`drawersDue`).
    */
-  /**
-   * A sheet's title without a group's name (`sheetTitle`): what its open
-   * menu button says (`openTriggerHint`), English where that button stays
-   * English; without such a button, bb's own title by its exact entry.
-   */
-  private titleBesideTrigger(whole: string, node: Text, title: Element): string | null {
-    const trigger = this.openTriggerHint(whole);
-    return trigger !== undefined ? trigger : resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output;
-  }
-
   private openTriggerHint(title: string): string | null | undefined {
     const document = this.root.ownerDocument ?? globalThis.document;
     const open = [...document.querySelectorAll(OPEN_MENU_TRIGGER)];
@@ -9373,6 +9375,8 @@ export class Translator {
     // A hint of ours inside the prompt editor is not written even now.
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();
+    // An open menu's button got its English back: its drawer's title did too (#451).
+    this.drawersDue = false;
   }
 
   /**
@@ -9439,10 +9443,6 @@ export class Translator {
   }
 
   /**
-   * Reads the `title` of each timeline row whose pieces we changed
-   * (`rowTitlesDue`) again, once the pieces are as the pass leaves them.
-   */
-  /**
    * Reads the title of each drawer on the page again (`drawersDue`): its
    * heading, which its `aria-labelledby` names (`sheetTitle`).
    */
@@ -9462,11 +9462,16 @@ export class Translator {
     }
   }
 
-  /** Whether a drawer is on the page (`GROUP_SHEET`). */
+  /** Whether a drawer is on the page (`GROUP_SHEET`), looked up once a batch of bb's changes (`drawerSeen`). */
   private drawerOpen(): boolean {
-    return (this.root.ownerDocument ?? globalThis.document).querySelector(GROUP_SHEET) !== null;
+    this.drawerSeen ??= (this.root.ownerDocument ?? globalThis.document).querySelector(GROUP_SHEET) !== null;
+    return this.drawerSeen;
   }
 
+  /**
+   * Reads the `title` of each timeline row whose pieces we changed
+   * (`rowTitlesDue`) again, once the pieces are as the pass leaves them.
+   */
   private rereadRowTitles(): void {
     if (this.rowTitlesDue.size === 0) return;
     const due = [...this.rowTitlesDue];
