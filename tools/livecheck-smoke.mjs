@@ -482,8 +482,24 @@ export function screenErrors(run, { locale, bbApp }) {
     (name) => !run.files?.includes(`${locale}/${name}@${PHONE_WIDTH}.png`),
   );
   check(!phoneShots.length, `no phone screenshot of ${phoneShots.join(", ")}`);
+  // The one action the check takes (#453): "Copy link" of the thread's
+  // menu at desktop width and on the phone, its toast scored in the pass's
+  // section, translated, and nothing of it a problem of the pass.
+  const pass = report.popovers;
+  for (const [layout, data, suffix] of [
+    ["desktop", pass?.locales?.[locale], ""],
+    ["phone", pass?.compact?.locales?.[locale], `@${PHONE_WIDTH}`],
+  ]) {
+    const toast = data?.screens?.find(({ screen }) => screen === `${TOAST_SCREEN}${suffix}`);
+    check(data?.opened?.toast === 1 && toast?.translated > 0, `${layout}: the toast after "Copy link" was not scored as translated (#453): ${JSON.stringify(toast ?? data?.opened ?? null)}`);
+  }
+  const toastProblems = (pass?.problems ?? []).filter((item) => item.includes(TOAST_SCREEN.split("~")[0]));
+  check(!toastProblems.length, `the "Copy link" step has problems: ${JSON.stringify(toastProblems)}`);
   return errors;
 }
+
+/** The toast of the one action the check takes (#453), as the pass names it. */
+export const TOAST_SCREEN = "thread-menu~toast-copy_link";
 
 /** The `port-taken` scenario: a report with the port as its only problem. */
 export function portTakenErrors(run, { port }) {

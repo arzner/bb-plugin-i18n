@@ -80,6 +80,12 @@
  * status cut where bb's English fits counts as a clipped label). Without
  * routes on the command line, or with the word `queue` among them.
  *
+ * The one action the check takes (#453, TOAST_STEP of
+ * tools/livecheck-popovers.mjs), on its throwaway bb with the popover
+ * pass: "Copy link" of a thread's menu, once at desktop width and once on
+ * the phone, with the page's clipboard the check's stand-in; the toast
+ * after it is scored like a popover.
+ *
  * Usage:
  *   node tools/livecheck.mjs [options] [route…] [queue]
  *
@@ -256,13 +262,18 @@ import {
   POPUP_MARK,
   SEEN_MARK as POPUP_SEEN_MARK,
   SUBMENU_MARK,
+  TOAST_STEP,
+  TOASTS,
   TOOLTIPS,
   TOOLTIP_TRIGGERS,
   TRIGGER_MARK,
   clearMarks,
+  clipboardStandIn,
+  copiedTexts,
   englishByText,
   englishOf,
   findPopup,
+  findToast,
   labelSlug,
   listTriggers,
   markPopups,
@@ -1646,6 +1657,28 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         }
       }
     }
+    // The one action the check takes (#453): "Copy link" of a thread's
+    // menu, its toast scored like a popover, at desktop width (the phone's
+    // is in `checkPhoneMenus`), on the check's own throwaway bb only.
+    if (popovers && kind === "full" && bb && menuThread) {
+      try {
+        await open("/");
+        if (!(await settle(page))) throw new Error("no translated label appeared");
+        const row = page.locator(`${SIDEBAR} .bb-thread-title`).and(page.locator(`[title="${cssString(menuThread.title)}"]`)).first();
+        await row.scrollIntoViewIfNeeded({ timeout: 5000 });
+        await row.click({ button: "right", timeout: 5000 });
+        const item = page
+          .locator(OPEN_MENU)
+          .locator('[role="menuitem"]')
+          .filter({ hasText: exactText(spellings(code, TOAST_STEP.item)) })
+          .first();
+        await item.waitFor({ state: "visible", timeout: POPUP_WAIT_MS });
+        await page.waitForTimeout(POPUP_SETTLE_MS);
+        await copyLinkToast(page, item, popovers, "thread-menu", menuThread.id);
+      } catch (error) {
+        popoverProblem(`${code} thread-menu@${width}: the thread's menu did not open for "${TOAST_STEP.item}" (${error?.name ?? "Error"})`);
+      }
+    }
     if (phone) await checkPhoneMenus(page, code, menuThread, record, popovers);
     // The plugin hands what it collected on in batches, the next one at most
     // its delay after a new string (#133): the last one before the window goes.
@@ -1798,7 +1831,15 @@ async function checkPhoneMenus(page, code, menuThread, record, popovers = null) 
       { timeout: 5000 },
     );
     await page.waitForTimeout(1000);
-    await record("thread-menu");
+    if ((await record("thread-menu")) && popovers && bb) {
+      // The one action the check takes (#453), in the phone's thread menu.
+      const item = page
+        .locator('[role="dialog"]:not([data-livecheck-seen])')
+        .locator('button, [role="menuitem"]')
+        .filter({ hasText: exactText(spellings(code, TOAST_STEP.item)) })
+        .first();
+      await copyLinkToast(page, item, popovers, "thread-menu", menuThread?.id ?? null);
+    }
   } catch (error) {
     problem(`${code} thread-menu@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
   }
@@ -2413,6 +2454,55 @@ async function openPopover(page, trigger, ctx) {
     if (!closed) return false;
   }
   return true;
+}
+
+/** How long the toast of TOAST_STEP gets to show after the click (bb shows it once the copy resolved). */
+const TOAST_WAIT_MS = 3000;
+
+/**
+ * The one action the check takes (#453, TOAST_STEP, on its own throwaway
+ * bb): `item`, bb's "Copy link" of a thread's open menu, clicked once with
+ * the check's stand-in for the clipboard in the page (`clipboardStandIn`:
+ * the link reaches no clipboard); the toast bb shows after it is scored
+ * inside itself like a popover, as `<screen>~toast-copy_link` of the
+ * kind `toast` (`ctx`, the layout's popover pass). That the link of the
+ * thread `threadId` (where it is known) went to the stand-in, and only it,
+ * is checked; a toast that is missing, says the copy failed or has no
+ * label is a problem of the pass. The toast is left to go by itself: what
+ * comes next opens a page.
+ */
+async function copyLinkToast(page, item, ctx, screen, threadId) {
+  const { code, width, suffix, target } = ctx;
+  const where = `${code} ${screen}${suffix || `@${width}`}`;
+  const started = Date.now();
+  try {
+    await page.evaluate(clipboardStandIn);
+    await page.evaluate(markPopups, [TOASTS, POPUP_SEEN_MARK]);
+    await item.click({ timeout: POPUP_WAIT_MS });
+    const type = await page
+      .waitForFunction(findToast, [TOASTS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: TOAST_WAIT_MS, polling: 100 })
+      .then((handle) => handle.jsonValue())
+      .catch(() => null);
+    const copied = await page.evaluate(copiedTexts);
+    if (copied.length !== 1 || (threadId && !copied[0].includes(threadId))) {
+      popoverProblem(`${where}: "${TOAST_STEP.item}" gave the check's stand-in for the clipboard ${copied.length} text(s), not the thread's link`);
+    }
+    if (!type) {
+      popoverProblem(`${where}: no toast after "${TOAST_STEP.item}"`);
+      return;
+    }
+    if (type === "error") popoverProblem(`${where}: bb's toast after "${TOAST_STEP.item}" says the copy failed`);
+    await page.waitForTimeout(POPUP_SETTLE_MS);
+    const name = uniqueName(ctx, popoverScreen(screen, "toast", TOAST_STEP.item), 1);
+    if (!(await scorePopup(page, POPUP_MARK, name, "toast", ctx))) popoverProblem(`${where}: the toast after "${TOAST_STEP.item}" has no label`);
+  } catch (error) {
+    popoverProblem(`${where}: the "${TOAST_STEP.item}" step stopped on an error (${error?.name ?? "Error"})`);
+  } finally {
+    // The stand-in goes, also after an error.
+    await page.evaluate(copiedTexts).catch(() => {});
+    await page.evaluate(clearMarks, [POPUP_MARK, POPUP_SEEN_MARK]).catch(() => {});
+    target.seconds += (Date.now() - started) / 1000;
+  }
 }
 
 /**

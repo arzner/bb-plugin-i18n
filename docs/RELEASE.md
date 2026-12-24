@@ -955,6 +955,16 @@ the pass could not go on: the route was opened again and the rest of that
 screen's pass skipped. CI runs the same full pass; `--popovers sample`
 runs a smaller one, `--popovers off` none.
 
+The pass opens and never acts, with one exception (#453): to score a
+toast, it clicks "Copy link" in a thread's context menu once per language
+at desktop width and once on the phone, on a placeholder thread of the
+throwaway bb, with the browser's clipboard replaced by a recorder for that
+click. The toast is scored as `thread-menu~toast-copy_link` (and `…@390`).
+A new bb that renames the action or its toast, or copies another way,
+shows under "Popover problems" ("no toast after …", "… text(s), not the
+thread's link"): update
+`TOAST_STEP` in `tools/livecheck-popovers.mjs`.
+
 The plugin's own collection of untranslated strings runs on the throwaway
 bb during the whole check (#133), and `report.md` lists what it collected
 per language ("Untranslated strings the plugin collected"). In a release

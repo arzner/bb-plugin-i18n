@@ -710,6 +710,81 @@ export function quietTooltipCopy(mark) {
   return quiet;
 }
 
+/**
+ * The one action the check takes (#453, a maintainer's decision, on the
+ * check's own throwaway bb only): `item`, bb's "Copy link" in a thread's
+ * menu, clicked once per layout as a step of its own, outside the pass's
+ * rule that it only opens, so that the toast bb shows after it (`toast`,
+ * bb's English) is scored like a popover. The link goes to the check's
+ * stand-in for the clipboard (`clipboardStandIn`), never to a clipboard.
+ */
+export const TOAST_STEP = Object.freeze({ item: "Copy link", toast: "Thread link copied" });
+
+/** A toast bb shows (sonner's `li`, bb's title and description in it). */
+export const TOASTS = "[data-sonner-toast]";
+
+/**
+ * In the page: the toast that showed after the step's click, marked with
+ * `mark`, as its type (sonner's `data-type`: `success`, `error`, or
+ * "toast" without one), or null while there is none: one of `toasts` not
+ * marked `seen` (`markPopups` before the click), mounted and shown (sonner
+ * slides it in from no opacity). Uses nothing outside its arguments.
+ */
+export function findToast([toasts, seen, mark]) {
+  const toast = [...document.querySelectorAll(toasts)].find((element) => {
+    if (element.hasAttribute(seen) || element.getAttribute("data-mounted") === "false" || element.getAttribute("data-removed") === "true") return false;
+    if (element.checkVisibility && !element.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+    const box = element.getBoundingClientRect();
+    return box.width > 0 && box.height > 0;
+  });
+  if (!toast) return null;
+  toast.setAttribute(mark, "");
+  return toast.getAttribute("data-type") || "toast";
+}
+
+/**
+ * In the page: the check's stand-in for the clipboard (#453), for the one
+ * click of TOAST_STEP. bb copies a thread's link with
+ * `navigator.clipboard.writeText`, else `write`, else
+ * `document.execCommand("copy")`: each of them only records what it was
+ * given (`window.__livecheckCopied`) and nothing reaches a clipboard, the
+ * browser's own neither. The first two resolve, as a copy that went well;
+ * `execCommand` says it did not, so a copy that came that far is a failure
+ * bb shows. `copiedTexts` reads the record and takes the stand-in away.
+ */
+export function clipboardStandIn() {
+  const copied = [];
+  window.__livecheckCopied = copied;
+  const clipboard = navigator.clipboard;
+  if (clipboard) {
+    Object.defineProperty(clipboard, "writeText", { configurable: true, value: async (text) => void copied.push(String(text)) });
+    Object.defineProperty(clipboard, "write", { configurable: true, value: async () => void copied.push("(not a text)") });
+  }
+  const execCommand = document.execCommand;
+  Object.defineProperty(document, "execCommand", {
+    configurable: true,
+    value: (command, ...rest) => {
+      if (/^(?:copy|cut)$/i.test(String(command))) {
+        copied.push(`(document.execCommand ${command})`);
+        return false;
+      }
+      return execCommand.call(document, command, ...rest);
+    },
+  });
+}
+
+/** In the page: what bb gave the stand-in for the clipboard (`clipboardStandIn`), which it takes away again. */
+export function copiedTexts() {
+  const copied = window.__livecheckCopied ?? [];
+  delete window.__livecheckCopied;
+  if (navigator.clipboard) {
+    delete navigator.clipboard.writeText;
+    delete navigator.clipboard.write;
+  }
+  delete document.execCommand;
+  return copied;
+}
+
 /** In the page: takes the pass's marks away again (`marks`: attribute names). */
 export function clearMarks(marks) {
   for (const mark of marks) for (const element of document.querySelectorAll(`[${mark}]`)) element.removeAttribute(mark);

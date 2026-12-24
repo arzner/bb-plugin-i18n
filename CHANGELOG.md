@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.124 (bb 0.52.0)
+
+- The live check takes one action, on its own throwaway bb only (#453):
+  "Copy link" of a thread's menu, once per language at desktop width (the
+  context menu of the thread's row) and once on the phone (its long-press
+  menu), as a step of its own outside the popover pass, which still only
+  opens. For that click the page's clipboard is the check's
+  (`clipboardStandIn` of `tools/livecheck-popovers.mjs`): what bb gives
+  `navigator.clipboard` or `document.execCommand("copy")` is recorded, not
+  copied, and must be the thread's link. The toast bb shows after it is
+  scored inside itself like a popover (`thread-menu~toast-copy_link`, of
+  the kind `toast`); no toast, one that says the copy failed or one
+  without a label is a problem of the pass. `livecheck:smoke` requires the
+  toast in both layouts.
+
 ## 0.12.123 (bb 0.52.0)
 
 - The live check has a popover pass (#132, `tools/livecheck-popovers.mjs`):

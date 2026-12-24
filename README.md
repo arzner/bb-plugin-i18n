@@ -2958,7 +2958,21 @@ a clipped label by its text only where that is a translation of the
 dictionary. The gate counts none of it yet: the pull request comment
 shows its table against main and notes its clipped labels;
 `--fail-on-popovers` of `tools/livecheck-gate.mjs` makes them fail like a
-screen's. A toast is not opened: bb shows one after an action (#453).
+screen's.
+
+One action is taken, on the check's own throwaway bb only (#453, the
+maintainer's decision), as a step of its own outside the pass, which
+keeps its rule that it only opens: "Copy link" of a thread's menu, once
+per layout (the context menu of the thread's row in the sidebar at desktop
+width, its long-press menu on the phone), so that the toast bb shows after
+it is scored inside itself like a popover (`thread-menu~toast-copy_link`,
+of the kind `toast`, in the pass's section). For that click the page's
+clipboard is the check's (`clipboardStandIn`): `navigator.clipboard` and
+`document.execCommand("copy")` only record what bb gives them, so the
+link reaches no clipboard, the browser's own neither, and it must have
+been the thread's. A missing toast, one that says the copy failed, or one
+without a label is a problem of the pass. Without the pass (`--popovers
+off`) there is no such step.
 
 On its throwaway bb the check also turns the plugin's own collection of
 untranslated strings on before the first screen (#133, `bb plugin config

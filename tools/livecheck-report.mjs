@@ -267,7 +267,8 @@ export function newLocaleResult() {
  * the popovers it scored, each a screen of its own (`newLocaleResult`), and
  * how the pass went: `opened` counts the popovers scored by kind (`menu`,
  * `listbox`, `dialog`, `tooltip`, `context`; `titles`: the screens' title
- * tooltips, read without a hover), `skipped` the triggers left closed by
+ * tooltips, read without a hover; `toast`: the toast after "Copy link",
+ * #453), `skipped` the triggers left closed by
  * why (the skip list, a link, a limit), `unopened` the triggers clicked
  * that brought nothing to score by why (no popup, no label in it, not
  * clickable), `notOpened` the first POPOVER_NOT_OPENED of those (`{ label,
@@ -674,8 +675,9 @@ function renderPopovers(popovers, lines) {
     "",
     `Menus, selects, popovers, context menus and tooltips the popover pass opened on each screen (#132)` +
       `${mode ? `, ${mode} pass` : ""}: opened by their triggers only (role and \`aria-haspopup\`), never an ` +
-      `item clicked, each scored inside the popover alone and closed again.${bounds} Counted apart from the ` +
-      "screens above, so the coverage there stays comparable with main.",
+      `item clicked, each scored inside the popover alone and closed again.${bounds} The toast after the one ` +
+      'action the check takes, "Copy link" of a thread\'s menu on its own throwaway bb (#453), is scored the ' +
+      "same way. Counted apart from the screens above, so the coverage there stays comparable with main.",
     "",
     "| Language | Popovers and tooltips scored | Coverage of their labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders | Triggers left closed | Nothing to score | Time |",
     "|---|---|---|---|---|---|---|---|---|---|",

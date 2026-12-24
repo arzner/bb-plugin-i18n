@@ -26,11 +26,16 @@ import {
   POPUP_MARK,
   SEEN_MARK,
   SKIP_LABEL,
+  TOAST_STEP,
+  TOASTS,
   TRIGGER_MARK,
   clearMarks,
+  clipboardStandIn,
+  copiedTexts,
   englishByText,
   englishOf,
   findPopup,
+  findToast,
   listTriggers,
   markPopups,
   planTriggers,
@@ -758,5 +763,104 @@ describe("the pass in the page", () => {
         { text: "Settings", translated: false, english: true },
       ]);
     });
+  });
+});
+
+describe("the toast of the one action the check takes (#453)", () => {
+  // bb 0.52's "Copy link" of a thread (its `copyLink` action): the clipboard's
+  // writeText, else `document.execCommand("copy")`, then sonner's toast.
+  const COPY_PAGE = `<ol data-sonner-toaster><li data-sonner-toast data-type="success" data-mounted="true">Old toast</li></ol>
+    <button id="copy">Link kopieren</button>
+    <script>
+      document.getElementById("copy").addEventListener("click", async () => {
+        const link = location.origin + "/threads/thr_1";
+        let copied = false;
+        try { await navigator.clipboard.writeText(link); copied = true; } catch {}
+        if (!copied) copied = document.execCommand("copy");
+        setTimeout(() => {
+          const toast = document.createElement("li");
+          toast.setAttribute("data-sonner-toast", "");
+          toast.setAttribute("data-type", copied ? "success" : "error");
+          toast.setAttribute("data-mounted", "false");
+          toast.textContent = copied ? "Thread-Link kopiert" : "Link nicht kopiert";
+          document.querySelector("ol").append(toast);
+          setTimeout(() => toast.setAttribute("data-mounted", "true"), 100);
+        }, 50);
+      });
+    </script>`;
+
+  /** The page at an address of the loopback, served by the test: a secure context, which has `navigator.clipboard`. */
+  const copyPage = async () => {
+    const page = await chrome.browser.newPage();
+    await page.route("http://127.0.0.1:39999/copy", (route) => route.fulfill({ contentType: "text/html", body: COPY_PAGE }));
+    await page.goto("http://127.0.0.1:39999/copy");
+    return page;
+  };
+
+  it("names bb's item and toast", () => {
+    expect(TOAST_STEP).toEqual({ item: "Copy link", toast: "Thread link copied" });
+    expect(popoverScreen("thread-menu", "toast", TOAST_STEP.item)).toBe("thread-menu~toast-copy_link");
+  });
+
+  it("copies to the stand-in only, finds the new toast once it is mounted, and takes the stand-in away", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await copyPage();
+    try {
+      expect(await page.evaluate(() => window.isSecureContext && typeof navigator.clipboard?.writeText)).toBe("function");
+      // What reaches the browser's own clipboard: nothing may.
+      await page.evaluate(() => {
+        window.__realCopies = 0;
+        const real = Clipboard.prototype.writeText;
+        Clipboard.prototype.writeText = function (...args) {
+          window.__realCopies += 1;
+          return real.apply(this, args);
+        };
+      });
+      await page.evaluate(clipboardStandIn);
+      await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
+      expect(await page.evaluate(findToast, [TOASTS, SEEN_MARK, POPUP_MARK])).toBeNull();
+      await page.click("#copy");
+      const type = await page
+        .waitForFunction(findToast, [TOASTS, SEEN_MARK, POPUP_MARK], { timeout: 3000, polling: 50 })
+        .then((handle) => handle.jsonValue());
+      expect(type).toBe("success");
+      expect(await page.locator(`[${POPUP_MARK}]`).textContent()).toBe("Thread-Link kopiert");
+      const copied = await page.evaluate(copiedTexts);
+      expect(copied).toHaveLength(1);
+      expect(copied[0]).toMatch(/\/threads\/thr_1$/);
+      expect(await page.evaluate(() => window.__realCopies)).toBe(0);
+      // Gone again: the page's own methods are back.
+      expect(
+        await page.evaluate(() => [
+          Object.hasOwn(navigator.clipboard, "writeText"),
+          Object.hasOwn(navigator.clipboard, "write"),
+          Object.hasOwn(document, "execCommand"),
+          "__livecheckCopied" in window,
+        ]),
+      ).toEqual([false, false, false, false]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("records a copy by document.execCommand and says it failed, so bb shows its error", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await copyPage();
+    try {
+      await page.evaluate(clipboardStandIn);
+      // A page without the clipboard's writeText: bb's next way is execCommand.
+      await page.evaluate(() => Object.defineProperty(navigator.clipboard, "writeText", { configurable: true, value: async () => { throw new Error("denied"); } }));
+      await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
+      await page.click("#copy");
+      const type = await page
+        .waitForFunction(findToast, [TOASTS, SEEN_MARK, POPUP_MARK], { timeout: 3000, polling: 50 })
+        .then((handle) => handle.jsonValue());
+      expect(type).toBe("error");
+      expect(await page.evaluate(copiedTexts)).toEqual(["(document.execCommand copy)"]);
+      // Any other command goes to the page as before.
+      expect(await page.evaluate(() => typeof document.execCommand("selectAll"))).toBe("boolean");
+    } finally {
+      await page.close();
+    }
   });
 });
