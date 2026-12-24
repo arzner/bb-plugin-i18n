@@ -1,6 +1,7 @@
 {"children":[" ","It says: ",{"tag":"q","children":[{"value":true}]}],"where":["plugin:mcp-gateway/app"]}
 {"children":[" Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
 {"children":[" · ",{"tag":"button","children":[{"value":true}," (archived)"]}],"where":["plugin:storage-retention/app"]}
+{"children":[" · ",{"tag":"span","children":[{"value":true}," failing"]}],"where":["plugin:github-pr-status/app"]}
 {"children":[" · shown ",{"value":true}],"where":["plugin:git/app"]}
 {"children":[", ",{"value":true},". Sort ","ascending"],"where":["plugin:thread-list/app"]}
 {"children":[", ",{"value":true},". Sort ","descending"],"where":["plugin:thread-list/app"]}
@@ -266,6 +267,8 @@
 {"children":[{"tag":"*","href":true,"children":["Compare on GitHub",{"value":true}]}],"where":["SettingsView"]}
 {"children":[{"tag":"*","href":true,"children":["Full changelog",{"value":true}]}],"where":["SettingsView"]}
 {"children":[{"tag":"*","href":true,"children":["Open getbb.app",{"value":true}]}],"where":["plugin:bb-account/app","plugin:connect/app"]}
+{"children":[{"tag":"*","href":true,"children":["Open machine",{"value":true}]}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"*","href":true,"children":["Open settings",{"value":true}]}],"where":["ToolsView"]}
 {"children":[{"tag":"*","href":true,"children":["Open the ",{"value":true}," sign-in page",{"value":true}]}],"where":["plugin:bb-harness/app"]}
 {"children":[{"tag":"*","href":true,"children":["Project settings"]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["plugin:thread-list/app"]}
 {"children":[{"tag":"*","href":true,"children":["Set up machine access",{"value":true}]}],"where":["ToolsView"]}
@@ -594,6 +597,7 @@
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]}],"where":["plugin:storage-retention/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Diff"]}]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading environments"]},{"value":true}]},{"value":true}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"value":true}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
@@ -606,15 +610,24 @@
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading themes…"]}]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["All projects"]}]},{"value":true}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["Loading…"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["PR #482"]}]},{"tag":"span","children":[{"value":true},"Changes",{"tag":"span","children":[{"tag":"span","children":["+12"]}," ",{"tag":"span","children":["-3"]}]}]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Select a machine"]}]},{"value":true}],"where":["ProjectPathDialog"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Theme"]}]}],"where":["plugin:theme-preview/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Unavailable"]}]},{"value":true}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["All projects"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["Loading…"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Your banner"]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"Your context"]},{"tag":"span","children":["Changed files"]}]},{"tag":"span","children":["Context details"]}]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Your banner"]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"Your context"]},{"tag":"span","children":["Changed files"]}]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Your tab"]}]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["acme-app ",{"tag":"span","children":["· worktree"]}]}]},{"tag":"span","children":["Full Access"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["from the next turn"]}]},{"value":true}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["retry-notes.md"]}]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
@@ -730,10 +743,12 @@
 {"children":[{"value":true}," ","Refreshing file"],"where":["FilePreview"]}
 {"children":[{"value":true}," ","Watch this branch"],"where":["plugin:theme-preview/app"]}
 {"children":[{"value":true}," ","awaiting removal"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," ","elapsed"],"where":["plugin:workflows/app"]}
 {"children":[{"value":true}," ","plugin"],"where":["ToolsView"]}
 {"children":[{"value":true}," ","plugins"],"where":["ToolsView"]}
 {"children":[{"value":true}," ","thread"],"where":["SettingsView"]}
 {"children":[{"value":true}," ","threads"],"where":["SettingsView"]}
+{"children":[{"value":true}," ","total"],"where":["plugin:workflows/app"]}
 {"children":[{"value":true}," ",{"tag":"a","href":true,"children":["Get the latest app"]}," ","and it signs in for you, or enter a code below."],"where":["PairingScreen"]}
 {"children":[{"value":true}," ",{"value":true}," remains installed. Keep using it and check again when a compatible plugin version is available."],"where":["ToolsView"]}
 {"children":[{"value":true}," (archived)"],"where":["plugin:storage-retention/app"]}
@@ -763,6 +778,8 @@
 {"children":[{"value":true}," of ",{"value":true}],"where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:workflows/app","thread-detail"]}
 {"children":[{"value":true}," plugins ·"," ",{"value":true}],"where":["SettingsView"]}
 {"children":[{"value":true}," selected ·"," ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," selected"],"where":["plugin-frontend"]}
+{"children":[{"value":true}," to fix"],"where":["MachineSettingsView"]}
 {"children":[{"value":true}," warm"],"where":["plugin:environment-git-worktree/app"]}
 {"children":[{"value":true}," working now"],"where":["plugin:tasks/app"]}
 {"children":[{"value":true}," working"],"where":["plugin:bulk-reply/app"]}
@@ -809,7 +826,7 @@
 {"children":[{"value":true},"Connections"],"where":["plugin:mcp-gateway/app"]}
 {"children":[{"value":true},"Convert to draft"],"where":["plugin:github-pr-status/app"]}
 {"children":[{"value":true},"Copied"],"where":["plugin:connect/app"]}
-{"children":[{"value":true},"Copy link"],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},"Copy link"],"where":["BrowserTabDeck","plugin:github-pr-status/app"]}
 {"children":[{"value":true},"Copy"],"where":["plugin:connect/app"]}
 {"children":[{"value":true},"Create “",{"value":true},"”"],"where":["plugin:tasks/app"]}
 {"children":[{"value":true},"Create"],"where":["SettingsView","plugin:tasks/app"]}
@@ -828,6 +845,7 @@
 {"children":[{"value":true},"Fable 5 · High"],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},"Fable 5",{"tag":"span","children":["High"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},"Fable 5"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Filter & sort"],"where":["ToolsView"]}
 {"children":[{"value":true},"Fix flaky checkout tests"],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},"Generate a new code"],"where":["plugin:connect/app"]}
 {"children":[{"value":true},"Getting a sign-in code…"],"where":["plugin:bb-account/app"]}
@@ -857,6 +875,7 @@
 {"children":[{"value":true},"Not started"],"where":["plugin:workflows/app"]}
 {"children":[{"value":true},"Open browser"],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},"Open externally"],"where":["BrowserTabDeck"]}
+{"children":[{"value":true},"Open in browser"],"where":["BrowserTabDeck"]}
 {"children":[{"value":true},"Open in split"],"where":["plugin:navigation/app"]}
 {"children":[{"value":true},"Open on GitHub"],"where":["plugin:github-pr-status/app"]}
 {"children":[{"value":true},"Open the verification page, sign in to ChatGPT, and enter this code."],"where":["plugin:account-pool/app"]}
@@ -1063,7 +1082,10 @@
 {"children":[{"value":true},{"tag":"span","children":["Next slide"]}],"where":["ToolsView"]}
 {"children":[{"value":true},{"tag":"span","children":["Nightly CI check"]},{"tag":"span","children":["Next 9:00 AM"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},{"tag":"span","children":["No due date"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
 {"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["No project"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
 {"children":[{"value":true},{"tag":"span","children":["Not delivered"]},{"tag":"span","children":["The agent never received this message."]},{"value":true}],"where":["thread-detail"]}
 {"children":[{"value":true},{"tag":"span","children":["Not delivered"]},{"tag":"span","children":["The agent stopped before finishing this turn."]},{"value":true}],"where":["thread-detail"]}
 {"children":[{"value":true},{"tag":"span","children":["Nothing printed yet"]}],"where":["thread-detail"]}
@@ -1120,6 +1142,10 @@
 {"children":[{"value":true},{"tag":"span","children":["Waiting for the machine to connect…"]}],"where":["AddMachineDialog"]}
 {"children":[{"value":true},{"tag":"span","children":["Waiting for the machine to reconnect…"]}],"where":["MachineRenameDialog"]}
 {"children":[{"value":true},{"tag":"span","children":["Waiting for this computer to connect…"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["No project"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
 {"children":[{"value":true},{"tag":"span","children":["Working directory unavailable"]}],"where":["plugin:automations/app"]}
 {"children":[{"value":true},{"tag":"span","children":["Your action"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},{"tag":"span","children":["Your banner"]}],"where":["plugin:plugin-api-docs/app"]}
@@ -1135,7 +1161,7 @@
 {"children":[{"value":true},{"tag":"span","children":["checkout › flaky-tests"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},{"tag":"span","children":["docs"]},{"tag":"span","children":["/"]},{"tag":"span","children":["retry-notes.md"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},{"tag":"span","children":["first cut · 00:42"]}],"where":["ToolsView"]}
-{"children":[{"value":true},{"tag":"span","children":["from the next turn"]}],"where":["ModelReasoningMenu"]}
+{"children":[{"value":true},{"tag":"span","children":["from the next turn"]}],"where":["ModelReasoningMenu","thread-and-compose"]}
 {"children":[{"value":true},{"tag":"span","children":["not running"]},{"value":true}],"where":["ToolsView"]}
 {"children":[{"value":true},{"tag":"span","children":["retry-notes.md"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},{"tag":"span","children":["tests/checkout.test.ts"]},{"tag":"span","children":[{"value":true},"Custom diff"]}],"where":["plugin:plugin-api-docs/app"]}

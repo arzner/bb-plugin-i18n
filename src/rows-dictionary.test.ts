@@ -81,7 +81,7 @@ const COUNTS = [1, 2, 5, 21];
  */
 // Product names and abbreviations every glossary keeps as written (rule 1):
 // "Git" and "CLI" in the lines split around a value (#474).
-const NAMES = ["Git", "CLI"];
+const NAMES = ["Git", "CLI", "MCP"];
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   // Spanish and Brazilian Portuguese spell these words as English does
   // ("apps", "https", "local", "terminal", "web", "marketplace", "tokens"

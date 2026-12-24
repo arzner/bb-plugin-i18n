@@ -114,10 +114,26 @@ export function elementOf(node) {
   };
 }
 
-/** Whether `node` reads the React compiler's cache: `t[4]`. */
-function isCacheRead(node) {
+/** Whether a call makes the React compiler's cache: `(0, Z.c)(20)`, `_c(20)`. */
+function isCacheMaker(node) {
   node = unwrap(node);
-  return ts.isElementAccessExpression(node) && ts.isNumericLiteral(unwrap(node.argumentExpression));
+  if (!ts.isCallExpression(node) || node.arguments.length !== 1 || !ts.isNumericLiteral(unwrap(node.arguments[0]))) return false;
+  let callee = unwrap(node.expression);
+  if (ts.isBinaryExpression(callee) && callee.operatorToken.kind === ts.SyntaxKind.CommaToken) callee = unwrap(callee.right);
+  const name = ts.isPropertyAccessExpression(callee) ? callee.name.text : ts.isIdentifier(callee) ? callee.text : null;
+  return name === "c" || name === "_c";
+}
+
+/**
+ * Whether `node` reads the React compiler's cache, `t[4]` of `let t = (0,
+ * Z.c)(20)`: a slot of a variable the cache's maker made. Any other
+ * array's element (`hosts[0]`) is a value of its own.
+ */
+function isCacheRead(node, index) {
+  node = unwrap(node);
+  if (!ts.isElementAccessExpression(node) || !ts.isNumericLiteral(unwrap(node.argumentExpression))) return false;
+  const target = unwrap(node.expression);
+  return ts.isIdentifier(target) && assignedTo(target, index).some(isCacheMaker);
 }
 
 function bindsName(binding, name) {
@@ -185,6 +201,9 @@ function declaringScope(node, name) {
     ) {
       return current;
     }
+    if (ts.isCatchClause(current) && current.variableDeclaration && bindsName(current.variableDeclaration.name, name)) {
+      return current;
+    }
     if (ts.isFunctionLike(current) && functionDeclares(current, name)) return current;
   }
   return null;
@@ -192,8 +211,8 @@ function declaringScope(node, name) {
 
 /**
  * What a local variable holds: the initializer of its declaration and the
- * right-hand sides of its assignments to that same declaration, the
- * cache's reads left out.
+ * right-hand sides of its assignments to that same declaration (the
+ * cache's reads among them, which `variantsOf` leaves out).
  */
 function assignedTo(identifier, index) {
   const scope = declaringScope(identifier, identifier.text);
@@ -204,7 +223,7 @@ function assignedTo(identifier, index) {
 function indexAssignments(file) {
   const index = new Map();
   const add = (scope, name, value) => {
-    if (scope === null || isCacheRead(value)) return;
+    if (scope === null) return;
     let names = index.get(scope);
     if (!names) index.set(scope, (names = new Map()));
     let values = names.get(name);
@@ -227,6 +246,12 @@ function indexAssignments(file) {
   };
   visit(file);
   return index;
+}
+
+/** A name's declaration as a key (its declaring scope and the name): two namesakes are two bindings. */
+function bindingOf(identifier) {
+  const scope = declaringScope(identifier, identifier.text);
+  return scope === null ? null : `${scope.pos}:${scope.end}:${identifier.text}`;
 }
 
 /** The variants of a list of variants of children concatenated, at most `MAX_VARIANTS`. */
@@ -277,14 +302,19 @@ function variantsOf(node, index, depth, seen) {
       { tag: element.tag, ...(element.href ? { href: true } : {}), children: children.length > 0 ? children : [VALUE] },
     ]);
   }
-  if (ts.isIdentifier(node) && depth < MAX_DEPTH && !seen.has(node.text)) {
-    const values = assignedTo(node, index).filter((value) => !isCacheRead(value));
-    // Follow only what renders: an element, a fragment, a text or a choice
-    // of them. A variable with any other value is a value.
-    const renders = values.filter((value) => rendersLine(value) || ts.isIdentifier(unwrap(value)));
-    if (renders.length > 0 && renders.length === values.length) {
-      const inner = new Set(seen).add(node.text);
-      return values.flatMap((value) => variantsOf(value, index, depth + 1, inner)).slice(0, MAX_VARIANTS);
+  const binding = ts.isIdentifier(node) ? bindingOf(node) : null;
+  if (binding !== null && depth < MAX_DEPTH && !seen.has(binding)) {
+    const values = assignedTo(node, index).filter((value) => !isCacheRead(value, index));
+    // Follow what renders: an element, a fragment, a text, a choice of them
+    // or another variable. Any other value it holds (`hosts[0]`, a call) is
+    // a value, a variant of its own; a variable that holds nothing that
+    // renders is a value.
+    const renders = (value) => rendersLine(value) || ts.isIdentifier(unwrap(value));
+    if (values.some(renders)) {
+      const inner = new Set(seen).add(binding);
+      const variants = values.flatMap((value) => (renders(value) ? variantsOf(value, index, depth + 1, inner) : [[VALUE]]));
+      const unique = [...new Map(variants.map((variant) => [lineKey(variant), variant])).values()];
+      return unique.slice(0, MAX_VARIANTS);
     }
   }
   return [[VALUE]];
@@ -355,12 +385,14 @@ export function linesOf(file) {
 }
 
 /**
- * Whether an element starts a line of its own: a block, or an inline
- * element or fragment that no other element's children hold directly (a
- * fragment a function returns, bb's sign-in hint).
+ * Whether an element starts a line of its own: a block or a component
+ * (wherever it stands), or an inline element or fragment that no other
+ * line holds (a fragment a function returns, bb's sign-in hint).
  */
 function startsLine(node, element) {
-  if (BLOCK.has(element.tag)) return true;
+  // A block or a component is a value of the line around it, never part of
+  // it: its own children are a line of their own.
+  if (!inlines(element)) return true;
   // Climb out of conditionals, arrays and parentheses to the holder.
   let current = node;
   for (;;) {

@@ -36,6 +36,29 @@ describe("linesOf", () => {
     expect(found).toContainEqual(["Sign in ", "on ", link(VALUE), "."]);
   });
 
+  it("reads a component's own line inside an inline element", () => {
+    expect(lines("q(`span`,{children:[`Press `,q(Button,{children:[`Retry `,n]})]})")).toEqual([
+      ["Press ", VALUE],
+      ["Retry ", VALUE],
+    ]);
+  });
+
+  it("reads a catch clause's parameter as a value, not an outer namesake", () => {
+    const source = "function f(){let e=`saved`;try{}catch(e){return q(`p`,{children:[`Error: `,e]})}}";
+    expect(lines(source)).toEqual([["Error: ", VALUE]]);
+  });
+
+  it("follows a variable through the cache only, not through any array's element", () => {
+    const source = [
+      "function f(t0,hosts){let t=(0,Z.c)(4),h=hosts[0];if(!hosts.length)h=`your browser`;",
+      "let p;t[0]===h?p=t[1]:(p=q(`p`,{children:[`Open `,h]}),t[1]=p);return p}",
+    ].join("");
+    expect(lines(source)).toEqual([
+      ["Open ", VALUE],
+      ["Open ", "your browser"],
+    ]);
+  });
+
   it("reads a router's link (`to`) as a link", () => {
     // bb 0.52's Settings → Mobile without a route (AddMachineDialog).
     expect(lines("(0,G.jsxs)(`p`,{children:[`Set one up in`,` `,(0,G.jsx)(t,{to:y({section:`machines`}),children:`Settings → Machines`}),`.`]})")).toEqual([
@@ -56,7 +79,7 @@ describe("linesOf", () => {
   it("reads a name where its own declaration is, not a namesake in a sibling block", () => {
     // Minified code reuses `c` in two blocks of one function (bb 0.52's ToolsView, a marketplace's line).
     const source = [
-      "function f(n,t){{let c;t[1]===n?c=t[2]:(c=(0,$.jsx)(`span`,{children:n.name}),t[2]=c);",
+      "function f(n){let t=(0,Z.c)(3);{let c;t[1]===n?c=t[2]:(c=(0,$.jsx)(`span`,{children:n.name}),t[2]=c);",
       "let u=(0,$.jsxs)(`p`,{children:[`Listed by`,` `,c,`.`]})}",
       "{let c=n.ok?null:`gone`}}",
     ].join("");

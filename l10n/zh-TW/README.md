@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 58 |
-| sentences translated as one unit | 175 |
+| sentences translated as one unit | 181 |
 | window titles | 45 |
 
 ## Strings
@@ -1574,7 +1574,10 @@ Lines of the English column are spellings of the same sentence.
 | Keep using │ \[…\] │ and check again when a compatible plugin version is available. | 繼續使用 │ \[…\] │ 並在有相容的外掛版本時再次檢查。 | a plugin's page, an update that waits for a compatible version: "Keep using " + the version + " and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written (#474) |
 | Opens these files in a plugin-provided viewer: │ \[…\] │ and files named │ \[…\] | 在外掛提供的檢視器中開啟以下檔案： │ \[…\] │ 以及以下名稱的檔案： │ \[…\] | a plugin's page, the files it opens in its viewer: "Opens these files in a plugin-provided viewer:" + the extensions + "and files named" + the file names, each in a span of its own (bb 0.52, ToolsView); the extensions and the names stay as written (#474) |
 | Switched from │ \[…\] │ to │ \[…\] | 已從 │ \[…\] │ 切換到 │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
-| \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}` │ 個 token | a thread's goal: the tokens used + " " + "/ " + the token budget + " tokens" (bb 0.52, thread-detail); the counts stay as written, the budget picks the plural form (#474) |
+| \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}` │ 個 token | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`k │ tokens | \[…\] │ / │ `{n}`k │ 個 token | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`m │ tokens | \[…\] │ / │ `{n}`m │ 個 token | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`b │ tokens | \[…\] │ / │ `{n}`b │ 個 token | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
 | The plugin form crashed. │ Cancel │ to continue. | 外掛表單當掉了。 │ 點選「取消」以繼續。 │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
 | The plugin form crashed. │ Stop turn │ to continue. | 外掛表單當掉了。 │ 點選「停止回合」以繼續。 │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
 | The plugin form is unavailable. │ Cancel │ to continue. | 外掛表單無法使用。 │ 點選「取消」以繼續。 │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
@@ -1605,6 +1608,9 @@ Lines of the English column are spellings of the same sentence.
 | Sign in │ on │ \[…\] │ , then paste the code it shows you. | 請在以下網站登入，然後貼上它顯示的代碼： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Sign in │ on │ \[…\] │ . | 請在以下網站登入： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Enter this code │ on │ \[…\] │ . | 請在以下網站輸入此代碼： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Opens these files in a plugin-provided viewer: │ named │ \[…\] | 在外掛提供的檢視器中開啟以下名稱的檔案： │ ∅ │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
+| Manage │ labels, presets, folders | 管理 │ 標籤、預設、資料夾 | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
+| MCP in │ this project | 此專案中的 MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 
 ## Window titles
 

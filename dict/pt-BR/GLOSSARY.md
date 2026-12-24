@@ -1066,12 +1066,12 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «Clonando em studio… Isso pode levar algum tempo.»
 - New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «última conexão há 3 h»
 - Storage & retention ("Disk space: " + the free space + " free of" + the size): «Espaço em disco: 12.3 GB livres de 500 GB»
-- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 tokens»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200k tokens»
 - the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «Na máquina do servidor, execute bb access pair, ou abra Ajustes → Dispositivos em um dispositivo que já esteja conectado e digite o código.»
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Entre no Claude Code pelo terminal abaixo.»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Entre em github.com, depois cole o código que aparecer.»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Entre no seu navegador, depois cole o código que aparecer.»
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «Também usado por: Abrir ajustes. O contexto determina qual comando é executado.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «Também usado por: Abrir ajustes. O contexto determina qual comando é executado.»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «Atalho já usado por: Abrir ajustes. Substituir por: Nova conversa?»
 
 Two lines bb splits with a link read whole by context entries (#475), as

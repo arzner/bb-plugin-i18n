@@ -972,12 +972,12 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «クローン先： studio… しばらくかかることがあります。»
 - New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «最終オンライン：3時間前»
 - Storage & retention ("Disk space: " + the free space + " free of" + the size): «ディスク容量： 12.3 GB 空き / 500 GB»
-- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000トークン»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200kトークン»
 - the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «サーバーマシンで次を実行： bb access pair、またはサインイン済みのデバイスで「設定 → デバイス」を開いてから、コードを入力してください。»
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Claude Code に下のターミナルでサインインしてください。»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «次のサイトでサインインし、表示されたコードを貼り付けてください： github.com。»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «次でも使用： 設定を開く。どのコマンドが実行されるかはコンテキストで決まります。»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «次でも使用： 設定を開く。どのコマンドが実行されるかはコンテキストで決まります。»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «このショートカットは次で使用中： 設定を開く。次のコマンドに置き換えますか： 新しいスレッド？»
 
 Two lines bb splits with a link read whole by context entries (#475), as

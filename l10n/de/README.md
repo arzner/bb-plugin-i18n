@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 55 |
-| sentences translated as one unit | 182 |
+| sentences translated as one unit | 188 |
 | window titles | 43 |
 
 ## Strings
@@ -1593,8 +1593,11 @@ Lines of the English column are spellings of the same sentence.
 | Update │ \[…\] │ to │ \[…\] │ ? | ∅ │ \[…\] │ aktualisieren auf │ \[…\] │ ? | a plugin's page, the update dialog's title: "Update " + the plugin's name + " to " + the version + "?" (bb 0.52, ToolsView); the name and the version stay as written (#474) |
 | Keep using │ \[…\] │ and check again when a compatible plugin version is available. | Nutze weiterhin │ \[…\] │ und prüfe erneut, sobald eine kompatible Plugin-Version verfügbar ist. | a plugin's page, an update that waits for a compatible version: "Keep using " + the version + " and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written (#474) |
 | Opens these files in a plugin-provided viewer: │ \[…\] │ and files named │ \[…\] | Öffnet in einem vom Plugin bereitgestellten Viewer: │ \[…\] │ und Dateien namens │ \[…\] | a plugin's page, the files it opens in its viewer: "Opens these files in a plugin-provided viewer:" + the extensions + "and files named" + the file names, each in a span of its own (bb 0.52, ToolsView); the extensions and the names stay as written (#474) |
-| Switched from │ \[…\] │ to │ \[…\] | Gewechselt von │ \[…\] │ zu │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
-| \[…\] │ / │ `{n}` │ tokens | **1:** \[…\] │ / │ `{n}` │ Token<br>**0, 2, 3:** \[…\] │ / │ `{n}` │ Tokens | a thread's goal: the tokens used + " " + "/ " + the token budget + " tokens" (bb 0.52, thread-detail); the counts stay as written, the budget picks the plural form (#474) |
+| Switched from │ \[…\] │ to │ \[…\] | Von │ \[…\] │ zu │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
+| \[…\] │ / │ `{n}` │ tokens | **1:** \[…\] │ / │ `{n}` │ Token<br>**0, 2, 3:** \[…\] │ / │ `{n}` │ Tokens | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`k │ tokens | \[…\] │ / │ `{n}`k │ Tokens | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`m │ tokens | \[…\] │ / │ `{n}`m │ Tokens | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`b │ tokens | \[…\] │ / │ `{n}`b │ Tokens | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
 | The plugin form crashed. │ Cancel │ to continue. | Das Plugin-Formular ist abgestürzt. Klicke auf │ „Abbrechen“, um fortzufahren. │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
 | The plugin form crashed. │ Stop turn │ to continue. | Das Plugin-Formular ist abgestürzt. Klicke auf │ „Runde stoppen“, um fortzufahren. │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
 | The plugin form is unavailable. │ Cancel │ to continue. | Das Plugin-Formular ist nicht verfügbar. Klicke auf │ „Abbrechen“, um fortzufahren. │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
@@ -1625,6 +1628,9 @@ Lines of the English column are spellings of the same sentence.
 | Sign in │ on │ \[…\] │ , then paste the code it shows you. | Anmelden │ auf │ \[…\] │ , dann den angezeigten Code einfügen. | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Sign in │ on │ \[…\] │ . | Anmelden │ auf │ \[…\] │ . | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Enter this code │ on │ \[…\] │ . | Diesen Code eingeben │ auf │ \[…\] │ . | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Opens these files in a plugin-provided viewer: │ named │ \[…\] | Öffnet in einem vom Plugin bereitgestellten Viewer │ Dateien namens │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
+| Manage │ labels, presets, folders | Verwalten │ Labels, Vorlagen, Ordner | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
+| MCP in │ this project | MCP in │ diesem Projekt | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 
 ## Window titles
 

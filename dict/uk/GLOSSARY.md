@@ -993,13 +993,14 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «Клонування на studio… Це може тривати якийсь час.»
 - New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «була в мережі 3 год тому»
 - Storage & retention ("Disk space: " + the free space + " free of" + the size): «Місце на диску: 12.3 ГБ вільно з 500 ГБ»
-- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 токенів»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200k токенів»
 - the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «На машині сервера виконай bb access pair, або відкрий «Налаштування → Пристрої» на пристрої, де вже виконано вхід, і введи код.»
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Увійди в Claude Code у терміналі нижче.»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Увійди на github.com, потім встав код, який там покажуть.»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Увійди у браузері, потім встав код, який там покажуть.»
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «Також використовується: Відкрити налаштування. Яка команда спрацює, залежить від контексту.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «Також використовується: Відкрити налаштування. Яка команда спрацює, залежить від контексту.»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «Сполучення вже використовується: Відкрити налаштування. Замінити на: Новий тред?»
+- sizes with the language's units, a size in bytes as bb writes it: «Місце на диску: 256 КБ вільно з 1 ТБ», «Місце на диску: 0 B вільно з 500 ГБ»
 
 Two lines bb splits with a link read whole by context entries (#475), as
 those of #469, and alone each piece has an empty value:

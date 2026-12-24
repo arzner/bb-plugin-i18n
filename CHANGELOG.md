@@ -20,14 +20,18 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   class: the pairing screen's `bb access pair` line, the Browser settings'
   CLI line, the marketplace source's hint, a plugin's marketplace (both
   variants), the update dialog's title, a plugin's viewer files, a thread's
-  model fallback, goal tokens and plugin form fallback, a browser tab an
-  agent controls, the queue's count from bb, New project's setup title and
-  machine picker ("last seen <time>"), Automations' timeout, Codex's
-  hidden arguments, Tasks' agent threads and a missing task. ru and uk give
-  the sizes their own units («1.2 ГБ»). Where the value is bb's own label
-  (a command's title under Settings → Keyboard shortcuts) or bb's words in a
-  link (the first run's "your browser"), a row would keep it English, so
-  context entries translate the pieces around it, as for #469; "in",
+  model fallback, context window ("12k / 200k tokens", bb's compact
+  counts) and plugin form fallback, a browser tab an agent controls, the
+  queue's count from bb, New project's setup title and machine picker
+  ("last seen <time>"), Automations' timeout, Codex's hidden arguments,
+  Tasks' Manage tab, agent threads and a missing task, MCP connections'
+  heading for screen readers. ru, uk and ko write the sizes as their
+  templates do («256 КБ свободно из 1 ТБ», «256KB 사용 가능 / 1TB»), ko
+  without a compromise particle after a value. Where the value is bb's own
+  label (a command's title under Settings → Keyboard shortcuts) or bb's
+  words in a link (the first run's "your browser"), a row would keep it
+  English, so context entries translate the pieces around it, as for #469
+  (several titles are one text node and stay English, #480); "in",
   "your browser", ", then paste the code it shows you.", ". Context
   determines which command runs." and ". Replace it with" leave
   `dict/exclude.json` for an empty exact value in every language. ja, ko,
@@ -35,10 +39,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   link would lead the sentence.
 - The whole class is now checked: `npm run strings` writes the lines bb
   splits into pieces to `dict/source/bb-lines.jsonl` (`tools/split-lines.mjs`,
-  1243 lines in bb 0.52.0), and `src/split-lines.test.ts` renders each that
-  holds a piece left English on purpose with the real translator in every
-  language and fails on one that reads half translated, so a new bb release
-  cannot bring such a line unnoticed. Lines its markup cannot render as bb
+  1269 lines in bb 0.52.0), and `src/split-lines.test.ts` renders each that
+  holds a piece left English on purpose, or a fragment without any entry,
+  with the real translator in every language and fails on one that reads
+  half translated, so a new bb release cannot bring such a line unnoticed. Lines its markup cannot render as bb
   does are listed there with the reason and the test that reads them on
   bb's markup (`src/split-line-rows.test.ts` for this release's).
 - Two lines that bb splits with a link and that stayed English whole read

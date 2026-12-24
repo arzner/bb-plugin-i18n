@@ -1352,16 +1352,23 @@ text stands next to a value, a link or another text,
 minified bundles: a local variable where its own declaration assigns it,
 also through the React compiler's cache (`t[3] === a ? c = t[4] : (c = …)`),
 a fragment and an inline element (`span`, `code`, a link) as part of the
-line, a block or a component without an address as a value; a
-conditional gives each branch a variant of the line, at most 16. The
+line, a block or a component without an address as a value whose own
+children are a line of their own; a conditional gives each branch a
+variant of the line, at most 16, and a variable with a value bb computes
+(`hosts[0]`, a call) a value among them. The
 test `src/split-lines.test.ts` renders every line that holds a piece left
 English on purpose (a fragment of `dict/exclude.json`, or a piece with an
-empty value that a context entry translates beside its line) with the real
+empty value that a context entry translates beside its line) or a
+fragment without any entry (lowercase, a word or running on with a space
+or a comma: "named", "labels, presets, folders") with the real
 translator in every language, each value as the text "2", and fails on one
 whose other pieces are translated while that piece stays English: a half
-translated line. The markup is close to bb's, not bb's (a value bb formats,
+translated line. Code stays as written, the developer plugins stay English
+(#160), and a missing translation of a whole label is left to the missing
+strings' report. The markup is close to bb's, not bb's (a value bb formats,
 which branches go together), so a line it cannot render as bb does is listed
-in the test with its reason and the test that reads it on bb's markup.
+in the test with its reason and the test that reads it on bb's markup; an
+exception that no language meets any more fails the test too.
 `npm run dict` takes the texts of these lines for bb's own as well: a context
 entry's lone "." after a link is bb's JSX child, not in `bb-app.jsonl`.
 
@@ -3507,15 +3514,18 @@ section.
   pair` line, a project's GitHub token, the Browser settings' CLI line, the
   marketplace source's hint, New project's existing folder, cloning, setup
   and machine picker ("last seen <time>"), the first run's sign-in in the
-  terminal and on the sign-in page's host, a thread's model fallback, goal
-  tokens and plugin form fallback, the application link dialog, a browser
-  tab an agent controls, the queue's count from bb, and plugin lines
-  (Automations' timeout, Codex's hidden arguments, push notifications'
-  hint, Storage & retention's disk space, Tasks' Active tab, agent threads,
-  a missing task and an attachment that did not upload). Where the value
+  terminal and on the sign-in page's host, a thread's model fallback,
+  context window ("12k / 200k tokens": bb's compact counts, a row each for
+  a plain count, k, m and b) and plugin form fallback, the application
+  link dialog, a browser tab an agent controls, the queue's count from bb,
+  and plugin lines (Automations' timeout, Codex's hidden arguments, push
+  notifications' hint, Storage & retention's disk space, Tasks' Active and
+  Manage tabs, agent threads, a missing task and an attachment that did
+  not upload, MCP connections' heading for screen readers). Where the value
   is bb's own label (a command's title under Settings → Keyboard shortcuts)
   or bb's words in a link (the first run's "your browser"), a row would
-  keep it English, so context entries translate the pieces around it;
+  keep it English, so context entries translate the pieces around it
+  (several titles are one text node, which stays English, #480);
   Japanese, Korean and Chinese keep the "your browser" line English whole,
   where the link would lead the sentence. Two more link-split lines read
   whole by context entries in every language (#475): Settings → Mobile

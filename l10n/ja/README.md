@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 56 |
-| sentences translated as one unit | 185 |
+| sentences translated as one unit | 191 |
 | window titles | 45 |
 
 ## Strings
@@ -1577,7 +1577,10 @@ Lines of the English column are spellings of the same sentence.
 | Keep using │ \[…\] │ and check again when a compatible plugin version is available. | バージョン │ \[…\] │ を使い続け、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that waits for a compatible version: "Keep using " + the version + " and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written (#474) |
 | Opens these files in a plugin-provided viewer: │ \[…\] │ and files named │ \[…\] | 次のファイルを、プラグインが提供するビューアーで開きます： │ \[…\] │ と、次の名前のファイル： │ \[…\] | a plugin's page, the files it opens in its viewer: "Opens these files in a plugin-provided viewer:" + the extensions + "and files named" + the file names, each in a span of its own (bb 0.52, ToolsView); the extensions and the names stay as written (#474) |
 | Switched from │ \[…\] │ to │ \[…\] | 切り替え： │ \[…\] │ → │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
-| \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}`トークン │ ∅ | a thread's goal: the tokens used + " " + "/ " + the token budget + " tokens" (bb 0.52, thread-detail); the counts stay as written, the budget picks the plural form (#474) |
+| \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}`トークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`k │ tokens | \[…\] │ / │ `{n}`kトークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`m │ tokens | \[…\] │ / │ `{n}`mトークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
+| \[…\] │ / │ `{n}`b │ tokens | \[…\] │ / │ `{n}`bトークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
 | The plugin form crashed. │ Cancel │ to continue. | プラグインフォームがクラッシュしました。 │ 続行するには「キャンセル」を押してください。 │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
 | The plugin form crashed. │ Stop turn │ to continue. | プラグインフォームがクラッシュしました。 │ 続行するには「ターンを停止」を押してください。 │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
 | The plugin form is unavailable. │ Cancel │ to continue. | プラグインフォームは利用できません。 │ 続行するには「キャンセル」を押してください。 │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
@@ -1608,6 +1611,9 @@ Lines of the English column are spellings of the same sentence.
 | Sign in │ on │ \[…\] │ , then paste the code it shows you. | 次のサイトでサインインし、表示されたコードを貼り付けてください： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Sign in │ on │ \[…\] │ . | 次のサイトでサインインしてください： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Enter this code │ on │ \[…\] │ . | このコードを次のサイトで入力してください： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Opens these files in a plugin-provided viewer: │ named │ \[…\] | 次の名前のファイルを、プラグインが提供するビューアーで開きます： │ ∅ │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
+| Manage │ labels, presets, folders | 管理 │ ラベル、プリセット、フォルダー | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
+| MCP in │ this project | このプロジェクトの MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 
 ## Window titles
 

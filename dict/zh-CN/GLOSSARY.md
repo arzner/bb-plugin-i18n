@@ -881,12 +881,12 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «正在克隆到 studio…可能需要一些时间。»
 - New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «上次在线：3 小时前»
 - Storage & retention ("Disk space: " + the free space + " free of" + the size): «磁盘空间： 12.3 GB 可用，共 500 GB»
-- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 个 token»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200k 个 token»
 - the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «在服务器机器上运行 bb access pair，或在已登录的设备上打开“设置 → 设备”，然后输入代码。»
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «在下方终端中登录 Claude Code»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «请在以下网站登录，然后粘贴其显示的代码： github.com。»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «也被以下命令使用： 打开设置。具体运行哪个命令取决于上下文。»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «也被以下命令使用： 打开设置。具体运行哪个命令取决于上下文。»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «快捷键已被以下命令使用： 打开设置。是否替换为： 新对话？»
 
 Two lines bb splits with a link read whole by context entries (#475), as
