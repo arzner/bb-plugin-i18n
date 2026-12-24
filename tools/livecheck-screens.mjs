@@ -9,6 +9,8 @@
  * source.
  */
 
+import { GITHUB_ROUTES } from "./livecheck-github.mjs";
+
 /** bb's own routes plus catalogs; catalog text comes from the server. */
 export const DEFAULT_ROUTES = Object.freeze([
   "/",
@@ -82,6 +84,26 @@ const inside = (outer, inner) =>
 export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="false"][aria-controls]:not([aria-haspopup])');
 
 /**
+ * The GitHub plugin's query field above its lists (bb 0.52 `fl`, #255):
+ * the input beside its "Clear filter" button, its suggestions the list
+ * under it (`top-full`, the popover's colors), in the plugin's root.
+ */
+export const GITHUB_QUERY_FIELD = '[data-bb-plugin="github"] div.relative > input[autocomplete="off"]';
+export const GITHUB_SUGGESTIONS = '[data-bb-plugin="github"] div.relative > div[class~="top-full"][class~="bg-popover"]';
+
+/**
+ * The column headers of the GitHub plugin's lists of issues and pull
+ * requests (bb 0.52, the uppercase row above them, #240, #255): spans of
+ * fixed widths (`J`: ID 48 px, Assignee 80 px, Status 96 px, Updated
+ * 56 px) that let a longer word run over into the next column, unclipped,
+ * and bb's English of their labels. Shown from a list 48rem wide.
+ */
+export const GITHUB_LIST_HEADER = Object.freeze({
+  row: '[data-bb-plugin="github"] div[class~="uppercase"][class~="tracking-wider"]',
+  labels: Object.freeze(["ID", "Title", "Assignee", "Status", "Updated"]),
+});
+
+/**
  * What tools/livecheck.mjs does on a route besides scoring it as it loads
  * (#328), in every layout. Labels are bb's English; the check looks for
  * them in the language's words too, as the plugin writes them.
@@ -111,6 +133,17 @@ export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="fa
  * - `panels`: an inline panel opened by a button with the label `open`,
  *   scored as a screen of its own (`<screen>-<name>`, only `panel`) and
  *   closed again with its button `close`; nothing is saved.
+ * - `fields`: a text field whose popup opens when it gets the focus (the
+ *   GitHub plugin's query suggestions, #255): the field `field` is
+ *   focused, never typed into, the popup `popup` that opens is scored as
+ *   a screen of its own (`<screen>-<name>`, only the popup), and the
+ *   field loses the focus again, which closes it.
+ * - `columns`: a row of column headers whose columns have fixed widths
+ *   and let a label run over (`row`, a selector, and bb's English of its
+ *   `labels`): a label that runs into the next column's or wraps where
+ *   bb's English does not is clipped (`columnHeaderClips`), noted as a
+ *   label in child elements of `<screen>-columns`; nothing is scored.
+ *   Where bb hides the row (the phone's narrow list) nothing is measured.
  *
  * Every other menu and tooltip is the popover pass's (#132,
  * tools/livecheck-popovers.mjs), which opens them on every screen.
@@ -161,6 +194,20 @@ export const ROUTE_STEPS = Object.freeze({
   // the screen shows (#448, `catalogDescriptionClips`).
   "/extensions/plugins": Object.freeze({ descriptions: true }),
   "/extensions/plugins?view=installed": Object.freeze({ descriptions: true }),
+  // The GitHub plugin's screens (#255, GITHUB_ROUTES of
+  // livecheck-github.mjs), from the check's stand-in for gh: the list's
+  // rows (their "Start" and "Review", in every layout) and the aside of
+  // the issue's page, so a list that stayed empty is a problem. The
+  // query's suggestions (bb 0.52 `fl`) open on the field's focus: with the
+  // caret after "is:open " every qualifier and its hint (`Gs`). The lists'
+  // column headers run over into the next column where a word is longer.
+  [GITHUB_ROUTES[0]]: Object.freeze({
+    shows: Object.freeze(["Start"]),
+    fields: Object.freeze([Object.freeze({ field: GITHUB_QUERY_FIELD, popup: GITHUB_SUGGESTIONS, name: "suggestions" })]),
+    columns: GITHUB_LIST_HEADER,
+  }),
+  [GITHUB_ROUTES[1]]: Object.freeze({ shows: Object.freeze(["Review"]), columns: GITHUB_LIST_HEADER }),
+  [GITHUB_ROUTES[2]]: Object.freeze({ shows: Object.freeze(["Assignees", "Labels"]) }),
 });
 
 /**
@@ -421,10 +468,20 @@ export function coveringOverlay(overlays, root = document) {
  */
 export const QUEUE_SCREENS = "queue";
 
+/**
+ * The GitHub plugin's screens (#255) on the command line: the word that
+ * asks for them beside the routes (`checksGithub`). A run without routes
+ * checks them too.
+ */
+export const GITHUB_SCREENS = "github";
+
 /** The routes to check: the ones given on the command line, or every default one. */
 export function screenRoutes(positionals) {
-  return positionals.length ? positionals.filter((route) => route !== QUEUE_SCREENS) : [...DEFAULT_ROUTES];
+  return positionals.length ? positionals.filter((route) => route !== QUEUE_SCREENS && route !== GITHUB_SCREENS) : [...DEFAULT_ROUTES];
 }
+
+/** Whether the run checks the GitHub plugin's screens (#255): with the default routes, or asked for by `GITHUB_SCREENS`. */
+export const checksGithub = (positionals) => positionals.length === 0 || positionals.includes(GITHUB_SCREENS);
 
 /** Whether the run checks the queue's screens (#393): with the default routes, or asked for by `QUEUE_SCREENS`. */
 export const checksQueue = (positionals) => positionals.length === 0 || positionals.includes(QUEUE_SCREENS);
@@ -633,6 +690,98 @@ export function catalogDescriptionClips(descriptions, root = document) {
     }
   }
   return { widths: [...holders.keys()], clipped: [...clipped.values()] };
+}
+
+/** How close a column header's label may come to the next column's text (`columnHeaderClips`). */
+export const COLUMN_GAP_PX = 6;
+
+/**
+ * In the page: the labels of a row of column headers (`row`, a selector,
+ * ROUTE_STEPS `columns`) that collide where bb's English does not. Each of
+ * the row's cells has a fixed width and lets a longer word run over,
+ * neither clipped nor cut with an ellipsis, so the clipped-label check
+ * sees nothing: a label counts if its text runs out of its cell and comes
+ * closer than `gap` px to the next cell's text (or, running out at its
+ * start, to the one before), or wraps to more lines than one, where the
+ * row's copy in bb's English (`labels`: bb's English of each and its
+ * spellings, `[english, [text…]]`) does not, in the same cell. The copy is
+ * the row's own, beside it, as wide and hidden, and skipped by the plugin;
+ * the page stays as it is. Rows bb hides (its narrow layout) are not
+ * measured. Returns `{ rows, shown, clipped }`: the rows found, those
+ * measured, and each clipped label once, `{ text, english, width, needed }`
+ * (its room up to the next text less `gap`, and its text's width), with
+ * `height`, `neededHeight` and `widthCut: false` for one that only wraps. Uses nothing outside its
+ * arguments.
+ */
+export function columnHeaderClips([row, labels, gap]) {
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  const englishOf = (text) => labels.find(([english, spellings]) => english === text || spellings.includes(text))?.[0] ?? null;
+  const rows = [...document.querySelectorAll(row)].filter((element) => element.children.length > 1);
+  const shown = rows.filter((element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+  /** Each cell's box and its text's: left and right edges, lines, height. */
+  const cellsOf = (element) =>
+    [...element.children].map((cell) => {
+      const box = cell.getBoundingClientRect();
+      const text = squeeze(cell.textContent);
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      const rects = [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0);
+      if (!text || !rects.length) return { box, text: null };
+      const lines = new Set(rects.map((rect) => Math.round(rect.top))).size;
+      return { box, text, left: Math.min(...rects.map((rect) => rect.left)), right: Math.max(...rects.map((rect) => rect.right)), lines };
+    });
+  /** What collides in a row's cells, by the cell's index. */
+  const collisions = (cells) => {
+    const found = new Map();
+    cells.forEach((cell, index) => {
+      if (!cell.text) return;
+      const needed = Math.ceil(cell.right - cell.left);
+      if (cell.right > cell.box.right + 0.5) {
+        const next = cells.slice(index + 1).find(({ text }) => text);
+        if (next && cell.right > next.left - gap) found.set(index, { width: Math.max(0, Math.floor(next.left - gap - cell.left)), needed });
+      }
+      if (cell.left < cell.box.left - 0.5) {
+        const before = cells.slice(0, index).reverse().find(({ text }) => text);
+        if (before && cell.left < before.right + gap) found.set(index, { width: Math.max(0, Math.floor(cell.right - before.right - gap)), needed });
+      }
+      if (cell.lines > 1 && !found.has(index)) {
+        found.set(index, { width: Math.floor(cell.box.width), needed, height: Math.round(cell.box.height), neededHeight: Math.round(cell.box.height), widthCut: false, lines: cell.lines });
+      }
+    });
+    return found;
+  };
+  const clipped = new Map();
+  for (const element of shown) {
+    const cells = cellsOf(element);
+    const translated = collisions(cells);
+    if (!translated.size) continue;
+    const copy = element.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.setAttribute("translate", "no");
+    // Not the plugin's to read: a skipped subtree.
+    copy.setAttribute("data-bb-i18n-skip", "");
+    Object.assign(copy.style, { position: "absolute", visibility: "hidden", pointerEvents: "none", left: "0px", top: "0px", width: `${element.getBoundingClientRect().width}px` });
+    element.after(copy);
+    try {
+      [...copy.children].forEach((cell, index) => {
+        const english = cells[index].text && englishOf(cells[index].text);
+        if (english) cell.textContent = english;
+      });
+      const english = collisions(cellsOf(copy));
+      for (const [index, size] of translated) {
+        const { text } = cells[index];
+        const original = englishOf(text);
+        if (!original || original === text || english.has(index) || clipped.has(text)) continue;
+        const { lines, ...room } = size;
+        // A wrapped label: its cell grew from the English's one line.
+        if (lines) room.height = Math.round(copy.children[index].getBoundingClientRect().height);
+        clipped.set(text, { text, english: original, ...room });
+      }
+    } finally {
+      copy.remove();
+    }
+  }
+  return { rows: rows.length, shown: shown.length, clipped: [...clipped.values()] };
 }
 
 /** The screen name of a route: report entries and screenshot file names. */
@@ -2249,11 +2398,14 @@ export function usageInputs(entries, kinds) {
  * (`names` for `nameHintMatcher`, with `engine` too, #452): a text it
  * writes in a place pairs with its English, so its English is recorded,
  * and it counts as translated where the page saw it written over bb's
- * English (`scanPage`). `layoutPieces`: the row pieces the plugin empties
- * or writes as a value alone (`rowLayoutEntries`), whose English only the
- * clipped-label check's copy takes. `usage`: the texts of the usage panel's
- * window buttons (`usageInputs`), translated only in their spans
- * (`window.__i18nUsage`).
+ * English (`scanPage`). `githubListTime`: the short times of the GitHub
+ * plugin's column "Updated" (src/dictionaries/<lang>.ts `githubListTime`,
+ * #254, #255), read like templates, so such a time ("12 ч") counts as
+ * translated and its English can be put back. `layoutPieces`: the row
+ * pieces the plugin empties or writes as a value alone
+ * (`rowLayoutEntries`), whose English only the clipped-label check's copy
+ * takes. `usage`: the texts of the usage panel's window buttons
+ * (`usageInputs`), translated only in their spans (`window.__i18nUsage`).
  */
 export function pageInputs({
   dictionary,
@@ -2261,6 +2413,7 @@ export function pageInputs({
   patterns = [],
   rows = [],
   nameHints = [],
+  githubListTime = [],
   punctuation,
   rules,
   locale,
@@ -2290,11 +2443,11 @@ export function pageInputs({
   return {
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
-    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries],
+    sources: [...templateSources([...patterns, ...slots, ...lines, ...githubListTime], lists.text), ...summaries],
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
     // How many of `entries` are the dictionary's own, before the context entries'.
     own: Object.entries(dictionary).filter(([english, text]) => text && text !== english).length,
-    templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
+    templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...githubListTime], lists),
     usage,
     usageNames,
     summary:

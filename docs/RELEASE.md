@@ -901,6 +901,50 @@ The same holds for the plugin pages (`plugins_workflows`,
 plugin's details are scored, also in the phone layout where they open as a
 shelf; a moved panel shows as "no label in …", a plugin that did not turn
 on as `"Capabilities" is not shown`.
+The GitHub plugin's issue list, pull request list and issue page
+(`plugins_github_github`, `…_pulls`, `…_issues_livecheck_demo_12`, #255)
+and the issue list's query suggestions (`plugins_github_github-suggestions`)
+are screens too: the check installs the plugin in the throwaway bb and
+serves it a fixture repository, `livecheck/demo`, from its own stand-in
+for `gh` (`tools/livecheck-github.mjs`). No account, token or request
+reaches GitHub: the stand-in answers only the reads of that repository
+in the exact shape bb 0.52 sends them, refuses everything else (also
+`gh auth token`) and records every call but its `gh --version`, which
+the script answers itself, and no bb starts unless the
+stand-in is the `gh` bb would run (also on its login shell's PATH, from
+the home directory) and answers there as the plugin expects ("the
+throwaway bb would run … as gh, not the check's stand-in", "… read of the
+login PATH … gave none": the shell's profile or the plugin's lookup of
+`gh` changed; see `verifyStandIns`). On a machine with a `gh` the plugin
+falls back to (`/opt/homebrew/bin/gh`, `/usr/local/bin/gh`), the run
+says "GitHub plugin not set up, its screens not checked: bb's GitHub
+plugin would run …": that `gh` may read the machine's account, so the
+check does not install the plugin there; check the plugin's screens on a
+machine without one (CI's runners have none). When a release changes the plugin's
+lists query (`REPOSITORY_LISTS_QUERY`) or how it sends it, its sync gets
+no lists and the run says "GitHub plugin not set up, its screens not
+checked" and leaves the four screens out. A change to another call (new
+`--json` fields of `issue view`, another endpoint, another argument) is
+refused when a screen makes it: the screen shows bb's error instead of
+the fixture, and every call the stand-in refused is a problem of the run
+("the stand-in for gh refused a call it does not know", or "the GitHub
+plugin tried to change GitHub" for a write), but for the two bb makes on
+every run in their exact shape, `gh auth token --hostname github.com`
+and GitHub PR Status's `gh pr view [<branch>] --json url`. The log ends
+with the calls the stand-in refused: compare the calls the plugin makes
+in `github/dist/server.js` with `ghAnswer` and `expectedRefusal` and the
+fixture and update them. At 1100 px only the issues' list is checked,
+for the panel's header; the lists' rows are laid out there as on the
+phone.
+A moved query field or suggestion list shows as a problem of
+`…-suggestions`: update `GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in
+`tools/livecheck-screens.mjs`. The lists' column headers run over into
+the next column rather than clip: one that runs into the next header or
+wraps is listed under clipped labels in child elements as
+`…-columns` (`columnHeaderClips`); give it a shorter word in the list's
+header only (`markup: github-list-header`, as Russian «Кому» for
+"Assignee"). A moved header row is a problem of `…-columns`: update
+`GITHUB_LIST_HEADER`.
 When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
 its route and steps.
 
@@ -963,6 +1007,21 @@ that left the page, a screen left covered) fail nothing, but say where
 the pass could not go on: the route was opened again and the rest of that
 screen's pass skipped. CI runs the same full pass; `--popovers sample`
 runs a smaller one, `--popovers off` none.
+
+The pass opens and never acts, with one exception (#453): to score a
+toast, it clicks "Copy link" in a thread's context menu once per language
+at desktop width (on the home screen after its pass) and once on the
+phone, on the run's first agent thread, or without agent threads on a
+placeholder thread of the throwaway bb, with the browser's clipboard
+replaced by a recorder from that click until the page goes. It clicks
+only the menu's one item whose English, as the page recorded it, is
+"Copy link". The toast is scored as `thread-menu~toast-copy_link` (and
+`…@390`); only a toast with the step's title counts. A new bb that
+renames the action or its toasts, or copies another way, and a dictionary
+that gives two items of the menu the action's words, show under "Popover
+problems" ("… not clicked, …", "no toast "Thread link copied" or …", "…
+not one link", "… not the thread's"): update `TOAST_STEP` in
+`tools/livecheck-popovers.mjs`, or the dictionary.
 
 The plugin's own collection of untranslated strings runs on the throwaway
 bb during the whole check (#133), and `report.md` lists what it collected

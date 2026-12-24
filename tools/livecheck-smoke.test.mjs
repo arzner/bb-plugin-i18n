@@ -23,6 +23,7 @@ import {
   SCORED,
   SCREEN,
   SILENT_PORT,
+  TOAST_SCREEN,
   WIDTHS,
   cleanupErrors,
   fakePage,
@@ -38,8 +39,19 @@ import {
 
 // The reports below come from the same functions tools/livecheck.mjs writes
 // report.json with, so the smoke's expectations follow the real shape.
-const report = ({ problems = [], results = {}, routes = 1, toolchain } = {}) =>
-  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results, phoneWidth: PHONE_WIDTH, toolchain });
+const report = ({ problems = [], results = {}, routes = 1, toolchain, popovers } = {}) =>
+  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results, phoneWidth: PHONE_WIDTH, toolchain, popovers });
+
+/** The popover pass of the screen scenario (the full pass, by default) with the toast of "Copy link" in each layout (#453). */
+function screenPopovers(problems = []) {
+  const desktop = newPopoverResult();
+  noteScan(desktop, TOAST_SCREEN, { translated: 1, left: [], clipped: [] });
+  desktop.opened.toast = 1;
+  const phone = newPopoverResult();
+  noteScan(phone, `${TOAST_SCREEN}@${PHONE_WIDTH}`, { translated: 1, left: [], clipped: [] });
+  phone.opened.toast = 1;
+  return { result: { ...desktop, compact: phone }, meta: { mode: "full", limits: null, problems } };
+}
 
 /** bb's plugin build toolchain as the check seeds it from the image (#425), taken by bb. */
 const SEEDED = Object.freeze({
@@ -73,7 +85,8 @@ function screenRun() {
     noteScan(phone, `${name}@${PHONE_WIDTH}`, { translated: 30, left: [], clipped: [] });
   }
   noteTitle(phone, `${slug(SCREEN)}@${PHONE_WIDTH}`, TITLE);
-  return asRun(report({ results: { de: withPhone(result, phone) }, toolchain: SEEDED }), 0, [
+  const popovers = screenPopovers();
+  return asRun(report({ results: { de: { ...withPhone(result, phone), popovers: popovers.result } }, toolchain: SEEDED, popovers: popovers.meta }), 0, [
     "de/settings_appearance.png",
     ...[slug(SCREEN), ...PHONE_SCREENS].map((name) => `de/${name}@${PHONE_WIDTH}.png`),
     "report.json",
@@ -111,6 +124,15 @@ function noPageRun() {
 }
 
 describe("shapeErrors", () => {
+  it("takes a label in child elements cut by its height only, as a column header that wraps (#255)", () => {
+    const run = screenRun();
+    const wraps = { text: "Zu Bearb Von", english: "Assignee", width: 50, needed: 48, height: 14, neededHeight: 28, widthCut: false, screen: "plugins_github_github-columns" };
+    run.report.locales.de.clippedNested = [wraps];
+    expect(shapeErrors(run.report)).toEqual([]);
+    delete wraps.widthCut;
+    expect(shapeErrors(run.report)).toEqual([expect.stringContaining("clippedNested is not a list of labels")]);
+  });
+
   it("accepts what tools/livecheck.mjs writes", () => {
     expect(shapeErrors(screenRun().report)).toEqual([]);
     expect(shapeErrors(portTakenRun().report)).toEqual([]);
@@ -225,6 +247,29 @@ describe("screen scenario", () => {
       "no translated label counted on the phone",
       'the window title is not counted as translated on the phone: {"checked":0,"translated":0,"english":[]}',
       "no phone screenshot of settings_appearance, drawer, drawer-usage, thread-menu",
+      'desktop: the toast after "Copy link" was not scored as translated (#453): null',
+      'phone: the toast after "Copy link" was not scored as translated (#453): null',
+    ]);
+  });
+
+  it("fails a run whose toast after \"Copy link\" was not scored, or had a problem (#453)", () => {
+    const run = screenRun();
+    run.report.popovers.locales.de.opened = {};
+    run.report.popovers.compact.locales.de.screens = [];
+    run.report.popovers.problems = ['de thread-menu@1500: no toast after "Copy link"'];
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      expect.stringMatching(/^desktop: the toast after "Copy link" was not scored as translated \(#453\)/),
+      expect.stringMatching(/^phone: the toast after "Copy link" was not scored as translated \(#453\)/),
+      'the "Copy link" step has problems: ["de thread-menu@1500: no toast after \\"Copy link\\""]',
+    ]);
+  });
+
+  it("fails a run whose toast after \"Copy link\" kept English (#453)", () => {
+    const run = screenRun();
+    const [toast] = run.report.popovers.locales.de.screens;
+    toast.english = 1;
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      expect.stringMatching(/^desktop: the toast after "Copy link" was not scored as translated \(#453\)/),
     ]);
   });
 
@@ -306,12 +351,15 @@ describe("screen scenario", () => {
   it("fails a run without the phone layout", () => {
     const run = screenRun();
     delete run.report.compact;
+    // Its pass's phone row too: else report.md has a row "de@390" there (#453).
+    delete run.report.popovers.compact;
     run.markdown = renderMarkdown(run.report);
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "phone screens are not settings_appearance, drawer, drawer-usage, thread-menu",
       "no translated label counted on the phone",
       "the window title is not counted as translated on the phone: undefined",
       "report.md has no row for de@390",
+      'phone: the toast after "Copy link" was not scored as translated (#453): null',
     ]);
   });
 });

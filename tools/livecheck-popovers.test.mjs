@@ -25,14 +25,22 @@ import {
   ITEM_MARK,
   POPUP_MARK,
   SEEN_MARK,
+  STEP_MARK,
   SKIP_LABEL,
+  TOAST_STEP,
+  TOASTS,
   TRIGGER_MARK,
   clearMarks,
+  clipboardStandIn,
+  copiedLinkProblem,
+  copiedTexts,
   englishByText,
   englishOf,
   findPopup,
+  findToast,
   listTriggers,
   markPopups,
+  markStepItem,
   planTriggers,
   popoverScreen,
   popupKind,
@@ -807,5 +815,196 @@ describe("the pass in the page", () => {
         { text: "Settings", translated: false, english: true },
       ]);
     });
+  });
+});
+
+describe("the toast of the one action the check takes (#453)", () => {
+  // bb 0.52's "Copy link" of a thread (its `copyLink` action): the clipboard's
+  // writeText, else `document.execCommand("copy")`, then sonner's toast with
+  // its title in `[data-title]`. Another toast (`#other`) may show at the
+  // same time: it is not the step's.
+  const COPY_PAGE = `<ol data-sonner-toaster><li data-sonner-toast data-type="success" data-mounted="true"><div data-content><div data-title>Thread-Link kopiert</div></div></li></ol>
+    <button id="copy">Link kopieren</button><button id="other">Other</button><button id="late">Late</button>
+    <script>
+      const toast = (type, title) => {
+        const element = document.createElement("li");
+        element.setAttribute("data-sonner-toast", "");
+        element.setAttribute("data-type", type);
+        element.setAttribute("data-mounted", "false");
+        element.innerHTML = '<div data-icon></div><div data-content><div data-title></div><div data-description>Details</div></div>';
+        element.querySelector("[data-title]").textContent = title;
+        document.querySelector("ol").append(element);
+        setTimeout(() => element.setAttribute("data-mounted", "true"), 100);
+      };
+      // The test holds the copy's toast back until it lets it go (\`__holdCopyToast\`).
+      let release = null;
+      window.__releaseCopyToast = () => release?.();
+      document.getElementById("copy").addEventListener("click", async () => {
+        const link = location.origin + "/projects/p_1/threads/thr_1";
+        let copied = false;
+        try { await navigator.clipboard.writeText(link); copied = true; } catch {}
+        if (!copied) copied = document.execCommand("copy");
+        if (window.__holdCopyToast) await new Promise((resolve) => (release = resolve));
+        setTimeout(() => toast(copied ? "success" : "error", copied ? "Thread-Link kopiert" : "Thread-Link nicht kopiert"), 150);
+      });
+      // Someone else's toast, right after the click.
+      document.getElementById("other").addEventListener("click", () => toast("success", "Gespeichert"));
+      // A copy of the page's own, later: the stand-in still records it.
+      document.getElementById("late").addEventListener("click", () => navigator.clipboard.writeText("late"));
+    </script>`;
+  const COPIED = ["Thread-Link kopiert", "Thread link copied"];
+  const FAILED = ["Thread-Link nicht kopiert", "Failed to copy thread link"];
+
+  /** The page at an address of the loopback, served by the test: a secure context, which has `navigator.clipboard`. */
+  const copyPage = async () => {
+    const page = await chrome.browser.newPage();
+    await page.route("http://127.0.0.1:39999/copy", (route) => route.fulfill({ contentType: "text/html", body: COPY_PAGE }));
+    await page.goto("http://127.0.0.1:39999/copy");
+    return page;
+  };
+
+  it("names bb's item and toasts", () => {
+    expect(TOAST_STEP).toEqual({ item: "Copy link", toast: "Thread link copied", failed: "Failed to copy thread link" });
+    expect(popoverScreen("thread-menu", "toast", TOAST_STEP.item)).toBe("thread-menu~toast-copy_link");
+  });
+
+  it("copies to the stand-in only, finds the step's toast by its title once it is mounted, and keeps the stand-in", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await copyPage();
+    try {
+      expect(await page.evaluate(() => window.isSecureContext && typeof navigator.clipboard?.writeText)).toBe("function");
+      // What reaches the browser's own clipboard: nothing may.
+      await page.evaluate(() => {
+        window.__realCopies = 0;
+        const real = Clipboard.prototype.writeText;
+        Clipboard.prototype.writeText = function (...args) {
+          window.__realCopies += 1;
+          return real.apply(this, args);
+        };
+      });
+      await page.evaluate(clipboardStandIn);
+      await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
+      const find = [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED];
+      // The old toast has the step's title, but was there before.
+      expect(await page.evaluate(findToast, find)).toBeNull();
+      await page.evaluate(() => (window.__holdCopyToast = true));
+      await page.click("#copy");
+      await page.click("#other");
+      // Another toast shows first: not the step's, never marked.
+      await page.waitForFunction(() => [...document.querySelectorAll("[data-sonner-toast]")].some((toast) => toast.textContent.startsWith("Gespeichert") && toast.dataset.mounted === "true"));
+      expect(await page.evaluate(findToast, find)).toBeNull();
+      await page.evaluate(() => window.__releaseCopyToast());
+      const outcome = await page.waitForFunction(findToast, find, { timeout: 3000, polling: 50 }).then((handle) => handle.jsonValue());
+      expect(outcome).toBe("copied");
+      expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(1);
+      expect(await page.locator(`[${POPUP_MARK}] [data-title]`).textContent()).toBe("Thread-Link kopiert");
+      const copied = await page.evaluate(copiedTexts);
+      expect(copied).toEqual({ copied: ["http://127.0.0.1:39999/projects/p_1/threads/thr_1"], origin: "http://127.0.0.1:39999" });
+      expect(copiedLinkProblem(copied, "thr_1")).toBeNull();
+      expect(await page.evaluate(() => window.__realCopies)).toBe(0);
+      // The stand-in stays with the document: a late copy is recorded, not made.
+      await page.click("#late");
+      await page.waitForFunction(() => window.__livecheckCopied.length === 2);
+      expect((await page.evaluate(copiedTexts)).copied[1]).toBe("late");
+      expect(await page.evaluate(() => window.__realCopies)).toBe(0);
+      // A new document has the page's own clipboard again.
+      await page.reload();
+      expect(await page.evaluate(() => [Object.hasOwn(navigator.clipboard, "writeText"), Object.hasOwn(document, "execCommand"), "__livecheckCopied" in window])).toEqual([false, false, false]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("records a copy by document.execCommand and says it failed, so bb shows its error", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await copyPage();
+    try {
+      await page.evaluate(clipboardStandIn);
+      // A page without the clipboard's writeText: bb's next way is execCommand.
+      await page.evaluate(() => Object.defineProperty(navigator.clipboard, "writeText", { configurable: true, value: async () => { throw new Error("denied"); } }));
+      await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
+      await page.click("#copy");
+      const outcome = await page
+        .waitForFunction(findToast, [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED], { timeout: 3000, polling: 50 })
+        .then((handle) => handle.jsonValue());
+      expect(outcome).toBe("failed");
+      const copied = await page.evaluate(copiedTexts);
+      expect(copied.copied).toEqual(["(document.execCommand copy)"]);
+      expect(copiedLinkProblem(copied, "thr_1")).toMatch(/not a link of the page's origin/);
+      // Any other command goes to the page as before.
+      expect(await page.evaluate(() => typeof document.execCommand("selectAll"))).toBe("boolean");
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("finds no toast whose title is not the step's", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await copyPage();
+    try {
+      await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
+      await page.click("#other");
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(findToast, [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED])).toBeNull();
+      expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("marks the step's item only where it is the one item of its text whose English is \"Copy link\"", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(`<div role="menu"><div role="menuitem" id="split">Link kopieren</div><div role="menuitem" id="copy">Link kopieren</div><div role="menuitem" id="other">Archivieren</div></div>`);
+      // What the page script records as the plugin translates (\`recordOriginals\`).
+      const originals = (records) =>
+        page.evaluate((records) => {
+          window.__i18nOriginals = new WeakMap();
+          for (const [id, original] of records) {
+            const node = document.getElementById(id).firstChild;
+            window.__i18nOriginals.set(node, { original, written: node.data });
+          }
+        }, records);
+      const mark = (spellings = ["Link kopieren", "Copy link"]) => page.evaluate(markStepItem, ['[role="menu"] [role="menuitem"]', "Copy link", spellings, STEP_MARK]);
+      const marked = () => page.locator(`[${STEP_MARK}]`).evaluateAll((items) => items.map(({ id }) => id));
+      // A dictionary that gives "Open in split" the same words: nothing is clicked.
+      await originals([["split", "Open in split"], ["copy", "Copy link"]]);
+      expect(await mark()).toEqual({ matching: 2, verified: 1 });
+      expect(await marked()).toEqual([]);
+      // One item of that text, verified: marked.
+      await page.evaluate(() => document.getElementById("split").remove());
+      expect(await mark()).toEqual({ matching: 1, verified: 1 });
+      expect(await marked()).toEqual(["copy"]);
+      await page.locator(`[${STEP_MARK}]`).evaluateAll((items, name) => items.forEach((item) => item.removeAttribute(name)), STEP_MARK);
+      // Its English is not known: not verified, not marked.
+      await originals([]);
+      expect(await mark()).toEqual({ matching: 1, verified: 0 });
+      expect(await marked()).toEqual([]);
+      // Its English is another action's: not marked.
+      await originals([["copy", "Open in split"]]);
+      expect(await mark()).toEqual({ matching: 1, verified: 0 });
+      // Left in bb's English: that is its English.
+      await page.evaluate(() => (document.getElementById("copy").firstChild.data = "Copy link"));
+      await originals([]);
+      expect(await mark()).toEqual({ matching: 1, verified: 1 });
+      expect(await marked()).toEqual(["copy"]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("takes one link of the page's origin with the thread's id in its path, and nothing else", () => {
+    const origin = "http://127.0.0.1:39886";
+    const ok = (link) => copiedLinkProblem({ copied: [link], origin }, "thr_1");
+    expect(ok(`${origin}/threads/thr_1`)).toBeNull();
+    expect(ok(`${origin}/projects/p_1/threads/thr_1?messageSeq=3`)).toBeNull();
+    expect(ok(`${origin}/threads/thr_12`)).toMatch(/not the thread's/);
+    expect(ok(`${origin}/threads/xthr_1`)).toMatch(/not the thread's/);
+    expect(ok(`${origin}/threads?id=thr_1`)).toMatch(/not the thread's/);
+    expect(ok(`http://evil.example/threads/thr_1`)).toMatch(/not a link of the page's origin/);
+    expect(ok("thr_1")).toMatch(/not a link of the page's origin/);
+    expect(copiedLinkProblem({ copied: [], origin }, "thr_1")).toMatch(/^0 text\(s\)/);
+    expect(copiedLinkProblem({ copied: [`${origin}/threads/thr_1`, `${origin}/threads/thr_1`], origin }, "thr_1")).toMatch(/^2 text\(s\)/);
   });
 });

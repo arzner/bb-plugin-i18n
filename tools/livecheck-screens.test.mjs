@@ -8,18 +8,20 @@ import { describe, expect, it } from "vitest";
 import { PROTECTED_BESIDES_QUEUED_ROW, PROTECTED_SELECTOR, TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
 import { queuedArea } from "../src/queued-status.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
-import { CONTEXT, DICTIONARIES, NAME_HINTS, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
-import { dictionaryFor, nameHintsFor, patternsFor, rowsFor } from "../src/engine.ts";
+import { CONTEXT, DICTIONARIES, GITHUB_LIST_TIME, NAME_HINTS, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
+import { dictionaryFor, githubListTimeFor, nameHintsFor, patternsFor, rowsFor } from "../src/engine.ts";
 import * as patternsModule from "../src/patterns.ts";
 import * as rowsModule from "../src/rows.ts";
 import * as namesModule from "../src/name-hints.ts";
 import * as queuedModule from "../src/queued-status.ts";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { GITHUB_ROUTES } from "./livecheck-github.mjs";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
   EXPERIMENTS,
   FULL_DESCRIPTION,
+  GITHUB_LIST_HEADER,
   OPEN_MENUS,
   ROUTE_STEPS,
   cssString,
@@ -915,6 +917,37 @@ describe("summarySources and summaryMatcher (#280)", () => {
   });
 });
 
+describe("the GitHub plugin's short list times in pageInputs (#254, #255)", () => {
+  const locales = Object.keys(GITHUB_LIST_TIME).filter((locale) => GITHUB_LIST_TIME[locale].length > 0);
+
+  it("has languages with short times to check", () => {
+    expect(locales.length).toBeGreaterThan(0);
+  });
+
+  it.each(locales)("counts the column's short time the plugin writes as translated in %s, and only with them", (locale) => {
+    const base = {
+      dictionary: DICTIONARIES[locale],
+      context: CONTEXT[locale],
+      patterns: PATTERNS[locale],
+      rows: ROWS[locale],
+      punctuation: TRAILING_PUNCTUATION.source,
+      rules: workSummaryRules(locale),
+      locale,
+    };
+    const short = githubListTimeFor(locale);
+    for (const english of ["12h ago", "5m ago", "3d ago"]) {
+      const written = short(english);
+      expect(written, english).not.toBeNull();
+      const inputs = pageInputs({ ...base, githubListTime: GITHUB_LIST_TIME[locale] });
+      expect(translatedMatcher(inputs)(written), written).toBe(true);
+      expect(translationMatcher(inputs)(english, written), written).toBe(true);
+      // Without them, a short time is the language's only where a general time reads the same.
+      const general = translateValue(dictionaryFor(locale), english, patternsFor(locale));
+      if (general !== written) expect(translationMatcher(pageInputs(base))(english, written), written).toBe(false);
+    }
+  });
+});
+
 describe("summaries of the shipped dictionaries (#280)", () => {
   /** Summaries of several concepts as bb 0.52 builds them (thread-detail `Od`, `kd`, `Ad`); see src/work-summaries.test.ts. */
   const SUMMARIES = [
@@ -1505,12 +1538,12 @@ describe("coveringOverlay", () => {
 
 describe("ROUTE_STEPS (#328)", () => {
   const steps = Object.entries(ROUTE_STEPS);
-  const named = steps.flatMap(([route, { selects = [], panels = [] }]) =>
-    [...selects, ...panels].map(({ name }) => `${slug(route)}-${name}`),
+  const named = steps.flatMap(([route, { selects = [], panels = [], fields = [] }]) =>
+    [...selects, ...panels, ...fields].map(({ name }) => `${slug(route)}-${name}`),
   );
 
-  it("are steps of default routes, and a route without any has none", () => {
-    for (const [route] of steps) expect(DEFAULT_ROUTES).toContain(route);
+  it("are steps of default routes or the GitHub plugin's (#255), and a route without any has none", () => {
+    for (const [route] of steps) expect([...DEFAULT_ROUTES, ...GITHUB_ROUTES]).toContain(route);
     expect(routeSteps("/settings/plugins/account-pool")).toBe(ROUTE_STEPS["/settings/plugins/account-pool"]);
     expect(routeSteps("/settings/appearance")).toBeNull();
   });
@@ -1520,15 +1553,20 @@ describe("ROUTE_STEPS (#328)", () => {
       "settings_plugins_account_pool-selection",
       "settings_plugins_bb_harness-tools",
       "settings_plugins_bb_harness-key",
+      "plugins_github_github-suggestions",
     ]);
-    const screens = new Set([...DEFAULT_ROUTES.map(slug), "drawer", "thread-menu"]);
+    const screens = new Set([...DEFAULT_ROUTES.map(slug), ...GITHUB_ROUTES.map(slug), "drawer", "thread-menu"]);
     for (const name of named) expect(screens.has(name)).toBe(false);
   });
 
-  it("give every select and panel the labels and selectors they need", () => {
+  it("give every select, panel and field the labels and selectors they need", () => {
     const { document } = new JSDOM("<!doctype html><body></body>").window;
-    for (const [, { screen, expand, selects = [], panels = [] }] of steps) {
+    for (const [, { screen, expand, selects = [], panels = [], fields = [], columns = null }] of steps) {
       if (screen) expect(() => document.querySelectorAll(screen)).not.toThrow();
+      if (columns) {
+        expect(() => document.querySelectorAll(columns.row)).not.toThrow();
+        for (const label of columns.labels) expect(label).toMatch(/^[A-Z]/);
+      }
       if (expand) expect(() => document.querySelectorAll(expand)).not.toThrow();
       for (const { label, name } of selects) {
         expect(label).toMatch(/^[A-Z]/);
@@ -1540,7 +1578,49 @@ describe("ROUTE_STEPS (#328)", () => {
         expect(name).toMatch(/^[a-z]+$/);
         expect(() => document.querySelectorAll(`${within}, ${panel}`)).not.toThrow();
       }
+      for (const { field, popup, name } of fields) {
+        expect(name).toMatch(/^[a-z]+$/);
+        expect(() => document.querySelectorAll(`${field}, ${popup}`)).not.toThrow();
+      }
     }
+  });
+
+  it("measure the column headers of the GitHub plugin's two lists, not its issue's page (#255)", () => {
+    expect(GITHUB_ROUTES.filter((route) => ROUTE_STEPS[route]?.columns === GITHUB_LIST_HEADER)).toEqual(GITHUB_ROUTES.slice(0, 2));
+    // bb 0.52's header row (`J`) and the plugin's other uppercase texts.
+    const { document } = new JSDOM(`<!doctype html><body>
+      <div data-bb-plugin="github">
+        <h3 class="text-[11px] font-medium uppercase tracking-wider">Assignees</h3>
+        <div class="@container"><div id="row" class="hidden items-center gap-3 text-[11px] font-medium uppercase tracking-wider @[48rem]:flex">
+          <span>ID</span><span>Title</span><span>Assignee</span><span>Status</span><span>Updated</span><span></span>
+        </div></div>
+      </div>
+      <div class="uppercase tracking-wider" id="elsewhere"><span>Status</span></div>
+    </body>`).window;
+    expect([...document.querySelectorAll(GITHUB_LIST_HEADER.row)].map(({ id }) => id)).toEqual(["row"]);
+  });
+
+  it("focus the GitHub plugin's query field and score its suggestions only (#255)", () => {
+    // bb 0.52 `fl`: the field, its "Clear filter" button, the suggestions
+    // under it; the list's search box of another plugin is not its own.
+    const { document } = new JSDOM(`<!doctype html><body>
+      <div data-bb-plugin="github">
+        <div class="relative">
+          <input id="query" value="is:open " placeholder="Filter" spellcheck="false" autocomplete="off" class="flex h-9 w-full">
+          <button id="clear" aria-label="Clear filter" class="absolute right-2 top-1/2">x</button>
+          <div id="suggestions" class="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-md border border-border bg-popover py-1 shadow-md">
+            <button><span class="min-w-0 truncate font-medium">is:</span><span class="ml-auto shrink-0 pl-4 text-xs text-muted-foreground">state</span></button>
+          </div>
+        </div>
+        <div class="relative"><div id="badge" class="absolute top-full">1</div></div>
+      </div>
+      <div class="relative"><input id="elsewhere" autocomplete="off"><div class="top-full bg-popover" id="other"></div></div>
+    </body>`).window;
+    const [{ field, popup, name }] = ROUTE_STEPS[GITHUB_ROUTES[0]].fields;
+    expect(name).toBe("suggestions");
+    expect([...document.querySelectorAll(field)].map(({ id }) => id)).toEqual(["query"]);
+    expect([...document.querySelectorAll(popup)].map(({ id }) => id)).toEqual(["suggestions"]);
+    expect(ROUTE_STEPS[GITHUB_ROUTES[1]].fields).toBeUndefined();
   });
 
   it("look for bb's English labels", () => {

@@ -80,8 +80,30 @@
  * status cut where bb's English fits counts as a clipped label). Without
  * routes on the command line, or with the word `queue` among them.
  *
+ * The GitHub plugin's screens (#255, tools/livecheck-github.mjs): on its
+ * throwaway bb the check installs the plugin and serves it a fixture
+ * through a stand-in for `gh` (first on the bb's PATH, and on its login
+ * shell's, `makeStandIns`; no bb starts unless it is the gh bb would run,
+ * `verifyStandIns`; no plugin where this machine has a gh the plugin would
+ * fall back to), which never reaches GitHub, refuses every call but the
+ * reads it knows and fails the run on one it did not expect; the Issues
+ * and Pull requests tabs and an issue's page are routes then
+ * (GITHUB_ROUTES, last; at 1100 px the issues' list alone), and
+ * from the first of them on the browser's requests to GitHub (avatars) are
+ * answered by the check. Without routes on the command line, or with the
+ * word `github` or a route of the plugin's panel among them; never on a bb
+ * given with --base.
+ *
+ * The one action the check takes (#453, TOAST_STEP of
+ * tools/livecheck-popovers.mjs), on its throwaway bb with the popover
+ * pass: "Copy link" of a thread's menu (the one item whose English is
+ * that, `markStepItem`), once at desktop width (on the home screen once
+ * its pass is done) and once on the phone, with the page's
+ * clipboard the check's stand-in until the page goes; bb's toast after it
+ * is scored like a popover.
+ *
  * Usage:
- *   node tools/livecheck.mjs [options] [route…] [queue]
+ *   node tools/livecheck.mjs [options] [route…] [queue] [github]
  *
  *   --locale <l,l>       languages to check (default: every dictionary in
  *                        src/dictionaries/); CI runs one language per job
@@ -214,15 +236,18 @@ import {
   resolveCommand,
 } from "./livecheck-dialogs.mjs";
 import {
+  COLUMN_GAP_PX,
   EXPERIMENTS,
   LAYOUTS,
   OPEN_MENUS,
   QUEUE_SCREEN_STEPS,
   QUEUE_STATUSES,
+  checksGithub,
   checksQueue,
   queuedStatusClips,
   catalogDescriptionClips,
   catalogDescriptions,
+  columnHeaderClips,
   exactText,
   menuItems,
   readSelect,
@@ -255,17 +280,25 @@ import {
   POPUPS,
   POPUP_MARK,
   SEEN_MARK as POPUP_SEEN_MARK,
+  STEP_MARK,
   SUBMENU_MARK,
+  TOAST_STEP,
+  TOASTS,
   TOOLTIPS,
   TOOLTIP_TRIGGERS,
   TRIGGER_MARK,
   clearMarks,
+  clipboardStandIn,
+  copiedLinkProblem,
+  copiedTexts,
   englishByText,
   englishOf,
   findPopup,
+  findToast,
   labelSlug,
   listTriggers,
   markPopups,
+  markStepItem,
   planTriggers,
   popoverScreen,
   popupKind,
@@ -280,6 +313,21 @@ import {
   titleTexts,
 } from "./livecheck-popovers.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
+import {
+  GITHUB_ITEMS,
+  GITHUB_REPO,
+  GITHUB_ROUTES,
+  callsVerdict,
+  cliStandInEnv,
+  githubRequest,
+  githubPath,
+  githubRoute,
+  githubUrl,
+  makeStandIns,
+  readCalls,
+  standInEnv,
+  verifyStandIns,
+} from "./livecheck-github.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
@@ -387,7 +435,7 @@ const titleRulesOf = {};
  */
 const popoverWords = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [], usageWindow = [] } = await import(
+  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [], usageWindow = [], githubListTime = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   titleRulesOf[code] = titleRules({ locale: code, titles, dictionary, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
@@ -410,6 +458,9 @@ for (const code of locales) {
     // reads in the page (#452): a queued message's notice and wait (#389,
     // #390), a plugin card's tooltip, a menu's "Open in <editor>", …
     nameHints,
+    // The short times of the GitHub plugin's column "Updated" (#254, #255,
+    // src/github-list-time.ts).
+    githubListTime,
     punctuation: TRAILING_PUNCTUATION.source,
     rules: workSummaryRules(code),
     locale: code,
@@ -451,7 +502,21 @@ const bbVersion =
   values["bb-version"] ??
   JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8")).bbApp;
 
-const ROUTES = screenRoutes(positionals);
+/**
+ * Whether the run sets up the GitHub plugin for its screens (#255): on
+ * the check's own throwaway bb only, where its stand-in for gh serves them
+ * (tools/livecheck-github.mjs), with every route, when asked for (all of
+ * GITHUB_ROUTES), or for a route of the plugin's panel on the command line
+ * (`githubRoute`). A bb given with --base gets no stand-in: a route of the
+ * plugin given there is opened as any other. The plugin's routes come
+ * last: from the first of them to the end of a layout the browser's
+ * requests to GitHub are the check's (`guardGithub`).
+ */
+const GITHUB = !external && (checksGithub(positionals) || positionals.some(githubRoute));
+const ROUTES = (() => {
+  const routes = [...new Set([...screenRoutes(positionals), ...(!external && checksGithub(positionals) ? GITHUB_ROUTES : [])])];
+  return [...routes.filter((route) => !githubRoute(route)), ...routes.filter(githubRoute)];
+})();
 // A route of the command line must stay on the bb it is opened on (#346).
 for (const route of ROUTES) pageUrl(base ?? `http://127.0.0.1:${port}`, route);
 
@@ -535,6 +600,18 @@ function findBbApp(version) {
 
 let bb = null;
 /**
+ * The throwaway bb's stand-ins for gh and the user's shell (#255,
+ * tools/livecheck-github.mjs `makeStandIns`): `{ bin, shell, config, log }`.
+ */
+let standIns = null;
+/**
+ * The gh of this machine that bb's GitHub plugin would run if the stand-in
+ * did not answer its `gh --version` in time (#255, `verifyStandIns`): with
+ * one, the plugin is not set up, as that gh may read this machine's
+ * account from its credential store whatever its environment says.
+ */
+let ghFallbacks = [];
+/**
  * The throwaway bb's plugin build toolchain (#425): `{ seeded, name, from }`
  * or `{ seeded: false, reason }` (tools/livecheck-toolchain.mjs `seed`), and
  * after the plugin's install `downloaded`, whether bb downloaded one itself.
@@ -573,7 +650,10 @@ function baseCliDir() {
  */
 function testEnv() {
   const dataDir = bb ? bb.dataDir : external ? baseCliDir() : null;
-  return cliEnv(process.env, { base, dataDir, daemonPort: target.daemonPort, guarded: GUARDED });
+  // The throwaway bb's own environment for gh (#255): its PATH with the
+  // stand-in first, SHELL, an empty GH_CONFIG_DIR and no token; a bb given
+  // with --base: no GitHub token or host of this machine's.
+  return cliStandInEnv(cliEnv(process.env, { base, dataDir, daemonPort: target.daemonPort, guarded: GUARDED }), standIns);
 }
 
 function bbCommand(args) {
@@ -665,8 +745,19 @@ async function startBb() {
       ? `toolchain ${toolchain.name}: seeded from ${toolchain.from}`
       : `toolchain not seeded (${toolchain.reason}); bb downloads its own at plugin install`,
   );
-  // The toolchain may have taken minutes (an install, a lock of another
-  // run): the ports again, right before bb starts, unless the run ends.
+  // The stand-ins for gh and the user's shell (#255): the GitHub plugin
+  // reads its fixture, and no gh of this machine is found, nor its account.
+  // No bb starts unless the gh it would run is the stand-in.
+  standIns = makeStandIns(join(work, "github"));
+  const env = standInEnv({ ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work }, standIns);
+  try {
+    ghFallbacks = verifyStandIns(standIns, env).fallbacks;
+  } catch (error) {
+    throw new Error(`no bb started: ${failureOf(error)} (#255)`);
+  }
+  // The toolchain and the login shell's reads may have taken minutes (an
+  // install, a lock of another run, a slow profile): the ports again, right
+  // before bb starts, unless the run ends (#347).
   await portsFree();
   if (preparing.signal.aborted) throw new Error("the run is ending: no bb started");
   const logPath = join(work, "bb.log");
@@ -686,7 +777,7 @@ async function startBb() {
     {
       stdio: ["ignore", logFile, logFile],
       detached: true,
-      env: { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work },
+      env,
     },
   );
   // Its start time tells the launcher from a later process with its pid.
@@ -1077,6 +1168,62 @@ function turnOnExperiments() {
 }
 
 /**
+ * The GitHub plugin for its screens (#255), on the check's throwaway bb
+ * only: installed (bb ships it, not installed), its setting `extraRepos`
+ * the fixture's repository (no project gets a GitHub remote, so no other
+ * plugin asks GitHub about the demo), and its lists synced now. They must
+ * have come from the check's stand-in for gh in this sync (its log,
+ * `callsVerdict`: the plugin's exact query of the fixture's repository)
+ * with every item of the fixture; otherwise the plugin is disabled again
+ * and its screens are not checked. Not installed at all where this machine
+ * has a gh the plugin would fall back to (`ghFallbacks`). What fails is a
+ * problem.
+ */
+function turnOnGithub() {
+  if (ghFallbacks.length) {
+    problem(
+      `GitHub plugin not set up, its screens not checked: bb's GitHub plugin would run ${ghFallbacks.join(" or ")} ` +
+        "if the stand-in for gh did not answer in time, and that gh may read this machine's account from its credential store (#255)",
+    );
+    return false;
+  }
+  try {
+    bbCli(["plugin", "install", "builtin:github", "--yes"]);
+    bbCli(["plugin", "config", "github", "set", "extraRepos", GITHUB_REPO]);
+    // Only what this sync asked counts (each `bb github sync` reads the
+    // lists itself), not a background sync of the plugin before it.
+    const before = readCalls(standIns.log).length;
+    const synced = bbJson(["github", "sync"]);
+    if (!callsVerdict(readCalls(standIns.log).slice(before)).synced) throw new Error("its lists did not come from the check's stand-in for gh");
+    if (synced.repos !== 1 || synced.items !== GITHUB_ITEMS) {
+      throw new Error(`its sync found ${synced.items} item(s) in ${synced.repos} repositories, not the fixture's ${GITHUB_ITEMS} in 1`);
+    }
+    log(`GitHub plugin: ${synced.items} issues and pull requests of ${GITHUB_REPO} from the check's stand-in for gh`);
+    return true;
+  } catch (error) {
+    problem(`GitHub plugin not set up, its screens not checked: ${failureOf(error)}`);
+    try {
+      bbCli(["plugin", "disable", "github"]);
+    } catch {}
+    return false;
+  }
+}
+
+/**
+ * What the GitHub plugin asked the check's stand-in for gh during the run
+ * (#255): every call it refused is a problem (a write as such), but for the
+ * two bb makes on every run (`expectedRefusal`); the counts go into the log.
+ */
+function githubCalls() {
+  const { served, refused, writes, unexpected } = callsVerdict(readCalls(standIns.log));
+  log(`the stand-in for gh served ${served} call(s)${refused.length ? `, refused ${refused.length}: ${[...new Set(refused)].join(", ")}` : ""}`);
+  for (const call of new Set(writes)) problem(`the GitHub plugin tried to change GitHub (the stand-in refused it): ${call}`);
+  // A read the stand-in does not know: bb asks it otherwise now (#255,
+  // docs/RELEASE.md), and its screen may show bb's error.
+  for (const call of new Set(unexpected)) problem(`the stand-in for gh refused a call it does not know (update ghAnswer and the fixture): ${call}`);
+}
+
+/**
  * The plugin's own collection of untranslated strings (#133), on the
  * check's throwaway bb only: turned on before the first screen (`bb plugin
  * config i18n set collectMissing true`), so that every window of the run
@@ -1442,6 +1589,22 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       return scanned.clipped.length;
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
+    /**
+     * From the first of the GitHub plugin's screens (#255) to the end of
+     * the layout, its context closed, the check answers the browser's
+     * requests to GitHub itself (`githubRequest`: an avatar gets a pixel,
+     * anything else fails), in every page of the context, so that no page
+     * of the plugin still open reaches GitHub. The plugin's routes come
+     * last (ROUTES); before them the requests go as they did (bb's catalog
+     * shows a publisher's GitHub avatar, else initials). Playwright reads
+     * no HTTP cache while a route is on.
+     */
+    let githubGuarded = false;
+    const guardGithub = async () => {
+      if (githubGuarded) return;
+      githubGuarded = true;
+      await context.route(githubUrl, githubRequest);
+    };
     // The usage panel shows this machine's providers' windows: with the agent threads' logins (#206).
     const windows = !values["no-threads"];
     /**
@@ -1522,19 +1685,81 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             },
           }
         : null;
+    /**
+     * The one action the check takes (#453): "Copy link" of a thread's
+     * menu, its toast scored like a popover, at desktop width (the phone's
+     * is in `checkPhoneMenus`), on the check's own throwaway bb only. On
+     * the home screen right after its popover pass, in the page as the
+     * pass left it; where the menu does not open there (what the pass
+     * hovered last may still cover the row), once more in the home screen
+     * opened anew, as at the end of the layout when the home screen was not
+     * checked.
+     */
+    let toasted = !(popovers && kind === "full" && bb && menuThread);
+    const desktopToast = async () => {
+      toasted = true;
+      const tries = new URL(page.url()).pathname === "/" ? [false, true] : [true];
+      for (const fresh of tries) {
+        let items = null;
+        try {
+          if (fresh) {
+            await open("/");
+            if (!(await settle(page))) throw new Error("no translated label appeared");
+          } else {
+            // Away from what the pass hovered last, so that its tooltip goes.
+            const { width: wide, height } = page.viewportSize();
+            await page.mouse.move(wide - 2, height - 2);
+          }
+          const row = page.locator(`${SIDEBAR} .bb-thread-title`).and(page.locator(`[title="${cssString(menuThread.title)}"]`)).first();
+          await row.scrollIntoViewIfNeeded({ timeout: 5000 });
+          await row.click({ button: "right", timeout: 5000 });
+          await page
+            .locator(OPEN_MENU)
+            .locator('[role="menuitem"]')
+            .filter({ hasText: exactText(spellings(code, TOAST_STEP.item)) })
+            .first()
+            .waitFor({ state: "visible", timeout: POPUP_WAIT_MS });
+          items = MENU_ITEMS;
+        } catch (error) {
+          if (!fresh) {
+            log(`${code} thread-menu@${width}: the thread's menu did not open for "${TOAST_STEP.item}" where the home screen's pass left it (${error?.name ?? "Error"}); once more`);
+            continue;
+          }
+          popoverProblem(`${code} thread-menu@${width}: the thread's menu did not open for "${TOAST_STEP.item}" (${error?.name ?? "Error"})`);
+          return;
+        }
+        await page.waitForTimeout(POPUP_SETTLE_MS);
+        await copyLinkToast(page, items, popovers, "thread-menu", menuThread.id);
+        return;
+      }
+    };
     for (const route of ROUTES) {
+      if (githubRoute(route)) {
+        // Not set up: one problem says so (`turnOnGithub`).
+        if (GITHUB && !githubReady) continue;
+        // The layout that only measures clipped labels takes the issues'
+        // list alone (#255): the panel's header (Refresh, the sync's
+        // summary, at breakpoints of their own) in the room of 1100 px.
+        // There the lists' rows are laid out as on the phone (their
+        // container is below 48rem), which 390 px measures with less room,
+        // as it does the issue's page; CI's time per language is short.
+        if (kind === "clip" && githubPath(route) !== GITHUB_ROUTES[0]) continue;
+        // From the plugin's first screen on, nothing reaches GitHub (#255, `githubUrl`).
+        await guardGithub();
+      }
       const name = slug(route);
-      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], descriptions = false } = routeSteps(route) ?? {};
+      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], fields = [], columns = null, descriptions = false } = routeSteps(githubPath(route) ?? route) ?? {};
       const where = `${code} ${name}@${width}`;
       const labels = [...shows, ...(steps.change ? seeded : [])];
       const prepare =
         expand || labels.length
           ? async () => {
               if (expand) await expandAll(page, expand, where);
-              await expectLabels(page, code, labels, where, screen);
+              const waited = await expectLabels(page, code, labels, where, screen);
               // Without a section to open, what the labels waited for (a
-              // plugin's Capabilities) may have come after the screen settled.
-              if (!expand && !(await settle(page))) throw new Error("no translated label appeared");
+              // plugin's Capabilities) may have come after the screen
+              // settled; labels that were there already settled with it.
+              if (!expand && waited && !(await settle(page))) throw new Error("no translated label appeared");
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
@@ -1557,6 +1782,20 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       };
       const notChecked = (step) =>
         problem(`${code} ${name}-${step.name}@${width}: not checked, the route did not load again (${lost})`);
+      // A list's column headers (#255): a label that runs into the next
+      // column, which no clip shows; where bb hides them, nothing.
+      if (columns) {
+        const measured = shots ? `${name}-columns${suffix}` : `${name}-columns@${width}`;
+        try {
+          const labels = columns.labels.map((english) => [english, spellings(code, english)]);
+          const { rows, shown, clipped } = await page.evaluate(columnHeaderClips, [columns.row, labels, COLUMN_GAP_PX]);
+          if (!rows) throw new Error(`no row of column headers (${columns.row})`);
+          noteNested(target, measured, clipped);
+          log(`${code} ${measured.padEnd(52)} ${shown ? `${shown} row(s) of column headers measured, clipped ${clipped.length}` : "column headers hidden at this width"}`);
+        } catch (error) {
+          problem(`${code} ${name}-columns@${width}: ${stepFailure(error)}`);
+        }
+      }
       for (const select of selects) {
         if (lost) notChecked(select);
         else await checkSelect(page, select, name, { ...steps, reopen });
@@ -1564,6 +1803,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       for (const panel of panels) {
         if (lost) notChecked(panel);
         else await checkPanel(page, panel, name, steps);
+      }
+      for (const field of fields) {
+        if (lost) notChecked(field);
+        else await checkField(page, field, name, steps);
       }
       // Every description of the catalog in a card of each width (#448).
       if (descriptions) {
@@ -1580,6 +1823,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       }
       // Last on the route: what it opens is gone with the next route.
       if (popovers && !lost) await checkPopovers(popovers, name, route, screen);
+      if (route === "/" && !toasted && !lost) await desktopToast();
     }
     if (shots) {
       for (const { id, title } of threads) {
@@ -1651,6 +1895,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         }
       }
     }
+    if (!toasted) await desktopToast();
     if (phone) await checkPhoneMenus(page, code, menuThread, record, popovers);
     // The plugin hands what it collected on in batches, the next one at most
     // its delay after a new string (#133): the last one before the window goes.
@@ -1803,7 +2048,12 @@ async function checkPhoneMenus(page, code, menuThread, record, popovers = null) 
       { timeout: 5000 },
     );
     await page.waitForTimeout(1000);
-    await record("thread-menu");
+    if ((await record("thread-menu")) && popovers && bb && menuThread) {
+      // The one action the check takes (#453), in the phone's thread menu:
+      // only on the thread the check knows, whose link it can tell.
+      const items = ["button", '[role="menuitem"]'].map((item) => `[role="dialog"]:not([data-livecheck-seen]) ${item}`).join(", ");
+      await copyLinkToast(page, items, popovers, "thread-menu", menuThread.id);
+    }
   } catch (error) {
     problem(`${code} thread-menu@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
   }
@@ -1879,19 +2129,30 @@ const MENU_ITEMS = menuItems(OPEN_MENUS);
  * spellings, so the section showed what it is meant to and not only a
  * placeholder. A missing one is a problem. The first is waited for as long
  * as `expandAll`'s first trigger: it may come after the screen settled.
+ * Returns whether one was not on the page yet as the language spells it
+ * (it was waited for, is missing or still showed bb's English): only then
+ * may the screen have changed after it settled.
  */
 async function expectLabels(page, code, labels, where, screen = null) {
   const within = screen ? page.locator(screen) : page;
+  let waited = false;
   for (const [index, label] of labels.entries()) {
-    const found = await within
-      .getByText(exactText(spellings(code, label)))
-      .filter({ visible: true })
-      .first()
+    const all = spellings(code, label);
+    // Already there only as the language spells it: one still in bb's
+    // English may have come after the screen settled, before the plugin's
+    // next pass.
+    const translated = all.filter((text) => text !== label);
+    const ready = within.getByText(exactText(translated.length ? translated : all)).filter({ visible: true }).first();
+    if (await ready.isVisible().catch(() => false)) continue;
+    waited = true;
+    const shown = within.getByText(exactText(all)).filter({ visible: true }).first();
+    const found = await shown
       .waitFor({ state: "visible", timeout: index === 0 ? FIRST_TRIGGER_MS : 5000 })
       .then(() => true)
       .catch(() => false);
     if (!found) problem(`${where}: "${label}" is not shown`);
   }
+  return waited;
 }
 
 /**
@@ -2038,6 +2299,42 @@ async function checkPanel(page, { open, within, panel, close, name }, screen, { 
   } catch (error) {
     problem(`${code} ${screen}-${name}@${width}: ${stepFailure(error)}`);
   } finally {
+    await page
+      .locator(marks.map((mark) => `[${mark}]`).join(", "))
+      .evaluateAll((list, names) => list.forEach((element) => names.forEach((mark) => element.removeAttribute(mark))), marks)
+      .catch(() => {});
+  }
+}
+
+/**
+ * A text field's popup that opens on its focus (ROUTE_STEPS `fields`, the
+ * GitHub plugin's query suggestions, #255): the field is focused, never
+ * typed into, the popup that opens now is scored as the screen
+ * `<screen>-<name>` (only the popup), and the field is left again, which
+ * closes it.
+ */
+async function checkField(page, { field, popup, name }, screen, { code, width, record }) {
+  const marks = [PANEL_MARK, SEEN_MARK];
+  const input = page.locator(field).first();
+  let blurred = false;
+  try {
+    // The popup is the one that opens now, not one that was there before.
+    await page.locator(popup).evaluateAll((list, mark) => list.forEach((element) => element.setAttribute(mark, "")), SEEN_MARK);
+    await input.scrollIntoViewIfNeeded({ timeout: 5000 });
+    await input.focus({ timeout: 5000 });
+    const shown = page.locator(popup).and(page.locator(`:not([${SEEN_MARK}])`)).first();
+    await shown.waitFor({ state: "visible", timeout: 5000 });
+    await shown.evaluate((element, mark) => element.setAttribute(mark, ""), PANEL_MARK);
+    await page.waitForTimeout(500);
+    await record(`${screen}-${name}`, false, [], `[${PANEL_MARK}]`);
+    blurred = true;
+    await input.blur({ timeout: 5000 });
+    await shown.waitFor({ state: "hidden", timeout: 5000 });
+  } catch (error) {
+    problem(`${code} ${screen}-${name}@${width}: ${stepFailure(error)}`);
+  } finally {
+    // The field lets go also after an error, so that its popup closes.
+    if (!blurred) await input.blur({ timeout: 1000 }).catch(() => {});
     await page
       .locator(marks.map((mark) => `[${mark}]`).join(", "))
       .evaluateAll((list, names) => list.forEach((element) => names.forEach((mark) => element.removeAttribute(mark))), marks)
@@ -2420,6 +2717,63 @@ async function openPopover(page, trigger, ctx) {
   return true;
 }
 
+/** How long the toast of TOAST_STEP gets to show after the click (bb shows it once the copy resolved). */
+const TOAST_WAIT_MS = 3000;
+
+/**
+ * The one action the check takes (#453, TOAST_STEP, on its own throwaway
+ * bb): bb's "Copy link" among `items` (a selector, the thread `threadId`'s
+ * open menu), clicked once, and only where it is the one item of that
+ * text whose English is "Copy link" (`markStepItem`): else nothing is
+ * clicked and that is a problem. The check's stand-in for the clipboard is
+ * in the page from the click on (`clipboardStandIn`, for as long as the
+ * document is there: the link reaches no clipboard); bb's toast after it
+ * is scored inside itself like a popover, as `<screen>~toast-copy_link` of
+ * the kind `toast` (`ctx`, the layout's popover pass). Only bb's toasts of
+ * the step count, by their titles; any other is not the step's. Once the
+ * toast was scored (or did not come), what went to the stand-in is
+ * checked: the thread's link, and only it (`copiedLinkProblem`). A toast
+ * that is missing, says the copy failed or has no label is a problem of
+ * the pass. The toast is left to go by itself: what comes next opens a
+ * page.
+ */
+async function copyLinkToast(page, items, ctx, screen, threadId) {
+  const { code, width, suffix, target } = ctx;
+  const where = `${code} ${screen}${suffix || `@${width}`}`;
+  const started = Date.now();
+  try {
+    const { matching, verified } = await page.evaluate(markStepItem, [items, TOAST_STEP.item, spellings(code, TOAST_STEP.item), STEP_MARK]);
+    if (matching !== 1 || verified !== 1) {
+      popoverProblem(`${where}: not clicked, "${TOAST_STEP.item}" is not one item whose English is "${TOAST_STEP.item}" (${matching} with its text, ${verified} of them verified)`);
+      return;
+    }
+    await page.evaluate(clipboardStandIn);
+    await page.evaluate(markPopups, [TOASTS, POPUP_SEEN_MARK]);
+    await page.locator(`[${STEP_MARK}]`).click({ timeout: POPUP_WAIT_MS });
+    const titles = [TOASTS, POPUP_SEEN_MARK, POPUP_MARK, spellings(code, TOAST_STEP.toast), spellings(code, TOAST_STEP.failed)];
+    const outcome = await page
+      .waitForFunction(findToast, titles, { timeout: TOAST_WAIT_MS, polling: 100 })
+      .then((handle) => handle.jsonValue())
+      .catch(() => null);
+    if (!outcome) popoverProblem(`${where}: no toast "${TOAST_STEP.toast}" or "${TOAST_STEP.failed}" after "${TOAST_STEP.item}"`);
+    else {
+      if (outcome === "failed") popoverProblem(`${where}: bb's toast after "${TOAST_STEP.item}" says the copy failed`);
+      await page.waitForTimeout(POPUP_SETTLE_MS);
+      const name = uniqueName(ctx, popoverScreen(screen, "toast", TOAST_STEP.item), 1);
+      if (!(await scorePopup(page, POPUP_MARK, name, "toast", ctx))) popoverProblem(`${where}: the toast after "${TOAST_STEP.item}" has no label`);
+    }
+    // Last: a copy that came after the toast counts too.
+    const copied = copiedLinkProblem(await page.evaluate(copiedTexts), threadId);
+    if (copied) popoverProblem(`${where}: "${TOAST_STEP.item}": ${copied}`);
+  } catch (error) {
+    popoverProblem(`${where}: the "${TOAST_STEP.item}" step stopped on an error (${error?.name ?? "Error"})`);
+  } finally {
+    // The stand-in stays with the document; the marks go.
+    await page.evaluate(clearMarks, [POPUP_MARK, POPUP_SEEN_MARK, STEP_MARK]).catch(() => {});
+    target.seconds += (Date.now() - started) / 1000;
+  }
+}
+
 /**
  * Scores the popup marked `mark` as the popover screen `name` of `kind`
  * (`ctx.target`), with a screenshot where it has something to report.
@@ -2749,6 +3103,8 @@ const results = {};
 let threads = [];
 let fixtures = null;
 let dialogsMeta = null;
+/** Whether the GitHub plugin's screens can be checked (#255, `turnOnGithub`). */
+let githubReady = false;
 /** Whether the plugin collects untranslated strings in this run (#133), and what it collected. */
 let collecting = false;
 let collected = null;
@@ -2766,6 +3122,7 @@ try {
       log(`bb downloaded its plugin build toolchain itself${toolchain.seeded ? ": it did not take the seed" : ""}`);
     }
     turnOnExperiments();
+    if (GITHUB) githubReady = turnOnGithub();
     collecting = turnOnCollector();
   }
   // Playwright's own signal handlers would exit before finish() is done
@@ -2813,6 +3170,7 @@ try {
   }
   // On the check's own bb: what it collected, or why it collected nothing.
   if (bb) collected = collecting ? readCollection() : { problems: collectProblems, locales: {} };
+  if (standIns) githubCalls();
 } catch (error) {
   failed = true;
   problem(`aborted: ${String(error?.stack ?? error).split("\n").slice(0, 3).join(" ")}`);
