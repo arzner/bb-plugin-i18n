@@ -176,3 +176,57 @@ describe("scanPage measures bb's English of a cut label on a copy (#356)", () =>
     }
   });
 });
+
+describe("scanPage measures a cut piece of a line with its translated siblings in English (#383)", () => {
+  /** English → German, as the plugin would write them: a verb wider and one narrower than bb's. */
+  const PAIRS = [
+    ["Exploring", "Wird gerade sehr gründlich erkundet:"],
+    ["3 files, 1 search", "3 Dateien, 1 Suche"],
+    ["Ran a long verb phrase here", "Lief:"],
+    ["1 command", "1 Befehl und noch ziemlich viel mehr Text danach"],
+  ];
+  const script = pageScript({
+    list: PAIRS.map(([, text]) => text),
+    punctuation: TRAILING_PUNCTUATION.source,
+    sources: [],
+    entries: PAIRS,
+    protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+    dom: domSource(root),
+  });
+  /** A timeline group's header: bb's verb and the rest in sibling elements of one flex line, the rest cut. */
+  const line = (id, width, verb, rest) =>
+    `<div style="display: flex; width: ${width}px; font: 14px sans-serif; white-space: nowrap">` +
+    `<span style="flex: none">${verb}</span>&nbsp;<span id="${id}" style="${TRUNCATE}; flex: 1 1 auto; min-width: 0">${rest}</span></div>`;
+
+  it("reports the rest where bb's English line fits, not where its English is cut beside bb's own verb", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        `<!doctype html><html><body><main>` +
+          line("wide", 240, "Exploring", "3 files, 1 search") +
+          line("narrow", 220, "Ran a long verb phrase here", "1 command") +
+          `</main></body></html>`,
+      );
+      await page.addScriptTag({ content: script });
+      // The plugin's writes over bb's English.
+      await page.evaluate((pairs) => {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+        for (const node of nodes) {
+          const pair = pairs.find(([english]) => english === node.data);
+          if (pair) node.data = pair[1];
+        }
+      }, PAIRS);
+      await page.waitForTimeout(50);
+      const { clipped } = await page.evaluate(scanPage, SCAN);
+      // The wider verb takes the rest's room: in bb's English line both fit.
+      // The narrower verb gives the rest room bb's verb does not: in bb's
+      // English line the rest is cut too, so its translation is no clip.
+      expect(clipped.map(({ text }) => text)).toEqual(["3 Dateien, 1 Suche"]);
+    } finally {
+      await page.close();
+    }
+  });
+});

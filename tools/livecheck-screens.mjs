@@ -2213,8 +2213,6 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // The labels cut with the translation, measured with bb's English below:
   // `{ element, text, size, nested }`, `size` with the translation.
   const cutLabels = [];
-  // The texts that get bb's English back in the copy: a label's own.
-  const english = new Set();
   const elements = scope
     ? roots.flatMap((root) => [root, ...dom.querySelectorAll(root, "*")])
     : [...dom.querySelectorAll(body, "*")];
@@ -2241,9 +2239,6 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box)) continue;
     cutOwn.push(element);
-    // Every text in it gets bb's English back.
-    const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    for (let textNode = inner.nextNode(); textNode; textNode = inner.nextNode()) english.add(textNode);
     cutLabels.push({ element, text: own, size: window.__i18nClipSize(box), nested: false });
   }
   // Labels whose words sit in child elements (#72): the element that cuts
@@ -2257,8 +2252,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // cuts by design (`unclipped`). Deepest first; an element whose
   // translations of ours all lie in elements inside it that were measured
   // already (a clipped label of its own, or one found here) is not measured
-  // again. The same rule: counted where bb's English fits (the label's own
-  // texts get it back). Reported apart from the clipped labels (`nested`).
+  // again. The same rule: counted where bb's English fits. Reported apart
+  // from the clipped labels (`nested`).
   const NESTED_TEXTS = 3;
   const NESTED_WALK = 40;
   const measured = [...cutOwn];
@@ -2290,32 +2285,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box) || ours.every((node) => measuredIn(element, node))) continue;
     measured.push(element);
-    // bb's English in the label's own texts, not in an agent's words beside them.
-    for (const node of texts) english.add(node);
     const text = texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" ");
     cutLabels.push({ element, text, size: window.__i18nClipSize(box), nested: true });
-  }
-  // bb's English of each cut label, measured on its twin in a copy of the
-  // page's part around it (`inEnglishLayout`, #356): putting it into the
-  // page's own nodes would make the plugin forget them (its observer sees
-  // every change, and a restored translation is bb's text for it then).
-  // A label without a twin (the top layer, inside an element with code of
-  // its own) has no English layout: its cut translation counts.
-  const labelFits = cutLabels.length
-    ? window.__i18nInEnglish(
-        cutLabels.map(({ element }) => element),
-        {
-          textOriginal: (node) => (english.has(node) ? originalOf(node) : undefined),
-          placeholderOriginal: () => undefined,
-          measure: (twin) => !clippedBox(twin, getComputedStyle(twin)),
-          fields,
-        },
-      )
-    : new Map();
-  const clipped = [];
-  const nested = [];
-  for (const { element, text, size, nested: inChild } of cutLabels) {
-    if (labelFits.get(element) ?? true) (inChild ? nested : clipped).push({ text, ...size });
   }
   // The placeholders the plugin translated, of the fields that show them
   // (empty and rendered), cut where the English was not (#336).
@@ -2360,20 +2331,36 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (measured) cut.push({ field, english, box, measured });
     }
   }
-  // A cut one counts where bb's English placeholder fits its twin in a
-  // copy of the page in bb's English layout (`inEnglishLayout`, in a
-  // second body), else, without a twin, where it fits the field.
-  const fitsInEnglish = cut.length
-    ? window.__i18nInEnglish(
-        cut.map(({ field }) => field),
-        {
-          textOriginal: originalOf,
+  // bb's English of each cut label and placeholder, measured on its twin
+  // in a copy of the page's part around it in bb's English layout
+  // (`inEnglishLayout`, in a second body), one copy for both: never in the
+  // page's own nodes, which the plugin would forget (its observer sees every
+  // change, and a restored translation is bb's text for it then, #356).
+  // Every text the plugin translated is English there, also the translated
+  // pieces beside a cut one, whose width gives it its room (a timeline
+  // group's verb beside the rest, #383); an agent's words stay as they show
+  // in either layout. A cut label counts where bb's English fits its twin;
+  // without a twin (the top layer, inside an element with code of its own)
+  // its translation counts. A cut placeholder counts where bb's English
+  // fits its twin, else, without one, where it fits the field.
+  const fieldsCut = new Set(cut.map(({ field }) => field));
+  const fitsInEnglish =
+    cutLabels.length || cut.length
+      ? window.__i18nInEnglish([...cutLabels.map(({ element }) => element), ...fieldsCut], {
+          textOriginal: (node) => (agent?.has(node) ? undefined : originalOf(node)),
           placeholderOriginal: recorded,
-          measure: (twin) => window.__i18nClippedPlaceholder(twin, window.__i18nPlaceholderBox(twin)) === null,
+          measure: (twin, element) =>
+            fieldsCut.has(element)
+              ? window.__i18nClippedPlaceholder(twin, window.__i18nPlaceholderBox(twin)) === null
+              : !clippedBox(twin, getComputedStyle(twin)),
           fields,
-        },
-      )
-    : new Map();
+        })
+      : new Map();
+  const clipped = [];
+  const nested = [];
+  for (const { element, text, size, nested: inChild } of cutLabels) {
+    if (fitsInEnglish.get(element) ?? true) (inChild ? nested : clipped).push({ text, ...size });
+  }
   for (const { field, english, box, measured } of cut) {
     const fits = fitsInEnglish.has(field)
       ? fitsInEnglish.get(field)

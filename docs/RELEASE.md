@@ -816,8 +816,10 @@ the same rules:
 
 - **Clipped labels**: shorten the translation and run the check again. A
   label counts as clipped only where its English text would have fitted,
-  measured on a copy of the page's part around it with bb's English (#356;
-  the page itself is never written, the plugin keeps its translations). The
+  measured on a copy of the page's part around it with bb's English in
+  every text the plugin translated, the pieces of a line beside it too
+  (#356, #383; the page itself is never written, the plugin keeps its
+  translations). The
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
   of a plugin's details: its panel tab's title (whole in its tooltip) and
@@ -844,8 +846,8 @@ the same rules:
   sit in a child element of the element that cuts it (#72): a plugin
   card's description `<p class="line-clamp-2"><span>…</span></p>`, a
   `truncate` button around a `<span>`. The element that cuts it is
-  measured with bb's English back in the label's texts, where it holds at
-  most three (a container that clips a list is no label), and not where
+  measured the same way, where it holds at most three texts (a container
+  that clips a list is no label), and not where
   all its translations lie in elements inside it measured already. Listed
   apart in report.md and `clippedNested` of report.json; CI fails on them
   like on clipped labels (`--fail-on-nested`, #442). Every description of
