@@ -14,6 +14,7 @@ import * as patternsModule from "../src/patterns.ts";
 import * as rowsModule from "../src/rows.ts";
 import * as namesModule from "../src/name-hints.ts";
 import * as queuedModule from "../src/queued-status.ts";
+import * as statusModule from "../src/summary-status.ts";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
 import { GITHUB_ROUTES } from "./livecheck-github.mjs";
 import {
@@ -588,7 +589,7 @@ describe("list slots of the shipped dictionaries (#122)", () => {
 
 const { compilePatterns, workSummaryRules } = patternsModule;
 /** The engine as the page has it: src/patterns.ts, src/rows.ts, src/name-hints.ts and src/queued-status.ts (tools/livecheck-engine.mjs). */
-const ENGINE = { patterns: patternsModule, rows: rowsModule, names: namesModule, queued: queuedModule };
+const ENGINE = { patterns: patternsModule, rows: rowsModule, names: namesModule, queued: queuedModule, status: statusModule };
 const ENGINE_SOURCE = engineSource(fileURLToPath(new URL("..", import.meta.url)));
 
 describe("engineSource (#280)", () => {
@@ -596,6 +597,9 @@ describe("engineSource (#280)", () => {
     const engine = runInNewContext(`(${ENGINE_SOURCE})()`, {});
     expect(Object.keys(engine.patterns)).toEqual(expect.arrayContaining(Object.keys(patternsModule)));
     expect(Object.keys(engine.rows)).toEqual(expect.arrayContaining(Object.keys(rowsModule)));
+    // A row's hint with bb's tail (#464): the module the translator reads it with.
+    expect(Object.keys(engine.status)).toEqual(expect.arrayContaining(Object.keys(statusModule)));
+    expect(engine.status.rowHintTail("Read file (3s, error)", "Read file")).toEqual({ duration: "3s", status: "error" });
     const templates = [
       { en: "{n} file|{n} files", text: "{n} Datei|{n} Dateien" },
       { en: "{list}", text: "{list}" },
@@ -2031,6 +2035,23 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
       expect(output).not.toBeNull();
       expect(window.__i18nTranslation(english, output)).toBe(true);
       expect(window.__i18nTranslation("Install Modal Sandbox [Beta]", output)).toBe(false);
+      // A row's title with bb's status (#464): the hook's entry, the status by its context entry.
+      const hook = "Prompt blocked by a UserPromptSubmit hook: Not on Fridays";
+      const reading = namesModule.readNotice(NAME_HINTS[locale], hook, "error");
+      const message = reading === null ? null : namesModule.translateNotice(hints, NAME_HINTS[locale], reading);
+      const word = CONTEXT[locale].find((entry) => entry.en === "error" && entry.value === "timeline-row-status").text;
+      expect(message).not.toBeNull();
+      const title = statusModule.joinSummaryStatus(message, word);
+      const timed = statusModule.joinSummaryStatus(message, statusModule.joinRowStatus("3s", word));
+      expect(window.__i18nTranslation(`${hook} (error)`, title, null, "title")).toBe(true);
+      expect(window.__i18nTranslation(`${hook} (3s, error)`, timed, null, "title")).toBe(true);
+      // In a `title` only: not a text's or a placeholder's (review of #467),
+      // where the language has a word of its own (es keeps bb's "error": the
+      // hook's entry reads the whole text, its message up to the end).
+      if (word !== "error") {
+        expect(window.__i18nTranslation(`${hook} (3s, error)`, timed)).not.toBe(true);
+        expect(window.__i18nTranslation(`${hook} (3s, error)`, timed, null, "placeholder")).not.toBe(true);
+      }
     });
   });
 

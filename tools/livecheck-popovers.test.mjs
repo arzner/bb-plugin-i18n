@@ -38,6 +38,7 @@ import {
   englishOf,
   findPopup,
   findToast,
+  knownText,
   listTriggers,
   markPopups,
   markStepItem,
@@ -162,6 +163,71 @@ describe("skipReason", () => {
   });
 });
 
+describe("a text whose English the page recorded whole (#465)", () => {
+  // zh-TW: the GitHub plugin's issue state "Open" and a row's "open" (its context entry) read 開啟, as does "Turn on".
+  const dictionary = { Open: "開啟", "Turn on": "開啟", "Delete thread": "刪除對話" };
+  const byText = englishByText(dictionary, [["open", "開啟"]]);
+  const skipped = skipTexts(dictionary);
+  /** The issue page's state select (a combobox), its text the plugin's 開啟 over bb's "Open". */
+  const select = (fields = {}) =>
+    trigger({ role: "combobox", haspopup: null, aria: null, text: "開啟", fullText: "開啟", label: "開啟", textEnglish: "Open", textKnown: true, ...fields });
+
+  it("reads it by that English alone: zh-TW's 開啟 of the GitHub plugin's state is not its 開啟 of \"Turn on\"", () => {
+    expect(skipped.has("開啟")).toBe(true);
+    expect(englishOf(select(), byText)).toEqual(["Open", "開啟"]);
+    expect(skipReason(select(), englishOf(select(), byText), skipped, byText)).toBeNull();
+    // Without the entries that pair them, the English is not known: held to the skip list as before.
+    expect(skipReason(select(), englishOf(select(), byText), skipped)).toBe("skip list");
+    // The row's state menu: its aria-label the plugin's too, bb's English under it.
+    const row = select({
+      role: null,
+      haspopup: "menu",
+      aria: "變更議題 #12 的狀態，目前為開啟",
+      label: "變更議題 #12 的狀態，目前為開啟",
+      textEnglish: "open",
+      history: ["Change issue #12 state, currently open"],
+    });
+    expect(skipReason(row, englishOf(row, byText), skipped, byText)).toBeNull();
+  });
+
+  it("knows the English only where an entry pairs it with the text, not a template's shape the page took (review of #467)", () => {
+    // de: the page took "Auf die oberste Ebene verschieben" over "On studio-mac" for "On {name}".
+    const de = { "Move to top level": "Auf die oberste Ebene verschieben" };
+    const deText = englishByText(de);
+    const moved = select({ text: "Auf die oberste Ebene verschieben", fullText: "Auf die oberste Ebene verschieben", label: "Auf die oberste Ebene verschieben", textEnglish: "On studio-mac" });
+    expect(knownText(moved, deText)).toBe(false);
+    expect(englishOf(moved, deText)).toContain("Move to top level");
+    expect(skipReason(moved, englishOf(moved, deText), skipTexts(de), deText)).toBe("skip list");
+    expect(knownText(select(), byText)).toBe(true);
+    expect(knownText(select({ textKnown: false }), byText)).toBe(false);
+  });
+
+  it("keeps the skip list as strong: bb's English on it, a text not recorded whole, and the other labels as shown", () => {
+    // The plugin's 開啟 over bb's "Turn on".
+    const turnOn = select({ textEnglish: "Turn on" });
+    expect(skipReason(turnOn, englishOf(turnOn, byText), skipped, byText)).toBe("skip list");
+    // A text the page did not record whole: read back by the entries, as before.
+    for (const unknown of [select({ textKnown: false }), select({ textKnown: false, textEnglish: null }), select({ textKnown: undefined })]) {
+      expect(englishOf(unknown, byText)).toContain("Turn on");
+      expect(skipReason(unknown, englishOf(unknown, byText), skipped, byText)).toBe("skip list");
+    }
+    // Its `title`, its `aria-label` and what `aria-labelledby` names keep their reading as shown.
+    for (const fields of [{ title: "開啟" }, { aria: "開啟", label: "開啟" }, { named: "開啟", namedParts: ["開啟"] }]) {
+      const other = select(fields);
+      expect(skipReason(other, englishOf(other, byText), skipped, byText), JSON.stringify(fields)).toBe("skip list");
+    }
+    expect(englishOf(select({ title: "開啟" }), byText)).toContain("Turn on");
+  });
+
+  it("is not clicked once the English under the same text changed since it was listed (review round 3 of #467)", () => {
+    // zh-TW: "Add folder" and "New folder" both read 新增資料夾; the same element, the same text, another English.
+    const planned = select({ text: "新增資料夾", fullText: "新增資料夾", label: "新增資料夾", textEnglish: "Add folder", hit: "self" });
+    expect(sameTrigger(planned, { ...planned })).toBe(true);
+    expect(sameTrigger(planned, { ...planned, textEnglish: "New folder" })).toBe(false);
+    expect(sameTrigger(planned, { ...planned, textKnown: false })).toBe(false);
+  });
+});
+
 describe("planTriggers", () => {
   const byText = new Map();
 
@@ -186,6 +252,31 @@ describe("planTriggers", () => {
     const unseen = planTriggers(list, { byText, seen: new Set(), limit: 10 });
     expect(unseen.open.map(({ index }) => index)).toEqual([0, 1, 3, 4]);
     expect(triggerKey(list[0], ["New thread options"])).toBe("sidebar|menu|New thread options");
+  });
+
+  it("tells the GitHub plugin's look-alike menus apart by their place (#465)", () => {
+    const list = [
+      trigger({ index: 0, aria: null, text: "Edit", label: "Edit", place: "Assignees" }),
+      trigger({ index: 1, aria: null, text: "Edit", label: "Edit", place: "Labels" }),
+      trigger({ index: 2, aria: null, text: "⋮", label: "⋮", place: "Issues" }),
+      // The next row's "⋮" of the same list: opened already.
+      trigger({ index: 3, aria: null, text: "⋮", label: "⋮", place: "Issues" }),
+    ];
+    const seen = new Set();
+    const first = planTriggers(list, { byText, seen, limit: 10 });
+    expect(first.open.map(({ index }) => index)).toEqual([0, 1, 2]);
+    for (const { key } of first.open) seen.add(key);
+    // The pull requests' list, on its own screen.
+    const pulls = [trigger({ index: 0, aria: null, text: "⋮", label: "⋮", place: "Pull requests" })];
+    expect(planTriggers(pulls, { byText, seen, limit: 10 }).open.map(({ key }) => key)).toEqual(["main|menu|⋮|Pull requests"]);
+    expect(triggerKey(list[1], ["Edit"])).toBe("main|menu|Edit|Labels");
+    // Anywhere else no place: the key as before.
+    expect(triggerKey(trigger({ place: null }), ["More"])).toBe("main|menu|More");
+    // A label with the separator in it is not a label with a place (review of #467).
+    const piped = trigger({ index: 4, aria: null, text: "Edit|Labels", label: "Edit|Labels", place: null });
+    expect(triggerKey(piped, ["Edit|Labels"])).not.toBe(triggerKey(list[1], ["Edit"]));
+    expect(triggerKey(trigger({ place: "Labels|x" }), ["Edit"])).not.toBe(triggerKey(trigger({ place: "Labels" }), ["Edit|x"]));
+    expect(planTriggers([list[1], piped], { byText, seen: new Set(), limit: 10 }).open.map(({ index }) => index)).toEqual([1, 4]);
   });
 
   it("tells context menus apart by the kind of element, not by its label (a name)", () => {
@@ -544,6 +635,132 @@ describe("the pass in the page", () => {
       // The one that opens on a hover is planned; the pass only hovers it.
       expect(open.map(({ tag, hoverIntent }) => `${tag} ${hoverIntent}`)).toEqual(["button true"]);
     });
+  });
+
+  it("lists the GitHub plugin's place of a trigger and whether the page recorded its text whole (#465)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        // bb 0.52's GitHub plugin: the list's tabs (Radix) and a row's actions; an issue's
+        // aside, a heading beside each "Edit" (`Pe` → `h3`) and the state select (zh-TW).
+        const menu = (text) => `<button type="button" aria-haspopup="menu" aria-expanded="false" data-state="closed">${text}</button>`;
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="r465"><div data-bb-plugin-root="" data-bb-plugin="github"><div class="flex flex-col gap-3"><div class="flex items-center gap-2">' +
+            '<div role="tablist"><button type="button" role="tab" aria-selected="true" data-state="active" id="tab">議題</button>' +
+            '<button type="button" role="tab" aria-selected="false" data-state="inactive">拉取請求</button></div></div>' +
+            `<div class="divide-y"><div><span class="ml-auto flex shrink-0 items-center"><button type="button">開始</button>${menu("⋮")}</span></div></div>` +
+            '<div class="flex flex-col gap-5"><div class="flex flex-col gap-2"><h3>狀態</h3>' +
+            '<button type="button" role="combobox" aria-expanded="false" id="state"><span><span class="size-2 rounded-full"></span><span id="state-text"> 開啟</span></span></button></div>' +
+            `<div class="flex flex-col gap-1"><div class="flex items-center justify-between"><h3>Assignees</h3>${menu("Edit")}</div></div>` +
+            `<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><h3>Labels</h3>${menu("Edit")}</div></div>` +
+            '<button type="button" role="combobox" aria-expanded="false" id="unrecorded"><span>開啟</span></button>' +
+            `</div></div></div><div class="flex items-center justify-between"><h3>Assignees</h3>${menu("Edit")}</div></div>`,
+        );
+        // The plugin wrote over bb's English, as the page recorded it: the tab and the state's text.
+        const tab = document.getElementById("tab").firstChild;
+        window.__i18nOriginals.set(tab, { original: "Issues", written: tab.data });
+        const state = document.getElementById("state-text").firstChild;
+        window.__i18nOriginals.set(state, { original: " Open", written: state.data });
+      });
+      const own = (await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r465"])).filter(({ region }) => region === "main");
+      expect(own.map(({ label, place }) => [label, place])).toEqual([
+        ["⋮", "Issues"],
+        ["開啟", "狀態"],
+        ["Edit", "Assignees"],
+        ["Edit", "Labels"],
+        ["開啟", "Issues"],
+        // Outside the GitHub plugin: no place.
+        ["Edit", null],
+      ]);
+      expect(own.map(({ textKnown }) => textKnown)).toEqual([false, true, false, false, false, false]);
+      expect(own[1].textEnglish).toBe("Open");
+      const dictionary = { Open: "開啟", "Turn on": "開啟" };
+      const { open, skipped } = planTriggers(own, { byText: englishByText(dictionary), skipped: skipTexts(dictionary), seen: new Set(), limit: 10 });
+      // Both "Edit"s and the state select open; the 開啟 whose English the page does not know stays closed.
+      expect(open.map(({ key }) => key)).toEqual([
+        "main|menu|⋮|Issues",
+        "main|combobox|Open|狀態",
+        "main|menu|Edit|Assignees",
+        "main|menu|Edit|Labels",
+        "main|menu|Edit",
+      ]);
+      expect(skipped).toEqual({ "skip list": 1 });
+    });
+  });
+
+  it("does not take a text for known whole beside another text, hidden or shown (review of #467)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        // de: the plugin's "Mehr" over "More" hidden before its "Speichern" over "Save", and the two shown.
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="r467" data-bb-plugin="github">' +
+            '<button type="button" aria-haspopup="menu" id="hidden"><span hidden>Mehr</span>Speichern</button>' +
+            '<button type="button" aria-haspopup="menu" id="both"><span>Mehr</span> <span>Speichern</span></button>' +
+            '<button type="button" aria-haspopup="menu" id="one"><svg width="8" height="8"></svg><span>Speichern</span></button></div>',
+        );
+        const record = (node, original) => window.__i18nOriginals.set(node, { original, written: node.data });
+        for (const id of ["hidden", "both"]) {
+          const [more, save] = [...document.getElementById(id).querySelectorAll("span")].map((span) => span.firstChild);
+          record(more, "More");
+          record(save ?? document.getElementById(id).lastChild, "Save");
+        }
+        record(document.querySelector("#one span").firstChild, "Save");
+      });
+      const own = (await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r467"])).filter(({ region }) => region === "main");
+      expect(own.map(({ fullText, textEnglish, textKnown }) => [fullText, textEnglish, textKnown])).toEqual([
+        ["Speichern", "More Save", false],
+        ["Mehr Speichern", "More Save", false],
+        ["Speichern", "Save", true],
+      ]);
+      // "More Save" passes the skip list's English, but the hidden one's "Speichern", read back by the
+      // entries, is "Save": closed, as before #465. Taken for known whole, it would open.
+      const dictionary = { Save: "Speichern", More: "Mehr" };
+      const byText = englishByText(dictionary);
+      const skipped = skipTexts(dictionary);
+      const reasons = own.map((each) => skipReason(each, englishOf(each, byText), skipped, byText));
+      expect(reasons[0]).toBe("skip list");
+      // Taken for known whole with an entry of "More Save" that reads "Speichern", it would open.
+      const pairs = englishByText({ ...dictionary, "More Save": "Speichern" });
+      const taken = { ...own[0], textKnown: true };
+      expect(skipReason(taken, englishOf(taken, pairs), skipped, pairs)).toBeNull();
+      // Two texts shown: read as before #465, as its English "More Save" would be.
+      expect(reasons[1]).toBe(skipReason({ ...own[1], textKnown: undefined }, englishOf({ ...own[1], textKnown: undefined }, byText), skipped, byText));
+      // One text, all it shows: by its English, "Save", on the skip list.
+      expect(reasons[2]).toBe("skip list");
+    });
+  });
+
+  it("knows no English the page took by a template's shape alone, through its own records (review of #467)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent("<!doctype html><html><body><main></main></body></html>");
+      // de: "On {name}" → "Auf {name}" pairs any "Auf …" with any "On …"; the dictionary's "Move to top level".
+      const entries = [["Move to top level", "Auf die oberste Ebene verschieben"]];
+      await page.addScriptTag({
+        content: pageScript({ list: entries.map(([, text]) => text), punctuation: TRAILING_PUNCTUATION.source, sources: [], entries, templatePairs: [["^On (.+)$", "^Auf (.+)$"]], dom: domSource(root) }),
+      });
+      await page.evaluate(async () => {
+        document.querySelector("main").insertAdjacentHTML("beforeend", '<button type="button" aria-haspopup="menu" id="moved">On studio-mac</button>');
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        // bb reuses the node for another label.
+        document.getElementById("moved").firstChild.data = "Auf die oberste Ebene verschieben";
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      const [moved] = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "main"]);
+      // The page recorded "On studio-mac" under it, one text, all it shows.
+      expect(moved).toMatchObject({ textEnglish: "On studio-mac", textKnown: true, fullText: "Auf die oberste Ebene verschieben" });
+      const dictionary = Object.fromEntries(entries);
+      const byText = englishByText(dictionary);
+      expect(knownText(moved, byText)).toBe(false);
+      expect(skipReason(moved, englishOf(moved, byText), skipTexts(dictionary), byText)).toBe("skip list");
+      expect(planTriggers([moved], { byText, skipped: skipTexts(dictionary), seen: new Set(), limit: 10 }).open).toEqual([]);
+    } finally {
+      await page.close();
+    }
   });
 
   it("reads a long translated text back through the dictionary for the skip list", () => {

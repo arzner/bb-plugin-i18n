@@ -592,17 +592,18 @@ export class SettingsSearch {
    * Hands an English label (its words, `SettingsSearchHit.query`) to bb's
    * search: the value goes in through the native setter (React's own tracker
    * would swallow a plain assignment) and an `input` event tells React, as if
-   * the user had typed it.
+   * the user had typed it. Setter and event are the field's window's, which
+   * need not be the realm this module loaded in (#468).
    */
   private choose(hit: SettingsSearchHit): void {
     const field = this.findField();
     if (field === null) return;
     const view = dom.defaultView(this.doc);
-    const setter =
-      view === null ? undefined : Object.getOwnPropertyDescriptor(view.HTMLInputElement.prototype, "value")?.set;
+    if (view === null) return;
+    const setter = Object.getOwnPropertyDescriptor(view.HTMLInputElement.prototype, "value")?.set;
     if (setter === undefined) return;
     setter.call(field, hit.query);
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new view.Event("input", { bubbles: true }));
     field.focus();
     field.setSelectionRange(hit.query.length, hit.query.length);
   }

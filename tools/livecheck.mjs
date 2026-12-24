@@ -385,6 +385,7 @@ const {
   TRANSLATE_NO,
   TRANSLATE_YES,
   USER_CONTENT_SELECTOR,
+  scanLimit,
   translateValue,
 } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
@@ -462,6 +463,8 @@ for (const code of locales) {
     // src/github-list-time.ts).
     githubListTime,
     punctuation: TRAILING_PUNCTUATION.source,
+    // The longest text the translator looks up (a row's title too, #464).
+    scanLimit: scanLimit(dictionary),
     rules: workSummaryRules(code),
     locale: code,
     engine,
@@ -2665,7 +2668,7 @@ async function openPopover(page, trigger, ctx) {
       ctx.budget.left -= 1;
     } else {
       const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index), [x, y]]);
-      if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped)) {
+      if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped, popoverWords[code].byText)) {
         notOpened("changed");
         return true;
       }

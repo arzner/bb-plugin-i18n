@@ -130,6 +130,45 @@ describe("scanPage over a form whose named fields cover its members (#361)", () 
 });
 
 // ---------------------------------------------------------------------------
+// A skill's description in the skills registry, the author's (#391)
+// ---------------------------------------------------------------------------
+
+/** A registry card of bb 0.52.0's skills plugin (`dc` → `rn`): its description, then bb's byline. */
+const registryCard = (description) =>
+  `<div data-bb-plugin-root="" data-bb-plugin="bb--skills"><div class="group relative grid">` +
+  `<button type="button" aria-label="View details for grill-me" class="absolute inset-0"></button>` +
+  `<span class="pointer-events-none relative col-start-1 row-start-1"><span class="block truncate">grill-me</span></span>` +
+  `<span data-row-action="true" class="relative col-start-2 row-start-1"><button type="button" aria-label="Fork grill-me into a new bb skill"></button></span>` +
+  `<span class="pointer-events-none relative col-span-2 row-start-2 text-xs line-clamp-2">${description}</span>` +
+  `<span class="pointer-events-none relative col-start-1 row-start-3"><span class="block min-w-0 truncate">Archive</span></span></div></div>`;
+
+describe("scanPage: a skill's description in the skills registry is not scored (#391)", () => {
+  it("leaves the description out of the count, as the plugin leaves it English; bb's words on the card count", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(`<!doctype html><html><body><main><p>Einstellungen</p>${registryCard("Settings")}</main></body></html>`);
+      await page.addScriptTag({ content: script });
+      const { translated, left } = await page.evaluate(scanPage, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        null,
+        null,
+        PLACEHOLDER_FIELDS,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      // The description reads like a key of bb's and is English: not English left.
+      // The card's last line stands for bb's byline here: still scored.
+      expect(translated).toBe(1);
+      expect(left).toEqual(["Archive"]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
 // The texts of a place, by the plugin's own engine (#452)
 // ---------------------------------------------------------------------------
 

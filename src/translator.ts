@@ -73,7 +73,14 @@ import {
 } from "./agent-words.js";
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
-import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
+import {
+  joinRowStatus,
+  joinSummaryStatus,
+  rowHintTail,
+  splitSummaryStatus,
+  translateRowHint,
+  type RowHintTail,
+} from "./summary-status.js";
 import {
   QUEUED_ANY_WAIT,
   QUEUED_NOTICE,
@@ -1162,8 +1169,6 @@ const CHILD_QUESTION = 'span[class~="items-baseline"] > span[class~="whitespace-
 const CHILD_QUESTION_ROW = "button[data-child-question-row]";
 /** The child's id in the address of its title's link beside its card in a parent's panel (`/threads/<id>`). */
 const CHILD_THREAD_HREF = /\/threads\/([^/?#]+)/;
-/** What stands for a system row's message before bb's status in its `title`, when the status is read (`onePieceRowHint`). */
-const STATUS_LEAD = "x";
 /** How many children's confirmed tool prompts a translator keeps (#384), the oldest given up first. */
 const CONFIRMED_CHILDREN = 64;
 /**
@@ -4859,7 +4864,11 @@ export class Translator {
    * (`joinSummaryStatus`). `null` (English) where no entry reads the piece
    * or the status; `undefined` for any other hint (a row's with a badge,
    * or with a status in another row, goes the usual way, exact entries
-   * only), and for one the user's own entries translate as a whole.
+   * only), and for one the user's own entries translate as a whole. The
+   * hint is read and written by summary-status.ts (`rowHintTail`,
+   * `translateRowHint`), which the live check runs in its page too (#464);
+   * here the row's DOM says which tail it shows, and a duration is the
+   * one its decoration shows, whatever bb's formatter wrote.
    */
   private onePieceRowHint(element: Element, attribute: string, english: string): string | null | undefined {
     const kind = attribute === "title" ? this.onePieceRow(element) : null;
@@ -4867,32 +4876,37 @@ export class Translator {
     // Its children: any may be a form (`dom`).
     const piece = dom.firstElementChild(element)!;
     const label = this.englishTextOf(piece, true, NAME_TEXT_LENGTH);
-    let after: string | null = null;
+    let tail: RowHintTail = { duration: null, status: null };
+    let word: Element | null = null;
     if (english !== label) {
+      // The row shows its tail as one decoration after the piece.
       const decoration = dom.nextElementSibling(piece);
       if (decoration === null || dom.nextElementSibling(decoration) !== null) return undefined;
       if (dom.matches(decoration, ROW_DURATION)) {
-        after = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
-        if (after.length === 0 || english !== `${label} (${after})`) return undefined;
+        // bb's duration as the row shows it, whatever its formatter wrote.
+        const duration = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
+        if (duration.length === 0 || english !== `${label} (${duration})`) return undefined;
+        tail = { duration, status: null };
       } else {
         // bb's status after a system row's message (`Ap`): a warning's, an
         // error's, a failed operation's; after the message as the row shows
         // it, which may end in a space of the provider's.
-        const split =
-          kind === "icon" || kind === "summary" || !english.startsWith(`${label} (`)
-            ? null
-            : splitSummaryStatus(`${STATUS_LEAD}${english.slice(label.length)}`);
-        if (split === null || !split.single || split.summary !== STATUS_LEAD) return undefined;
-        const word = this.rowStatusWord(decoration, split.status, split.duration);
+        const status = kind === "icon" || kind === "summary" ? null : rowHintTail(english, label);
+        if (status === null || status.status === null) return undefined;
+        word = this.rowStatusWord(decoration, status.status, status.duration);
         if (word === null) return undefined;
-        const status = resolveValue(this.dictionary, split.status, this.templates, this.contextAt(dom.firstChild(word) ?? word, word));
-        if (status.hit === undefined || status.hit.length === 0) return null;
-        after = joinRowStatus(split.duration, status.hit);
+        tail = status;
       }
     }
-    const output = this.onePieceText(piece, label);
-    if (output === null) return null;
-    return after === null ? output : joinSummaryStatus(output, after);
+    const status = word;
+    return translateRowHint(label, tail, {
+      piece: (text) => this.onePieceText(piece, text),
+      // A single row's word reads as the row shows it, by its context entry.
+      status: (text) =>
+        status === null
+          ? null
+          : (resolveValue(this.dictionary, text, this.templates, this.contextAt(dom.firstChild(status) ?? status, status)).hit ?? null),
+    });
   }
 
   /**

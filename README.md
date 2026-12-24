@@ -163,6 +163,7 @@ Matches are exact and only outside protected subtrees:
 |---|---|
 | message bodies, yours and the agent's; but bb's buttons under a message (#460): the hints of its actions ("Copy message", "Edit message", a plugin's action) and of its menu's button ("Message actions"), and the tooltips over them, outside the message's text and any other protected area; the message and the row's metadata beside the buttons stay as written | `[data-markdown-preview]`, `[data-message-column]`; the buttons: `MESSAGE_ACTION_SELECTOR` (thread-detail `vB`'s `div.absolute.top-0.flex.w-max > div.flex.max-w-full.overflow-hidden > button[aria-label]`) |
 | a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
+| a skill's description on its card in the skills registry (Skills → Browse, bb 0.52, #391): skills.sh's summary, the skill author's words; bb's byline "by <source>", the counts and the buttons' hints on the card are translated | the card's `span.col-span-2.row-start-2` after the empty button over it, in `[data-bb-plugin="bb--skills"]` (`SKILL_REGISTRY_DESCRIPTION_SELECTOR`); see [A skill's description in the registry](#a-skills-description-in-the-registry) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
 | queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp`; but the body of an error's, a warning's or an operation's row in a thread's timeline, its detail whole (#385, #394, the `pre` of thread-detail `QU` in a row `…:error:<seq>`, `…:op:warning:<seq>`, `…:op:operation:<seq>` or `…:op:provider-turn-watchdog:<seq>`, outside any other protected area and without another mark of one on itself), where only bb's own details and its sentences around a provider's values are read, each row kind by its own entries, and the body of a thread's setup row (#418, `…:op:thread-provisioning:<seq>`), where only bb's steps are read, line by line, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
@@ -813,6 +814,25 @@ One word in there is the renderer's own: the heading "Footnotes" that bb's
 Markdown renderer writes over a listing's footnotes. bb renders it with
 the markup of an author's `## Footnotes`, so it stays English too (no
 overview of bb 0.52.0's built-in plugins has footnotes).
+
+### A skill's description in the registry
+
+The skills registry (Skills → Browse, `/extensions/skills`) lists the
+catalog of skills.sh. A card's description is the summary skills.sh
+lists for the skill: the `description` its author wrote into the
+skill's SKILL.md, fetched while bb runs. bb's strings do not carry it,
+it changes whenever the author edits the skill, and the agent reads the
+same words to choose the skill ("…mentions any 'grill' trigger
+phrases"). So it stays English as written, as a whole, like [a
+plugin's overview](#a-plugins-overview), also where it reads like a
+label or a template of bb's ("Settings", "Open Quill in editor"). bb's
+own words on the card stay translated: the byline "by <source>", the
+counts' hints ("1.2K installs"), the hints of the button over the card
+and of the fork button. A registry skill's page shows no such summary:
+its SKILL.md is rendered Markdown, which stays as written anyway. The
+[live check](docs/RELEASE.md) does not count the descriptions, so the
+coverage of `extensions_skills` does not depend on what skills.sh lists
+that day.
 
 ### Third-party plugin names
 
@@ -1782,11 +1802,14 @@ placeholders:
   изображение (ошибка)», «Файл прочитан (3s, ошибка)»,
   «ファイルを読み取りました（3s、エラー）»); a row that holds an agent's
   words (a command, a path, a command's description, a system row's
-  message, whose error bb writes in the destructive colour) keeps its
-  hint as written whole, also one that reads like a key ("Build (3s,
-  error)") or a template ("Ran (3s, error)"). A command's description that
-  reads exactly like a provider's label ("Read file") cannot be told from
-  that label and is read as it. Without a status, the hint of a row of an
+  message no entry reads, whose error bb writes in the destructive colour)
+  keeps its hint as written whole, also one that reads like a key ("Build
+  (3s, error)") or a template ("Ran (3s, error)"); a system row's message
+  that an entry reads (a warning's, an error's, a failed operation's, of
+  one piece) is translated with its status after it («Prompt durch einen
+  UserPromptSubmit-Hook blockiert: … (Fehler)», #380, #464). A command's
+  description that reads exactly like a provider's label ("Read file")
+  cannot be told from that label and is read as it. Without a status, the hint of a row of an
   agent's work of one piece reads as that piece, bb's duration after it as
   written («Файл прочитан (3s)», «Выполнено: mcp__notes (3s)», #358); a
   piece that stays English keeps its hint English too.
@@ -2879,7 +2902,15 @@ writes it so: a work summary (#280), a text of a place, which the plugin
 translates by the place's name hints around a name the page shows ("Install
 «<plugin>»", "Open in <editor>", a queued message's notice, a retry's status
 part by part, `nameHintMatcher` in `tools/livecheck-screens.mjs`, #452), also
-a title tooltip. It measures
+a title tooltip, and a timeline row's title of one piece with bb's duration
+or status after it, read and joined by `src/summary-status.ts` as the
+translator reads it ("Datei gelesen (13s)", a hook's error «… (Fehler)»,
+#464): in a `title` only, as bb wrote it (a provider's message may end in a
+space), its piece as the row reads it (the row's lead by its context entry,
+its exact entry with or without a trailing mark, its spaces squeezed, no
+longer than the translator looks up; only where none reads it a tool's
+name after bb's lead and one space, where bb shows no status, or a
+warning's or an error's row), never by another place's reading. It measures
 a label by the element whose own text it is, and a label whose words sit in
 a child element (a clamped `<p>` around a `<span>`) by the element that cuts
 it, listed apart (#72); bb's English of a cut label is laid out on the
@@ -3083,10 +3114,18 @@ their own (`plugins_github_github-suggestions`) and leaves the field
 again. The popover pass opens the plugin's menus there as on every
 screen and picks nothing; a call that would change GitHub all the same is
 refused by the stand-in and is a problem of the run. Each trigger key
-opens once per layout, so of the look-alike menus only the first is
-opened (the "Edit" of the assignees, not of the labels; the issues' row
-"⋮", not the pull requests'), and in zh-TW the state menus, whose 開啟
-("Open") is also the skip list's "Turn on", are left closed (#465). With
+opens once per layout; in the plugin the key holds the heading a trigger
+stands beside, else the tab of its list, so its look-alike menus open
+once each: the "Edit" of the assignees and of the labels, a row's "⋮" of
+the issues and of the pull requests (#465). A trigger that shows one
+text, which the plugin wrote over bb's English as the page recorded it
+and which an entry or a context entry translates so, is not looked up in
+the language's translations of the skip list by that text, whose other
+English is another label; the skip list still reads its English and its
+text as shown, a pair the page took by a template's shape alone is no
+such English, and a trigger whose English changed under the same text
+since it was listed is not clicked. zh-TW's state menus read 開啟, the plugin's
+word for "Open" and for "Turn on", and open (#465). With
 routes on the command line they are checked with the word `github` among
 them, or for one of their routes; a bb given with `--base` gets no
 stand-in, and a route of the plugin given there is opened as any other.
@@ -3123,7 +3162,10 @@ or menu item too), a text field, or its label says it acts (`SKIP_LABEL`: it del
 in, installs, changes a state or a layout, or leaves bb; tested on bb's
 English, which the check keeps for every label the plugin writes over, a
 label built around a name too, on what `aria-labelledby` names, on the
-whole of a long text, and on the language's translations of the list).
+whole of a long text, and on the language's translations of the list,
+but not for the one text of a trigger that shows nothing else, which the
+plugin wrote over as the page recorded it, by an entry of that English:
+its English is known, #465).
 The pointer goes onto a trigger first, at the point the click is to land
 (the middle of its part in the window), for 450 ms, longer than bb's hover
 delays; a popup that hover opens is scored and closed without a click, and
@@ -3134,7 +3176,8 @@ where the click would land on something else (it moved, a control inside
 it, a cover) is left alone; else the button goes down and up there. Each trigger is opened once per layout, on the first screen
 that has it, by the part of bb it is in, what it opens and its English
 label (bb's frame and the "More" of every row of a list once; a disabled
-one does not stand in for the next), in the page's order: at most 12
+one does not stand in for the next; in the GitHub plugin also by the
+heading beside it, else its list's tab, #465), in the page's order: at most 12
 triggers per screen, two submenus per menu, and 150 popups per layout,
 submenus and tooltips included (`POPOVER_LIMITS`; `--popovers sample`: 4
 triggers and 40 popups; `--popovers off`: none). CI runs the full pass:
@@ -3732,9 +3775,9 @@ section.
   left in the live check where its reason is English (the provider's). The skills
   registry's descriptions are skills.sh's: each skill's author wrote it,
   bb fetches it at run time and its strings do not carry it, so no
-  dictionary has an entry for one (#382); one that equals a label of bb's
-  is still read like that label, and the live check counts them as
-  English left (#391).
+  dictionary has an entry for one (#382), and they stay English as
+  written, one that equals a label of bb's too (#391, [A skill's
+  description in the registry](#a-skills-description-in-the-registry)).
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

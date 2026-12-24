@@ -839,11 +839,12 @@ the same rules:
   the check cannot queue) has less room: up to 40% of the line goes to the
   sender, so a status there is no longer than its English where it can be
   (#399, measured by hand at 390px). A skills.sh description in the skills
-  registry is no label of bb's and has no entry (README, Known
-  limitations): one clipped there means an entry crept in. Look the
-  key up in `dict/source/bb-app.jsonl` and the templates first: drop the
-  entry only where it is none of bb's strings (a description that
-  equals one of bb's labels, or a template's text, keeps its entry).
+  registry is no label of bb's: the plugin keeps it English as written
+  and the check neither scores nor measures it (#391, README "A skill's
+  description in the registry"). One that shows up as English left or
+  clipped on `extensions_skills` means bb changed the card's markup:
+  check `SKILL_REGISTRY_DESCRIPTION_SELECTOR` (src/translate.ts) against
+  the skills plugin's resource card.
 - **Clipped labels in child elements**: the same for a label whose words
   sit in a child element of the element that cuts it (#72): a plugin
   card's description `<p class="line-clamp-2"><span>…</span></p>`, a

@@ -31,6 +31,7 @@
 
 import { isBbApprovalTitle, type ApprovalKind } from "./approval-card.js";
 import { BB_TOOL_DONE_LABELS, BB_TOOL_LABELS } from "./dictionaries/bb-strings.js";
+import { VALUE_TOOL_LEAD } from "./name-hints.js";
 
 /** What bb writes in a question's place when the agent asked several at once. */
 const SEVERAL_QUESTIONS = /^\d+ questions$/;
@@ -173,18 +174,11 @@ const PIECE_LEADS: ReadonlySet<string> = new Set(AGENT_PIECE_LEADS);
 export const TOOL_NAME_LEADS: readonly string[] = ["Running ", "Ran ", "Reading on ", "Read on "];
 
 /**
- * A lead of a tool's row with the provider's label built from a value
- * (`Bf`): a tool's name after one of `TOOL_NAME_LEADS`, or a machine's after
- * bb harness's "Reading on " and "Read on ", then the title the provider
- * gave the call, or the path.
- */
-const VALUE_TOOL_LEAD = /^(?:Running|Ran|Reading on|Read on) \S/;
-
-/**
  * Whether `lead`, the first piece of a timeline row as bb wrote it, is the
  * label a provider builds from a tool's name or a machine's (#358:
  * "Ran mcp__notes", "Running spawn_agent", "Read on Studio"), and none of
- * bb's other leads ("Ran tool", "Running tool:", "Running command").
+ * bb's other leads ("Ran tool", "Running tool:", "Running command"):
+ * name-hints.ts `VALUE_TOOL_LEAD`.
  */
 export function isValueToolLead(lead: string): boolean {
   return VALUE_TOOL_LEAD.test(lead) && !PIECE_LEADS.has(lead) && !TOOL_LEADS.has(lead);
