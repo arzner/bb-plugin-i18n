@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Search results | 検索結果 | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
+| Search scope | 検索範囲 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
+| Search settings | 設定を検索 | SettingsSidebar, app-command-metadata (aria-label, text) | `src/bb-0.51-05.json` |
+| Search shortcuts | ショートカットを検索 | SettingsView (placeholder) | `src/bb-0.51-05.json` |
+| Search skills | スキルを検索 | plugin skills (searchPlaceholder) | `src/bb-0.51-05.json` |
+| Search tasks | タスクを検索 | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 | Search the focused terminal scrollback. | フォーカス中のターミナルのスクロールバックを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Search the text shown in the current bb desktop window. | 現在の bb デスクトップウィンドウに表示されているテキストを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Search the thread's files in a new panel tab. | 新しいパネルタブでスレッドのファイルを検索します。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
@@ -170,6 +176,8 @@
 | Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | プラグインの起動中は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定の検索結果 | SettingsSidebar (aria-label) | `src/bb-0.51-05.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | 設定 → マシン<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Setup guide | セットアップガイド | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-05.json` |
 | Setup method | セットアップ方法 | root-compose (aria-label) | `src/bb-0.51-05.json` |
@@ -188,6 +196,7 @@
 | Short name | 短い名前 | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | サーバーのツール名の先頭に付く短い名前（例：linear\_\_create\_issue）。小文字、数字、単一のアンダースコアで、32文字まで。デフォルトは名前から作成されます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | このショートカットは次で使用中： | SettingsView (text) | `src/bb-0.51-05.json` |
+| Shortcut already used by | このショートカットは次で使用中：<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Show | 表示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-05.json` |
 | Show 1 more line | あと1行を表示 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | このマシンがオフラインの間、サイドバーに警告を表示します。クラウドマシンのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
@@ -272,6 +281,7 @@
 | Sidebar tab groups must map one-to-one to panes | サイドバーのタブグループはペインと1対1で対応する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
 | Sidebar thread list | サイドバーのスレッド一覧 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
 | Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-05.json` |
+| Sign in | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | もう一度サインイン | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
@@ -310,6 +320,8 @@
 | Signed in · renews by itself | サインイン済み · 自動で更新 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in. Remote access is starting… | サインインしました。リモートアクセスを開始しています… | plugin connect (text) | `src/bb-0.52-03.json` |
 | Signed in. Turning on bb connect… | サインインしました。bb connect をオンにしています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | ここではサインアウトしましたが、getbb.app はこのサーバーの取り消しを確認できませんでした（<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
@@ -1002,13 +1014,5 @@
 | Unarchive the thread first. | 先にスレッドのアーカイブを解除してください。 | index (body) | `src/bb-0.51-06.json` |
 | Unarchive thread | スレッドのアーカイブを解除 | thread-unarchive-button (aria-label) | `src/bb-0.51-06.json` |
 | Unarchiving... | アーカイブを解除中… | thread-detail (pendingLabel) | `src/bb-0.51-06.json` |
-| Unassign me | 自分の割り当てを解除 | plugin github (text) | `src/bb-0.51-09.json` |
-| Unassigned | 未割り当て | SettingsView (text) | `src/bb-0.51-06.json` |
-| unassigned | 割り当て解除 |  | `core.json` |
-| Unattributed | 分類なし |  | `src/claude-code-context.json` |
-| Unavailable | 利用不可 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-06.json` |
-| Unavailable for this version of BB. | このバージョンの BB では利用できません。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Unavailable plugin | 利用できないプラグイン | SettingsView (title) | `src/bb-0.51-06.json` |
-| Unavailable thread | 利用できないスレッド | index, root-compose (label, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

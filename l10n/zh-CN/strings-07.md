@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn bb into … | 把 bb 变成 … |  | `src/bb-0.51-05.json` |
+| Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Turn finished — reply needed | 轮次已结束 — 需要回复 |  | `src/bb-0.51-05.json` |
+| Turn is not steerable | 此轮次无法引导 |  | `src/bb-0.51-05.json` |
+| Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
+| Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
 | Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
 | Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
@@ -511,10 +519,13 @@
 | Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
 | Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 会话已过期。请在主机器上运行 \`codex login\` 登录 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | 仪表板<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | 你的设备必须能够访问此地址；localhost 无法使用。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Your enabled plugins are running again. | 你启用的插件已重新运行。 | index (description) | `src/bb-0.51-07.json` |
 | Your GitHub account details: name, email address, GitHub login, and avatar URL. | 你的 GitHub 账号信息：姓名、电子邮件地址、GitHub 登录名和头像 URL。 |  | `src/bb-0.51-05.json` |

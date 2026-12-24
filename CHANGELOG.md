@@ -3,6 +3,71 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.133 (bb 0.52.0)
+
+- Sentences that bb splits around a value read in one language (#474). The
+  piece before the value had an exact entry and the piece after it was a
+  fragment of `dict/exclude.json`, so they read half translated
+  («Продолжить использовать 1.2.0 and check again …»). A row in every
+  language now takes each line, the value (a name, a version, a command, a
+  count, a host) as a fixed slot that stays as written: the issue's lines
+  (the first run's sign-in in the terminal and on the sign-in page's host, a
+  plugin update that waits, a failed activation, push notifications' hint,
+  New project's existing folder and cloning, Settings → Machines' move of
+  the server and its address hint, Storage & retention's disk space, the
+  application link dialog, a project's GitHub token, the Tasks plugin's
+  attachments that did not upload and its Active tab) and the rest of the
+  class: the pairing screen's `bb access pair` line, the Browser settings'
+  CLI line, the marketplace source's hint, a plugin's marketplace (both
+  variants), the update dialog's title, a plugin's viewer files, a thread's
+  model fallback, context window ("12k / 200k tokens", bb's compact
+  counts) and plugin form fallback, a browser tab an agent controls, the
+  queue's count from bb, New project's setup title and machine picker
+  ("last seen <time>"), Automations' timeout, Codex's hidden arguments,
+  Tasks' Manage tab, agent threads and a missing task, MCP connections'
+  heading for screen readers, the composer's worktree chip with bb's
+  "default" ("Branch from:" / "Reuse:" + "default"). A browser tab the
+  Browser Automation plugin controls names the plugin as everywhere else
+  («Автоматизация браузера управляет»), short since bb truncates the line
+  on a phone. ru, uk and ko write the sizes as their
+  templates do («256 КБ свободно из 1 ТБ», «256KB 사용 가능 / 1TB»), ko
+  without a compromise particle after a value. Where the value is bb's own
+  label (a command's title under Settings → Keyboard shortcuts) or bb's
+  words in a link (the first run's "your browser"), a row would keep it
+  English, so context entries translate the pieces around it, as for #469
+  (several titles are one text node and stay English, #480); "in",
+  "your browser", ", then paste the code it shows you.", ". Context
+  determines which command runs." and ". Replace it with" leave
+  `dict/exclude.json` for an empty exact value in every language. ja, ko,
+  zh-CN and zh-TW keep the "your browser" line English whole, where the
+  link would lead the sentence.
+- The whole class is now checked: `npm run strings` writes the lines bb
+  splits into pieces to `dict/source/bb-lines.jsonl` (`tools/split-lines.mjs`,
+  1282 lines in bb 0.52.0), and `src/split-lines.test.ts` renders each that
+  holds a piece left English on purpose, or a fragment without any entry,
+  with the real translator in every language and fails on one that reads
+  half translated: a new bb release's line of that kind fails it once its
+  snapshot is taken. A missing translation of a whole label is left to the
+  missing strings' report, and a value bb formats (a time, a size) is
+  rendered as "2", so those lines have tests on bb's markup. Lines its markup cannot render as bb
+  does are listed there with the reason and the test that reads them on
+  bb's markup (`src/split-line-rows.test.ts` for this release's).
+- Two lines that bb splits with a link and that stayed English whole read
+  whole in every language (#475), by context entries next to each other
+  as for #469: Settings → Mobile without a route ("No route is ready yet.
+  Set one up in" + the link "Settings → Machines" + ".", «Готового
+  маршрута пока нет. Настрой его в разделе Настройки → Машины.») and bb
+  account's sign-out whose revocation failed ("Signed out here, but
+  getbb.app didn't confirm it revoked this server (" + bb's message + ").
+  Remove it from" + the link "your dashboard" + "."), bb's message as
+  written. ja, zh-CN and zh-TW end the leads in a full-width colon before
+  bb's space and the lines in a full-width 。; their five pieces leave
+  `dict/exclude.json` for an empty exact value.
+- `npm run dict` takes the texts of these lines for bb's own: the six
+  warnings about the lone "." of the "global settings" lines in ja, zh-CN
+  and zh-TW (#469) are gone, since bb writes that "." as a JSX child of its
+  own.
+
 ## 0.12.132 (bb 0.52.0)
 
 - Lines that bb splits with a link or a button read in one language

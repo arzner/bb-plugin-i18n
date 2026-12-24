@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select Existing worktree to load worktrees. | Selecione Worktree existente para carregar os worktrees. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Select model | Selecionar modelo | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Select OpenAI Codex login method: | Escolha o método de login do OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select the next higher supported reasoning effort, wrapping after the highest. | Selecionar o próximo esforço de raciocínio suportado acima, voltando ao início depois do mais alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next lower supported reasoning effort, wrapping before the lowest. | Selecionar o próximo esforço de raciocínio suportado abaixo, voltando ao fim antes do mais baixo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next model of the composer's provider, wrapping at the end. | Selecionar o próximo modelo do provedor da caixa de mensagem, voltando ao início no fim. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | Selecionar o próximo provedor da caixa de mensagem, voltando ao início no fim. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Selecionar a próxima aba visível do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Selecionar o modelo anterior do provedor da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -106,6 +112,8 @@
 | Settings are unavailable while the plugin is missing. | Os ajustes ficam indisponíveis enquanto o plugin está ausente. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Os ajustes ficam indisponíveis enquanto o plugin está iniciando. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Resultados da busca nos ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | Ajustes → Máquinas<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Guia de configuração | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | Método de configuração | root-compose (aria-label) | `src/bb-0.51-06.json` |
@@ -124,6 +132,7 @@
 | Short name | Nome curto | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Nome curto que prefixa as ferramentas do servidor, como em linear\_\_create\_issue: letras minúsculas, dígitos e sublinhados únicos, no máximo 32 caracteres. Por padrão, um criado a partir do nome | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | Atalho já usado por | SettingsView (text) | `src/bb-0.51-06.json` |
+| Shortcut already used by | Atalho já usado por:<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Show | Mostrar | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | Mostrar mais 1 linha | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas na nuvem: ativado. |  | `src/bb-0.52-02.json` |
@@ -208,6 +217,7 @@
 | Sidebar tab groups must map one-to-one to panes | Os grupos de abas da barra lateral devem corresponder um a um aos painéis | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar thread list | Lista de conversas da barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Sign in | Entrar | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in | Entre<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | Entrar de novo | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Sign in again from the app | Entre de novo pelo app | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | Entrar de novo… | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -249,6 +259,8 @@
 | Signed in, but this provider offers no models for that kind of sign-in | Conectado, mas este provedor não oferece modelos para esse tipo de login |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Login feito. O acesso remoto está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed in. Turning on bb connect… | Login feito. Ativando o bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | Você saiu aqui, mas o getbb.app não confirmou que revogou este servidor (<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | Dispositivos conectados | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Entrando… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Saindo… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
@@ -1001,13 +1013,5 @@
 | Update didn't finish | A atualização não terminou | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update failed | Falha na atualização | ToolsView (aria-label, text, label) | `src/bb-0.51-07.json` |
 | Update in terminal | Atualizar no terminal | update-state (label) | `src/bb-0.51-07.json` |
-| Update it to keep using bb when sign-in is required. | Atualize para continuar usando o bb quando o login for exigido. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | Log da atualização copiado | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
-| Update needed | Atualização necessária | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
-| Update needs attention | A atualização precisa de atenção | ToolsView (aria-label) | `src/bb-0.51-07.json` |
-| Update now | Atualizar agora | SettingsView (label) | `src/bb-0.51-07.json` |
-| Update or reinstall bb. | Atualize ou reinstale o bb. | ToolsView (text) | `src/bb-0.51-07.json` |
-| Update outside the version range | Atualização fora da faixa de versões | ToolsView (aria-label) | `src/bb-0.51-07.json` |
-| Update preferences | Preferências de atualização | SettingsView (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

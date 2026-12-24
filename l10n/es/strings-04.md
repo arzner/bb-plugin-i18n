@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in | Abrir en | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
+| Open in browser | Abrir en el navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Open in Docs | Abrir en «Documentos» | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in editor | Abrir en el editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
+| Open in external browser | Abrir en un navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
+| Open in preferred app | Abrir en la app preferida | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open in right panel | Abrir en el panel derecho | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | Abrir en la barra lateral | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Open in split | Abrir en división | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
@@ -1004,11 +1010,5 @@
 | Select Existing worktree to load worktrees. | Elige Worktree existente para cargar los worktrees. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
 | Select model | Elegir modelo | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Select OpenAI Codex login method: | Elige el método de inicio de sesión de OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select the next higher supported reasoning effort, wrapping after the highest. | Elige el siguiente esfuerzo de razonamiento admitido más alto, volviendo al principio tras el más alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next lower supported reasoning effort, wrapping before the lowest. | Elige el siguiente esfuerzo de razonamiento admitido más bajo, volviendo al final tras el más bajo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next model of the composer's provider, wrapping at the end. | Elige el siguiente modelo del proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next provider for the composer, wrapping at the end. | Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next visible right-panel tab, wrapping across panel splits. | Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous model of the composer's provider, wrapping at the beginning. | Elige el modelo anterior del proveedor del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

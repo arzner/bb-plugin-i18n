@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update it to keep using bb when sign-in is required. | 로그인이 필수일 때도 bb를 계속 사용하려면 앱을 업데이트하세요. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | 업데이트 로그 복사됨 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
+| Update needed | 업데이트 필요 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
+| Update needs attention | 업데이트 확인 필요 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
+| Update now | 지금 업데이트 | SettingsView (label) | `src/bb-0.51-07.json` |
+| Update or reinstall bb. | bb를 업데이트하거나 다시 설치하세요. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Update outside the version range | 버전 범위를 벗어난 업데이트 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
+| Update preferences | 업데이트 환경설정 | SettingsView (title) | `src/bb-0.51-07.json` |
 | Update project path | 프로젝트 경로 업데이트 | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
 | Update retry failed | 업데이트 재시도 실패 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | bb 앱 업데이트 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
@@ -276,10 +284,13 @@
 | You can close this window. | 이 창을 닫아도 됩니다. | index (message) | `src/bb-0.51-07.json` |
 | You do not have permission to rename this item. | 이 항목의 이름을 변경할 권한이 없습니다. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
 | Your bb will be reachable again at: | 다음 주소에서 다시 bb에 접속할 수 있습니다: | plugin connect (text) | `src/bb-0.52-04.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 브라우저가 이 기기의 bb에 대한 액세스를 차단했습니다. 브라우저 설정에서 이 사이트의 로컬 네트워크 액세스를 허용한 다음 bb를 다시 불러오세요. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | 브라우저가 복사를 차단했습니다. 코드가 선택되어 있으니 직접 복사하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | 브라우저가 복사를 차단했습니다. URL이 선택되어 있으니 직접 복사하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Codex 세션이 만료되었습니다. 로그인하려면 기본 머신에서 \`codex login\`을 실행하세요 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | 대시보드<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | 기기가 이 주소에 접속할 수 있어야 합니다. localhost는 작동하지 않습니다. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
 | Your enabled plugins are running again. | 사용 설정한 플러그인이 다시 실행 중입니다. | index (description) | `src/bb-0.51-07.json` |
 | Your message edit is in the composer | 메시지 편집 내용이 입력창에 있습니다 | thread-detail (text) | `src/bb-0.51-07.json` |

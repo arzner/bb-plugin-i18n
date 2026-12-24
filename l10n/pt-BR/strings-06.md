@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update it to keep using bb when sign-in is required. | Atualize para continuar usando o bb quando o login for exigido. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | Log da atualização copiado | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
+| Update needed | Atualização necessária | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
+| Update needs attention | A atualização precisa de atenção | ToolsView (aria-label) | `src/bb-0.51-07.json` |
+| Update now | Atualizar agora | SettingsView (label) | `src/bb-0.51-07.json` |
+| Update or reinstall bb. | Atualize ou reinstale o bb. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Update outside the version range | Atualização fora da faixa de versões | ToolsView (aria-label) | `src/bb-0.51-07.json` |
+| Update preferences | Preferências de atualização | SettingsView (title) | `src/bb-0.51-07.json` |
 | Update project path | Atualizar caminho do projeto | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
 | Update retry failed | Falha ao tentar a atualização de novo | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | Atualizar o app do bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
@@ -276,10 +284,14 @@
 | You can close this window. | Você pode fechar esta janela. | index (message) | `src/bb-0.51-07.json` |
 | You do not have permission to rename this item. | Você não tem permissão para renomear este item. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
 | Your bb will be reachable again at: | Seu bb voltará a ficar acessível em: | plugin connect (text) | `src/bb-0.52-04.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
+| your browser | seu navegador<br>*only next to "in"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Seu navegador bloqueou o acesso ao bb neste dispositivo. Permita o acesso à rede local para este site nos ajustes do navegador e recarregue o bb. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | Seu navegador bloqueou a cópia. O código está selecionado; copie-o manualmente. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Seu navegador bloqueou a cópia. A URL está selecionada; copie-a manualmente. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Sua sessão do Codex expirou. Execute \`codex login\` na máquina principal para entrar | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | seu painel<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | Seus dispositivos precisam alcançar este endereço; localhost não funciona. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
 | Your enabled plugins are running again. | Seus plugins ativados estão rodando de novo. | index (description) | `src/bb-0.51-07.json` |
 | Your message edit is in the composer | A edição da sua mensagem está na caixa de mensagem | thread-detail (text) | `src/bb-0.51-07.json` |

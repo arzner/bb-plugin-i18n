@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Context compaction failed | コンテキストの圧縮に失敗しました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
+| Context compaction interrupted | コンテキストの圧縮が中断されました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
+| Context compaction skipped | コンテキストの圧縮をスキップしました | plugin bb-harness, plugin provider-acp, plugin provider-pi (summary) | `src/bb-0.51-09.json` |
+| Context window | コンテキストウィンドウ | thread-detail (text) | `src/bb-0.51-01.json` |
 | Context window exceeded | コンテキストウィンドウの上限を超えました |  | `src/bb-0.52-04.json` |
 | Continue | 続行 | OnboardingFirstRun, plugin bb-harness, thread-detail (text, primaryLabel) | `src/bb-0.51-01.json` |
 | Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -528,6 +532,7 @@
 | Enter Stand-in API key | Stand-in の API キーを入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter で実行中のターンにすぐ割り込みます。Command+Enter（Windows と Linux では Ctrl+Enter）で後で実行するフォローアップを追加します。 | SettingsView (description) | `src/bb-0.51-02.json` |
 | Enter this code | このコードを入力 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Enter this code | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Enter this code at | このコードの入力先： | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Enter this code on the other device's sign-in screen. | このコードを他のデバイスのサインイン画面に入力してください。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | 値を入力 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1010,9 +1015,5 @@
 | GitHub Star | GitHub スター | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.51-08.json` |
 | GitHub, open in split | GitHub、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | この bb ホストのタスクについて、エージェントに追加の指示とコンテキストを与えます。 | plugin custom-instructions (description) | `src/bb-0.51-10.json` |
-| Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | 「システム設定 → プライバシーとセキュリティ」で BB にフルディスクアクセスを許可してから、もう一度お試しください。 | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
-| Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | claude.ai のアーティファクトを読み取り・公開・編集する Artifact ツールを Claude Code に与えます。Claude は確認せずにプライベートなページを claude.ai に公開することがあります。ホストで claude.ai へのログインが必要です。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Give every thread without a project its own personal folder on the machine | プロジェクトのないスレッドごとに、マシン上の個人フォルダーを用意します | marketplace, plugin environment-personal-workspace (description, manifest.description) | `src/bb-0.52-01.json` |
-| Give every thread without a project its own personal workspace on the machine | プロジェクトのないスレッドに、マシン上の専用の個人ワークスペースを用意します |  | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy file name | 无法复制文件名 | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.51-05.json` |
+| Failed to copy file path | 无法复制文件路径 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.51-05.json` |
+| Failed to copy marketplace link. | 无法复制插件市场链接。 | ToolsView (errorMessage) | `src/bb-0.51-14.json` |
+| Failed to copy message link | 无法复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed to copy path. | 无法复制路径。 | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.51-14.json` |
 | Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
 | Failed to copy thread link | 无法复制对话链接 | index (text) | `src/bb-0.51-06.json` |
@@ -556,6 +560,7 @@
 | Importing from this browser isn't possible on this platform. | 此平台不支持从该浏览器导入。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-08.json` |
 | Importing… | 正在导入… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | 导入… | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
 | In 1 hour | 1 小时后 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-12.json` |
 | In 10 minutes | 10 分钟后 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-12.json` |
 | In 2 hours | 2 小时后 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-12.json` |
@@ -1012,10 +1017,5 @@
 | Machines | 机器 | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-07.json` |
 | Machines and apps use this address to reach the server on | 机器和应用通过此地址访问服务器，所在机器： | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Machines and configuration | 机器与配置 |  | `src/bb-0.51-03.json` |
-| Machines cannot reach this bb yet | 机器还无法访问此 bb | root-compose (text, title) | `src/bb-0.51-08.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接，失效时切换到下一条。启用后可以添加本地网络路由。在每台机器下次连接时生效。 |  | `src/bb-0.51-12.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接。新增“设置 → 设备”，可在其中登录其他浏览器、手机和电脑，并要求登录（本地网络路由需要此项）。关闭此项也会关闭“要求登录”。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | 机器离线 | sidebar-update-preferences (text) | `src/bb-0.51-06.json` |
-| macOS or Linux | macOS 或 Linux | AddMachineDialog (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

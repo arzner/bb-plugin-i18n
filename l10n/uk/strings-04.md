@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open getbb.app | Відкрити getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Open in | Відкрити в | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
+| Open in browser | Відкрити в браузері | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Open in Docs | Відкрити в «Документах» | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in editor | Відкрити в редакторі | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
+| Open in external browser | Відкрити в зовнішньому браузері | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | Відкрити в бажаному застосунку | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open in right panel | Відкрити в правій панелі | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | Відкрити на бічній панелі | plugin inline-vis (title) | `src/bb-0.51-09.json` |
@@ -1002,11 +1008,5 @@
 | Select elements in a Browser tab, comment on them, and add them to the prompt. | Вибирай елементи на вкладці браузера, коментуй їх і додавай до промпту. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.51-10.json` |
 | Select Existing worktree to load worktrees. | Вибери «Наявне робоче дерево», щоб завантажити робочі дерева. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
 | Select model | Вибрати модель | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Select OpenAI Codex login method: | Вибери спосіб входу в OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select the next higher supported reasoning effort, wrapping after the highest. | Вибрати наступний вищий підтримуваний рівень міркування, після найвищого — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next lower supported reasoning effort, wrapping before the lowest. | Вибрати наступний нижчий підтримуваний рівень міркування, перед найнижчим — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next model of the composer's provider, wrapping at the end. | Вибрати наступну модель провайдера поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next provider for the composer, wrapping at the end. | Вибрати наступного провайдера для поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next visible right-panel tab, wrapping across panel splits. | Вибрати наступну видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

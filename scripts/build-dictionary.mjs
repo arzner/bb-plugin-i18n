@@ -342,6 +342,34 @@ function readContexts() {
 }
 
 const contexts = readContexts();
+
+/**
+ * The texts of the lines bb splits into pieces (dict/source/bb-lines.jsonl,
+ * tools/split-lines.mjs): bb writes each as a JSX child of its own, so
+ * it is bb's text even where the extractor's filters keep it out of
+ * bb-app.jsonl, as the lone "." after the link "global settings" (#469).
+ */
+function readLinePieces() {
+  const pieces = new Set();
+  const path = join(dictDir, "source", "bb-lines.jsonl");
+  if (!existsSync(path)) return pieces;
+  const walk = (children) => {
+    for (const child of children) {
+      if (typeof child === "string") {
+        const key = normalizeKey(child);
+        if (key !== "") pieces.add(key);
+      } else if (Array.isArray(child.children)) walk(child.children);
+    }
+  };
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    if (line.trim().length > 0) walk(JSON.parse(line).children);
+  }
+  return pieces;
+}
+
+const linePieces = readLinePieces();
+/** Whether bb writes `text`: a string of its snapshot or a piece of one of its split lines. */
+const isBbText = (text) => contexts.has(text) || linePieces.has(text);
 const bbVersion = JSON.parse(readFileSync(join(dictDir, "source", "meta.json"), "utf8")).bbApp;
 
 const excluded = new Set(
@@ -436,7 +464,7 @@ for (const lang of languages) {
     // them in bb's bundles.
     if (condition === "markup") continue;
     for (const text of condition === "timelineRow" || condition === "siblingIcon" || condition === "plugin" ? [en] : [en, value]) {
-      if (!contexts.has(text)) {
+      if (!isBbText(text)) {
         console.warn(
           `warning: dict/${lang}/context.json: "${en}" (${condition} ${JSON.stringify(value)}): ` +
             `"${text}" is not in the strings of bb ${bbVersion}; check that bb still shows it`,
@@ -472,7 +500,7 @@ for (const lang of languages) {
   const unknownPieces = new Set();
   for (const entry of rowEntries) {
     for (const text of literalsOf(entry)) {
-      if (/^[A-Z]/.test(text) && !contexts.has(text) && !unknownPieces.has(text)) {
+      if (/^[A-Z]/.test(text) && !isBbText(text) && !unknownPieces.has(text)) {
         unknownPieces.add(text);
         console.warn(
           `warning: dict/${lang}/rows.json: "${text}" is not in the strings of bb ${bbVersion}; ` +

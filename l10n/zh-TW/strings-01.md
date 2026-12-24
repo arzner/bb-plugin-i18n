@@ -16,12 +16,21 @@
 | (offline) | （離線） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （無法使用） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-07.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ）。請在以下位置將其移除：<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | , then join the bb beta to install the app on your iPhone. | ，然後加入 bb 的 Beta 版測試，即可在 iPhone 上安裝應用程式。<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
 | . | 。<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
 | . | 。<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . Context determines which command runs. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Context determines which command runs. | 。實際執行哪個命令取決於上下文。<br>*only next to "Also used by"* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
 | . Install one and every agent you use in bb can run it. | 。安裝其中任一個，你在 bb 中使用的每個代理程式都能執行它。<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Replace it with | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Replace it with | 。是否取代為：<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | .bb-env-setup.sh cancelled | .bb-env-setup.sh 已取消 |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh failed | .bb-env-setup.sh 失敗 |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh finished | .bb-env-setup.sh 已完成 |  | `src/bb-0.52-setup.json` |
@@ -51,6 +60,7 @@
 | 5 hour | 5 小時 | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-11.json` |
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.52-04.json` |
 | 9 open | 9 個未完成 | ToolsView (text) | `src/bb-0.51-01.json` |
+| ? | ？<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value); the question mark is full-width here (Typography rule 1) | `context.json` |
 | A BB environment now uses this worktree | 現在有一個 BB 環境正在使用此工作樹 | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
 | A bb mcp-gateway command run in this thread asks. | 此對話中執行的 bb mcp-gateway 命令提出了請求。 |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 連線的簡短名稱或 ID，來自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -271,6 +281,7 @@
 | Also linked to | 也關聯到 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | 同時在那台機器上的這個絕對專案目錄中尋找 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Also used by | 也用於： | SettingsView (text) | `src/bb-0.51-01.json` |
+| Also used by | 也被以下命令使用：<br>*only next to ". Context determines which command runs."* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | Always | 一律 | plugin account-pool, plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Always allow | 一律允許 | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.51-01.json` |
 | Always allowed | 已一律允許 | SettingsView (text) | `src/bb-0.51-01.json` |
@@ -1015,9 +1026,5 @@
 | Copy code login (headless) | 複製代碼登入（無介面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Copy Codex authorization URL | 複製 Codex 授權 URL |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | 複製 Codex 登入代碼 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
-| Copy command | 複製命令 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
-| Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
-| Copy CSV | 複製 CSV | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy dev data path | 複製開發資料路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

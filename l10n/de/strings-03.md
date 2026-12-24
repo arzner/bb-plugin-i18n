@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
+| Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
+| Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden |  | `src/bb-0.50-16.json` |
 | Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to archive some threads | Einige Threads konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
@@ -589,6 +593,8 @@
 | Importing from this browser isn't possible on this platform. | Der Import aus diesem Browser ist auf dieser Plattform nicht möglich. | plugin-frontend (unsupportedPlatform) | `src/bb-0.50-22.json` |
 | Importing… | Wird importiert… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | Importieren… | SettingsView (actionLabel) | `src/bb-0.50-20.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
+| in | im<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | In 1 hour | In 1 Stunde | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
 | In 10 minutes | In 10 Minuten | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
 | In 2 hours | In 2 Stunden | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
@@ -1010,10 +1016,5 @@
 | Local host daemon is unavailable. | Der lokale Host-Daemon ist nicht verfügbar. | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Local network | Lokales Netzwerk | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Lokale UTF-8-Datei mit dem vollständigen vorgeschlagenen Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
-| Login session was not found. Start again. | Anmeldesitzung nicht gefunden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Looked for MCP servers to import | Nach importierbaren MCP-Servern gesucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| Looking for git repos you've touched recently… | Suche nach Git-Repos, an denen du kürzlich gearbeitet hast… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Looking for MCP servers to import | Suche nach importierbaren MCP-Servern | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Looking for servers… | Suche nach Servern… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

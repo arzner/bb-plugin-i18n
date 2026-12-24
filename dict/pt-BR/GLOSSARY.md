@@ -1049,6 +1049,37 @@ each such text has an empty value:
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Baixe o app mais recente» there only: «Esta versão do app do bb não consegue entrar no bb sozinha. Baixe o app mais recente e ele entra para você, ou digite um código abaixo.»
 - Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the leads are «Gerenciado nos» and «Herdado dos» there only, contracted with the article: «Gerenciado nos ajustes globais.», «Herdado dos ajustes globais.»
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «Continue usando a versão 1.2.0 e verifique de novo quando houver uma versão compatível do plugin.»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «O bb não conseguiu ativar Acme Tools. Ele restaurou a versão 1.2.0 e os dados dela.»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «Listado por Acme Plugins, um marketplace de terceiros que o BB não revisa.»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «Suas conversas, ajustes e dados de plugins vão para studio. Quando terminar, todas as máquinas e apps passam a usá-la, e a máquina servidor atual continua funcionando como uma máquina comum.»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «Navegue pelos arquivos de studio, para apontar uma cópia local que você já tenha.»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «Clonando em studio… Isso pode levar algum tempo.»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «última conexão há 3 h»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «Espaço em disco: 12.3 GB livres de 500 GB»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200k tokens»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «Na máquina do servidor, execute bb access pair, ou abra Ajustes → Dispositivos em um dispositivo que já esteja conectado e digite o código.»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Entre no Claude Code pelo terminal abaixo.»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Entre em github.com, depois cole o código que aparecer.»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Entre no seu navegador, depois cole o código que aparecer.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «Também usado por: Abrir ajustes. O contexto determina qual comando é executado.»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «Atalho já usado por: Abrir ajustes. Substituir por: Nova conversa?»
+
+Two lines bb splits with a link read whole by context entries (#475), as
+those of #469, and alone each piece has an empty value:
+
+- Settings → Mobile without a route ("No route is ready yet. Set one up in" + the link "Settings → Machines" + "."): «Nenhuma rota pronta ainda. Configure uma em Ajustes → Máquinas.»
+- bb account, a sign-out whose revocation failed ("Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + the link "your dashboard" + "."), bb's message as written: «… ). Remova-o no seu painel.»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | pt-BR |

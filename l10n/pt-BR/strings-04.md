@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open folder in… | Abrir pasta em… | thread-detail (label) | `src/bb-0.52-01.json` |
+| Open getbb.app | Abrir getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Open GitHub details | Abrir detalhes do GitHub |  | `src/bb-0.52-04.json` |
+| Open in | Abrir em | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
+| Open in browser | Abrir no navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Open in Docs | Abrir em “Documentos” | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | Abrir no editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | Abrir no navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | Abrir no app preferido | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1002,11 +1008,5 @@
 | Select Anthropic login method: | Escolha o método de login da Anthropic: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | Selecionar branch | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
 | Select elements in a Browser tab, comment on them, and add them to the prompt. | Selecione elementos numa aba do navegador, comente-os e adicione-os ao prompt. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.51-10.json` |
-| Select Existing worktree to load worktrees. | Selecione Worktree existente para carregar os worktrees. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
-| Select model | Selecionar modelo | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Select OpenAI Codex login method: | Escolha o método de login do OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select the next higher supported reasoning effort, wrapping after the highest. | Selecionar o próximo esforço de raciocínio suportado acima, voltando ao início depois do mais alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next lower supported reasoning effort, wrapping before the lowest. | Selecionar o próximo esforço de raciocínio suportado abaixo, voltando ao fim antes do mais baixo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next model of the composer's provider, wrapping at the end. | Selecionar o próximo modelo do provedor da caixa de mensagem, voltando ao início no fim. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

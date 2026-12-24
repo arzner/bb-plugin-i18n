@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy command | 명령 복사 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
+| Copy commit SHA | 커밋 SHA 복사 | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy CSV | CSV 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy dev data path | 개발 데이터 경로 복사 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy directory | 디렉터리 복사 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | 가져올 수 있는 정의 모두 복사 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | 파일 내용 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
@@ -495,6 +499,7 @@
 | Enter Stand-in API key | Stand-in API 키 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter는 실행 중인 턴에 바로 끼어듭니다. Command+Enter(Windows와 Linux에서는 Ctrl+Enter)는 나중에 실행할 후속 메시지를 추가합니다. | SettingsView (description) | `src/bb-0.51-02.json` |
 | Enter this code | 이 코드 입력 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Enter this code | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Enter this code at | 다음에서 이 코드를 입력하세요: | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | 다른 기기의 로그인 화면에 이 코드를 입력하세요. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | 값 입력 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1012,10 +1017,5 @@
 | Guided | 안내형 |  | `src/bb-0.51-12.json` |
 | Haiku 7 day | Haiku 7일 | plugin account-pool (haiku) | `src/bb-0.52-04.json` |
 | Hand off to a new thread | 새 스레드로 인계 | thread-detail (description) | `src/bb-0.51-03.json` |
-| Hand off to new thread | 새 스레드로 인계 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
-| Handoff to new thread | 새 스레드로 인계 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
-| Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Header | 헤더 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Handoff to new thread | Transferir para nova conversa | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
+| Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Header | Cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Headers | Cabeçalhos | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
@@ -88,6 +93,8 @@
 | Importing from this browser isn't possible on this platform. | Não é possível importar deste navegador nesta plataforma. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | Importando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | Importar… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
+| in | no<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | In 1 hour | Em 1 hora | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 10 minutes | Em 10 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 2 hours | Em 2 horas | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
@@ -863,6 +870,8 @@
 | No results | Sem resultados | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | Nenhum resultado corresponde à sua busca. | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | Sem revisores | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Nenhuma rota pronta ainda. Configure uma em<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Nenhuma execução ainda. | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Sem sandbox e sem aprovações — o agente pode executar qualquer coisa na sua máquina. | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | Nenhuma origem pesquisável | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1015,11 +1024,5 @@
 | Open file externally | Abrir arquivo externamente | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | Abrir arquivo em aba | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Abrir pasta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
-| Open folder in… | Abrir pasta em… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | Abrir getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Open GitHub details | Abrir detalhes do GitHub |  | `src/bb-0.52-04.json` |
-| Open in | Abrir em | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | Abrir no navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | Abrir em “Documentos” | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

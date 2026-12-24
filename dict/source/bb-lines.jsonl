@@ -1,0 +1,1282 @@
+{"children":[" ","It says: ",{"tag":"q","children":[{"value":true}]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[" Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":[" · ",{"tag":"button","children":[{"value":true}," (archived)"]}],"where":["plugin:storage-retention/app"]}
+{"children":[" · ",{"tag":"span","children":[{"value":true}," failing"]}],"where":["plugin:github-pr-status/app"]}
+{"children":[" · shown ",{"value":true}],"where":["plugin:git/app"]}
+{"children":[", ",{"value":true},". Sort ","ascending"],"where":["plugin:thread-list/app"]}
+{"children":[", ",{"value":true},". Sort ","descending"],"where":["plugin:thread-list/app"]}
+{"children":[", ",{"value":true},". Sort ",{"value":true}],"where":["plugin:thread-list/app"]}
+{"children":["::browser-preview","{session=\"…\"}"],"where":["plugin:browser-automation/app"]}
+{"children":["::inline-vis","{file=\"demo.html\"}"],"where":["plugin:inline-vis/app"]}
+{"children":["::workflow-preview","{run=\"wfr_…\"}"],"where":["plugin:workflows/app"]}
+{"children":["@",{"value":true}," on GitHub"],"where":["plugin:bb-account/app"]}
+{"children":["Active",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["Activity · ",{"value":true}],"where":["plugin:github/app"]}
+{"children":["After ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":["Agent threads",{"tag":"span","children":[{"value":true}," working now"]}],"where":["plugin:tasks/app"]}
+{"children":["All entries (",{"value":true},")"],"where":["plugin:storage-retention/app"]}
+{"children":["Also from the CLI: ",{"tag":"code","children":["bb browser import-sources"]}," and"," ",{"tag":"code","children":["bb browser import-cookies"]},"."],"where":["SettingsView"]}
+{"children":["Also linked to"," ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":["Also used by ",{"value":true},". Context determines which command runs."],"where":["SettingsView"]}
+{"children":["Always show ",{"value":true}," with"],"where":["thread-detail"]}
+{"children":["An https manifest URL, ",{"tag":"code","children":["git:<url>[@<ref>]"]},", or"," ",{"tag":"code","children":["path:<directory>"]}," on the bb server’s machine."," Set a subdirectory when the repository keeps marketplace.json outside its root."],"where":["SettingsView"]}
+{"children":["An https manifest URL, ",{"tag":"code","children":["git:<url>[@<ref>]"]},", or"," ",{"tag":"code","children":["path:<directory>"]}," on the bb server’s machine."],"where":["SettingsView"]}
+{"children":["Archive the existing bb data at ",{"value":true}],"where":["MachineRenameDialog"]}
+{"children":["Archived threads only (",{"value":true},")"],"where":["plugin:storage-retention/app"]}
+{"children":["Archived",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["Automations",{"tag":"span","children":["1"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":["Browse ",{"value":true},"'s files and point at a checkout you already have."],"where":["root-compose"]}
+{"children":["By environment",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["By read status",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["Changelog",{"value":true}],"where":["SettingsView"]}
+{"children":["Checking ",{"value":true},"…"],"where":["MachineRenameDialog"]}
+{"children":["Checking the server’s GitHub login…"," Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["Choose a new name for ",{"value":true},"."],"where":["MachineRenameDialog"]}
+{"children":["Choose a new name for this ",{"value":true},"."],"where":["ProjectRenameDialog","plugin:thread-list/app","rename-session-dialog"]}
+{"children":["Choose plugin",{"value":true}],"where":["thread-detail"]}
+{"children":["Claude"," threads on every machine now route through this account. Usage refreshes in the background."],"where":["plugin:account-pool/app"]}
+{"children":["Cleanup failed and ",{"value":true}," is not connected. Removing it now skips environment cleanup on the machine: files and worktrees left on its disk are not deleted, and its environments become read-only history. The machine provider's removal still runs. Use this only if the machine is gone or will not come back."],"where":["MachineRenameDialog"]}
+{"children":["Code expires in ",{"value":true}],"where":["SettingsView","plugin:connect/app"]}
+{"children":["Codex"," threads on every machine now route through this account. Usage refreshes in the background."],"where":["plugin:account-pool/app"]}
+{"children":["Command expired",{"value":true}],"where":["AddMachineDialog"]}
+{"children":["Command expires in ",{"value":true}],"where":["AddMachineDialog"]}
+{"children":["Commits",{"tag":"span","children":["2"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":["Compare on GitHub",{"value":true}],"where":["SettingsView"]}
+{"children":["Configure ",{"value":true}],"where":["root-compose"]}
+{"children":["Confirm this code on ",{"value":true},":"],"where":["plugin:bb-account/app","plugin:connect/app"]}
+{"children":["Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access."," ",{"tag":"a","href":true,"children":["Setup guide",{"value":true}]}],"where":["SettingsView"]}
+{"children":["Connected ",{"value":true}],"where":["plugin:account-pool/app"]}
+{"children":["Copy link",{"tag":"span","children":["Thread"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":["Could not load phone pairing: ",{"value":true}],"where":["plugin:connect/app"]}
+{"children":["Could not load vaults: ",{"value":true}],"where":["plugin:docs/app"]}
+{"children":["Could not load."," ",{"tag":"button","children":["Try again"]}],"where":["index"]}
+{"children":["Could not refresh: ",{"value":true},"."],"where":["plugin:workflows/app"]}
+{"children":["Couldn't load bb connect: ",{"value":true}],"where":["plugin:connect/app"]}
+{"children":["Couldn't read changes in ",{"value":true},": ",{"value":true}],"where":["plugin:git/app"]}
+{"children":["Create it"," ","at the vault root","."],"where":["plugin:docs/app"]}
+{"children":["Create it"," ",{"value":true},"."],"where":["plugin:docs/app"]}
+{"children":["Default shortcut left unbound: also used by"," ",{"value":true},"."],"where":["SettingsView"]}
+{"children":["Details",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["Diff too large to inline —"," ",{"tag":"*","href":true,"children":["view on GitHub ↗"]}],"where":["plugin:github/app"]}
+{"children":["Disabled — no automatic GitHub credentials are sent to other machines."," Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["Disk space: ",{"value":true}," free of"," ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":["Done. Selection now reads"," ",{"tag":"span","children":["rgba(47,180,255,.20)"]}," ","over the canvas, and file paths pick up the glove's steel blue —"," ",{"tag":"span","children":["build-color.py"]}," ","shows it inline.",{"tag":"span","children":[" ","Selected text stays readable."]}],"where":["plugin:theme-preview/app"]}
+{"children":["Each new code works once."," ","You can revoke your phone’s access from the ",{"value":true}," ","dashboard."],"where":["plugin:connect/app"]}
+{"children":["Empty projects",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["Enable ",{"value":true}," notifications above to receive updates."],"where":["plugin:push-notifications/app"]}
+{"children":["Enter this code ","in ",{"tag":"*","href":true,"children":["your browser"]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Enter this code ","in ",{"tag":"*","href":true,"children":[{"value":true}]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Enter this code ","on ",{"tag":"*","href":true,"children":["your browser"]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Enter this code ","on ",{"tag":"*","href":true,"children":[{"value":true}]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Enter this code at"," ",{"tag":"*","href":true,"children":[{"value":true}]}],"where":["plugin:bb-harness/app"]}
+{"children":["Example ",{"value":true}," of ",{"value":true},": "],"where":["plugin:plugin-api-docs/app"]}
+{"children":["Expires in ",{"value":true}],"where":["AddMachineDialog"]}
+{"children":["Failed to load ",{"value":true},": ",{"value":true}],"where":["plugin:inline-vis/app"]}
+{"children":["Failed to load PDF: ",{"value":true}],"where":["plugin:pdf-preview/app"]}
+{"children":["Failed to load Tailscale status: ",{"value":true}],"where":["plugin:tailscale/app"]}
+{"children":["Failed to load remote-access status: ",{"value":true}],"where":["plugin:connect/app"]}
+{"children":["Failed to load the board: ",{"value":true}],"where":["plugin:tasks/app"]}
+{"children":["Failed to load your bb account: ",{"value":true}],"where":["plugin:bb-account/app"]}
+{"children":["Files changed · ",{"value":true},{"tag":"span","children":[{"tag":"span","children":["+",{"value":true}]}," ",{"tag":"span","children":["−",{"value":true}]}]}],"where":["plugin:github/app"]}
+{"children":["Finish signing in on"," ",{"tag":"*","href":true,"children":[{"value":true}]},"."],"where":["plugin:connect/app"]}
+{"children":["Fixed by isolating the"," ",{"tag":"span","children":["Stripe mock"]}," ","per test."],"where":["plugin:plugin-api-docs/app"]}
+{"children":["Folder name",{"value":true}],"where":["plugin:docs/app"]}
+{"children":["Folder path",{"value":true}],"where":["plugin:docs/app"]}
+{"children":["Forwarded to other machines using"," ",{"tag":"code","children":["gh auth token --hostname github.com"]},". The primary machine uses its local Git authentication."," Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["Forwarded to other machines using"," ",{"tag":"code","children":["gh auth token --hostname github.com"]},". The primary machine uses its local Git authentication."],"where":["ProjectsSettingsSection"]}
+{"children":["Found on",{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":["From a terminal: ",{"tag":"span","children":["bb account login"]}],"where":["plugin:bb-account/app"]}
+{"children":["Full changelog",{"value":true}],"where":["SettingsView"]}
+{"children":["GitHub is not logged in. Run gh auth login on the server, or add your own GH_TOKEN."," Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["Host",{"value":true}],"where":["plugin:docs/app"]}
+{"children":["How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",{"tag":"span","children":[{"value":true}]}],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","accepting"," ·"," ",{"value":true}," in flight · used by ","no machines"," · refreshing…"],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","accepting"," ·"," ",{"value":true}," in flight · used by ","no machines"],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","accepting"," ·"," ",{"value":true}," in flight · used by ",{"value":true}," · refreshing…"],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","accepting"," ·"," ",{"value":true}," in flight · used by ",{"value":true}],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","not accepting"," ·"," ",{"value":true}," in flight · used by ","no machines"," · refreshing…"],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","not accepting"," ·"," ",{"value":true}," in flight · used by ","no machines"],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","not accepting"," ·"," ",{"value":true}," in flight · used by ",{"value":true}," · refreshing…"],"where":["plugin:account-pool/app"]}
+{"children":["Hub ","not accepting"," ·"," ",{"value":true}," in flight · used by ",{"value":true}],"where":["plugin:account-pool/app"]}
+{"children":["Importance",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["Inherited from ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["Install"," ",{"tag":"a","href":true,"children":["TestFlight"]},", then join the bb beta to install the app on your iPhone."],"where":["SettingsView"]}
+{"children":["Its"," ",{"tag":"span","children":[{"value":true}]}," ","will be archived too. Archived threads stay available and can be unarchived."],"where":["ThreadArchiveDialog"]}
+{"children":["Its"," ",{"tag":"span","children":[{"value":true}]}," ","will be deleted too."," ","This action cannot be undone."],"where":["ThreadDeleteDialog"]}
+{"children":["Its"," ",{"tag":"span","children":[{"value":true}]}," ","will be deleted too."," "],"where":["ThreadDeleteDialog"]}
+{"children":["Keep using ",{"value":true}," and check again when a compatible plugin version is available."],"where":["ToolsView"]}
+{"children":["Kind",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["Laid out six tiles: surfaces, ink, accents, status, lines, type. Each sits on"," ",{"tag":"code","children":["--card"]}," ","with a seam border, so the sheet reads in both modes without retinting."],"where":["plugin:theme-preview/app"]}
+{"children":["Listed by"," ",{"tag":"span","children":[{"value":true}]},", a third-party marketplace that BB does not review."],"where":["ToolsView"]}
+{"children":["Listed by"," ",{"tag":"span","children":[{"value":true}]},". BB does not review its plugins."],"where":["ToolsView"]}
+{"children":["Loading ",{"value":true},"…"],"where":["plugin:skills/app"]}
+{"children":["Loading ",{"value":true}],"where":["plugin:skills/app"]}
+{"children":["MCP in ","this project"],"where":["plugin:mcp-gateway/app"]}
+{"children":["MCP in ",{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":["Machines and apps use this address to reach the server on ",{"value":true}," ","after the move."],"where":["MachineRenameDialog"]}
+{"children":["Metadata",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["Missing checkouts (",{"value":true},")"],"where":["plugin:storage-retention/app"]}
+{"children":["Move the server to ",{"value":true}],"where":["MachineRenameDialog"]}
+{"children":["Name",{"value":true}],"where":["plugin:docs/app"]}
+{"children":["New task",{"value":true}],"where":["plugin:tasks/app"]}
+{"children":["Next",{"value":true}],"where":["plugin:automations/app"]}
+{"children":["No git remote"," · ",{"value":true}," · ",{"value":true}],"where":["ProjectDetailSettingsView"]}
+{"children":["No route is ready yet. Set one up in"," ",{"tag":"*","href":true,"children":["Settings → Machines"]},"."],"where":["AddMachineDialog"]}
+{"children":["No shortcuts match “",{"value":true},"”."],"where":["SettingsView"]}
+{"children":["On the server machine run ",{"tag":"code","children":["bb access pair"]},", or open Settings → Devices on a device that is already signed in, then enter the code."],"where":["PairingScreen"]}
+{"children":["Only your ",{"value":true}," account can open this bb. Manage the account under Plugins → bb account."],"where":["plugin:connect/app"]}
+{"children":["Open ",{"value":true}," and discard your unsaved changes?",{"value":true},{"value":true}],"where":["plugin:monaco-editor/app"]}
+{"children":["Open getbb.app",{"value":true}],"where":["plugin:bb-account/app","plugin:connect/app"]}
+{"children":["Open in right panel",{"value":true}],"where":["plugin:workflows/app"]}
+{"children":["Open machine",{"value":true}],"where":["AddMachineDialog"]}
+{"children":["Open release notes",{"tag":"span","children":["Navigation"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":["Open settings",{"value":true}],"where":["ToolsView","plugin:plugin-api-docs/app"]}
+{"children":["Open the ",{"value":true}," sign-in page",{"value":true}],"where":["plugin:bb-harness/app"]}
+{"children":["Open this ",{"value":true}," link?"],"where":["ApplicationUrlDialogView"]}
+{"children":["Open thread",{"value":true}],"where":["plugin:storage-retention/app","plugin:tasks/app"]}
+{"children":["Opening…",{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":["Other instances (",{"value":true},")"],"where":["plugin:storage-retention/app"]}
+{"children":["Overridden by the GH_TOKEN variable below."," Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["PR #",{"value":true},""],"where":["plugin:github-pr-status/app"]}
+{"children":["PR #",{"value":true},{"value":true}],"where":["plugin:github-pr-status/app"]}
+{"children":["Page ",{"value":true}," of ",{"value":true}],"where":["plugin:automations/app"]}
+{"children":["Provider icons",{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":["Queue",{"value":true}],"where":["SettingsView"]}
+{"children":["Re-enter ",{"value":true},". No values were copied from"," ",{"value":true},". Each value goes to"," ",{"value":true}," only; no agent sees it."],"where":["plugin:mcp-gateway/app"]}
+{"children":["Reload from disk and discard your unsaved changes?",{"value":true},{"value":true}],"where":["plugin:monaco-editor/app"]}
+{"children":["Remote access uses your bb account. Once you sign in, this bb gets a private URL like"," ",{"tag":"span","children":["you.",{"value":true}]},". Your code and data stay on this machine."],"where":["plugin:connect/app"]}
+{"children":["Remove ",{"value":true},"?"],"where":["MachineRenameDialog"]}
+{"children":["Rename ",{"value":true}],"where":["ProjectRenameDialog","plugin:thread-list/app","rename-session-dialog"]}
+{"children":["Reply to ",{"value":true}],"where":["plugin:bulk-reply/app"]}
+{"children":["Requested by MCP server"," ",{"tag":"span","children":[{"value":true}]}],"where":["plugin:provider-codex/app"]}
+{"children":["Retry response",{"value":true}],"where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"]}
+{"children":["Revoke all (",{"value":true},")"],"where":["plugin:connect/app"]}
+{"children":["Scan failed: ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":["Scanned ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":["Secrets will be written directly to"," ",{"tag":"code","children":[{"value":true}]}],"where":["plugin:secrets/app"]}
+{"children":["Secrets will be written directly to"," ",{"value":true},{"tag":"code","children":[{"value":true}]}],"where":["plugin:secrets/app"]}
+{"children":["Sends ",{"value":true}],"where":["QueuedMessagesList","plugin:scheduled-send/app"]}
+{"children":["Set up ",{"value":true}," on ",{"value":true}],"where":["root-compose"]}
+{"children":["Set up by bb"," ","· forwards to ",{"value":true}],"where":["plugin:tailscale/app"]}
+{"children":["Set up machine access",{"value":true}],"where":["ToolsView"]}
+{"children":["Set up outside bb, so bb won't remove it"," ","· forwards to ",{"value":true}],"where":["plugin:tailscale/app"]}
+{"children":["Setup guide",{"value":true}],"where":["SettingsView"]}
+{"children":["Shortcut already used by"," ",{"value":true},". Replace it with"," ",{"value":true},"?"],"where":["SettingsView"]}
+{"children":["Show less",{"value":true}],"where":["plugin:inline-vis/app"]}
+{"children":["Show more",{"value":true}],"where":["ThreadSearchPaletteMode","plugin:inline-vis/app"]}
+{"children":["Showing the first ",{"value":true}," changed files. Additional changes are omitted."],"where":["plugin:git/app"]}
+{"children":["Showing the first ",{"value":true}," entries; this project is larger."],"where":["plugin:monaco-editor/app"]}
+{"children":["Showing the first ",{"value":true}," of"," ",{"value":true}," lines."],"where":["BbSourceCode"]}
+{"children":["Sign in ","in ",{"tag":"*","href":true,"children":["your browser"]},", then paste the code it shows you."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","in ",{"tag":"*","href":true,"children":["your browser"]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","in ",{"tag":"*","href":true,"children":[{"value":true}]},", then paste the code it shows you."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","in ",{"tag":"*","href":true,"children":[{"value":true}]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","on ",{"tag":"*","href":true,"children":["your browser"]},", then paste the code it shows you."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","on ",{"tag":"*","href":true,"children":["your browser"]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","on ",{"tag":"*","href":true,"children":[{"value":true}]},", then paste the code it shows you."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in ","on ",{"tag":"*","href":true,"children":[{"value":true}]},"."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in again",{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":["Sign in to ",{"value":true}," in the terminal below."],"where":["OnboardingFirstRun"]}
+{"children":["Sign in to ",{"value":true}," in the terminal."],"where":["OnboardingFirstRun"]}
+{"children":["Sign out of ",{"value":true}],"where":["plugin:bb-harness/app"]}
+{"children":["Signed in again to ",{"value":true}],"where":["plugin:account-pool/app"]}
+{"children":["Signed in",{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":["Signed out here, but getbb.app didn't confirm it revoked this server (",{"value":true},"). Remove it from"," ",{"tag":"*","href":true,"children":["your dashboard"]},"."],"where":["plugin:bb-account/app"]}
+{"children":["Sort",{"value":true}],"where":["resource-list"]}
+{"children":["Start again",{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":["Steer",{"value":true}],"where":["SettingsView"]}
+{"children":["Sub-task of",{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":["Summary",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["Switched from ",{"value":true}," to"," ",{"value":true}],"where":["thread-detail"]}
+{"children":["Tags",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["Task ",{"tag":"span","children":[{"value":true}]}," was created, but ",{"value":true}," attachment",""," failed to upload."],"where":["plugin:tasks/app"]}
+{"children":["Task ",{"tag":"span","children":[{"value":true}]}," was created, but ",{"value":true}," attachment","s"," failed to upload."],"where":["plugin:tasks/app"]}
+{"children":["The plugin form crashed. ","Cancel"," to continue."],"where":["thread-detail"]}
+{"children":["The plugin form crashed. ","Stop turn"," to continue."],"where":["thread-detail"]}
+{"children":["The plugin form is unavailable. ","Cancel"," to continue."],"where":["thread-detail"]}
+{"children":["The plugin form is unavailable. ","Stop turn"," to continue."],"where":["thread-detail"]}
+{"children":["The server’s GitHub login will be used after saving."," Managed in ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":["Their"," ",{"tag":"span","children":[{"value":true}]}," ","will be archived too. Archived threads stay available and can be unarchived."],"where":["ThreadArchiveDialog"]}
+{"children":["Their"," ",{"tag":"span","children":[{"value":true}]}," ","will be deleted too."," ","This action cannot be undone."],"where":["ThreadDeleteDialog"]}
+{"children":["Their"," ",{"tag":"span","children":[{"value":true}]}," ","will be deleted too."," "],"where":["ThreadDeleteDialog"]}
+{"children":["This bb stays signed in to your bb account. Turn remote access on to reach it again","","."],"where":["plugin:connect/app"]}
+{"children":["This bb stays signed in to your bb account. Turn remote access on to reach it again",{"value":true},"."],"where":["plugin:connect/app"]}
+{"children":["This build includes changes since ",{"value":true}],"where":["SettingsView"]}
+{"children":["This code works once."," ","You can revoke your phone’s access from the ",{"value":true}," ","dashboard."],"where":["plugin:connect/app"]}
+{"children":["This permanently deletes the database, settings and plugin data"," ",{"value":true}," kept when the server moved to ",{"value":true},". The server on ",{"value":true}," is not affected."],"where":["MachineSettingsView"]}
+{"children":["This project (",{"value":true}," repos)"],"where":["plugin:github/app"]}
+{"children":["This revokes ",{"value":true},"'s access to this server."," ",{"value":true}],"where":["MachineRenameDialog"]}
+{"children":["This will stop current work. ","Its"," ",{"tag":"span","children":[{"value":true}]}," ","will be archived too. Archived threads stay available and can be unarchived."],"where":["ThreadArchiveDialog"]}
+{"children":["This will stop current work. ","Their"," ",{"tag":"span","children":[{"value":true}]}," ","will be archived too. Archived threads stay available and can be unarchived."],"where":["ThreadArchiveDialog"]}
+{"children":["Three blacks were fragmenting the frame. The base theme's"," ",{"tag":"code","children":[".fixed.bg-sidebar"]}," ","block was overriding the variant's sidebar tokens, so it rendered"," ",{"tag":"span","children":["#1d1d1d"]}," ","instead of true black."],"where":["plugin:theme-preview/app"]}
+{"children":["To change which machine runs the server, open the ⋯ menu on another machine below and choose"," ",{"tag":"span","children":["Move server here"]},"."],"where":["SettingsView"]}
+{"children":["Too large to display (",{"value":true}," changed lines)."],"where":["plugin:git/app"]}
+{"children":["Tool: ",{"value":true}],"where":["thread-detail"]}
+{"children":["Trending agent skills from"," ",{"tag":"a","href":true,"children":["skills.sh"]},". Install one and every agent you use in bb can run it."],"where":["plugin:skills/app"]}
+{"children":["Unavailable · ",{"value":true}],"where":["plugin:tasks/app"]}
+{"children":["Unavailable —"," ","unknown reason"],"where":["plugin:connect/app"]}
+{"children":["Unavailable —"," ",{"value":true}],"where":["plugin:connect/app"]}
+{"children":["Unidentified source (",{"value":true},")"],"where":["plugin:storage-retention/app"]}
+{"children":["Update ",{"value":true}," to ",{"value":true},"?"],"where":["ToolsView"]}
+{"children":["Update ",{"value":true}],"where":["SettingsView"]}
+{"children":["Updating bb to ",{"value":true}],"where":["AppUpdateHostViews"]}
+{"children":["Waiting for you to authorize… expires in"," ",{"value":true},":",{"value":true}],"where":["plugin:account-pool/app"]}
+{"children":["What's new in bb ",{"value":true}],"where":["SettingsView"]}
+{"children":["Your ",{"value":true}," account has reached its machine limit."," ",{"tag":"*","href":true,"children":["Revoke a device you no longer use"]}," ","in the dashboard, then try again."],"where":["plugin:connect/app"]}
+{"children":["Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb."," ",{"tag":"a","href":true,"children":["Setup guide",{"value":true}]}],"where":["SettingsView"]}
+{"children":["Your phone reaches bb over the same routes as your machines."," ",{"tag":"*","href":true,"children":["Change routes"]}],"where":["AddMachineDialog"]}
+{"children":["Your plugin data is snapshotted first — if ",{"value":true}," fails to start, bb restores ",{"value":true}," and its data automatically."],"where":["plugin-ui"]}
+{"children":["Your threads, settings and plugin data move to ",{"value":true},". Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine."],"where":["MachineRenameDialog"]}
+{"children":["[Image: ","image","]"],"where":["thread-detail"]}
+{"children":["[Image: ",{"value":true},"]"],"where":["thread-detail"]}
+{"children":["[Video: ","video","]"],"where":["thread-detail"]}
+{"children":["[Video: ",{"value":true},"]"],"where":["thread-detail"]}
+{"children":["and ",{"value":true}," more"],"where":["MachineRenameDialog","SettingsView"]}
+{"children":["bb ",{"value":true}," · ",{"value":true}],"where":["SettingsView"]}
+{"children":["bb couldn’t activate ",{"value":true},". It restored"," ",{"value":true}," and its data."],"where":["ToolsView"]}
+{"children":["bb couldn’t connect to its local editor helper. Make sure the bb desktop app or CLI is running on this device, then retry. If it is already running, a remote browser origin may need to be configured."," ",{"tag":"a","href":true,"children":["Setup guide",{"value":true}]}],"where":["SettingsView"]}
+{"children":["browser-preview requires a valid session attribute, e.g."," ",{"tag":"code","children":["::browser-preview","{session=\"…\"}"]}],"where":["plugin:browser-automation/app"]}
+{"children":["exit code ",{"value":true}],"where":["TerminalOutputBlock"]}
+{"children":["from ",{"value":true}],"where":["SidebarUpdatesBadge"]}
+{"children":["importance ",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["imported ",{"value":true}],"where":["SettingsView"]}
+{"children":["in ",{"tag":"*","href":true,"children":["your browser"]}],"where":["OnboardingFirstRun"]}
+{"children":["in ",{"tag":"*","href":true,"children":[{"value":true}]}],"where":["OnboardingFirstRun"]}
+{"children":["in ",{"value":true}],"where":["thread-detail"]}
+{"children":["inline-vis requires a file attribute, e.g."," ",{"tag":"code","children":["::inline-vis","{file=\"demo.html\"}"]}],"where":["plugin:inline-vis/app"]}
+{"children":["into ",{"tag":"span","children":["…"]}],"where":["root-compose"]}
+{"children":["into ",{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
+{"children":["last seen"," ",{"value":true}],"where":["root-compose"]}
+{"children":["on ",{"tag":"*","href":true,"children":["your browser"]}],"where":["OnboardingFirstRun"]}
+{"children":["on ",{"tag":"*","href":true,"children":[{"value":true}]}],"where":["OnboardingFirstRun"]}
+{"children":["on ",{"value":true}," machines"],"where":["plugin:git/app"]}
+{"children":["plugin ",{"value":true}," crashed"],"where":["index"]}
+{"children":["since ",{"value":true},""],"where":["plugin:connect/app"]}
+{"children":["since ",{"value":true},{"value":true}],"where":["plugin:connect/app"]}
+{"children":["updated"," ",{"value":true}],"where":["plugin:memory/app"]}
+{"children":["used ",{"value":true}],"where":["plugin:account-pool/app"]}
+{"children":["via ",{"value":true}],"where":["SettingsView"]}
+{"children":["workflow-preview requires exactly one valid run attribute, e.g."," ",{"tag":"code","children":["::workflow-preview","{run=\"wfr_…\"}"]}],"where":["plugin:workflows/app"]}
+{"children":["you.",{"value":true}],"where":["plugin:connect/app"]}
+{"children":[" · ","Transcription did not finish"],"where":["plugin-frontend"]}
+{"children":["· ",{"value":true}," from bb"],"where":["QueuedMessagesList"]}
+{"children":["“",{"value":true},"” and its run history will be permanently removed."],"where":["plugin:automations/app"]}
+{"children":["⚡ agent",{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"*","href":true,"children":["Automation"]},{"tag":"span","children":["·"]},{"value":true},{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"*","href":true,"children":["Automation"]},{"tag":"span","children":["·"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"tag":"*","href":true,"children":["Compare on GitHub",{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"tag":"*","href":true,"children":["Full changelog",{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"tag":"*","href":true,"children":["Open getbb.app",{"value":true}]}],"where":["plugin:bb-account/app","plugin:connect/app"]}
+{"children":[{"tag":"*","href":true,"children":["Open machine",{"value":true}]}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"*","href":true,"children":["Open settings",{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"*","href":true,"children":["Open the ",{"value":true}," sign-in page",{"value":true}]}],"where":["plugin:bb-harness/app"]}
+{"children":[{"tag":"*","href":true,"children":["Project settings"]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["plugin:thread-list/app"]}
+{"children":[{"tag":"*","href":true,"children":["Set up machine access",{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"*","href":true,"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":["Archived"," ",{"value":true}]}]},{"value":true}],"where":["SettingsView"]}
+{"children":[{"tag":"*","href":true,"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Archived"," ",{"value":true}]}]},{"value":true}],"where":["SettingsView"]}
+{"children":[{"tag":"*","href":true,"children":[{"value":true},"Browse plugins"]},{"value":true}],"where":["ToolsView"]}
+{"children":[{"tag":"*","href":true,"children":[{"value":true},"Browse plugins"]}],"where":["ToolsView"]}
+{"children":[{"tag":"*","href":true,"children":[{"value":true},"Plugin details"]}],"where":["ToolsView"]}
+{"children":[{"tag":"a","href":true,"children":["Open the sign-in page again"]}," · ",{"tag":"button","children":["It did not come back to bb"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"a","href":true,"children":[{"value":true},"Download"]}],"where":["FilePreview"]}
+{"children":[{"tag":"a","href":true,"children":[{"value":true},{"tag":"span","children":["#",{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":["Auto-merge on"]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"a","href":true,"children":[{"value":true},{"tag":"span","children":["#",{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]}]},{"tag":"span","children":["Auto-merge on"]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"a","href":true,"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":["Opens in a new tab"]}]}],"where":["ToolsView"]}
+{"children":[{"tag":"button","children":["Check microphone access"]}," ","to see available devices."],"where":["SettingsView"]}
+{"children":[{"tag":"button","children":["Choose plugin",{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"button","children":["Save title"]},{"tag":"button","children":["Cancel"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":["Saving…"]},{"tag":"button","children":["Cancel"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":["Sub-task of",{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":["All"]}]},{"value":true}],"where":["plugin:provider-usage/app"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":["More models"]},{"value":true}]}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":["Queue"]},{"tag":"span","children":["· ",{"value":true}," from bb"]},{"value":true},{"value":true}]}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":["Queue"]},{"value":true},{"value":true}]}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":[{"value":true},"Star current draft"]},{"tag":"span","children":[{"value":true}]}]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":[{"value":true},"Star current draft"]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":[{"value":true},"Star current draft"]}]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"tag":"span","children":[{"value":true},"Star current draft"]}]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"value":true}," (archived)"]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"All machines"]},{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"All storage"]},{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Back"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Create “",{"value":true},"”"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Reload"]},{"tag":"button","children":[{"value":true},"Open externally"]}],"where":["BrowserTabDeck"]}
+{"children":[{"tag":"button","children":[{"value":true},"Set due date"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Sort",{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Sort"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Star"]},{"tag":"button","children":["Insert"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"value":true},"Starred"]},{"tag":"button","children":["Insert"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",""]},{"tag":"span","children":["▸"]}]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",""]},{"tag":"span","children":["▸"]}]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",""]},{"tag":"span","children":["▾"]}]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",""]},{"tag":"span","children":["▾"]}]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",{"value":true}]},{"tag":"span","children":["▸"]}]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",{"value":true}]},{"tag":"span","children":["▸"]}]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",{"value":true}]},{"tag":"span","children":["▾"]}]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",{"value":true}]},{"tag":"span","children":["▾"]}]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copied"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copy failed"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copy for agent"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copying…"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":["Link a bb project…"]}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true}," PRs",{"value":true}]}]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true}," PRs"]}]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}]},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true},{"value":true}]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true},{"value":true}]},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true}]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true}]},{"value":true},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"button","children":[{"value":true}]},{"tag":"span","children":["Handoff to new thread"]}],"where":["thread-and-compose"]}
+{"children":[{"tag":"caption","children":["Project worktree counts on this machine"]},{"value":true},{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"caption","children":["Storage by category"]},{"value":true},{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"legend","children":["Who can use it"]},{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["","Not started"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"span","children":["+",{"value":true}]}," ",{"tag":"span","children":["−",{"value":true}]}," ","· ",{"value":true}," file",""],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":["+",{"value":true}]}," ",{"tag":"span","children":["−",{"value":true}]}," ","· ",{"value":true}," file","s"],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":["1 other machine has nothing to update"]},{"tag":"button","children":["Hide machines"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":["1 other machine has nothing to update"]},{"tag":"button","children":["Hide"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":["1 other machine has nothing to update"]},{"tag":"button","children":["Show all"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":["1 other machine has nothing to update"]},{"tag":"button","children":["Show machines"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":["18"]},{"tag":"span","children":["18"]},{"tag":"span","children":["beforeEach(() => {"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["19"]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["− sharedMock.reset()"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["2 prototypes ready"]},{"tag":"span","children":["→ compare side by side"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[":",{"value":true}]},{"tag":"span","children":["Unavailable —"," ","unknown reason"]},{"value":true}],"where":["plugin:connect/app"]}
+{"children":[{"tag":"span","children":[":",{"value":true}]},{"tag":"span","children":["Unavailable —"," ",{"value":true}]},{"value":true}],"where":["plugin:connect/app"]}
+{"children":[{"tag":"span","children":["Actions"]},{"tag":"span","children":[{"value":true},"Open browser"]},{"tag":"span","children":[{"value":true},"Start terminal"]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Active"]},{"tag":"span","children":["agents working now"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":["Add API key…"]},{"tag":"span","children":["Metered fallback, never routes first"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":["Archive the existing bb data at ",{"value":true}]},{"tag":"span","children":[{"value":true},". bb renames it to a backup folder next to it and never merges it."]}],"where":["MachineRenameDialog"]}
+{"children":[{"tag":"span","children":["Automation"]},{"tag":"span","children":["·"]},{"value":true},{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Automation"]},{"tag":"span","children":["·"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Automations",{"tag":"span","children":["1"]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Nightly CI check"]},{"tag":"span","children":["Next 9:00 AM"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["BB Official"]},{"tag":"span","children":[{"value":true}," ","plugin"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["BB Official"]},{"tag":"span","children":[{"value":true}," ","plugins"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Binary file."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["Capabilities"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Code expired"]},{"value":true}],"where":["SettingsView","plugin:connect/app"]}
+{"children":[{"tag":"span","children":["Code expires in ",{"value":true}]}],"where":["SettingsView","plugin:connect/app"]}
+{"children":[{"tag":"span","children":["Cold storage moves archived threads out of bb’s database into compressed files."]}," ","That keeps bb fast as your history grows. Moved threads leave your archive and search; restoring one brings it back with its full history."],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Command expired"]},{"value":true},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"span","children":["Command expired"]},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"span","children":["Command expires in ",{"value":true}]},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"span","children":["Command used"]},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"span","children":["Commits",{"tag":"span","children":["2"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Computer Use"]},{"tag":"span","children":["·"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:provider-codex/app"]}
+{"children":[{"tag":"span","children":["Configuration"]},{"value":true},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Connection"]},{"tag":"span","children":["Status"]},{"tag":"span","children":["Available in"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["Context window"]},{"tag":"span","children":[{"value":true},"% used"]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Couldn't load surrounding context."]}," ",{"value":true}],"where":["TimelineFileDiffBlock"]}
+{"children":[{"tag":"span","children":["Creating thread"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":["Custom instructions"]},{"tag":"span","children":["Added to every agent task on this host."]},{"tag":"span","children":["Keep answers concise and run focused tests."]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Default branch"]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":["Default:"]},{"value":true}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":["Defaults:"]},{"value":true}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":["Delete development data when its checkout is removed"]},{"tag":"span","children":["After scans, remove ~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data."]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Delete thread storage on archive"]},{"tag":"span","children":["Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped."]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Details"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Disk version loaded."]},{"value":true}],"where":["plugin:monaco-editor/app"]}
+{"children":[{"tag":"span","children":["Dockerfile"]},{"value":true}],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"tag":"span","children":["Docs"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:docs/app"]}
+{"children":[{"tag":"span","children":["Endless theme family"]},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":["Environment"]},{"value":true}],"where":["plugin:thread-list/app"]}
+{"children":[{"tag":"span","children":["Estimated context"]},{"tag":"span","children":[{"value":true},"% used"]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Example ",{"value":true}," of ",{"value":true},": "]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Failed to load this file's diff."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["Fewer models"]},{"value":true}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"span","children":["Files and terminals in"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Floating widget"]},{"tag":"span","children":["2 agents active"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["From"]},{"tag":"span","children":[{"value":true}]}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":["GitHub CLI not authenticated"]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":["GitHub CLI unavailable — retrying"]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":["Hello"]},{"tag":"span","children":["A friendly example plugin."]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["ID"]},{"tag":"span","children":["Title"]},{"tag":"span","children":["Assignee"]},{"tag":"span","children":["Status"]},{"tag":"span","children":["Updated"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":["Install the bb app on your phone:"]},{"value":true}],"where":["plugin:connect/app"]}
+{"children":[{"tag":"span","children":["Live preview"]},{"tag":"span","children":["Connecting…"]}],"where":["MicrophonePreferences"]}
+{"children":[{"tag":"span","children":["Live preview"]},{"tag":"span","children":["Listening"]}],"where":["MicrophonePreferences"]}
+{"children":[{"tag":"span","children":["Live preview"]},{"tag":"span","children":["Unavailable"]}],"where":["MicrophonePreferences"]}
+{"children":[{"tag":"span","children":["Live preview"]},{"tag":"span","children":[{"value":true}]}],"where":["MicrophonePreferences"]}
+{"children":[{"tag":"span","children":["Live shadow"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":["Loading ",{"value":true}]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true},{"value":true}]},{"value":true},{"value":true}],"where":["plugin:skills/app"]}
+{"children":[{"tag":"span","children":["Loading environments"]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":["Loading plugin settings…"]},{"value":true},{"value":true}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Loading plugin settings…"]},{"value":true}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Loading plugins"]},{"value":true}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Loading skills.sh skills"]},{"value":true}],"where":["plugin:skills/app"]}
+{"children":[{"tag":"span","children":["Loading…"]},{"value":true}],"where":["plugin:docs/app"]}
+{"children":[{"tag":"span","children":["MCP in ","this project"]},{"tag":"span","children":["MCP in"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["MCP in ",{"value":true}]},{"tag":"span","children":["MCP in"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["Manage"]},{"tag":"span","children":["labels, presets, folders"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":["Message from"]}," ",{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Message from"]}," ",{"value":true}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Modal image ID"]},{"value":true}],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"tag":"span","children":["More models"]},{"value":true}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"span","children":["Name"]},{"tag":"span","children":["CPU"]},{"tag":"span","children":["Memory (MiB)"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"tag":"span","children":["Name"]},{"value":true}],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"tag":"span","children":["Navigation couldn't load."]},{"value":true}],"where":["index"]}
+{"children":[{"tag":"span","children":["New"]},{"tag":"span","children":["branch"]}],"where":["plugin:environment-project-checkout/app"]}
+{"children":[{"tag":"span","children":["New"]},{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["No extension"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["No renderable diff for this file."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["No runs yet."]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":["None installed"]},{"tag":"*","href":true,"children":[{"value":true}]}],"where":["MachineSettingsView"]}
+{"children":[{"tag":"span","children":["None"]},{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["Not created"]},{"tag":"span","children":["· provisioning failed"]}],"where":["ThreadInfoEntries"]}
+{"children":[{"tag":"span","children":["Not used in"]},{"value":true},{"tag":"span","children":[{"value":true}," ","· ",{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Not used in"]},{"value":true},{"tag":"span","children":[{"value":true}," ","· ",{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Nothing to show yet"]},{"tag":"span","children":["Changes, pull requests, and related threads show up here."]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Open in split"]},{"value":true}],"where":["ThreadSearchPaletteMode"]}
+{"children":[{"tag":"span","children":["Open release notes",{"tag":"span","children":["Navigation"]}]},{"value":true},{"tag":"span","children":["Copy link",{"tag":"span","children":["Thread"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Opens these files in a plugin-provided viewer:"]},{"tag":"span","children":["and files named"]},{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Opens these files in a plugin-provided viewer:"]},{"tag":"span","children":["named"]},{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Opens these files in a plugin-provided viewer:"]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["and files named"]},{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Opens these files in a plugin-provided viewer:"]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["named"]},{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["Opens these files in a plugin-provided viewer:"]},{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["PR #",{"value":true},""]},{"value":true},{"value":true}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["PR #",{"value":true},""]},{"value":true}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["PR #",{"value":true},""]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["PR #",{"value":true},{"value":true}]},{"value":true},{"value":true}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["PR #",{"value":true},{"value":true}]},{"value":true}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["PR #",{"value":true},{"value":true}]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["Pairing code"]},{"value":true}],"where":["PairingScreen"]}
+{"children":[{"tag":"span","children":["Pinned threads are never archived, moved to cold storage or deleted."]}," ","Automation targets aren’t protected on their own, so pin the ones you want to keep."],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Pinned"]},{"value":true},{"tag":"span","children":["Projects"]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Project name:"]},{"tag":"span","children":[{"value":true}]}],"where":["ProjectPathDialog"]}
+{"children":[{"tag":"span","children":["Queue"]},{"tag":"span","children":["· ",{"value":true}," from bb"]},{"value":true},{"value":true}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":["Queue"]},{"value":true},{"value":true}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":["Queue"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Remote access and hosted services start once it does."]},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["plugin:bb-account/app"]}
+{"children":[{"tag":"span","children":["Remote access and hosted services use this account."]},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["plugin:bb-account/app"]}
+{"children":[{"tag":"span","children":["Run release checklist"]},{"tag":"span","children":["Plugins"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Runs unavailable."]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":["Said"]},{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Session cost"]},{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["Ship release candidate"]},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Quick palette"]},{"tag":"kbd","children":["⇧⌘P"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Ship release candidate"]},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Quick palette"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Ship the release notes"]},{"value":true},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Showing the first ",{"value":true}," of"," ",{"value":true}," lines."]},{"value":true}],"where":["BbSourceCode"]}
+{"children":[{"tag":"span","children":["Showing variables for"]},{"value":true}],"where":["ProjectsSettingsSection"]}
+{"children":[{"tag":"span","children":["Sign in to ","Claude"]},{"tag":"span","children":["Opens ChatGPT with a device code"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":["Sign in to ","Claude"]},{"tag":"span","children":["Opens claude.ai, paste the code back"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":["Sign in to ","Codex"]},{"tag":"span","children":["Opens ChatGPT with a device code"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":["Sign in to ","Codex"]},{"tag":"span","children":["Opens claude.ai, paste the code back"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":["Sign-in"]},{"tag":"span","children":["Finish signing in in the tab that opened."]},{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["Sign-in"]},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":["Sync failed — check `gh auth status`"]},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":["Theme didn’t apply."]},{"tag":"button","children":["Retry"]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":["This diff was truncated for display."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["This document changed elsewhere while you were editing."]},{"value":true},{"value":true}],"where":["plugin:docs/app"]}
+{"children":[{"tag":"span","children":["This document was moved or deleted elsewhere."]},{"value":true}],"where":["plugin:docs/app"]}
+{"children":[{"tag":"span","children":["This document was moved or deleted."]},{"value":true}],"where":["plugin:docs/app"]}
+{"children":[{"tag":"span","children":["This file was deleted."]}," ",{"value":true}],"where":["TimelineFileDiffBlock","plugin:git/app"]}
+{"children":[{"tag":"span","children":["Too large to display (",{"value":true}," changed lines)."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["Too large to display (",{"value":true}," changed lines)."]}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":["Unknown project"]}," ","· ",{"value":true}," ",{"tag":"span","children":["(",{"value":true},")"]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Untitled thread"]},{"tag":"span","children":["Moving…"]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Untitled thread"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":["Up to date"]},{"value":true}],"where":["MachineSettingsView"]}
+{"children":[{"tag":"span","children":["Usage"]},{"value":true},{"tag":"button","children":[{"value":true}]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:provider-usage/app"]}
+{"children":[{"tag":"span","children":["Used by"]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["Voice input failed"]},{"tag":"span","children":[" · ","Transcription did not finish"]}],"where":["plugin-frontend"]}
+{"children":[{"tag":"span","children":["Voice input failed"]},{"tag":"span","children":[" · ",{"value":true}]}],"where":["plugin-frontend"]}
+{"children":[{"tag":"span","children":["Waiting for"]},{"tag":"span","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["bb connect is on"]},{"value":true}],"where":["plugin:connect/app"]}
+{"children":[{"tag":"span","children":["bb"]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":["bb-plugins"]},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":["captions and music added"]},{"tag":"span","children":["→ rendering first cut"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["mermaid"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":["reply drafted"]},{"tag":"span","children":["→ fix thread opened"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":["themes/endless-color.css"]},{"tag":"span","children":["+2 −1"]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":["·"]},{"tag":"span","children":["Auto-merge"]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"tag":"span","children":["✓"]},{"tag":"span","children":["Compatible with your bb and plugin SDK"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD"," · locked"," · prunable"]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD"," · locked",""]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD",""," · prunable"]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD","",""]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true}," · locked"," · prunable"]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true}," · locked",""]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},""," · prunable"]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["A"]},{"tag":"span","children":["B"]},{"tag":"span","children":["×"]}]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["5-hour limit"]},{"tag":"span","children":["18% left"]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["API key",{"tag":"span","children":["secret"]}]},{"tag":"span","children":["Stored server-side; never sent to the browser."]}]},{"tag":"span","children":["[set]"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Case-sensitive search"]},{"tag":"span","children":["Match capitalisation when looking things up."]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Connected as @acme-bot"]},{"tag":"span","children":["Test connection"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Couldn't load surrounding context."]}," ",{"value":true}]}],"where":["TimelineFileDiffBlock"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Delete development data when its checkout is removed"]},{"tag":"span","children":["After scans, remove ~/.bb-dev folders with missing checkouts and stop their servers. Checks run hourly, including for existing development data."]}]},{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Delete thread storage on archive"]},{"tag":"span","children":["Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped."]}]},{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["From"]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["·"]},{"value":true}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["From"]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["·"]}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["From"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["From"]},{"tag":"span","children":[{"value":true}]}]}],"where":["QueuedMessagesList"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Machine"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["No extension"]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Not created"]},{"tag":"span","children":["· provisioning failed"]}]}],"where":["ThreadInfoEntries"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Retry attempts"]},{"tag":"span","children":["Maximum retries before stopping."]}]},{"tag":"span","children":["3"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Search saved prompts"]},{"tag":"span","children":["Review this change"]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Select a machine"]}]},{"value":true}],"where":["ProjectPathDialog"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["This file was deleted."]}," ",{"value":true}]}],"where":["TimelineFileDiffBlock","plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":["Your plugin"]},{"tag":"span","children":[{"value":true},"release-notes"]},{"tag":"span","children":[{"value":true},"roadmap"]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD"," · locked"," · prunable"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD"," · locked",""]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD",""," · prunable"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":["Detached HEAD","",""]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true}," · locked"," · prunable"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true}," · locked",""]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"bdi","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},""," · prunable"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["A"]},{"tag":"span","children":["B"]},{"tag":"span","children":["×"]}]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["5-hour limit"]},{"tag":"span","children":["18% left"]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]}]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["API key",{"tag":"span","children":["secret"]}]},{"tag":"span","children":["Stored server-side; never sent to the browser."]}]},{"tag":"span","children":["[set]"]}]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Case-sensitive search"]},{"tag":"span","children":["Match capitalisation when looking things up."]}]},{"value":true}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["API key",{"tag":"span","children":["secret"]}]},{"tag":"span","children":["Stored server-side; never sent to the browser."]}]},{"tag":"span","children":["[set]"]}]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Case-sensitive search"]},{"tag":"span","children":["Match capitalisation when looking things up."]}]},{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Retry attempts"]},{"tag":"span","children":["Maximum retries before stopping."]}]},{"tag":"span","children":["3"]}]},{"tag":"span","children":[{"tag":"span","children":["Custom instructions"]},{"tag":"span","children":["Added to every agent task on this host."]},{"tag":"span","children":["Keep answers concise and run focused tests."]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},"Attach files"]},{"tag":"span","children":[{"value":true},"Skills"]},{"tag":"span","children":[{"value":true},"Your action"]}]},{"value":true}]},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Search saved prompts"]},{"tag":"span","children":["Review this change"]}]},{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},"Attach files"]},{"tag":"span","children":[{"value":true},"Skills"]},{"tag":"span","children":[{"value":true},"Your action"]}]},{"value":true}]},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},"Attach files"]},{"tag":"span","children":[{"value":true},"Skills"]},{"tag":"span","children":[{"value":true},"Your action"]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]}]},{"tag":"span","children":[{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]}]},{"tag":"span","children":[{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]}]},{"tag":"span","children":[{"value":true},{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}," ","/ ",{"value":true}," tokens"]},{"tag":"span","children":[{"value":true},"% left"]}],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}," ","· the start of every tool name, as in"," ",{"tag":"span","children":[{"value":true},"__tool"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["(offline)"]}]}],"where":["ThreadInfoEntries"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},"%"]},{"tag":"span","children":["—"]}]},{"tag":"span","children":["Reset time not reported.",""]}],"where":["plugin:provider-usage/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},"%"]},{"tag":"span","children":["—"]}]},{"tag":"span","children":["Reset time not reported.",{"value":true}]}],"where":["plugin:provider-usage/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},"%"]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["Reset time not reported.",""]}],"where":["plugin:provider-usage/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},"%"]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["Reset time not reported.",{"value":true}]}],"where":["plugin:provider-usage/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},"::your-directive"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},"```ui"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":[" (current)"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":[" (current)"]}]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":["(unavailable)"]}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]},{"tag":"span","children":["refreshing usage…"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]},{"tag":"span","children":["used ",{"value":true}]},{"tag":"span","children":["refreshing usage…"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]},{"tag":"span","children":["used ",{"value":true}]}],"where":["plugin:account-pool/app"]}
+{"children":[{"tag":"span","children":[{"value":true}," ","file"," "]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}," ","files"," "]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}," Closed"]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":[{"value":true}," Open"]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":[{"value":true}," is controlling this tab"]},{"tag":"button","children":["Stop"]},{"tag":"button","children":["Take over"]}],"where":["BrowserTabDeck"]}
+{"children":[{"tag":"span","children":[{"value":true}," manual"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}," · #",{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"*","href":true,"children":["Open on GitHub ↗"]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Add to chat"]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"Your action"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Fix flaky checkout tests"]},{"tag":"span","children":[{"value":true},"Review retries"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Not started"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Pick a release channel"]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Cancel"]},{"tag":"span","children":["Submit"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Plugin details"]},{"value":true},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Re-ran checkout suite",{"tag":"span","children":["Completed"]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Ready"]},{"value":true},{"value":true},{"value":true},{"value":true}],"where":["OnboardingFirstRun"]}
+{"children":[{"tag":"span","children":[{"value":true},"Ready"]},{"value":true},{"value":true},{"value":true}],"where":["OnboardingFirstRun"]}
+{"children":[{"tag":"span","children":[{"value":true},"Replying to"]},{"value":true}],"where":["plugin:side-chat/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Star current draft"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Star current draft"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"To"]},{"tag":"button","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]}],"where":["plugin:bulk-reply/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"To"]},{"tag":"button","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]}],"where":["plugin:bulk-reply/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Your section"]},{"tag":"span","children":["Release 1.4 · Bug triage · Design QA"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Your section"]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Connected as @acme-bot"]},{"tag":"span","children":["Test connection"]}]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"Your section"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"acme-app · worktree"]},{"tag":"span","children":["Full Access"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"bash"]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Working directory unavailable"]}]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"bash"]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Working directory unavailable"]}]}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"bash"]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},"bash"]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["not scanned"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scan failed"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"button","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["·"]},{"tag":"span","children":["scanning…"]}]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Diff"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading environments"]},{"value":true}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"value":true}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"value":true}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true}]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["All projects"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["Loading…"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Loading themes…"]}]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["All projects"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["Loading…"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["PR #482"]}]},{"tag":"span","children":[{"value":true},"Changes",{"tag":"span","children":[{"tag":"span","children":["+12"]}," ",{"tag":"span","children":["-3"]}]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Select a machine"]}]},{"value":true}],"where":["ProjectPathDialog"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Theme"]}]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Unavailable"]}]},{"value":true}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["All projects"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["Loading…"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Your banner"]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"Your context"]},{"tag":"span","children":["Changed files"]}]},{"tag":"span","children":["Context details"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Your banner"]}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"Your context"]},{"tag":"span","children":["Changed files"]}]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["Your tab"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["acme-app ",{"tag":"span","children":["· worktree"]}]}]},{"tag":"span","children":["Full Access"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["from the next turn"]}]},{"value":true}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["retry-notes.md"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":["default"]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":[{"value":true}]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":["default"]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":[{"value":true}]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}," (you)"]}]}],"where":["plugin:github/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"Your context"]},{"tag":"span","children":["Changed files"]}]},{"tag":"span","children":["Context details"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"Your context"]},{"tag":"span","children":["Changed files"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["All projects"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Loading…"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["No project"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["this machine"]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["via ",{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["via ",{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true},{"tag":"span","children":[" (current)"]}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true},{"tag":"span","children":[" (current)"]}]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true},{"tag":"span","children":[" (current)"]}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true},{"tag":"span","children":["this machine"]}]},{"tag":"span","children":["last seen"," ",{"value":true}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true},{"tag":"span","children":["this machine"]}]},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true},{"tag":"span","children":["this machine"]}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]}," ",{"tag":"span","children":[{"value":true}," ","plugin"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]}," ",{"tag":"span","children":[{"value":true}," ","plugins"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},"Install",{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},"Install"],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},"Installed",{"tag":"span","children":[{"value":true}]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},"Installed"],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":["Archived"," ",{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":["last seen"," ",{"value":true}]},{"value":true}],"where":["root-compose"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Working directory unavailable"]}]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Working directory unavailable"]}]}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"tag":"span","children":[{"value":true},{"value":true},"s timeout"]},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:automations/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"value":true}]},{"value":true},{"value":true},{"tag":"button","children":["Open thread",{"value":true}]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]}," ","/ ",{"value":true}," tokens"],"where":["thread-detail"]}
+{"children":[{"tag":"span","children":[{"value":true}]}," ","· the start of every tool name, as in"," ",{"tag":"span","children":[{"value":true},"__tool"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]}," ",{"tag":"span","children":[{"value":true}," ","plugin"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]}," ",{"tag":"span","children":[{"value":true}," ","plugins"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]}," will stop working on all devices until you turn remote access back on. This bb stays signed in to your bb account."],"where":["plugin:connect/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"14:02 ·"," ",{"tag":"span","children":["themes/endless-color.css"]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"14:18 · checks completed"],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"15:04 ·"," ",{"tag":"span","children":["sheets/specimen-grid.css"]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"Checking for updates…"],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"Default"],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"New task",""],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"New task",{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"No installed plugins track updates."],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"Nothing to update for 1 plugin."],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"Offline"],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},"Online"],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"*","href":true,"children":["Details"]},{"tag":"button","children":["Skip"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"*","href":true,"children":["Details"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Add title"]},{"tag":"button","children":["Star draft"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Add title"]},{"value":true}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Hide machines"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Hide"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retry"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Show all"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Show less"]}],"where":["plugin:automations/app","plugin:connect/app","plugin:skills/app","thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Show machines"]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Show more"]}],"where":["thread-and-compose"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Star draft"]}],"where":["plugin:prompt-library/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["(offline)"]}],"where":["ThreadInfoEntries"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["1 file"]}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["19"]},{"tag":"span","children":["+ stripeMock.reset()"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["20"]},{"tag":"span","children":["+ inventoryMock.reset()"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Archived"," ",{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Available"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Cancel"]},{"tag":"span","children":["Submit"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Click to open voice preferences."]}],"where":["plugin-frontend"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust."]}],"where":["AddMachineDialog"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Med"]}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Moving…"]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Opens a search view"]}],"where":["CommandPaletteBody"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Project"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["XHigh"]}],"where":["ModelReasoningMenu"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["bb reads this worktree's changes once it is available."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["bb reads this worktree's changes once it is available."]}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["bb reads this worktree's changes once the machine is resumed."]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["bb reads this worktree's changes once the machine is resumed."]}],"where":["plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["importance ",{"value":true}]},{"tag":"span","children":["updated"," ",{"value":true}]}],"where":["plugin:memory/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["needs you"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["not running"]},{"value":true}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Couldn't load surrounding context."]}," ",{"value":true}]}],"where":["TimelineFileDiffBlock"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Hello"]},{"tag":"span","children":["A friendly example plugin."]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Loading context…"]}]}],"where":["TimelineFileDiffBlock","plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Opens a search view"]}]}],"where":["CommandPaletteBody"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["This file was deleted."]}," ",{"value":true}]}],"where":["TimelineFileDiffBlock","plugin:git/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Opens a search view"]}]}],"where":["CommandPaletteBody"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":["Opens a search view"]}]}],"where":["CommandPaletteBody"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ","plugin"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ","plugins"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," agents"]}],"where":["ToolsView"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Address withheld"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Local command"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}],"where":["plugin:workflows/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"Fable 5 · High"]},{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"Release checklist"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"Uploading"]}],"where":["plugin:composer/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"open"]}],"where":["launcherRow"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Opens a search view"]}]}],"where":["CommandPaletteBody"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Failed · try again"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"Updating"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"value":true},"/",{"value":true}," sub-tasks"],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":[" (current)"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":["(unavailable)"]}],"where":["plugin:tasks/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":["Opens a search view"]}],"where":["CommandPaletteBody"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Search saved prompts"]},{"tag":"span","children":["Review this change"]}]},{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"strong","children":[{"value":true}]}," at"," "],"where":["plugin:secrets/app"]}
+{"children":[{"value":true}," ","Compact rows"],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true}," ","Include drafts"],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true}," ","Notifications"],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true}," ","Refresh file"],"where":["FilePreview"]}
+{"children":[{"value":true}," ","Refreshing file"],"where":["FilePreview"]}
+{"children":[{"value":true}," ","Watch this branch"],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true}," ","awaiting removal"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," ","elapsed"],"where":["plugin:workflows/app"]}
+{"children":[{"value":true}," ","plugin"],"where":["ToolsView"]}
+{"children":[{"value":true}," ","plugins"],"where":["ToolsView"]}
+{"children":[{"value":true}," ","thread"],"where":["SettingsView"]}
+{"children":[{"value":true}," ","threads"],"where":["SettingsView"]}
+{"children":[{"value":true}," ","total"],"where":["plugin:workflows/app"]}
+{"children":[{"value":true}," ",{"tag":"a","href":true,"children":["Get the latest app"]}," ","and it signs in for you, or enter a code below."],"where":["PairingScreen"]}
+{"children":[{"value":true}," ",{"value":true}," remains installed. Keep using it and check again when a compatible plugin version is available."],"where":["ToolsView"]}
+{"children":[{"value":true}," (archived)"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," (build ",{"value":true},")"],"where":["SettingsView"]}
+{"children":[{"value":true}," (default)",{"value":true}],"where":["SettingsView"]}
+{"children":[{"value":true}," (offline)"],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true}," Closed"],"where":["plugin:github/app"]}
+{"children":[{"value":true}," Copy file path"],"where":["FilePreview"]}
+{"children":[{"value":true}," Disabled"],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true}," Download"],"where":["FilePreview"]}
+{"children":[{"value":true}," MB"],"where":["SettingsView"]}
+{"children":[{"value":true}," Open in editor"],"where":["FilePreview"]}
+{"children":[{"value":true}," Open"],"where":["plugin:github/app"]}
+{"children":[{"value":true}," Running"],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true}," agents"],"where":["ToolsView"]}
+{"children":[{"value":true}," failing"],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true}," found"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," is controlling this tab"],"where":["BrowserTabDeck"]}
+{"children":[{"value":true}," is up to date"],"where":["ToolsView"]}
+{"children":[{"value":true}," isn’t compatible with this bb"],"where":["ToolsView"]}
+{"children":[{"value":true}," keeps its cookies in a protected folder. Turn on Full Disk Access for BB in System Settings → Privacy & Security, then come back. You can turn it off again after the import."],"where":["SettingsView"]}
+{"children":[{"value":true}," manual"],"where":["SettingsView"]}
+{"children":[{"value":true}," may include breaking changes. Check its release notes before updating."],"where":["ToolsView"]}
+{"children":[{"value":true}," more"," ","argument"," ","not shown"],"where":["plugin:provider-codex/app"]}
+{"children":[{"value":true}," more"," ","arguments"," ","not shown"],"where":["plugin:provider-codex/app"]}
+{"children":[{"value":true}," must stay closed during the import. macOS may ask for Keychain access to its encryption key; choose Allow."],"where":["SettingsView"]}
+{"children":[{"value":true}," of ",{"value":true}],"where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:workflows/app","thread-detail"]}
+{"children":[{"value":true}," plugins ·"," ",{"value":true}],"where":["SettingsView"]}
+{"children":[{"value":true}," selected ·"," ",{"value":true}],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," selected"],"where":["plugin-frontend"]}
+{"children":[{"value":true}," to fix"],"where":["MachineSettingsView"]}
+{"children":[{"value":true}," warm"],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true}," working now"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true}," working"],"where":["plugin:bulk-reply/app"]}
+{"children":[{"value":true}," · ",{"tag":"button","children":[{"value":true}," (archived)"]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true}," · attached ",{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true}," · used"," ",{"value":true}],"where":["SettingsView"]}
+{"children":[{"value":true},""," ","· other accounts preferred from ",{"value":true},"%"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"% left"],"where":["thread-detail"]}
+{"children":[{"value":true},"% used"],"where":["thread-detail"]}
+{"children":[{"value":true},". ",{"value":true}," is outside the version range"," ",{"value":true}," that ",{"value":true}," follows, so updating changes it to ",{"value":true},"."],"where":["ToolsView"]}
+{"children":[{"value":true},". bb renames it to a backup folder next to it and never merges it."],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},"::your-directive"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"A tool that is off is hidden from every agent."],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"Active"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Add a folder that isn't listed"],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},"Add a machine"],"where":["SettingsView"]}
+{"children":[{"value":true},"Add a preset…"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Add a project"],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},"Add a route"],"where":["AddMachineDialog"]}
+{"children":[{"value":true},"Add account"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Add another account"],"where":["plugin:bb-harness/app"]}
+{"children":[{"value":true},"Add connection"],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"Add image"],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"value":true},"Add mobile device"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Add secrets"],"where":["plugin:secrets/app"]}
+{"children":[{"value":true},"Add sub-task"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Add to chat"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Add to sidebar"],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},"Advanced"],"where":["plugin:account-pool/app","plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"All machines"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},"All storage"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},"Always allow ",{"value":true}," links for this BB site on this device"],"where":["ApplicationUrlDialogView"]}
+{"children":[{"value":true},"Android"],"where":["SettingsView"]}
+{"children":[{"value":true},"Archive"],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},"Attach files"],"where":["plugin:composer/app"]}
+{"children":[{"value":true},"Back"],"where":["OnboardingFirstRun","plugin-frontend","plugin:prompt-library/app","plugin:thread-list/app"]}
+{"children":[{"value":true},"Browse plugins"],"where":["ToolsView"]}
+{"children":[{"value":true},"Change"],"where":["root-compose"]}
+{"children":[{"value":true},"Changes",{"tag":"span","children":[{"tag":"span","children":["+12"]}," ",{"tag":"span","children":["-3"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Choose a folder"],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},"Clear"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Cloning onto ",{"value":true},"… This can take a while."],"where":["root-compose"]}
+{"children":[{"value":true},"Closed"],"where":["plugin:github/app"]}
+{"children":[{"value":true},"Connections"],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"Convert to draft"],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},"Copied"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Copy link"],"where":["BrowserTabDeck","plugin:github-pr-status/app"]}
+{"children":[{"value":true},"Copy"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Create “",{"value":true},"”"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Create"],"where":["SettingsView","plugin:tasks/app"]}
+{"children":[{"value":true},"Creating..."],"where":["root-compose"]}
+{"children":[{"value":true},"Custom diff"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Custom viewer"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Customize footer"],"where":["index"]}
+{"children":[{"value":true},"Customize navigation"],"where":["plugin:navigation/app"]}
+{"children":[{"value":true},"Delete"],"where":["plugin:docs/app"]}
+{"children":[{"value":true},"Disable"],"where":["plugin:account-pool/app","plugin:navigation/app"]}
+{"children":[{"value":true},"Don't work in a project",{"value":true}],"where":["root-compose"]}
+{"children":[{"value":true},"Download"],"where":["FilePreview"]}
+{"children":[{"value":true},"Enable"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Expose a port"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Expose"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Fable 5 · High"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Fable 5",{"tag":"span","children":["High"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Fable 5"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Filter & sort"],"where":["ToolsView"]}
+{"children":[{"value":true},"Fix flaky checkout tests"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Generate a new code"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Getting a sign-in code…"],"where":["plugin:bb-account/app"]}
+{"children":[{"value":true},"Hide footer"],"where":["index"]}
+{"children":[{"value":true},"Hide from ",{"value":true}],"where":["plugin:navigation/app"]}
+{"children":[{"value":true},"Hide from footer"],"where":["index"]}
+{"children":[{"value":true},"Hide from sidebar"],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},"Inherited from ",{"value":true},"."],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},"Installing…"],"where":["root-compose"]}
+{"children":[{"value":true},"Keep history"],"where":["thread-detail"]}
+{"children":[{"value":true},"Labels"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Load older messages"],"where":["thread-detail"]}
+{"children":[{"value":true},"Loading PDF…"],"where":["plugin:pdf-preview/app"]}
+{"children":[{"value":true},"Loading connection settings…"],"where":["AddMachineDialog"]}
+{"children":[{"value":true},"Loading older messages..."],"where":["thread-detail"]}
+{"children":[{"value":true},"Looking for git repos you've touched recently…"],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},"Mark ready for review"],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},"Move to top level"],"where":["plugin:docs/app"]}
+{"children":[{"value":true},"New label","…"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"New label",{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"New preset"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"New project"],"where":["plugin:tasks/app","root-compose"]}
+{"children":[{"value":true},"New section"],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},"New task"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"New thread"],"where":["plugin:plugin-api-docs/app","plugin:thread-list/app"]}
+{"children":[{"value":true},"Next"],"where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"]}
+{"children":[{"value":true},"Not started"],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},"Open browser"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Open externally"],"where":["BrowserTabDeck"]}
+{"children":[{"value":true},"Open in browser"],"where":["BrowserTabDeck"]}
+{"children":[{"value":true},"Open in split"],"where":["plugin:navigation/app"]}
+{"children":[{"value":true},"Open on GitHub"],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},"Open the verification page, sign in to ChatGPT, and enter this code."],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Open"],"where":["plugin:github/app"]}
+{"children":[{"value":true},"Pair"],"where":["plugin:bb-account/app","plugin:connect/app"]}
+{"children":[{"value":true},"Phone paired"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Pick a release channel"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Pinned"],"where":["plugin:memory/app"]}
+{"children":[{"value":true},"Plugin details"],"where":["ToolsView","plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Press ⌘C"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Previous"],"where":["plugin:automations/app"]}
+{"children":[{"value":true},"Re-ran checkout suite",{"tag":"span","children":["Completed"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Ready"],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},"Refresh usage"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Release checklist"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Reload"],"where":["BrowserTabDeck"]}
+{"children":[{"value":true},"Remove due date"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Remove"],"where":["plugin:account-pool/app","plugin:thread-list/app"]}
+{"children":[{"value":true},"Rename"],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},"Rendering PDF…"],"where":["plugin:pdf-preview/app"]}
+{"children":[{"value":true},"Replaces the global value; remove it to inherit again."],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},"Replying to"],"where":["plugin:side-chat/app"]}
+{"children":[{"value":true},"Rescan machine"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},"Resume"],"where":["plugin:git/app"]}
+{"children":[{"value":true},"Resuming"],"where":["plugin:git/app"]}
+{"children":[{"value":true},"Retry resume"],"where":["plugin:git/app"]}
+{"children":[{"value":true},"Retry update"],"where":["ToolsView"]}
+{"children":[{"value":true},"Retry"],"where":["OnboardingFirstRun","ToolsView","thread-detail"]}
+{"children":[{"value":true},"Review retries"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Review"],"where":["ToolsView"]}
+{"children":[{"value":true},"Revoke all (",{"value":true},")"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Revoke"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Run now"],"where":["plugin:automations/app"]}
+{"children":[{"value":true},"Save Prompt"],"where":["plugin:automations/app"]}
+{"children":[{"value":true},"Scan all"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},"Scan machine"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},"Scanning…"],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},"Search threads"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Select all"],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},"Set due date"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Set priority…"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Set up"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Settings"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Settings…"],"where":["thread-detail"]}
+{"children":[{"value":true},"Show diff"],"where":["plugin:git/app"]}
+{"children":[{"value":true},"Show footer"],"where":["index"]}
+{"children":[{"value":true},"Sign in again…"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Sign in at claude.ai, then paste the code from the final page."],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},"Sign in to your bb account"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Sign in"],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},"Sign out"],"where":["plugin:bb-account/app"]}
+{"children":[{"value":true},"Signing out…"],"where":["plugin:bb-account/app"]}
+{"children":[{"value":true},"Sort",{"tag":"span","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Sort"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Star"],"where":["plugin:prompt-library/app"]}
+{"children":[{"value":true},"Starred"],"where":["plugin:prompt-library/app"]}
+{"children":[{"value":true},"Start terminal"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Submit answer"],"where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"]}
+{"children":[{"value":true},"Submit"],"where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"]}
+{"children":[{"value":true},"Task ",{"value":true}," was not found."],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"This bb is paired with getbb.app, but hasn't loaded your account yet. It keeps retrying."],"where":["plugin:bb-account/app"]}
+{"children":[{"value":true},"To"],"where":["plugin:bulk-reply/app"]}
+{"children":[{"value":true},"Try again"],"where":["BrowserTabDeck","plugin:connect/app"]}
+{"children":[{"value":true},"Turn off"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Turn on"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Turning off…"],"where":["plugin:connect/app"]}
+{"children":[{"value":true},"Unlink"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"Update to ",{"value":true}],"where":["ToolsView"]}
+{"children":[{"value":true},"Update"],"where":["ToolsView"]}
+{"children":[{"value":true},"Updating"],"where":["SettingsView","SidebarUpdatesBadge"]}
+{"children":[{"value":true},"Updating…"],"where":["root-compose"]}
+{"children":[{"value":true},"Uploading"],"where":["plugin:composer/app"]}
+{"children":[{"value":true},"Use an API key or header"],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"Use my own OAuth app"],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"View details"],"where":["plugin:navigation/app"]}
+{"children":[{"value":true},"Waiting for you to approve it. You can approve from any device."],"where":["plugin:bb-account/app","plugin:connect/app"]}
+{"children":[{"value":true},"Yesterday, 3:42 PM"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Your action"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"Your section"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"```ui"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"acme-app · worktree"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},"bash"],"where":["plugin:automations/app"]}
+{"children":[{"value":true},"bb keeps the token; the agent never sees it."],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},"iOS"],"where":["SettingsView"]}
+{"children":[{"value":true},"notified the last responding agent"],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},"open"],"where":["launcherRow"]}
+{"children":[{"value":true},"release/2026-08-25"],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Compare on GitHub",{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Fix"]},{"value":true},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Fix"]},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Fix"]}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Full changelog",{"value":true}]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Open link again"]}],"where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"]}
+{"children":[{"value":true},{"tag":"*","href":true,"children":["Set up"]}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"a","href":true,"children":["Join iOS TestFlight"]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"tag":"a","href":true,"children":[{"value":true},{"value":true},{"tag":"span","children":["Opens in a new tab"]}]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"a","href":true,"children":[{"value":true},{"value":true},{"value":true},{"tag":"span","children":["Opens in a new tab"]}]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"button","children":["Hide details",{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"button","children":["Load more threads"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"button","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"button","children":["Retry loading"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"button","children":["Retry"]}],"where":["plugin:pdf-preview/app"]}
+{"children":[{"value":true},{"tag":"button","children":["Show 1 more line"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"button","children":["Show all"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"button","children":["Show details",{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"button","children":["Show full description"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"button","children":["Show less"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"button","children":["Show less"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"button","children":["Use your own OAuth app in Settings"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"tag":"span","children":["Open in split"]},{"value":true}]}],"where":["ThreadSearchPaletteMode"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true}," (archived)"]}],"where":["plugin:storage-retention/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},"Add a folder that isn't listed"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},"Add sub-task"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},"Move to top level"]}],"where":["plugin:docs/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copied"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copy failed"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copy for agent"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Copying…"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Show all machines"]}]}],"where":["ProjectDetailSettingsView","SettingsView"]}
+{"children":[{"value":true},{"tag":"button","children":[{"value":true},{"tag":"span","children":["Show fewer machines"]}]}],"where":["ProjectDetailSettingsView","SettingsView"]}
+{"children":[{"value":true},{"tag":"span","children":[""]},{"tag":"span","children":["Couldn't load this task"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[""]},{"tag":"span","children":["Task not found — deleted, or its key changed"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["#",{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["chain · ",{"value":true}]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":[", ",{"value":true},". Sort ","ascending"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":[", ",{"value":true},". Sort ","descending"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":[", ",{"value":true},". Sort ",{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["12 running"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["3 prototypes"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["9 open"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Active"]},{"value":true},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Active"]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Active"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["All projects"]},{"value":true}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["All tasks"]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["All tasks"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Authorization URL copied"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":["BB Official"]},{"tag":"span","children":[{"value":true}]},{"value":true},{"value":true},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Checking ",{"value":true},"…"]}],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Checking the server’s GitHub login…"," Managed in ",{"value":true},"."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Checking the server’s GitHub login…"]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",""]},{"tag":"span","children":["▸"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",""]},{"tag":"span","children":["▾"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",{"value":true}]},{"tag":"span","children":["▸"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Checks"]},{"tag":"span","children":[{"value":true},"/",{"value":true}," passing",{"value":true}]},{"tag":"span","children":["▾"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Close"]}],"where":["plugin:account-pool/app","plugin:automations/app","plugin:bb-account/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:connect/app","plugin:docs/app","plugin:git/app","plugin:mcp-gateway/app","plugin:scheduled-send/app","plugin:skills/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Connected"]},{"tag":"span","children":["since ",{"value":true},""]}],"where":["plugin:connect/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Connected"]},{"tag":"span","children":["since ",{"value":true},{"value":true}]}],"where":["plugin:connect/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Copied"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Copy failed"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Copy for agent"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Copying…"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Diff"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Disabled — no automatic GitHub credentials are sent to other machines."," Managed in ",{"value":true},"."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Disabled — no automatic GitHub credentials are sent to other machines."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Dockerfile"]}],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Done"]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Due date"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Endless theme family"]},{"value":true},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Environment"]}],"where":["ThreadInfoEntries"]}
+{"children":[{"value":true},{"tag":"span","children":["File changed on disk, edits not saved."]}],"where":["plugin:monaco-editor/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Finish signing in on"," ",{"tag":"*","href":true,"children":[{"value":true}]},"."]}],"where":["plugin:connect/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Forwarded to other machines using"," ",{"tag":"code","children":["gh auth token --hostname github.com"]},". The primary machine uses its local Git authentication."," Managed in ",{"value":true},"."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Forwarded to other machines using"," ",{"tag":"code","children":["gh auth token --hostname github.com"]},". The primary machine uses its local Git authentication."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["GitHub is not logged in. Run gh auth login on the server, or add your own GH_TOKEN."," Managed in ",{"value":true},"."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["GitHub is not logged in. Run gh auth login on the server, or add your own GH_TOKEN."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Handoff to new thread"]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["Hello"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Host unavailable"]}],"where":["plugin:docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Installs itself when you're idle"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":["Installs when bb restarts"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":["Labels"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Last active"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"tag":"span","children":["Link a bb project…"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading environments"]},{"value":true}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading image…"]}],"where":["plugin-sdk-thread-members"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true},{"tag":"span","children":[{"value":true}]}],"where":["thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading models"]},{"value":true},{"value":true}],"where":["thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading preview…"]}],"where":["FilePreview"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":["No project"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading projects…"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Loading themes…"]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Machine"]}],"where":["ThreadInfoEntries"]}
+{"children":[{"value":true},{"tag":"span","children":["Manage"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Merge base"]},{"value":true}],"where":["plugin:git/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Model fallback"]},{"tag":"span","children":["Switched from ",{"value":true}," to"," ",{"value":true}]},{"tag":"button","children":[{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["More"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["More"]},{"value":true}],"where":["plugin:navigation/app"]}
+{"children":[{"value":true},{"tag":"span","children":["More"]}],"where":["index","plugin:navigation/app","plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Move to project"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Needs configuration"]},{"tag":"span","children":["Open settings",{"value":true}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["New preset"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["New project"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["New task"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["New thread"]},{"value":true},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"tag":"span","children":["New thread"]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Next slide"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Nightly CI check"]},{"tag":"span","children":["Next 9:00 AM"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["No due date"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":["No project"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["No project"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Not delivered"]},{"tag":"span","children":["The agent never received this message."]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["Not delivered"]},{"tag":"span","children":["The agent stopped before finishing this turn."]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["Nothing printed yet"]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["Opens a search view"]}],"where":["CommandPaletteBody"]}
+{"children":[{"value":true},{"tag":"span","children":["Optional"]},{"value":true}],"where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Optional"]}],"where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Overridden by the GH_TOKEN variable below."," Managed in ",{"value":true},"."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Overridden by the GH_TOKEN variable below."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["PR #482"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Page ",{"value":true}," of ",{"value":true}]},{"value":true}],"where":["plugin:automations/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Plugin Guide"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Plugins run as full-trust code with access to your computer. Only install from sources you trust."]}],"where":["plugin-ui"]}
+{"children":[{"value":true},{"tag":"span","children":["Plugins"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Preparing a reconnect command…"]}],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Preparing an enrollment command…"]}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Previous slide"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Priority"]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Quick palette"]},{"tag":"kbd","children":["⇧⌘P"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Quick palette"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Reconnecting…"]},{"value":true}],"where":["plugin:connect/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Recording"]}],"where":["plugin-frontend"]}
+{"children":[{"value":true},{"tag":"span","children":["Refresh"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Remote access is off"]},{"tag":"span","children":[{"value":true}]},{"value":true}],"where":["plugin:connect/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Restarting into the update…"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":["Run in PowerShell"]}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Saving name"]},{"tag":"button","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["inline-rename-editor","plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Saving name"]},{"tag":"button","children":[{"value":true}]}],"where":["inline-rename-editor","plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Saving name"]},{"tag":"span","children":[{"value":true}]}],"where":["inline-rename-editor","plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Saving name"]}],"where":["inline-rename-editor","plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Searching commands…"]}],"where":["plugin:composer/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Searching mentions…"]}],"where":["plugin:composer/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Select a machine"]}],"where":["ProjectPathDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Settings"]},{"value":true},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Settings"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Show all machines"]}],"where":["ProjectDetailSettingsView","SettingsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Show fewer machines"]}],"where":["ProjectDetailSettingsView","SettingsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Show less"]}],"where":["NewTabPage"]}
+{"children":[{"value":true},{"tag":"span","children":["Sign-in code copied"]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Source"]},{"value":true}],"where":["plugin:provider-usage/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Status"]},{"value":true}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Syncing…"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":["The server’s GitHub login will be used after saving."," Managed in ",{"value":true},"."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["The server’s GitHub login will be used after saving."]}],"where":["ProjectsSettingsSection"]}
+{"children":[{"value":true},{"tag":"span","children":["Theme"]}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Toggle Sidebar"]}],"where":["index"]}
+{"children":[{"value":true},{"tag":"span","children":["Transcribing"]}],"where":["plugin-frontend"]}
+{"children":[{"value":true},{"tag":"span","children":["Turn failed"]},{"tag":"span","children":["The agent never received this message."]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["Turn failed"]},{"tag":"span","children":["The agent stopped before finishing this turn."]},{"value":true}],"where":["thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":["Unavailable"]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"tag":"span","children":["Unsaved changes"]}],"where":["plugin:environment-modal-sandbox/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Update the bb app"]},{"tag":"span","children":[{"value":true}]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":["Updating document…"]}],"where":["plugin:docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Viewed"]}],"where":["plugin:git/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Waiting for the machine to connect…"]}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Waiting for the machine to reconnect…"]}],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},{"tag":"span","children":["Waiting for this computer to connect…"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":["No project"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Work in a project"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["Working directory unavailable"]}],"where":["plugin:automations/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Your action"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Your banner"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Your browser blocked copying. The URL is selected; copy it manually."]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Your browser blocked copying. The code is selected; copy it manually."]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Your panel"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["Your plugin data is snapshotted first — if ",{"value":true}," fails to start, bb restores ",{"value":true}," and its data automatically."]}],"where":["plugin-ui"]}
+{"children":[{"value":true},{"tag":"span","children":["Your tab"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["acme-app ",{"tag":"span","children":["· worktree"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["bb couldn’t activate ",{"value":true},". It restored"," ",{"value":true}," and its data."]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["bb update"]},{"tag":"span","children":["from ",{"value":true}]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":["bb update"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":["checkout › flaky-tests"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["docs"]},{"tag":"span","children":["/"]},{"tag":"span","children":["retry-notes.md"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["first cut · 00:42"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["from the next turn"]}],"where":["ModelReasoningMenu","thread-and-compose"]}
+{"children":[{"value":true},{"tag":"span","children":["not running"]},{"value":true}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":["retry-notes.md"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["tests/checkout.test.ts"]},{"tag":"span","children":[{"value":true},"Custom diff"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":["~/.bb/plugins/hello"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Add API key…"]},{"tag":"span","children":["Metered fallback, never routes first"]}]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Archive the existing bb data at ",{"value":true}]},{"tag":"span","children":[{"value":true},". bb renames it to a backup folder next to it and never merges it."]}]}],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":["default"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Floating widget"]},{"tag":"span","children":["2 agents active"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":["default"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Claude"]},{"tag":"span","children":["Opens ChatGPT with a device code"]}]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Claude"]},{"tag":"span","children":["Opens claude.ai, paste the code back"]}]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Codex"]},{"tag":"span","children":["Opens ChatGPT with a device code"]}]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Codex"]},{"tag":"span","children":["Opens claude.ai, paste the code back"]}]}],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":["Your plugin"]},{"tag":"span","children":[{"value":true},"release-notes"]},{"tag":"span","children":[{"value":true},"roadmap"]}]},{"value":true}]},{"tag":"span","children":[" ","and fix the"," "]},{"value":true},{"tag":"span","children":[" ","in checkout."]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["Already added"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":[{"value":true}]}]},{"tag":"span","children":["Already added"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Address withheld"]}]},{"tag":"span","children":["Already connected"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Local command"]}]},{"tag":"span","children":[""]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Local command"]}]},{"tag":"span","children":["Already connected"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Local command"]}]},{"tag":"span","children":["Key to re-enter"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Local command"]}]},{"tag":"span","children":["Later version"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ","Local command"]}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ",{"value":true}]}]},{"tag":"span","children":["Already connected"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ",{"value":true}]}]},{"tag":"span","children":["Key to re-enter"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}," ·"," ",{"value":true}]}]},{"tag":"span","children":["Later version"]}],"where":["plugin:mcp-gateway/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," ","starting"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," ","working"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," (you)"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," PRs",{"value":true}]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," PRs"]}],"where":["plugin:github-pr-status/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," connected"]},{"value":true}],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," isn’t compatible with this bb"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," may include breaking changes. Check its release notes before updating."]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," of ",{"value":true}]}],"where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," reconnected"]},{"value":true}],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}," · #",{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"*","href":true,"children":["Open on GitHub ↗"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true},"Custom viewer"]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":["Updating document…"]}]},{"value":true}],"where":["plugin:docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]},{"tag":"span","children":[{"value":true}]}]},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"value":true},"/",{"value":true}," agents"]}]},{"value":true}],"where":["plugin:workflows/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},"opened this issue · updated ",{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},"opened this pull request · updated ",{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"*","href":true,"children":["details ↗"]}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retry"]}],"where":["plugin:provider-usage/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[" ","and fix the"," "]},{"value":true},{"tag":"span","children":[" ","in checkout."]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["All projects"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Couldn't load this task"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["No project"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Offline"]},{"value":true}],"where":["ProjectPathDialog"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["Task not found — deleted, or its key changed"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["from ",{"value":true}]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["this machine"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["this machine"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["· message"]}],"where":["index"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retry"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retrying…"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retry"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retrying…"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"value":true},{"tag":"span","children":["Opens in a new tab"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"value":true}," ","· other accounts preferred from ",{"value":true},"%"],"where":["plugin:account-pool/app"]}
+{"children":[{"value":true},{"value":true}," connected"],"where":["AddMachineDialog"]}
+{"children":[{"value":true},{"value":true},"s timeout"],"where":["plugin:automations/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"a","href":true,"children":["Get the latest app"]}],"where":["SidebarUpdatesBadge"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Allow notifications"]},{"tag":"button","children":["Send test notification"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Allow notifications"]},{"tag":"button","children":["Send test notification"]},{"value":true},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Allow notifications"]},{"tag":"button","children":["Send test notification"]},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Allow notifications"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Allow notifications"]},{"value":true},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Allow notifications"]},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Hide details",{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Load more threads"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Retry loading"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Send test notification"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Send test notification"]},{"value":true},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Send test notification"]},{"value":true}],"where":["plugin:push-notifications/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":["Show details",{"value":true}]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":[{"value":true},"Add a folder that isn't listed"]}],"where":["OnboardingFirstRun"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":[{"value":true},"Add sub-task"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":[{"value":true},"Clear"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"button","children":[{"value":true},"Remove due date"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":[" (current)"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["Fable 5"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["Info"]},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["Nothing printed yet"]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["Opens in a new tab"]}],"where":["ToolsView"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["Recording"]},{"value":true}],"where":["plugin-sdk-thread-members"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["Transcribing"]},{"value":true}],"where":["plugin-sdk-thread-members"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["claude-fable-5"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":["this machine"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":[{"value":true}," ","thread"]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":[{"value":true}," ","threads"]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":[{"value":true}," ← ",{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["+",{"value":true}]}," ",{"tag":"span","children":["−",{"value":true}]}," ","· ",{"value":true}," file",""]},{"value":true},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"value":true},{"tag":"span","children":[{"value":true}," ← ",{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["+",{"value":true}]}," ",{"tag":"span","children":["−",{"value":true}]}," ","· ",{"value":true}," file","s"]},{"value":true},{"value":true}],"where":["plugin:github/app"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"a","href":true,"children":["Download Android APK"]}],"where":["SettingsView"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"button","children":["Load more threads"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"button","children":["Loading…"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"button","children":["Reload bb"]}],"where":["index"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"button","children":["Retry loading"]}],"where":["root-compose"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"button","children":[{"value":true},"Clear"]}],"where":["plugin:tasks/app"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"span","children":["Nothing printed yet"]}],"where":["thread-detail"]}
+{"children":[{"value":true},{"value":true},{"value":true},{"tag":"span","children":["Opens in a new tab"]}],"where":["ToolsView"]}

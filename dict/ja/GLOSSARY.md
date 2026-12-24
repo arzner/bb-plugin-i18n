@@ -955,6 +955,37 @@ bb's other spaces at the edges of its text nodes stay too, like the one after a
 full-width colon above
 ("ハブ 受付中", "…1回だけ使えます。 スマートフォンの…").
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «バージョン 1.2.0 を使い続け、互換性のあるプラグインのバージョンが出たら再確認してください。»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «bb は次を有効化できませんでした： Acme Tools。1.2.0 とそのデータを復元しました。»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «掲載者：Acme Plugins（BB が審査しないサードパーティのマーケットプレイス）»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «スレッド、設定、プラグインのデータの移行先： studio。完了するとすべてのマシンとアプリが切り替わり、現在のサーバーマシンは通常のマシンとして動作し続けます。»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «次のマシンのファイルを参照して、既存の作業コピーを指定します： studio。»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «クローン先： studio… しばらくかかることがあります。»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «最終オンライン：3時間前»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «ディスク容量： 12.3 GB 空き / 500 GB»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200kトークン»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «サーバーマシンで次を実行： bb access pair、またはサインイン済みのデバイスで「設定 → デバイス」を開いてから、コードを入力してください。»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Claude Code に下のターミナルでサインインしてください。»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «次のサイトでサインインし、表示されたコードを貼り付けてください： github.com。»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «次でも使用： 設定を開く。どのコマンドが実行されるかはコンテキストで決まります。»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «このショートカットは次で使用中： 設定を開く。次のコマンドに置き換えますか： 新しいスレッド？»
+
+Two lines bb splits with a link read whole by context entries (#475), as
+those of #469, and alone each piece has an empty value:
+
+- Settings → Mobile without a route ("No route is ready yet. Set one up in" + the link "Settings → Machines" + "."): «まだ利用可能なルートがありません。次の場所で設定してください： 設定 → マシン。»
+- bb account, a sign-out whose revocation failed ("Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + the link "your dashboard" + "."), bb's message as written: «… ）。次の場所から削除してください： ダッシュボード。»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ja |

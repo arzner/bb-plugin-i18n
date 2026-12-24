@@ -13,6 +13,11 @@
  *                                   where, as }, a template literal with
  *                                   substitutions under the same filters,
  *                                   each `${…}` as `{}` (tools/snapshot.mjs)
+ *   dict/source/bb-lines.jsonl      one line an app splits into pieces per
+ *                                   line: { children, where }, its texts,
+ *                                   values and inline elements in order
+ *                                   (tools/split-lines.mjs); the test
+ *                                   src/split-lines.test.ts reads them
  *   dict/source/meta.json           the bb-app version the snapshot was
  *                                   taken from
  *
@@ -53,6 +58,7 @@ import { parseArgs } from "node:util";
 
 import ts from "typescript";
 
+import { lineKey, linesOf } from "./split-lines.mjs";
 import {
   checkTemplates,
   EXCLUSIONS_FILE,
@@ -1438,7 +1444,7 @@ export function templateOf(node, constants) {
   return { shape: shape.replace(/\s+/g, " ").trim(), raw };
 }
 
-function extractFrom(bundle, found, templates) {
+function extractFrom(bundle, found, templates, lines) {
   const kind = bundleClass(bundle);
   if (kind === null) return;
   const source = readFileSync(bundle.path, "utf8");
@@ -1520,6 +1526,15 @@ function extractFrom(bundle, found, templates) {
     ts.forEachChild(node, visit);
   };
   visit(file);
+  // The lines an app splits into pieces (tools/split-lines.mjs, #474).
+  if (kind === "app" && lines !== undefined) {
+    for (const children of linesOf(file)) {
+      const key = lineKey(children);
+      let line = lines.get(key);
+      if (!line) lines.set(key, (line = { children, where: new Set() }));
+      line.where.add(bundle.where);
+    }
+  }
 }
 
 function record(found, raw, where, position) {
@@ -1575,16 +1590,26 @@ function snapshotLines(found, field) {
     }));
 }
 
+/** Recorded split lines as sorted snapshot lines: `{ children, where }`. */
+function splitLines(lines) {
+  return [...lines.entries()]
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+    .map(([, line]) => ({ children: line.children, where: [...line.where].sort() }));
+}
+
 /**
- * Both snapshots of a bb-app package from one pass over its bundles: the
- * strings (`{ en, where, as }`) and the templates (`{ shape, where, as }`).
+ * The snapshots of a bb-app package from one pass over its bundles: the
+ * strings (`{ en, where, as }`), the templates (`{ shape, where, as }`)
+ * and the lines its apps split into pieces (`{ children, where }`,
+ * tools/split-lines.mjs).
  */
 export function extractSnapshot(appDir) {
   const found = new Map();
   const templates = new Map();
-  for (const bundle of listBundles(appDir)) extractFrom(bundle, found, templates);
+  const lines = new Map();
+  for (const bundle of listBundles(appDir)) extractFrom(bundle, found, templates, lines);
   extractManifests(appDir, found);
-  return { strings: snapshotLines(found, "en"), templates: snapshotLines(templates, "shape") };
+  return { strings: snapshotLines(found, "en"), templates: snapshotLines(templates, "shape"), lines: splitLines(lines) };
 }
 
 /** The strings of a bb-app package (`extractSnapshot`). */
@@ -1705,19 +1730,20 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
   const sourceDir = join(dictDir, "source");
   const snapshotPath = join(sourceDir, "bb-app.jsonl");
   const templatesPath = join(sourceDir, "bb-templates.jsonl");
+  const linesPath = join(sourceDir, "bb-lines.jsonl");
   const metaPath = join(sourceDir, "meta.json");
 
   const fetched = values["bb-app"] ? null : fetchPackage(values.version ?? "latest");
   const appDir = values["bb-app"] ?? fetched.dir;
   try {
     const version = readJson(join(appDir, "package.json")).version;
-    const { strings, templates } = extractSnapshot(appDir);
+    const { strings, templates, lines: split } = extractSnapshot(appDir);
     const current = new Set(strings.map((entry) => entry.en));
 
     const previous = readJsonl(snapshotPath);
     const previousTemplates = readJsonl(templatesPath);
     const previousMeta = existsSync(metaPath) ? readJson(metaPath) : null;
-    log(`bb-app ${version}: ${strings.length} candidate strings, ${templates.length} templates`);
+    log(`bb-app ${version}: ${strings.length} candidate strings, ${templates.length} templates, ${split.length} split lines`);
     if (previous) {
       const before = new Set(previous.map((entry) => entry.en));
       const added = strings.filter((entry) => !before.has(entry.en)).length;
@@ -1778,9 +1804,13 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
       replaceTogether([
         [snapshotPath, lines(strings)],
         [templatesPath, lines(templates)],
-        [metaPath, JSON.stringify({ bbApp: version, strings: strings.length, templates: templates.length }, null, 2) + "\n"],
+        [linesPath, lines(split)],
+        [
+          metaPath,
+          JSON.stringify({ bbApp: version, strings: strings.length, templates: templates.length, lines: split.length }, null, 2) + "\n",
+        ],
       ]);
-      log(`wrote ${relative(root, snapshotPath)} and ${relative(root, templatesPath)}`);
+      log(`wrote ${relative(root, snapshotPath)}, ${relative(root, templatesPath)} and ${relative(root, linesPath)}`);
     }
   } finally {
     fetched?.cleanup();

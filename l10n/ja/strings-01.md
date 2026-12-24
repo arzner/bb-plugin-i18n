@@ -16,11 +16,20 @@
 | (offline) | （オフライン） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （利用不可） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （自分） | plugin github (text) | `src/bb-0.51-07.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ）。次の場所から削除してください：<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
 | . | 。<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
 | . | 。<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . Context determines which command runs. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Context determines which command runs. | 。どのコマンドが実行されるかはコンテキストで決まります。<br>*only next to "Also used by"* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
 | . Install one and every agent you use in bb can run it. | ）。インストールすると、bb で使うどのエージェントでも実行できます。<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Replace it with | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Replace it with | 。次のコマンドに置き換えますか：<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | .bb-env-setup.sh cancelled | .bb-env-setup.sh がキャンセルされました |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh failed | .bb-env-setup.sh が失敗しました |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh finished | .bb-env-setup.sh が完了しました |  | `src/bb-0.52-setup.json` |
@@ -50,6 +59,7 @@
 | 5 hour | 5時間 | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-09.json` |
 | 7 day | 7日間 | plugin account-pool (long) | `src/bb-0.52-03.json` |
 | 9 open | 9件未完了 | ToolsView (text) | `src/bb-0.51-01.json` |
+| ? | ？<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value); the question mark is full-width here (Typography rule 1) | `context.json` |
 | A BB environment now uses this worktree | BB の環境がこのワークツリーを使うようになりました | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
 | A bb mcp-gateway command run in this thread asks. | このスレッドで実行された bb mcp-gateway コマンドからの依頼です。 |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | \`bb mcp-gateway list\` に表示される接続の短い名前または ID | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -270,6 +280,7 @@
 | Also linked to | ほかのリンク先： | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Also look in this absolute project directory on that machine | そのマシン上のこの絶対パスのプロジェクトディレクトリも検索 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Also used by | 次でも使用： | SettingsView (text) | `src/bb-0.51-01.json` |
+| Also used by | 次でも使用：<br>*only next to ". Context determines which command runs."* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | Always | 常に | plugin account-pool, plugin thread-list (text) | `src/bb-0.51-07.json` |
 | Always allow | 常に許可 | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.51-01.json` |
 | Always allowed | 常に許可済み | SettingsView (text) | `src/bb-0.51-01.json` |
@@ -1014,9 +1025,5 @@
 | Context clear interrupted | コンテキストのクリアが中断されました |  | `src/bb-0.52-04.json` |
 | Context cleared | コンテキストをクリアしました |  | `src/bb-0.52-04.json` |
 | Context compacted | コンテキストを圧縮しました |  | `src/bb-0.52-04.json` |
-| Context compaction failed | コンテキストの圧縮に失敗しました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
-| Context compaction interrupted | コンテキストの圧縮が中断されました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
-| Context compaction skipped | コンテキストの圧縮をスキップしました | plugin bb-harness, plugin provider-acp, plugin provider-pi (summary) | `src/bb-0.51-09.json` |
-| Context window | コンテキストウィンドウ | thread-detail (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Have a pairing code? | Маєш код сполучення? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Header | Заголовок | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Headers | Заголовки | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
+| Headers supplied by a command cannot be imported. | Заголовки, які задає команда, імпортувати не можна. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Заголовок | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Браузер без інтерфейсу | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | Призупинено |  | `core.json` |
@@ -88,6 +92,8 @@
 | Importing from this browser isn't possible on this platform. | Імпорт із цього браузера неможливий на цій платформі. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | Імпорт… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | Імпорт… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
+| in | у<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | In 1 hour | За 1 годину | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 10 minutes | За 10 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 2 hours | За 2 години | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
@@ -861,6 +867,8 @@
 | No results | Немає результатів | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | За цим запитом нічого не знайдено. | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | Немає рецензентів | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Готового маршруту ще немає. Налаштуй його в розділі<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Запусків ще немає. | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Без пісочниці й без схвалень — агент може запускати на твоїй машині будь-що. | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | Немає джерела для пошуку | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1014,11 +1022,5 @@
 | Open file in tab | Відкрити файл у вкладці | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Відкрити теку | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | Відкрити теку в… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | Відкрити getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Open in | Відкрити в | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | Відкрити в браузері | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | Відкрити в «Документах» | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
-| Open in editor | Відкрити в редакторі | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | Відкрити в зовнішньому браузері | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

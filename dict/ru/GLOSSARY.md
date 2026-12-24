@@ -889,6 +889,38 @@ each such text has an empty value:
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Скачай новое приложение» there only: «Эта версия приложения bb не может сама войти в bb. Скачай новое приложение — оно само выполнит вход. Или введи код ниже.»
 - Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: «Управляется в глобальных настройках.», «Унаследовано от глобальных настроек.»
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «Продолжай использовать 1.2.0 и проверь снова, когда появится совместимая версия плагина.»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «bb не удалось активировать Acme Tools. Восстановлена версия 1.2.0 и её данные.»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «Источник: Acme Plugins, сторонний маркетплейс, который BB не проверяет.»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «Твои треды, настройки и данные плагинов переедут на studio. Когда перенос завершится, все машины и приложения переключатся, а текущая машина сервера продолжит работать как обычная машина.»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «Просмотри файлы на studio, чтобы указать уже существующую рабочую копию.»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «Клонирование на studio… Это может занять некоторое время.»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «была в сети 3 ч назад»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «Место на диске: 12.3 ГБ свободно из 500 ГБ»
+- a thread's context window (the tokens used + "/ " + the window + " tokens", both compact: "12k / 200k"): «12k / 200k токенов»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «На машине сервера выполни bb access pair, или открой «Настройки → Устройства» на устройстве, где уже выполнен вход, затем введи код.»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Войди в Claude Code в терминале ниже.»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Войди на github.com, затем вставь код, который там покажут.»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Войди в браузере, затем вставь код, который там покажут.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «Также используется: Открыть настройки. Какая команда сработает, зависит от контекста.»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «Сочетание уже используется: Открыть настройки. Заменить на: Новый тред?»
+- sizes with the language's units, a size in bytes as bb writes it: «Место на диске: 256 КБ свободно из 1 ТБ», «Место на диске: 0 B свободно из 500 ГБ»
+
+Two lines bb splits with a link read whole by context entries (#475), as
+those of #469, and alone each piece has an empty value:
+
+- Settings → Mobile without a route ("No route is ready yet. Set one up in" + the link "Settings → Machines" + "."): «Готового маршрута пока нет. Настрой его в разделе Настройки → Машины.»
+- bb account, a sign-out whose revocation failed ("Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + the link "your dashboard" + "."), bb's message as written: «… ). Удали его в панели управления.»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ru |
