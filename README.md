@@ -3000,10 +3000,10 @@ the stand-in refused is a problem, a write as such, but for the two it
 refuses on every run, each in the exact shape bb sends it (a token, `gh
 auth token --hostname github.com`, and GitHub PR Status's `gh pr view
 [<branch>] --json url`, `expectedRefusal`). The plugin's routes are the
-last of a layout's; at 1100 px without the pull requests' list, which
-there is the issues' page with other rows, laid out as on the phone
-(the lists' container is below 48rem), which 390 px measures with less
-room. A route is the plugin's however its address is spelled (dot
+last of a layout's; at 1100 px the issues' list alone, for the panel's
+header (Refresh, the sync's summary) in that room: the lists' rows are
+laid out there as on the phone (their container is below 48rem), which
+390 px measures with less room, as it does the issue's page. A route is the plugin's however its address is spelled (dot
 segments, escapes, case, bb's redirect of `/tools/plugins/…`,
 `githubPath`), and gets the steps of the route of GITHUB_ROUTES it
 opens. From the first of them to the end of the

@@ -60,8 +60,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   `gh auth token --hostname github.com` and GitHub PR Status's `gh pr
   view [<branch>] --json url`, which bb makes on every run. The stand-in refuses `gh auth token`, so the
   throwaway bb no longer hands the host's GitHub token to its agents'
-  environments. The plugin's routes come last; at 1100 px without the
-  pull requests' list (there the issues' page with other rows, laid out
+  environments. The plugin's routes come last; at 1100 px the issues'
+  list alone, for the panel's header (the lists' rows are laid out there
   as on the phone, which 390 px measures with less room). A route is the
   plugin's however its address is spelled (bb's redirect of
   `/tools/plugins/…` too, `githubPath`), with the steps of the route it

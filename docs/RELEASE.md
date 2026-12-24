@@ -933,8 +933,8 @@ every run in their exact shape, `gh auth token --hostname github.com`
 and GitHub PR Status's `gh pr view [<branch>] --json url`. The log ends
 with the calls the stand-in refused: compare the calls the plugin makes
 in `github/dist/server.js` with `ghAnswer` and `expectedRefusal` and the
-fixture and update them. At 1100 px the pull requests' list is not
-checked: there it is the issues' page with other rows, laid out as on the
+fixture and update them. At 1100 px only the issues' list is checked,
+for the panel's header; the lists' rows are laid out there as on the
 phone.
 A moved query field or suggestion list shows as a problem of
 `…-suggestions`: update `GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in

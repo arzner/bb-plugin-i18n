@@ -88,7 +88,7 @@
  * fall back to), which never reaches GitHub, refuses every call but the
  * reads it knows and fails the run on one it did not expect; the Issues
  * and Pull requests tabs and an issue's page are routes then
- * (GITHUB_ROUTES, last; at 1100 px without the pull requests' list), and
+ * (GITHUB_ROUTES, last; at 1100 px the issues' list alone), and
  * from the first of them on the browser's requests to GitHub (avatars) are
  * answered by the check. Without routes on the command line, or with the
  * word `github` or a route of the plugin's panel among them; never on a bb
@@ -1737,13 +1737,13 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       if (githubRoute(route)) {
         // Not set up: one problem says so (`turnOnGithub`).
         if (GITHUB && !githubReady) continue;
-        // The pull requests' list is not in the layout that only measures
-        // clipped labels (#255): at 1100 px it is the issues' page with
-        // other rows, its header the same (Refresh, the sync's summary) and
-        // its rows laid out as on the phone (the lists' container is below
-        // 48rem), which 390 px measures with less room; CI's time per
-        // language is short. The issues' list and the issue's page are.
-        if (kind === "clip" && githubPath(route) === GITHUB_ROUTES[1]) continue;
+        // The layout that only measures clipped labels takes the issues'
+        // list alone (#255): the panel's header (Refresh, the sync's
+        // summary, at breakpoints of their own) in the room of 1100 px.
+        // There the lists' rows are laid out as on the phone (their
+        // container is below 48rem), which 390 px measures with less room,
+        // as it does the issue's page; CI's time per language is short.
+        if (kind === "clip" && githubPath(route) !== GITHUB_ROUTES[0]) continue;
         // From the plugin's first screen on, nothing reaches GitHub (#255, `githubUrl`).
         await guardGithub();
       }
