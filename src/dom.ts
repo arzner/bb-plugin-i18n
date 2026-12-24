@@ -84,8 +84,12 @@ function own(node: object, name: string): (...args: unknown[]) => unknown {
 const NODE_METHODS = NODE as Node | undefined;
 const ELEMENT_METHODS = ELEMENT as Element | undefined;
 const DOCUMENT_METHODS = DOCUMENT as Document | undefined;
-/** `EventTarget.prototype`: a node's and a document's `addEventListener`. */
-const EVENT_TARGET_METHODS = globalThis.EventTarget?.prototype as EventTarget | undefined;
+/**
+ * `EventTarget.prototype`: a node's and a document's `addEventListener`.
+ * Node.js has an `EventTarget` of its own, whose methods refuse a DOM's
+ * node: without a DOM where the module loads (`getter`), the node's own.
+ */
+const EVENT_TARGET_METHODS = NODE === undefined ? undefined : (globalThis.EventTarget?.prototype as EventTarget | undefined);
 
 const NODE_TYPE = getter(NODE, "nodeType");
 const PARENT_ELEMENT = getter(NODE, "parentElement");
