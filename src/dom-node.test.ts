@@ -5,10 +5,16 @@
  * (`EventTarget`), whose members refuse such a node: the module does not
  * take them for the DOM's.
  */
-import { JSDOM } from "jsdom";
+import { createRequire } from "node:module";
+
 import { describe, expect, it, vi } from "vitest";
 
 import * as dom from "./dom.js";
+
+/** jsdom (no types of its own here): a page and its window. */
+const { JSDOM } = createRequire(import.meta.url)("jsdom") as {
+  JSDOM: new (html: string) => { window: Window & typeof globalThis };
+};
 
 describe("src/dom.ts without a DOM where it loads", () => {
   it("has Node.js's EventTarget beside it, not the DOM's (the case it must not take for one)", () => {
