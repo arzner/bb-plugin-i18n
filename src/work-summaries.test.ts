@@ -170,19 +170,17 @@ const EXPECTED: Readonly<
     headers: [
       ["Renamed 2 files, ran 1 command", "Переименовано:", "2 файла; выполнено: 1 команда"],
       ["Deleting 2 files, exploring 1 file", "Удаляет", "2 файла; изучает 1 файл"],
-      ["Generating 1 image, running 1 command", "Генерирует", "1 изображение; выполняет 1 команду"],
+      ["Generating 1 image, running 1 command", "Генерирует", "1 изображение; выполняется: 1 команда"],
       ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Изучено:", "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда"],
       ["Ran 2 commands, explored 1 file", "Выполнено", "2 команды; изучено: 1 файл"],
       ["Updated plan 2 times, ran 1 command", "План обновлён", "2 раза; выполнено: 1 команда"],
-      ["Running 1 command, updating plan", "Выполняет", "1 команду; обновление плана"],
-      ["Exploring 2 files, running 1 command", "Изучает", "2 файла; выполняет 1 команду"],
-      // A group of files being edited reads as its one-node template (#471).
-      ["Editing 2 files, running 1 command", "Изменяет", "2 файла; выполняет 1 команду"],
+      ["Running 1 command, updating plan", "Выполняется", "1 команда; обновление плана"],
+      ["Exploring 2 files, running 1 command", "Изучает", "2 файла; выполняется: 1 команда"],
       ["Updating plan, exploring 1 file", "Обновление", "плана; изучает 1 файл"],
       // The first concept's words are bb's verb's piece: the later concepts
       // go on after the separator, under their words once among themselves (#470).
       ["Ran 1 command, ran 1 tool", "Выполнено", "1 команда; выполнено: 1 инструмент"],
-      ["Running 2 subagents, running 1 tool, running 1 plugin step", "Выполняет", "2 субагента; выполняет 1 инструмент, 1 шаг плагина"],
+      ["Running 2 subagents, running 1 tool, running 1 plugin step", "Выполняется", "2 субагента; выполняется: 1 инструмент, 1 шаг плагина"],
     ],
   },
   de: {
@@ -241,11 +239,7 @@ const EXPECTED: Readonly<
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
         "Вивчено в мережі: 2 запити, 1 вебсторінка; переглянуто: 1 зображення; згенеровано: 2 зображення",
     },
-    // In progress, the agent's verb with the count as its object (#471).
-    headers: [
-      ["Editing 2 files, running 1 command", "Змінює", "2 файли; виконує 1 команду"],
-      ["Running 2 commands, running 1 subagent", "Виконує", "2 команди; виконує 1 субагент"],
-    ],
+    headers: [],
   },
   es: {
     step: "Explorado: 3 archivos, 1 búsqueda; 2 archivos editados; ejecutado: 1 comando",
@@ -370,6 +364,20 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
       const two = `${byId(`two-${index}-0`).textContent} ${byId(`two-${index}-1`).textContent}`;
       expect(two, summary).not.toMatch(ENGLISH);
     });
+  });
+
+  // A header whose row is worded as its template reads as the hint, the
+  // closed step's summary: also where an exact entry knows the count (#471
+  // review: de's "Edited 1 file" kept „Bearbeitet:“ beside „Geändert:“).
+  const ROW_WORDED: Readonly<Partial<Record<(typeof REGISTRY)[number], readonly string[]>>> = {
+    de: ["Edited 1 file", "Edited 2 files", "Edited 3 files", "Editing 1 file", "Editing 2 files"],
+    ru: ["Deleted 1 file", "Deleted 2 files", "Renamed 3 files"],
+  };
+  it.each(ROW_WORDED[locale] ?? [])("reads a header worded as its template as its hint: %s", (summary) => {
+    start(summaryRow("worded", header(summary), summary.startsWith("Editing") ? "running" : "closed"));
+    const shown = `${byId("worded-0").textContent} ${byId("worded-1").textContent}`;
+    expect(shown, summary).toBe(byId("worded-title").getAttribute("title"));
+    expect(shown, summary).toBe(label(summary));
   });
 
   it("translates a hint with the status of the summary's steps", () => {

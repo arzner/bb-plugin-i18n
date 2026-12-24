@@ -7,26 +7,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 - Shorter words in the work summaries a phone's row cuts (#471), measured
   with bb's Inter (#439 had measured a fallback font, narrower for Latin
-  and Cyrillic). The summary's forms only; a single file's row and bb's
-  bare verbs keep their words, and a group's header of one concept reads
-  as the template (new rows):
-  - ru: in progress the agent's verb with its object, «Выполняет {n}
-    команду / субагент / инструмент / шаг плагина» (was «Выполняется:
-    {n} команда»), «Изменяет {n} файл» (was «Редактирует», as the closed
-    «Изменено»); web research «Изучено в сети» / «Изучает в сети» (was «в
-    интернете»). «Редактирует 1 файл; выполняется: 1 команда» took 330 px
-    of the row's 326 px, now 288 px.
-  - uk: the same, «Виконує {n} команду / субагент / інструмент / крок
-    плагіна», «Змінює {n} файл», «Вивчено в мережі» / «Вивчає в мережі».
-  - de: „Geändert: {n} Datei(en)“ and „Wird geändert:“ (was „Bearbeitet“),
-    web research „{n} Anfrage(n)“ (was „Suchanfrage(n)“).
-  - Two-concept summaries cut where the English fits, weighted by how
-    often each is likely seen: ru 41.2 → 32.0 %, uk 26.6 → 22.6 %, de
-    28.5 → 23.6 %. No single concept is cut, and none newly. ja, es and
-    pt-BR have no shorter natural wording; what stays cut is in the
+  and Cyrillic). The summary's forms only:
+  - ru: web research «Изучено в сети» / «Изучает в сети» (was «в
+    интернете»): «Изучено: 1 файл; изучено в интернете: 1 запрос» took
+    348 px of the row's 326 px, now 306 px.
+  - uk: «Вивчено в мережі» / «Вивчає в мережі» (was «в інтернеті»).
+  - de: „Geändert: {n} Datei(en)“ and „Wird geändert:“ (was „Bearbeitet“;
+    a single file's row keeps „Bearbeitet <Datei>“, and a group's header
+    of edited files reads as the template, new rows), web research „{n}
+    Anfrage(n)“ (was „Suchanfrage(n)“).
+  - Closed two-concept summaries cut where the English fits, weighted by
+    how often each is likely seen: de 25.4 → 20.1 %, ru 39.5 → 37.6 %, uk
+    30.7 → 29.7 %. None is newly cut, a single concept neither. ja, es
+    and pt-BR have no shorter natural wording; what stays cut is in the
     README's known limitations.
 - `tools/measure-summaries.mjs` measures bb's work summaries offline: the
-  plugin's engine translates 11,125 of them, Chrome measures them with
+  plugin's engine translates 11,141 of them, Chrome measures them with
   bb's CSS and its fonts served from bb's `/assets/`, and a weighted report
   compares two checkouts.
 

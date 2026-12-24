@@ -433,9 +433,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     first starts lowercase where it starts with its verb before a colon and
     keeps its capital where it starts with a noun: „Erkundet: 3 Dateien, 1
     Suche; geändert: 2 Dateien; Plan 2-mal aktualisiert“. The summary's
-    "edited" is „Geändert“, not the glossary's „Bearbeitet“ (#471): „Wird
-    erkundet: 1 Datei; wird bearbeitet: 1 Datei“ took 327 px of a phone's
-    row of 326 px, „wird geändert“ 319 px. A single file's row keeps
+    "edited" is „Geändert“, not the glossary's „Bearbeitet“ (#471):
+    „Bearbeitet: 1 Datei; ausgeführt: 1 Befehl, 1 Tool“ took 327 px of a
+    phone's row of 326 px, „Geändert: …“ 320 px; in progress „Wird
+    geändert:“ to match. A single file's row keeps
     „Bearbeitet <Datei>“; a group's header of edited files reads as the
     template („Geändert:“ + „2 Dateien“). Web research counts „Anfragen“,
     not „Suchanfragen“ (#471: „Ausgeführt: 1 Befehl; recherchiert: 1

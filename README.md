@@ -1891,7 +1891,7 @@ express that, so the language's templates read it concept by concept
   файла», „Läuft: 2 Befehle, 1 Tool“, «実行：1件のコマンド、1個のツール»,
   «已运行 1 条命令、1 个工具» (`WorkSummaryRules.lead`). Only neighbours, and
   only the same words up to the count («изучено: …» and «изучено в
-  интернете: …» stay apart). Not in Korean, whose concepts start with
+  сети: …» stay apart). Not in Korean, whose concepts start with
   their noun («이미지 1장 확인함, 이미지 2장 생성함»). In a group's header
   the first concept's words are bb's verb's piece, so the concept after
   it names its own («Выполнено» + «1 команда; выполнено: 1 инструмент»).
@@ -2849,14 +2849,16 @@ that counts or replaces a member does so on the prototype
 live check's scan reads the page the same way (#361).
 
 `node tools/measure-summaries.mjs` measures bb's work summaries on a phone
-without a bb (#471): it builds 11,125 summaries of one, two and three
+without a bb (#471): it builds 11,141 summaries of one, two and three
 concepts, closed and running, translates them with the checkout's engine
 and measures them in Chrome with bb's CSS and its Inter at 15 px against
 the 326 px of the row's title at 390 px. It serves bb's `/assets/` to the
 page, so the fonts load (over `file://` they do not, and a fallback font
 measures Latin and Cyrillic too narrow), and its widths match the live
 check's. It weighs each summary by how often it is likely seen (`WEIGHTS`:
-exploring, editing and commands with small counts first); `--out` and
+exploring, editing and commands with small counts first; a summary of
+several concepts in progress, which bb 0.52 shows nowhere, weighs
+nothing); `--out` and
 `--base` compare two checkouts, `--list <lang>` names what is cut, `--text
 <lang>` measures a wording.
 
@@ -3519,22 +3521,21 @@ section.
   English. In a group's header without a row for its first concept ("Ran"
   + "2 commands, …"), the verb and the rest read as two labels, in
   English's order.
-- On a phone (390 px) a work summary of two concepts is often wider than
-  its row's 326 px in the translation where the English fits, and is cut
-  with an ellipsis; the row's hint shows it whole (#396, #470, #471). The
-  dictionaries use the shortest natural words for the common ones, and
-  `tools/measure-summaries.mjs` measures them. Weighted by how often a
-  summary is likely seen, half or more of what is left is an exploration
-  with a search beside another concept («Изучено: 1 файл, 1 поиск;
-  выполнено: 1 команда», 352 px; „Erkundet: 1 Datei, 1 Suche;
-  ausgeführt: 1 Befehl“, 332 px), in every language. Besides that: tools
-  beside other work in Russian and Ukrainian («Изменено: 2 файла;
-  выполнено: 1 инструмент», 337 px); two concepts in progress in Japanese
-  (探索中：1個のファイル、実行中：1件のコマンド, 327 px, each with its 中 and
-  its counter), German, Spanish and Portuguese. A summary of three
-  concepts nearly fills the row in English and is cut in every language
-  but Korean. Shorter words would be abbreviations or drop a count, so
-  these stay cut.
+- On a phone (390 px) a closed step's work summary of two concepts is
+  often wider than its row's 326 px in the translation where the English
+  fits, and is cut with an ellipsis; the row's hint shows it whole (#396,
+  #470, #471). The dictionaries use the shortest natural words for the
+  common ones, and `tools/measure-summaries.mjs` measures them. Weighted
+  by how often a summary is likely seen, half or more of what is left is
+  an exploration with a search beside another concept («Изучено: 1 файл,
+  1 поиск; выполнено: 1 команда», 352 px; „Erkundet: 1 Datei, 1 Suche;
+  ausgeführt: 1 Befehl“, 332 px), in every language; much of the rest
+  names commands or tools («Изменено: 2 файла; выполнено: 1 инструмент»,
+  337 px). A summary of three concepts nearly fills the row in English and
+  is cut in most of them. A single concept is cut only with the longest
+  lists, a dozen of each («Изучено в сети: 12 запросов, 12 веб-страниц»,
+  331 px). Shorter words would be abbreviations or drop a count, so these
+  stay cut.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

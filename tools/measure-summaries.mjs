@@ -16,7 +16,8 @@
  * bare-host live check to the pixel.
  *
  * The report weighs each summary by how often it is likely seen (`WEIGHTS`):
- * exploring, editing and commands with small counts count most. It prints,
+ * exploring, editing and commands with small counts count most, a summary
+ * bb never shows nothing. It prints,
  * per language and over the summaries that fit in English, the weighted
  * share of those cut in the translation, of two concepts and of three apart
  * (three nearly fill the row in English), the plain count, the count of
@@ -79,6 +80,19 @@ export const KINDS = {
   view: { group: "view", closed: (n) => `viewed ${counted(n, "image")}`, running: (n) => `viewing ${counted(n, "image")}` },
   gen: { group: "gen", closed: (n) => `generated ${counted(n, "image")}`, running: (n) => `generating ${counted(n, "image")}` },
   plan: { group: "plan", closed: (n) => `updated plan ${counted(n, "time")}`, running: () => `updating plan` },
+  // Alone only: a concept's longest lists, every count the same.
+  exploreAll: {
+    group: "explore",
+    single: true,
+    closed: (n) => `explored ${counted(n, "file")}, ${counted(n, "search", "searches")}, ${counted(n, "list")}`,
+    running: (n) => `exploring ${counted(n, "file")}, ${counted(n, "search", "searches")}, ${counted(n, "list")}`,
+  },
+  webAll: {
+    group: "web",
+    single: true,
+    closed: (n) => `researched ${counted(n, "search query", "search queries")}, ${counted(n, "web page")}`,
+    running: (n) => `researching ${counted(n, "search query", "search queries")}, ${counted(n, "web page")}`,
+  },
 };
 
 /**
@@ -87,11 +101,19 @@ export const KINDS = {
  * usual turn (it explores, edits and runs commands; a tool, a subagent or a
  * web search is rarer, an image or a plugin step rarer still; small counts
  * are the rule), not a measurement: it only orders the work.
+ *
+ * bb 0.52 shows a summary of several concepts in progress nowhere (#470):
+ * a running group gathers one kind of work, and the rollup of a running turn
+ * shows its latest step instead. Those summaries are measured and listed, as
+ * the dictionaries write them, but weigh nothing (`severalRunning`).
  */
 export const WEIGHTS = {
-  kinds: { explore: 6, exploreS: 4, edit: 5, create: 2, cmd: 6, tool: 2, sub: 1, ext: 0.3, web: 1, view: 0.5, gen: 0.2, plan: 1 },
+  kinds: {
+    explore: 6, exploreS: 4, exploreAll: 1, edit: 5, create: 2, cmd: 6, tool: 2, sub: 1, ext: 0.3, web: 1, webAll: 0.5,
+    view: 0.5, gen: 0.2, plan: 1,
+  },
   counts: { 1: 8, 2: 4, 3: 3, 5: 2, 12: 1 },
-  states: { closed: 1, running: 0.5 },
+  states: { closed: 1, running: 0.5, severalRunning: 0 },
 };
 
 /** The concepts of #471's common set: 342 summaries of two of them, closed, counts 1–5. */
@@ -100,17 +122,18 @@ const COMMON = new Set(["explore", "exploreS", "edit", "create", "cmd", "tool", 
 /** Every summary measured: `{ en, state, kinds, counts, weight, common }`. */
 export function summaries() {
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  const keys = Object.keys(KINDS);
+  const keys = Object.keys(KINDS).filter((k) => !KINDS[k].single);
   const out = [];
   const add = (state, kinds, counts) => {
     const en = cap(kinds.map((k, i) => KINDS[k][state](counts[i])).join(", "));
     const weight =
-      WEIGHTS.states[state] * kinds.reduce((w, k, i) => w * WEIGHTS.kinds[k] * WEIGHTS.counts[counts[i]], 1);
+      WEIGHTS.states[state === "running" && kinds.length > 1 ? "severalRunning" : state] * kinds.reduce((w, k, i) => w * WEIGHTS.kinds[k] * WEIGHTS.counts[counts[i]], 1);
     const common =
       state === "closed" && kinds.length === 2 && kinds.every((k) => COMMON.has(k)) && counts.every((n) => n <= 5);
     out.push({ en, state, kinds, counts, weight, common });
   };
   for (const state of ["closed", "running"]) {
+    for (const a of Object.keys(KINDS).filter((k) => KINDS[k].single)) for (const n of [1, 2, 5, 12]) add(state, [a], [n]);
     for (const a of keys) {
       for (const n of [1, 2, 5, 12]) add(state, [a], [n]);
       for (const b of keys) {
@@ -171,14 +194,20 @@ function bbApp(dir) {
   if (dir) return { dir, cleanup: () => {} };
   const { bbApp: version } = JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8"));
   const work = mkdtempSync(join(tmpdir(), "bb-app-"));
-  const packed = execFileSync("npm", ["pack", `bb-app@${version}`, "--silent", "--pack-destination", work], {
-    encoding: "utf8",
-  })
-    .trim()
-    .split("\n")
-    .pop();
-  execFileSync("tar", ["-xzf", join(work, packed), "-C", work]);
-  return { dir: join(work, "package"), cleanup: () => rmSync(work, { recursive: true, force: true }) };
+  const cleanup = () => rmSync(work, { recursive: true, force: true });
+  try {
+    const packed = execFileSync("npm", ["pack", `bb-app@${version}`, "--silent", "--pack-destination", work], {
+      encoding: "utf8",
+    })
+      .trim()
+      .split("\n")
+      .pop();
+    execFileSync("tar", ["-xzf", join(work, packed), "-C", work]);
+    return { dir: join(work, "package"), cleanup };
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
 }
 
 /** Chrome with a phone's page of bb's CSS and fonts: `{ browser, page }`. */
@@ -292,10 +321,12 @@ export function tally(run, locale, base = null) {
     single: cut.filter((item) => item.kinds.length === 1).length,
   };
   if (base) {
-    const before = (item) => base.widths.en[item.en] !== undefined && cutIn(base, locale, item.en);
-    numbers.newly = cut.filter((item) => !before(item));
+    // Only summaries the base measured in this language compare.
+    const comparable = (item) => base.widths.en[item.en] !== undefined && base.widths.tr[locale]?.[item.en] !== undefined;
+    const before = (item) => cutIn(base, locale, item.en);
+    numbers.newly = cut.filter((item) => comparable(item) && !before(item));
     numbers.newlySingle = numbers.newly.filter((item) => item.kinds.length === 1);
-    numbers.fixed = fits.filter((item) => before(item) && !cutIn(run, locale, item.en)).length;
+    numbers.fixed = fits.filter((item) => comparable(item) && before(item) && !cutIn(run, locale, item.en)).length;
   }
   return numbers;
 }
