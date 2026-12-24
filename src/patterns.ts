@@ -652,6 +652,15 @@ export interface CompileOptions {
    * panel and the collection, which only names templates, do not.
    */
   readonly workSummaries?: boolean;
+  /**
+   * Keys no template reads, normalized like keys: the fragments of
+   * sentences that dict/exclude.json keeps English in every language, as
+   * no exact entry reads them (#478). A fragment that happens to fit a
+   * template ("On the server machine run " of "On {name}") would read
+   * half translated beside the English rest of its line. A `{label}`
+   * value's piece is a key of its own and skips them too.
+   */
+  readonly excluded?: ReadonlySet<string>;
 }
 
 /** CLDR order of plural categories; forms in a translation follow it. */
@@ -854,6 +863,7 @@ export function compilePatterns(
     requireWords = true,
     numberLocale,
     workSummaries = false,
+    excluded,
   }: CompileOptions = {},
 ): PatternMatcher {
   const separator = splitLabels ? LABEL_SEPARATOR : null;
@@ -1049,6 +1059,8 @@ export function compilePatterns(
     source?: SlotSource,
     messagesOnly = false,
   ): PatternMatch | null => {
+    // A fragment of dict/exclude.json stays English (#478).
+    if (excluded?.has(key) === true) return null;
     // A work summary of several concepts is read concept by concept, or not
     // at all: "Ran {name}" would read the rest as a name (#263). A message
     // is one of bb's messages or none (#268).

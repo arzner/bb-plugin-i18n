@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 862 |
+| templates | 866 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 60 |
-| sentences translated as one unit | 198 |
+| sentences translated as one unit | 203 |
 | window titles | 45 |
 
 ## Strings
@@ -545,6 +545,10 @@ examples of the numbers it is used for.
 | Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | Instalada en `{name}`. Puedes controlar bb desde cualquier terminal, y también los agentes de fuera de bb, como Claude Code o Codex. |
 | Installed the bb CLI skills on `{name}` | Habilidades de la CLI de bb instaladas en `{name}` |
 | It isn’t compatible with this bb. `{name}` remains installed. | No es compatible con este bb. Se mantiene instalada la versión `{name}`. |
+| Requires bb `{name}`, running bb is `{name2}`. `{name3}` remains installed. | Requiere bb `{name}`; el bb en ejecución es `{name2}`. Se mantiene instalada la versión `{name3}`. |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. `{name3}` remains installed. | Requiere el SDK de plugins de bb `{name}`; el SDK en ejecución es `{name2}`. Se mantiene instalada la versión `{name3}`. |
+| Declares invalid engines.bb range "`{name}`". `{name2}` remains installed. | Declara un rango de engines.bb no válido: "`{name}`". Se mantiene instalada la versión `{name2}`. |
+| Declares invalid engines.bbPluginSdk range "`{name}`". `{name2}` remains installed. | Declara un rango de engines.bbPluginSdk no válido: "`{name}`". Se mantiene instalada la versión `{name2}`. |
 | Kept as direct installs: `{name}` | Se mantienen como instalaciones directas: `{name}` |
 | Last refresh failed: {message} | Falló la última actualización: {message} |
 | Line `{n}`: expected NAME=value. | Línea `{n}`: se esperaba NAME=value. |
@@ -1651,6 +1655,11 @@ Lines of the English column are spellings of the same sentence.
 | MCP in │ this project | MCP en │ este proyecto | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 | Branch from: │ default | Rama desde: │ predeterminada | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 | Reuse: │ default | Reutilizar: │ predeterminada | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| `{name}` isn’t compatible with this bb. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | `{name}` no es compatible con este bb. La versión │ \[…\] │ se mantiene instalada. Sigue usándola y vuelve a comprobarlo cuando haya una versión compatible del plugin. | a plugin's page, an update that bb blocks: bb's reason ("the version bb blocks, when the server gives no reason") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb `{name}`, running bb is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Requiere bb `{name}`; el bb en ejecución es `{name2}`. La versión │ \[…\] │ se mantiene instalada. Sigue usándola y vuelve a comprobarlo cuando haya una versión compatible del plugin. | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Requiere el SDK de plugins de bb `{name}`; el SDK en ejecución es `{name2}`. La versión │ \[…\] │ se mantiene instalada. Sigue usándola y vuelve a comprobarlo cuando haya una versión compatible del plugin. | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bb range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Declara un rango de engines.bb no válido: "`{name}`". La versión │ \[…\] │ se mantiene instalada. Sigue usándola y vuelve a comprobarlo cuando haya una versión compatible del plugin. | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bbPluginSdk range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Declara un rango de engines.bbPluginSdk no válido: "`{name}`". La versión │ \[…\] │ se mantiene instalada. Sigue usándola y vuelve a comprobarlo cuando haya una versión compatible del plugin. | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
 
 ## Window titles
 

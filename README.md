@@ -2245,7 +2245,10 @@ texts and hints of the sidebar's usage panel, see
 
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
-alone gives a half-English sentence, so it stays English. A fragment whose
+alone gives a half-English sentence, so it stays English. No template reads
+one either, as no exact entry does (#478): ru's `On {name}` read the pairing
+screen's lead "On the server machine run " as «На the server machine run»
+before. A fragment whose
 line reads whole in a language with a [context entry](#context-dependent-translations)
 beside the link leaves the list instead (context entries refuse an excluded
 key): every language gives it an empty exact value, and the context entry
@@ -3524,11 +3527,29 @@ section.
   notifications' hint, Storage & retention's disk space, Tasks' Active and
   Manage tabs, agent threads, a missing task and an attachment that did
   not upload, MCP connections' heading for screen readers, the composer's
-  worktree chip with bb's "default"). Where the value
+  worktree chip with bb's "default"). A plugin update that bb blocks reads
+  whole in every shape bb writes (#479): bb's reason (the plugin's
+  `engines.bb` or `engines.bbPluginSdk` that this bb does not meet or that
+  is invalid, or, with no reason, "<version> isn’t compatible with this
+  bb."), the installed version as a fixed slot, and bb's " remains
+  installed. Keep using it …", a row per reason; a reason no row knows
+  leaves the paragraph English whole, also a range with a space at its
+  edge, which no row's name takes. Templates read the range upgrade's line
+  with a reason ("<reason> <version> remains installed.", one text); no
+  template reads a reason alone, which would read in the paragraph where
+  its row does not, so the other reasons under "Other requirements" stay
+  English, each a line of its own. Where the value
   is bb's own label (a command's title under Settings → Keyboard shortcuts)
   or bb's words in a link (the first run's "your browser"), a row would
   keep it English, so context entries translate the pieces around it
-  (several titles are one text node, which stays English, #480);
+  (#480: several titles are one text node, `titles.join(", ")`, read
+  title by title, each by its own exact entry, never a template, and
+  joined as the language writes a list, "、" after Han or kana; a title
+  without an entry, a third-party plugin's command, stays as written; only
+  between bb's words of those lines, `COMMAND_TITLE_PLACES` of
+  `src/command-titles.ts`, also "Default shortcut left unbound: also used
+  by" + the titles + ".", whose full stop Japanese and Chinese write
+  full-width by a context entry);
   Japanese, Korean and Chinese keep the "your browser" line English whole,
   where the link would lead the sentence. Two more link-split lines read
   whole by context entries in every language (#475): Settings → Mobile

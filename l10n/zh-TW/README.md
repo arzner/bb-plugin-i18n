@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 859 |
+| templates | 863 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 58 |
-| sentences translated as one unit | 184 |
+| context-dependent translations | 59 |
+| sentences translated as one unit | 189 |
 | window titles | 45 |
 
 ## Strings
@@ -539,6 +539,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | 已安裝在 `{name}`。你可以在任何終端機中控制 bb，bb 之外的代理程式（例如 Claude Code 或 Codex）也可以。 |
 | Installed the bb CLI skills on `{name}` | 已在 `{name}` 上安裝 bb CLI 技能 |
 | It isn’t compatible with this bb. `{name}` remains installed. | 它與此 bb 不相容。`{name}` 仍維持安裝。 |
+| Requires bb `{name}`, running bb is `{name2}`. `{name3}` remains installed. | 需要 bb `{name}`，目前執行的 bb 為 `{name2}`。`{name3}` 仍維持安裝。 |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. `{name3}` remains installed. | 需要 bb 外掛 SDK `{name}`，目前執行的 SDK 為 `{name2}`。`{name3}` 仍維持安裝。 |
+| Declares invalid engines.bb range "`{name}`". `{name2}` remains installed. | 宣告了無效的 engines.bb 範圍 "`{name}`"。`{name2}` 仍維持安裝。 |
+| Declares invalid engines.bbPluginSdk range "`{name}`". `{name2}` remains installed. | 宣告了無效的 engines.bbPluginSdk 範圍 "`{name}`"。`{name2}` 仍維持安裝。 |
 | Kept as direct installs: `{name}` | 保留為直接安裝：`{name}` |
 | Last refresh failed: {message} | 上次重新整理失敗：{message} |
 | Line `{n}`: expected NAME=value. | 第 `{n}` 行：應為 NAME=value。 |
@@ -1418,6 +1422,7 @@ else the string's own row applies.
 | ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ）。請在以下位置將其移除： | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | your dashboard | next to "). Remove it from" | 儀表板 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | . | next to "). Remove it from" | 。 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| . | next to "Default shortcut left unbound: also used by" | 。 | Settings → Keyboard shortcuts, a default shortcut that another command has: "Default shortcut left unbound: also used by" + " " + the commands' titles + "." (bb 0.52, SettingsView, #480); the full stop after the titles is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 
@@ -1614,6 +1619,11 @@ Lines of the English column are spellings of the same sentence.
 | MCP in │ this project | 此專案中的 MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 | Branch from: │ default | 分支來源： │ 預設 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 | Reuse: │ default | 重複使用： │ 預設 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| `{name}` isn’t compatible with this bb. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | `{name}` 與此 bb 不相容。 │ \[…\] │ 仍維持安裝。繼續使用它，並在有相容的外掛版本時再次檢查。 | a plugin's page, an update that bb blocks: bb's reason ("the version bb blocks, when the server gives no reason") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb `{name}`, running bb is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 需要 bb `{name}`，目前執行的 bb 為 `{name2}`。 │ \[…\] │ 仍維持安裝。繼續使用它，並在有相容的外掛版本時再次檢查。 | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 需要 bb 外掛 SDK `{name}`，目前執行的 SDK 為 `{name2}`。 │ \[…\] │ 仍維持安裝。繼續使用它，並在有相容的外掛版本時再次檢查。 | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bb range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 宣告了無效的 engines.bb 範圍 "`{name}`"。 │ \[…\] │ 仍維持安裝。繼續使用它，並在有相容的外掛版本時再次檢查。 | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bbPluginSdk range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 宣告了無效的 engines.bbPluginSdk 範圍 "`{name}`"。 │ \[…\] │ 仍維持安裝。繼續使用它，並在有相容的外掛版本時再次檢查。 | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
 
 ## Window titles
 

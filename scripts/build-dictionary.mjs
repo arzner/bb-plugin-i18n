@@ -561,7 +561,7 @@ export const rows: readonly RowEntry[] = [${rowBody.length > 0 ? `\n${rowBody}\n
   );
 
   const shipped = Object.fromEntries(merged);
-  const matcher = compilePatterns(lang, templates);
+  const matcher = compilePatterns(lang, templates, { excluded });
   const sheet = renderReviewSheet({
     lang,
     rows,
@@ -817,6 +817,15 @@ ${toolLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
  */
 export const BB_TOOL_DONE_LABELS: readonly string[] = [
 ${toolDoneLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
+];
+
+/**
+ * The fragments of sentences that dict/exclude.json keeps English in every
+ * language, normalized like keys: no template reads one, as no exact entry
+ * does (src/engine.ts, #478).
+ */
+export const EXCLUDED_FRAGMENTS: readonly string[] = [
+${[...excluded].sort(byCodePoint).map((en) => `  ${JSON.stringify(en)},`).join("\n")}
 ];
 `,
   "utf8",

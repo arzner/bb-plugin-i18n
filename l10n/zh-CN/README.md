@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6506 |
+| translated | 6507 |
 | kept in English on purpose | 22 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 859 |
+| templates | 863 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 57 |
-| sentences translated as one unit | 182 |
+| context-dependent translations | 58 |
+| sentences translated as one unit | 187 |
 | window titles | 45 |
 
 ## Strings
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Close video preview |
-| [2](strings-02.md) | Close voice preferences | Failed to copy file contents |
-| [3](strings-03.md) | Failed to copy file name | Machines and configuration |
-| [4](strings-04.md) | Machines cannot reach this bb yet | Plugins run as full-trust code with acce… |
-| [5](strings-05.md) | Plugins that ship with bb. | Sentry triage is re-running tests; LIN-4… |
-| [6](strings-06.md) | Serve ports are in use | Try reloading it. |
-| [7](strings-07.md) | Turn bb into … | 🧠 Extended |
+| [2](strings-02.md) | Close voice preferences | Failed to copy directory |
+| [3](strings-03.md) | Failed to copy file contents | Machines and apps use this address to re… |
+| [4](strings-04.md) | Machines and configuration | Plugins options |
+| [5](strings-05.md) | Plugins run as full-trust code with acce… | Sent to the agent just now |
+| [6](strings-06.md) | Sentry triage is re-running tests; LIN-4… | Try again. |
+| [7](strings-07.md) | Try reloading it. | 🧠 Extended |
 
 ## Templates
 
@@ -540,6 +540,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | 已安装在 `{name}`。你可以在任何终端中控制 bb，bb 之外的智能体（例如 Claude Code 或 Codex）也可以。 |
 | Installed the bb CLI skills on `{name}` | 已在 `{name}` 上安装 bb CLI 技能 |
 | It isn’t compatible with this bb. `{name}` remains installed. | 它与此 bb 不兼容。`{name}` 仍保持安装。 |
+| Requires bb `{name}`, running bb is `{name2}`. `{name3}` remains installed. | 需要 bb `{name}`，当前运行的 bb 为 `{name2}`。`{name3}` 仍保持安装。 |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. `{name3}` remains installed. | 需要 bb 插件 SDK `{name}`，当前运行的 SDK 为 `{name2}`。`{name3}` 仍保持安装。 |
+| Declares invalid engines.bb range "`{name}`". `{name2}` remains installed. | 声明了无效的 engines.bb 范围 "`{name}`"。`{name2}` 仍保持安装。 |
+| Declares invalid engines.bbPluginSdk range "`{name}`". `{name2}` remains installed. | 声明了无效的 engines.bbPluginSdk 范围 "`{name}`"。`{name2}` 仍保持安装。 |
 | Kept as direct installs: `{name}` | 保留为直接安装：`{name}` |
 | Last refresh failed: {message} | 上次刷新失败：{message} |
 | Line `{n}`: expected NAME=value. | 第 `{n}` 行：应为 NAME=value。 |
@@ -1418,6 +1422,7 @@ else the string's own row applies.
 | ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ）。请在以下位置将其移除： | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | your dashboard | next to "). Remove it from" | 仪表板 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | . | next to "). Remove it from" | 。 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| . | next to "Default shortcut left unbound: also used by" | 。 | Settings → Keyboard shortcuts, a default shortcut that another command has: "Default shortcut left unbound: also used by" + " " + the commands' titles + "." (bb 0.52, SettingsView, #480); the full stop after the titles is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 
@@ -1612,6 +1617,11 @@ Lines of the English column are spellings of the same sentence.
 | MCP in │ this project | 此项目中的 MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 | Branch from: │ default | 分支来源： │ 默认 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 | Reuse: │ default | 复用： │ 默认 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| `{name}` isn’t compatible with this bb. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | `{name}` 与此 bb 不兼容。 │ \[…\] │ 仍保持安装。继续使用它，并在有兼容的插件版本时再次检查。 | a plugin's page, an update that bb blocks: bb's reason ("the version bb blocks, when the server gives no reason") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb `{name}`, running bb is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 需要 bb `{name}`，当前运行的 bb 为 `{name2}`。 │ \[…\] │ 仍保持安装。继续使用它，并在有兼容的插件版本时再次检查。 | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 需要 bb 插件 SDK `{name}`，当前运行的 SDK 为 `{name2}`。 │ \[…\] │ 仍保持安装。继续使用它，并在有兼容的插件版本时再次检查。 | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bb range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 声明了无效的 engines.bb 范围 "`{name}`"。 │ \[…\] │ 仍保持安装。继续使用它，并在有兼容的插件版本时再次检查。 | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bbPluginSdk range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 声明了无效的 engines.bbPluginSdk 范围 "`{name}`"。 │ \[…\] │ 仍保持安装。继续使用它，并在有兼容的插件版本时再次检查。 | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
 
 ## Window titles
 

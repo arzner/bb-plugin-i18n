@@ -911,7 +911,7 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Войди в Claude Code в терминале ниже.»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Войди на github.com, затем вставь код, который там покажут.»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Войди в браузере, затем вставь код, который там покажут.»
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «Также используется: Открыть настройки. Какая команда сработает, зависит от контекста.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries; the commands' titles, one text node, read title by title, each by its own exact entry, joined as a list ("、" after Han or kana), a title without one (a third-party plugin's command) as written (#480): «Также используется: Открыть настройки, Новый тред. Какая команда сработает, зависит от контекста.»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «Сочетание уже используется: Открыть настройки. Заменить на: Новый тред?»
 - sizes with the language's units, a size in bytes as bb writes it: «Место на диске: 256 КБ свободно из 1 ТБ», «Место на диске: 0 B свободно из 500 ГБ»
 

@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 858 |
+| templates | 862 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 59 |
-| sentences translated as one unit | 209 |
+| sentences translated as one unit | 214 |
 | window titles | 45 |
 
 ## Strings
@@ -541,6 +541,10 @@ examples of the numbers it is used for.
 | Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | Встановлено в `{name}`. Ти можеш керувати bb з будь-якого термінала, як і агенти поза bb, наприклад Claude Code чи Codex. |
 | Installed the bb CLI skills on `{name}` | Навички bb CLI встановлено на `{name}` |
 | It isn’t compatible with this bb. `{name}` remains installed. | Несумісне з цим bb. Встановленою лишається версія `{name}`. |
+| Requires bb `{name}`, running bb is `{name2}`. `{name3}` remains installed. | Потрібен bb `{name}`, запущено bb `{name2}`. Встановленою лишається версія `{name3}`. |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. `{name3}` remains installed. | Потрібен SDK плагінів bb `{name}`, запущено SDK `{name2}`. Встановленою лишається версія `{name3}`. |
+| Declares invalid engines.bb range "`{name}`". `{name2}` remains installed. | Вказано неприпустимий діапазон engines.bb "`{name}`". Встановленою лишається версія `{name2}`. |
+| Declares invalid engines.bbPluginSdk range "`{name}`". `{name2}` remains installed. | Вказано неприпустимий діапазон engines.bbPluginSdk "`{name}`". Встановленою лишається версія `{name2}`. |
 | Kept as direct installs: `{name}` | Залишено як прямі встановлення: `{name}` |
 | Last refresh failed: {message} | Останнє оновлення не вдалося: {message} |
 | Line `{n}`: expected NAME=value. | Рядок `{n}`: очікується NAME=value. |
@@ -1657,6 +1661,11 @@ Lines of the English column are spellings of the same sentence.
 | MCP in │ this project | MCP у │ цьому проєкті | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 | Branch from: │ default | Гілка-джерело: │ за замовчуванням | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 | Reuse: │ default | Використати знову: │ за замовчуванням | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| `{name}` isn’t compatible with this bb. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Версія `{name}` несумісна з цим bb. Версія │ \[…\] │ лишається встановленою. Користуйся нею далі й перевір знову, коли з’явиться сумісна версія плагіна. | a plugin's page, an update that bb blocks: bb's reason ("the version bb blocks, when the server gives no reason") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb `{name}`, running bb is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Потрібен bb `{name}`, запущено bb `{name2}`. Версія │ \[…\] │ лишається встановленою. Користуйся нею далі й перевір знову, коли з’явиться сумісна версія плагіна. | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Потрібен SDK плагінів bb `{name}`, запущено SDK `{name2}`. Версія │ \[…\] │ лишається встановленою. Користуйся нею далі й перевір знову, коли з’явиться сумісна версія плагіна. | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bb range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Вказано неприпустимий діапазон engines.bb "`{name}`". Версія │ \[…\] │ лишається встановленою. Користуйся нею далі й перевір знову, коли з’явиться сумісна версія плагіна. | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bbPluginSdk range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | Вказано неприпустимий діапазон engines.bbPluginSdk "`{name}`". Версія │ \[…\] │ лишається встановленою. Користуйся нею далі й перевір знову, коли з’явиться сумісна версія плагіна. | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
 
 ## Window titles
 

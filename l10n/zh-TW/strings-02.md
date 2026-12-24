@@ -255,7 +255,7 @@
 | Default mode | 預設模式 |  | `src/bb-0.52-templates.json` |
 | Default notifications | 預設通知 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | 預設快速鍵 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Default shortcut left unbound: also used by | 預設快速鍵未綁定：也用於： | SettingsView (text) | `src/bb-0.51-02.json` |
+| Default shortcut left unbound: also used by | 預設快速鍵未綁定，也被以下命令使用： | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcuts | 預設快速鍵 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default thread followup behavior | 對話追問的預設行為 | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Default · off | 預設 · 關 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |

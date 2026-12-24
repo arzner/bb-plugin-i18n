@@ -569,7 +569,7 @@
 | Default shortcut for Toggle model picker | Standard-Tastenkürzel für „Modellauswahl umschalten“ |  | `src/bb-0.50-07.json` |
 | Default shortcut for Toggle panel | Standard-Tastenkürzel für „Bereich umschalten“ |  | `src/bb-0.50-07.json` |
 | Default shortcut for Toggle sidebar | Standard-Tastenkürzel für „Seitenleiste umschalten“ |  | `src/bb-0.50-07.json` |
-| Default shortcut left unbound: also used by | Standard-Tastenkürzel nicht belegt: wird auch verwendet von | SettingsView (text) | `src/bb-0.50-20.json` |
+| Default shortcut left unbound: also used by | Standard-Tastenkürzel nicht belegt, auch verwendet von: | SettingsView (text) | `src/bb-0.50-20.json` |
 | Default shortcuts | Standard-Tastenkürzel | SettingsView (text) | `src/bb-0.50-20.json` |
 | Default shortcuts for New thread | Standard-Tastenkürzel für „Neuer Thread“ |  | `src/bb-0.50-07.json` |
 | Default shortcuts for Next thread | Standard-Tastenkürzel für „Nächster Thread“ |  | `src/bb-0.50-07.json` |

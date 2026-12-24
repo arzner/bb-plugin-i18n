@@ -665,7 +665,7 @@
  },
  {
   "en": "Default shortcut left unbound: also used by",
-  "zh-TW": "預設快速鍵未綁定：也用於："
+  "zh-TW": "預設快速鍵未綁定，也被以下命令使用："
  },
  {
   "en": "Default shortcuts",

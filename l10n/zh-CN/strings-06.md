@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
 | Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
 | Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Triage user reports into fixes without leaving bb. | 不离开 bb 就能将用户反馈分拣并修复。 | thread-detail (hook) | `src/bb-0.51-14.json` |
 | Try again | 重试 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.51-05.json` |
 | Try again. | 请重试。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-13.json` |
-| Try reloading it. | 请尝试重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

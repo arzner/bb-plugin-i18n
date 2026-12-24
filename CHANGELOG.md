@@ -3,6 +3,56 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.134 (bb 0.52.0)
+
+- No template reads a fragment of `dict/exclude.json`, as no exact entry
+  does (#478). A fragment that happened to fit a template read half
+  translated beside the English rest of its line: ru's `On {name}` turned
+  the pairing screen's lead "On the server machine run " into «На the
+  server machine run» before #477 gave that line a row. Of the 168
+  fragments, this one was the only one a template read, in every language,
+  and its line keeps its row, so no line that read whole changes. The
+  build ships the fragments to the engine (`EXCLUDED_FRAGMENTS`), and
+  `src/excluded-fragments.test.ts` checks every fragment in every
+  language: no template and no entry reads it, alone on the page too.
+- A plugin update that bb blocks reads in one language (#479): bb's reason
+  ("Requires bb >=0.53.0, running bb is 0.52.0.", the plugin SDK's, an
+  invalid `engines.bb` or `engines.bbPluginSdk`, or "<version> isn’t
+  compatible with this bb." without one) + the installed version + bb's
+  " remains installed. Keep using it and check again when a compatible
+  plugin version is available.", a fragment of `dict/exclude.json`. A row
+  per reason reads the paragraph, the versions as written; a reason no row
+  knows leaves it English whole. The reasons are the server's
+  (`evaluateCompatibility`), so neither the snapshot nor the gate test saw
+  them. Templates read the same reasons on the range upgrade's line
+  ("<reason> <version> remains installed.", one text), which read half
+  translated beside bb's translated line about the release. No template
+  reads a reason alone: it would read in the paragraph where the row does
+  not (a range with a space at its edge), so the other reasons under
+  "Other requirements" stay English, each a line of its own.
+  `src/blocked-update.test.ts` reads
+  them on bb 0.52.0's markup in all nine languages.
+- Several commands' titles under Settings → Keyboard shortcuts read in the
+  language (#480). bb joins the commands a shortcut conflicts with into
+  one text node ("Also used by " + "Open settings, New thread" + ". Context
+  determines which command runs.", and the same in "Shortcut already used
+  by …" and "Default shortcut left unbound: also used by …"), which no
+  entry had, so it stayed English in a translated line. Between bb's
+  words of those lines only (`src/command-titles.ts`), the text is read
+  title by title, each by its own exact entry, joined as the language
+  writes a list («Также используется: Открыть настройки, Новый тред.»,
+  «次でも使用： 設定を開く、新しいスレッド。»); a title without an entry,
+  a third-party plugin's command, stays as written, also one a template
+  would read or one that holds ", " (a piece that goes on in lowercase
+  belongs to the title before it); the command a new shortcut would go to
+  is one title, never split. The same class: "Default shortcut left unbound: also used
+  by" had no zh-CN entry and read half English there; ru, uk, de, es,
+  pt-BR and zh-TW end it in a colon before the titles now («Сочетание по
+  умолчанию не назначено, оно уже используется: Открыть настройки.»), and
+  ja, zh-CN and zh-TW write its full stop full-width (a context entry for
+  "."). `src/command-titles.test.ts` reads the lines on bb 0.52.0's markup
+  in all nine languages.
+
 ## 0.12.133 (bb 0.52.0)
 
 - Sentences that bb splits around a value read in one language (#474). The
