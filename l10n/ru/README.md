@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 39 |
-| sentences translated as one unit | 129 |
+| sentences translated as one unit | 133 |
 | window titles | 45 |
 
 ## Strings
@@ -214,12 +214,12 @@ examples of the numbers it is used for.
 | `{name}` thread limit | Лимит тредов на `{name}` |
 | Create a worktree from `{name}` | Создать рабочее дерево из `{name}` |
 | Ran `{name}` | Выполнено: `{name}` |
-| Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Выполнено: `{n}` команда<br>**2, 3, 4:** Выполнено: `{n}` команды<br>**0, 5, 6, 0.5:** Выполнено: `{n}` команд |
-| Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Выполнено: `{n}` инструмент<br>**2, 3, 4:** Выполнено: `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполнено: `{n}` инструментов |
+| Ran `{n}` command<br>Ran `{n}` commands | Команды: `{n}` |
+| Ran `{n}` tool<br>Ran `{n}` tools | Инструменты: `{n}` |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | Свернуть дочерние треды (`{n}`) |
 | `{n}` active child thread<br>`{n}` active child threads | Активные дочерние треды (`{n}`) |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | Активные дочерние треды (`{n}`), требуется ввод: `{name}` |
-| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Выполнено: `{n}` шаг плагина<br>**2, 3, 4:** Выполнено: `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполнено: `{n}` шагов плагина |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | Шаги плагина: `{n}` |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Нечего обновлять на машинах в сети (`{n}`). Не в сети: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Создать рабочее дерево из `{name}`, а для `{name2}` — рабочие деревья из их веток по умолчанию |
 | Steer current run (Enter), `{name}` to queue | Направить текущий запуск (Enter), `{name}` — в очередь |
@@ -324,7 +324,7 @@ examples of the numbers it is used for.
 | Editing `{n}` file<br>Editing `{n}` files | **1, 21, 31:** Редактирует `{n}` файл<br>**2, 3, 4:** Редактирует `{n}` файла<br>**0, 5, 6, 0.5:** Редактирует `{n}` файлов |
 | Renaming `{n}` file<br>Renaming `{n}` files | **1, 21, 31:** Переименовывает `{n}` файл<br>**2, 3, 4:** Переименовывает `{n}` файла<br>**0, 5, 6, 0.5:** Переименовывает `{n}` файлов |
 | Running `{n}` command<br>Running `{n}` commands | **1, 21, 31:** Выполняется: `{n}` команда<br>**2, 3, 4:** Выполняется: `{n}` команды<br>**0, 5, 6, 0.5:** Выполняется: `{n}` команд |
-| Ran `{n}` subagent<br>Ran `{n}` subagents | **1, 21, 31:** Выполнено: `{n}` субагент<br>**2, 3, 4:** Выполнено: `{n}` субагента<br>**0, 5, 6, 0.5:** Выполнено: `{n}` субагентов |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | Субагенты: `{n}` |
 | Running `{n}` subagent<br>Running `{n}` subagents | **1, 21, 31:** Выполняется: `{n}` субагент<br>**2, 3, 4:** Выполняется: `{n}` субагента<br>**0, 5, 6, 0.5:** Выполняется: `{n}` субагентов |
 | Running `{n}` tool<br>Running `{n}` tools | **1, 21, 31:** Выполняется: `{n}` инструмент<br>**2, 3, 4:** Выполняется: `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполняется: `{n}` инструментов |
 | Running `{n}` plugin step<br>Running `{n}` plugin steps | **1, 21, 31:** Выполняется: `{n}` шаг плагина<br>**2, 3, 4:** Выполняется: `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполняется: `{n}` шагов плагина |
@@ -1459,6 +1459,10 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Изучает │ `{n}` поиск<br>**2, 3, 4:** Изучает │ `{n}` поиска<br>**0, 5, 6, 0.5:** Изучает │ `{n}` поисков | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Изучает │ `{n}` список<br>**2, 3, 4:** Изучает │ `{n}` списка<br>**0, 5, 6, 0.5:** Изучает │ `{n}` списков | timeline: header of a running group of file listings |
 | Exploring │ {list} | Изучает │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Ran │ `{n}` command<br>Ran │ `{n}` commands | Команды: │ `{n}` | timeline: header of a group of commands run (bb splits "Ran 2 commands" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
+| Ran │ `{n}` subagent<br>Ran │ `{n}` subagents | Субагенты: │ `{n}` | timeline: header of a group of subagents run (bb splits "Ran 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
+| Ran │ `{n}` tool<br>Ran │ `{n}` tools | Инструменты: │ `{n}` | timeline: header of a group of tools run (bb splits "Ran 2 tools" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
+| Ran │ `{n}` plugin step<br>Ran │ `{n}` plugin steps | Шаги плагина: │ `{n}` | timeline: header of a group of plugin steps run (bb splits "Ran 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
 | Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1, 21, 31:** План обновлён │ `{n}` раз<br>**2, 3, 4:** План обновлён │ `{n}` раза<br>**0, 5, 6, 0.5:** План обновлён │ `{n}` раз | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
 | Updating │ plan | Обновление │ плана | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
 | Researched │ {list} | Изучено в сети: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |

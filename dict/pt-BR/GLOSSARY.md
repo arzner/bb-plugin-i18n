@@ -585,12 +585,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 10. **Work summaries** (#263). Done, the participle after the count as in
     «{n} arquivos editados»: «{n} arquivo(s) criado(s) / excluído(s) /
     editado(s) / renomeado(s)», «{n} imagem vista / imagens vistas», «{n}
-    imagem gerada / imagens geradas»; bb's "Ran" as the group header's
-    preterite and as «Explorou»: «Executou {n} comando(s) / subagente(s) /
-    ferramenta(s) / etapa(s) de plugin», so neighbouring ones name it once
-    (#470, below; «2 comandos executados; 1 subagente executado» took 346
-    px of a phone's row of 326 px, «Executou 2 comandos, 1 subagente» 251
-    px; not «{n} ferramenta(s) usada(s)», #396, which joined no command),
+    imagem gerada / imagens geradas»; what bb ran named by its noun alone,
+    as a tally: «Comandos: {n}», «Subagentes: {n}», «Ferramentas: {n}»,
+    «Etapas de plugin: {n}» (#471; the noun says the work was run:
+    «Explorou 1 arquivo, 1 busca; executou 1 comando» took 346 px of a
+    phone's row of 326 px, «…; comandos: 1» 289 px; before, «Executou {n}
+    comando(s)» of #470),
     «Plano atualizado {n} vez / vezes»; web research as exploration:
     «Pesquisou 2 consultas, 1 página web» («consulta» alone, #396). In progress, the gerund
     first: «Criando / Excluindo / Editando / Renomeando {n} arquivo(s)»,
@@ -599,14 +599,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «Atualizando plano». A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas), every one after the
     first lowercased: «Explorou 3 arquivos, 1 busca; 2 arquivos editados;
-    executou 1 comando». Neighbouring concepts whose translations start with
-    the same words before the count name them once, the later counts going
-    on as items of the first one's list (#470): «Executou 1 comando, 1
-    ferramenta», «Executando 2 comandos, 1 ferramenta» (with the gerund
+    comandos: 1», «Comandos: 1; ferramentas: 1». Neighbouring concepts
+    whose translations start with the same words before the count name them
+    once, the later counts going on as items of the first one's list
+    (#470): «Executando 2 comandos, 1 ferramenta» (with the gerund
     twice, 359 px; now 272 px). A group's header keeps the pieces of its first
     concept and adds the rest after the second piece; its verb is the
-    preterite of «Executou» («Criou», «Excluiu», «Editou», «Renomeou»,
-    «Viu», «Gerou» + «2 arquivos»), and running work reads «Executando» +
+    preterite of «Explorou» («Criou», «Excluiu», «Editou», «Renomeou»,
+    «Viu», «Gerou» + «2 arquivos»), what bb ran puts its noun there
+    («Comandos:» + «2»), and running work reads «Executando» +
     «2 comandos» (not «Em execução»). Approval groups of
     several kinds: «Aguardando aprovação para 1 comando, 2 alterações de
     arquivos», «Negado: 1 comando, 1 ferramenta».

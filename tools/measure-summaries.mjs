@@ -7,7 +7,10 @@
  * translates them with the plugin's own engine in every language, and
  * measures them in Chrome with bb's CSS and bb's fonts at 15 px (bb's touch
  * layout raises `--text-sm` to 0.9375rem) against the 326 px a phone's row
- * leaves the title at 390 px.
+ * leaves the title at 390 px. Each summary is measured as one text, as a
+ * closed step's header shows it; a group's header of two pieces (bb's
+ * `gap-1` between them, the rest in `font-medium` while it runs) takes a few
+ * pixels more.
  *
  * bb's CSS loads Inter from `/assets/`. Over `file://` that fails and Chrome
  * falls back to a system font, which is narrower for Latin and Cyrillic

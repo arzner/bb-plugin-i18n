@@ -520,17 +520,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 10. **Work summaries** (#263). Done, the participle after the count as in
     «{n} archivos editados»: «{n} archivo(s) creado(s) / eliminado(s) /
     editado(s) / renombrado(s)», «{n} imagen vista / imágenes vistas», «{n}
-    imagen generada / imágenes generadas», «{n} herramienta(s) usada(s)»
-    (not «ejecutada(s)»: shorter, so the commonest summaries of two
-    concepts fit a phone's row, #396); bb's "Ran" for commands, subagents
-    and plugin steps as the group header's «Ejecutado:»: «Ejecutado: {n}
-    comando(s) / subagente(s) / paso(s) de plugin», so neighbouring ones
-    name it once (#470, below; «2 comandos ejecutados; 1 subagente
-    ejecutado» took 338 px of a phone's row of 326 px, «Ejecutado: 2
-    comandos, 1 subagente» 260 px). Tools keep «usada(s)»: beside an
-    exploration «ejecutado: 1 herramienta» would not fit («Explorado: 2
-    archivos; ejecutado: 1 herramienta», 336 px; «Explorado: 2 archivos;
-    1 herramienta usada», 305 px). «Plan actualizado {n} vez / veces»; web research as exploration:
+    imagen generada / imágenes generadas»; what bb ran named by its noun
+    alone, as a tally: «Comandos: {n}», «Subagentes: {n}», «Herramientas:
+    {n}», «Pasos de plugin: {n}» (#471; the noun says the work was run:
+    «Explorado: 2 archivos; ejecutado: 2 comandos» took 328 px of a
+    phone's row of 326 px, «Explorado: 2 archivos; comandos: 2» 254 px;
+    before, «Ejecutado: {n} comando(s)» of #470 and «{n} herramienta(s)
+    usada(s)» of #396). «Plan actualizado {n} vez / veces»; web research as exploration:
     «Investigado: 2 consultas, 1 página web» («consulta» alone, #396). In progress, the
     gerund first: «Creando / Eliminando / Editando / Renombrando {n}
     archivo(s)», «Viendo / Generando {n} imagen(es)», «Ejecutando {n}
@@ -538,16 +534,17 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «Investigando …», «Actualizando plan». A summary of several concepts
     joins them with «; » (a concept may hold its own list with commas),
     every one after the first lowercased: «Explorado: 3 archivos, 1
-    búsqueda; 2 archivos editados; ejecutado: 1 comando». Neighbouring
-    concepts whose translations start with the same words before the count
-    name them once, the later counts going on as items of the first one's
-    list (#470): «Ejecutado: 2 comandos, 1 subagente», «Ejecutando 2
-    comandos, 1 herramienta» (with the gerund twice, 359 px; now 275 px).
+    búsqueda; 2 archivos editados; comandos: 1», «Comandos: 2;
+    subagentes: 1». Neighbouring concepts whose translations start with
+    the same words before the count name them once, the later counts going
+    on as items of the first one's list (#470): «Ejecutando 2 comandos, 1
+    herramienta» (with the gerund twice, 359 px; now 275 px).
     A group's header
     keeps the pieces of its first concept and adds the rest after the
     second piece; its verb takes the colon of «Explorado:» where it is a
-    participle («Ejecutado:», «Creado:», «Eliminado:», «Editado:»,
-    «Renombrado:», «Visto:», «Generado:» + «2 archivos»), and running work
+    participle («Creado:», «Eliminado:», «Editado:», «Renombrado:»,
+    «Visto:», «Generado:» + «2 archivos»), what bb ran puts its noun there
+    («Comandos:» + «2»), and running work
     reads «Ejecutando» + «2 comandos» (not «En curso»). Approval groups of several kinds: «Esperando aprobación
     para 1 comando, 2 cambios de archivos», «Denegado: 1 comando, 1
     herramienta».

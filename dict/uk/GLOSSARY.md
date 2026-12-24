@@ -505,10 +505,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 10. **Work summaries** (#263). One concept per kind of work, a colon after
     the participle as in items 4 and 6: «Створено / Видалено / Змінено /
     Перейменовано: {n} файл», «Переглянуто / Згенеровано: {n} зображення»,
-    «Виконано: {n} команда / субагент / інструмент / крок плагіна» (bb's
-    one verb "Ran", as «Виконується: …» in progress; not «Запущено: {n}
-    субагент», which kept «Виконано: 1 інструмент; запущено: 2 субагенти»,
-    347 px, from a phone's row of 326 px, #470),
+    what bb ran named by its noun alone, as a tally: «Команди: {n}»,
+    «Субагенти: {n}», «Інструменти: {n}», «Кроки плагіна: {n}» (#471; the
+    noun says the work was run: «Вивчено: 1 файл, 1 пошук; виконано: 1
+    команда» took 343 px of a phone's row of 326 px, «…; команди: 1» 270
+    px; before, #470 had «Виконано:» for all four so that neighbours named
+    it once),
     «План оновлено {n} раз / рази / разів»; web research «Вивчено в
     мережі: 2 запити, 1 вебсторінка» («в мережі» keeps it apart from
     exploration, so «запит» needs no «пошуковий», #396; not «в інтернеті»:
@@ -520,14 +522,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     {n} команда / субагент / інструмент / крок плагіна»), «Оновлення
     плану». A summary of several concepts joins them with «; » and
     lowercases every one after the first: «Вивчено: 3 файли, 1 пошук;
-    змінено: 2 файли; виконано: 1 команда». Neighbouring concepts whose
-    translations start with the same words before the count name them
-    once, the later counts going on as items of the first one's list
-    (#470): «Виконано: 1 команда, 1 інструмент», «Виконується: 2 команди,
-    1 субагент» (the words twice, «Виконано: 1 команда; виконано: 1
-    інструмент», took 331 px of a phone's row of 326 px; now 253 px). A
-    group's header keeps the
+    змінено: 2 файли; команди: 1», «Команди: 1; інструменти: 1».
+    Neighbouring concepts whose translations start with the same words
+    before the count name them once, the later counts going on as items
+    of the first one's list (#470): in progress «Виконується: 2 команди,
+    1 субагент». A group's header keeps the
     pieces of its first concept and adds the rest after the second piece;
+    what bb ran puts its noun in the verb's piece («Команди:» + «2»);
     images being generated read «Генерує» + «2 зображення» (the bare noun
     «Генерація» takes no count). Approval groups of several kinds:
     «Очікування схвалення: 1 команда, 2

@@ -438,8 +438,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): «{n} ошибка / ошибки / ошибок», «прервано: {n}» (the
    steps are of any kind, so the colon spares the agreement), both joined
-   with a comma: «2 ошибки, прервано: 1»; the row's hint «Выполнено: 2
-   команды (1 ошибка)».
+   with a comma: «2 ошибки, прервано: 1»; the row's hint «Команды: 2 (1
+   ошибка)».
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Найдены файлы по шаблону «{name}» в
    {name2}» (done), «Ищет файлы по шаблону «{name}»» (in progress).
@@ -453,11 +453,14 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 10. **Work summaries** (#263). One concept per kind of work, a colon after
     the participle as in items 4 and 6: «Создано / Удалено / Изменено /
     Переименовано: {n} файл», «Просмотрено / Сгенерировано: {n}
-    изображение», «Выполнено: {n} команда / субагент / инструмент / шаг
-    плагина» (bb's one verb "Ran", as «Выполняется: …» in progress and the
-    group header's «Выполнено»; not «Запущено: {n} субагент», which kept
-    «Выполнено: 2 команды; запущено: 1 субагент», 335 px, from a phone's
-    row of 326 px, #470), «План обновлён {n} раз / раза»; web research «Изучено в
+    изображение»; what bb ran is named by its noun alone, as a tally («Агенты:
+    2/5»): «Команды: {n}», «Субагенты: {n}», «Инструменты: {n}», «Шаги
+    плагина: {n}» (#471; the noun says the work was run, so «Выполнено»
+    goes: «Изменено: 2 файла; выполнено: 1 инструмент» took 337 px of a
+    phone's row of 326 px, «Изменено: 2 файла; инструменты: 1» 263 px;
+    «Изучено: 1 файл, 1 поиск; выполнено: 1 команда» 352 px, now 269 px;
+    before, #470 had «Выполнено:» for all four so that neighbours named it
+    once), «План обновлён {n} раз / раза»; web research «Изучено в
     сети: 2 запроса, 1 веб-страница» («в сети» keeps it apart from
     exploration, so «запрос» needs no «поисковый», #396; not «в интернете»:
     «Изучено: 1 файл; изучено в интернете: 1 запрос» took 348 px of a
@@ -469,18 +472,18 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «Обновление плана». A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas) and lowercases every one
     after the first: «Изучено: 3 файла, 1 поиск; изменено: 2 файла;
-    выполнено: 1 команда». Neighbouring concepts whose translations start
-    with the same words before the count name them once, the later counts
-    going on as items of the first one's list (#470): «Выполнено: 1
-    команда, 1 инструмент; изменено: 2 файла», «Выполняется: 2 команды,
-    1 субагент» (the words twice, «Выполнено: 1 команда; выполнено: 1
-    инструмент», took 361 px of a phone's row of 326 px; now 271 px). Only
+    команды: 1», «Команды: 1; инструменты: 1» (204 px). Neighbouring
+    concepts whose translations start with the same words before the count
+    name them once, the later counts going on as items of the first one's
+    list (#470): in progress «Выполняется: 2 команды, 1 субагент». Only
     the same words up to the count: «Изучено: 1 файл; изучено в сети:
     2 запроса». A group's header keeps the pieces of its first
     concept and adds the rest after the second piece: «Изучено:» + «3
-    файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда»; the first
-    concept's words are the verb's piece there, so the next concept names
-    its own: «Выполнено» + «1 команда; выполнено: 1 инструмент». Where the bare
+    файла, 1 поиск; изменено: 2 файла; команды: 1»; what bb ran puts its
+    noun in the verb's piece: «Команды:» + «1; инструменты: 1» (rows, #471).
+    In progress the first concept's words are the verb's piece, so the
+    next concept names its own: «Выполняется» + «2 субагента; выполняется:
+    1 инструмент». Where the bare
     verb of a single file's row agrees with no count («Удалён»,
     «Переименован», «Удаляется», «Переименовывается», the noun
     «Генерация»), the group's header has a row worded as its template:

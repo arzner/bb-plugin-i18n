@@ -137,7 +137,7 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Directivas ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | **1:** Usar la rama predeterminada del repositorio. `{n}` worktree listo, así que el hilo empieza al instante.<br>**1000000, 0, 2, 3:** Usar la rama predeterminada del repositorio. `{n}` worktrees listos, así que el hilo empieza al instante. |
 | Open workspace in `{name}` | Abrir espacio de trabajo en `{name}` |
-| Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta usada<br>**1000000, 0, 2, 3:** `{n}` herramientas usadas |
+| Ran `{n}` tool<br>Ran `{n}` tools | Herramientas: `{n}` |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** Contraer `{n}` hilo hijo<br>**1000000, 0, 2, 3:** Contraer `{n}` hilos hijo |
 | `{n}` active child thread<br>`{n}` active child threads | **1:** `{n}` hilo hijo activo<br>**1000000, 0, 2, 3:** `{n}` hilos hijo activos |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **1:** `{n}` hilo hijo activo, requiere respuesta: `{name}`<br>**1000000, 0, 2, 3:** `{n}` hilos hijo activos, requiere respuesta: `{name}` |
@@ -221,8 +221,8 @@ examples of the numbers it is used for.
 | `{name}` thread limit | Límite de hilos en `{name}` |
 | Create a worktree from `{name}` | Crear un worktree desde `{name}` |
 | Ran `{name}` | Ejecutado: `{name}` |
-| Ran `{n}` command<br>Ran `{n}` commands | **1:** Ejecutado: `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutado: `{n}` comandos |
-| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** Ejecutado: `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutado: `{n}` pasos de plugin |
+| Ran `{n}` command<br>Ran `{n}` commands | Comandos: `{n}` |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | Pasos de plugin: `{n}` |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | No hay nada que actualizar en las máquinas conectadas (`{n}`). Sin conexión: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Crear un worktree desde `{name}`, y worktrees de `{name2}` desde sus ramas predeterminadas |
 | Steer current run (Enter), `{name}` to queue | Guiar la ejecución actual (Intro), `{name}` para poner en cola |
@@ -325,7 +325,7 @@ examples of the numbers it is used for.
 | Editing `{n}` file<br>Editing `{n}` files | **1:** Editando `{n}` archivo<br>**1000000, 0, 2, 3:** Editando `{n}` archivos |
 | Renaming `{n}` file<br>Renaming `{n}` files | **1:** Renombrando `{n}` archivo<br>**1000000, 0, 2, 3:** Renombrando `{n}` archivos |
 | Running `{n}` command<br>Running `{n}` commands | **1:** Ejecutando `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutando `{n}` comandos |
-| Ran `{n}` subagent<br>Ran `{n}` subagents | **1:** Ejecutado: `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutado: `{n}` subagentes |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | Subagentes: `{n}` |
 | Running `{n}` subagent<br>Running `{n}` subagents | **1:** Ejecutando `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutando `{n}` subagentes |
 | Running `{n}` tool<br>Running `{n}` tools | **1:** Ejecutando `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutando `{n}` herramientas |
 | Running `{n}` plugin step<br>Running `{n}` plugin steps | **1:** Ejecutando `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutando `{n}` pasos de plugin |
@@ -1468,13 +1468,13 @@ Lines of the English column are spellings of the same sentence.
 | Researching │ {list} | Investigando │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Esperando │ aprobación para {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Denegado: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
-| Ran │ `{n}` command<br>Ran │ `{n}` commands | **1:** Ejecutado: │ `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` comandos | timeline: header of a group of commands run (bb splits "Ran 2 commands" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Ran │ `{n}` command<br>Ran │ `{n}` commands | Comandos: │ `{n}` | timeline: header of a group of commands run (bb splits "Ran 2 commands" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
 | Running │ `{n}` command<br>Running │ `{n}` commands | **1:** Ejecutando │ `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` comandos | timeline: header of a group of running commands (bb splits "Running 2 commands" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
-| Ran │ `{n}` subagent<br>Ran │ `{n}` subagents | **1:** Ejecutado: │ `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` subagentes | timeline: header of a group of subagents run (bb splits "Ran 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Ran │ `{n}` subagent<br>Ran │ `{n}` subagents | Subagentes: │ `{n}` | timeline: header of a group of subagents run (bb splits "Ran 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
 | Running │ `{n}` subagent<br>Running │ `{n}` subagents | **1:** Ejecutando │ `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` subagentes | timeline: header of a group of running subagents (bb splits "Running 2 subagents" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
-| Ran │ `{n}` tool<br>Ran │ `{n}` tools | **1:** Ejecutado: │ `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` herramientas | timeline: header of a group of tools run (bb splits "Ran 2 tools" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Ran │ `{n}` tool<br>Ran │ `{n}` tools | Herramientas: │ `{n}` | timeline: header of a group of tools run (bb splits "Ran 2 tools" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
 | Running │ `{n}` tool<br>Running │ `{n}` tools | **1:** Ejecutando │ `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` herramientas | timeline: header of a group of running tools (bb splits "Running 2 tools" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
-| Ran │ `{n}` plugin step<br>Ran │ `{n}` plugin steps | **1:** Ejecutado: │ `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` pasos de plugin | timeline: header of a group of plugin steps run (bb splits "Ran 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Ran │ `{n}` plugin step<br>Ran │ `{n}` plugin steps | Pasos de plugin: │ `{n}` | timeline: header of a group of plugin steps run (bb splits "Ran 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
 | Running │ `{n}` plugin step<br>Running │ `{n}` plugin steps | **1:** Ejecutando │ `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` pasos de plugin | timeline: header of a group of running plugin steps (bb splits "Running 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
 | Created │ `{n}` file<br>Created │ `{n}` files | **1:** Creado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Creado: │ `{n}` archivos | timeline: header of a group of created files (bb splits "Created 2 files" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
 | Deleted │ `{n}` file<br>Deleted │ `{n}` files | **1:** Eliminado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Eliminado: │ `{n}` archivos | timeline: header of a group of deleted files (bb splits "Deleted 2 files" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
