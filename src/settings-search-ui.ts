@@ -276,10 +276,10 @@ export class SettingsSearch {
 
   private readonly onListClick = (event: MouseEvent): void => {
     this.guard(() => {
-      // A click dispatched on a text, no element, is no hit's (as before #436).
-      const view = dom.defaultView(this.doc);
-      const target = event.target;
-      if (view === null || !(target instanceof view.Element)) return;
+      // A click dispatched on a text, no element, is no hit's (as before
+      // #436). The target of a click that reached the list is a node.
+      const target = event.target as Node | null;
+      if (target === null || !dom.isElement(target)) return;
       const button = dom.closest(target, "button");
       if (button === null || !dom.maybe.contains(this.list, button)) return;
       if (button.hasAttribute("data-more")) {
