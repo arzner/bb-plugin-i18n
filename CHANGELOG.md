@@ -3,6 +3,19 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.134 (bb 0.52.0)
+
+- No template reads a fragment of `dict/exclude.json`, as no exact entry
+  does (#478). A fragment that happened to fit a template read half
+  translated beside the English rest of its line: ru's `On {name}` turned
+  the pairing screen's lead "On the server machine run " into «На the
+  server machine run» before #477 gave that line a row. Of the 168
+  fragments, this one was the only one a template read, in every language,
+  and its line keeps its row, so no line that read whole changes. The
+  build ships the fragments to the engine (`EXCLUDED_FRAGMENTS`), and
+  `src/excluded-fragments.test.ts` checks every fragment in every
+  language: no template and no entry reads it, alone on the page too.
+
 ## 0.12.133 (bb 0.52.0)
 
 - Sentences that bb splits around a value read in one language (#474). The

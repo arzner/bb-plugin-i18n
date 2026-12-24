@@ -2245,7 +2245,10 @@ texts and hints of the sidebar's usage panel, see
 
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
-alone gives a half-English sentence, so it stays English. A fragment whose
+alone gives a half-English sentence, so it stays English. No template reads
+one either, as no exact entry does (#478): ru's `On {name}` read the pairing
+screen's lead "On the server machine run " as «На the server machine run»
+before. A fragment whose
 line reads whole in a language with a [context entry](#context-dependent-translations)
 beside the link leaves the list instead (context entries refuse an excluded
 key): every language gives it an empty exact value, and the context entry

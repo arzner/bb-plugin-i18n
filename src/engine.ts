@@ -9,7 +9,7 @@
 
 import { compileApprovalLabels, type ApprovalLabels } from "./approval-card.js";
 import { compileContext, type ContextRules } from "./context.js";
-import { BB_STRINGS } from "./dictionaries/bb-strings.js";
+import { BB_STRINGS, EXCLUDED_FRAGMENTS } from "./dictionaries/bb-strings.js";
 import {
   CONTEXT,
   DICTIONARIES,
@@ -79,17 +79,30 @@ export function bbStrings(): ReadonlySet<string> {
   return strings;
 }
 
+let fragments: ReadonlySet<string> | null = null;
+
+/** The fragments of sentences dict/exclude.json keeps English in every language, normalized like keys. */
+export function excludedFragments(): ReadonlySet<string> {
+  fragments ??= new Set(EXCLUDED_FRAGMENTS);
+  return fragments;
+}
+
 const compiledPatterns = new Map<DictionaryLocale, PatternMatcher>();
 
 /**
  * A language's templates, compiled on first use and kept for later calls.
  * bb's strings tell a template that starts with a `{label}` a bb label from
- * a person's name (patterns.ts).
+ * a person's name (patterns.ts); a fragment of dict/exclude.json is read
+ * by none, as by no exact entry (#478).
  */
 export function patternsFor(locale: DictionaryLocale): PatternMatcher {
   let matcher = compiledPatterns.get(locale);
   if (matcher === undefined) {
-    matcher = compilePatterns(locale, PATTERNS[locale], { labels: bbStrings(), workSummaries: true });
+    matcher = compilePatterns(locale, PATTERNS[locale], {
+      labels: bbStrings(),
+      workSummaries: true,
+      excluded: excludedFragments(),
+    });
     compiledPatterns.set(locale, matcher);
   }
   return matcher;
