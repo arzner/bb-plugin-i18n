@@ -1657,30 +1657,46 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      * menu, its toast scored like a popover, at desktop width (the phone's
      * is in `checkPhoneMenus`), on the check's own throwaway bb only. On
      * the home screen right after its popover pass, in the page as the
-     * pass left it; else (the home screen was not checked) at the end of
-     * the layout, the home screen opened for it.
+     * pass left it; where the menu does not open there (what the pass
+     * hovered last may still cover the row), once more in the home screen
+     * opened anew, as at the end of the layout when the home screen was not
+     * checked.
      */
     let toasted = !(popovers && kind === "full" && bb && menuThread);
     const desktopToast = async () => {
       toasted = true;
-      try {
-        if (new URL(page.url()).pathname !== "/") {
-          await open("/");
-          if (!(await settle(page))) throw new Error("no translated label appeared");
+      const tries = new URL(page.url()).pathname === "/" ? [false, true] : [true];
+      for (const fresh of tries) {
+        let item = null;
+        try {
+          if (fresh) {
+            await open("/");
+            if (!(await settle(page))) throw new Error("no translated label appeared");
+          } else {
+            // Away from what the pass hovered last, so that its tooltip goes.
+            const { width: wide, height } = page.viewportSize();
+            await page.mouse.move(wide - 2, height - 2);
+          }
+          const row = page.locator(`${SIDEBAR} .bb-thread-title`).and(page.locator(`[title="${cssString(menuThread.title)}"]`)).first();
+          await row.scrollIntoViewIfNeeded({ timeout: 5000 });
+          await row.click({ button: "right", timeout: 5000 });
+          item = page
+            .locator(OPEN_MENU)
+            .locator('[role="menuitem"]')
+            .filter({ hasText: exactText(spellings(code, TOAST_STEP.item)) })
+            .first();
+          await item.waitFor({ state: "visible", timeout: POPUP_WAIT_MS });
+        } catch (error) {
+          if (!fresh) {
+            log(`${code} thread-menu@${width}: the thread's menu did not open for "${TOAST_STEP.item}" where the home screen's pass left it (${error?.name ?? "Error"}); once more`);
+            continue;
+          }
+          popoverProblem(`${code} thread-menu@${width}: the thread's menu did not open for "${TOAST_STEP.item}" (${error?.name ?? "Error"})`);
+          return;
         }
-        const row = page.locator(`${SIDEBAR} .bb-thread-title`).and(page.locator(`[title="${cssString(menuThread.title)}"]`)).first();
-        await row.scrollIntoViewIfNeeded({ timeout: 5000 });
-        await row.click({ button: "right", timeout: 5000 });
-        const item = page
-          .locator(OPEN_MENU)
-          .locator('[role="menuitem"]')
-          .filter({ hasText: exactText(spellings(code, TOAST_STEP.item)) })
-          .first();
-        await item.waitFor({ state: "visible", timeout: POPUP_WAIT_MS });
         await page.waitForTimeout(POPUP_SETTLE_MS);
         await copyLinkToast(page, item, popovers, "thread-menu", menuThread.id);
-      } catch (error) {
-        popoverProblem(`${code} thread-menu@${width}: the thread's menu did not open for "${TOAST_STEP.item}" (${error?.name ?? "Error"})`);
+        return;
       }
     };
     for (const route of ROUTES) {
