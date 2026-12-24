@@ -361,12 +361,13 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
 
     it("looks for a drawer once a batch of bb's changes", async () => {
       start(`<div id="list"></div>`);
-      const original = document.querySelector.bind(document);
+      // The document's prototype: the translator reads the document's members there (src/dom.ts, #433).
+      const original = Document.prototype.querySelector;
       let looks = 0;
-      document.querySelector = ((selector: string) => {
+      Document.prototype.querySelector = function (this: Document, selector: string) {
         if (selector.includes("data-persistent-drawer-content")) looks += 1;
-        return original(selector);
-      }) as typeof document.querySelector;
+        return original.call(this, selector);
+      } as typeof original;
       try {
         const list = byId("list");
         for (let index = 0; index < 100; index += 1) list.appendChild(document.createElement("span"));
@@ -374,7 +375,7 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
         await new Promise((resolve) => setTimeout(resolve, 0));
         translator!.flush();
       } finally {
-        document.querySelector = original;
+        Document.prototype.querySelector = original;
       }
       expect(looks).toBeLessThanOrEqual(1);
     });
