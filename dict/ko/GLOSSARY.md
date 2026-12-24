@@ -568,7 +568,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     1개. In progress 파일 {n}개 만드는 중／삭제 중／편집 중／이름 변경 중, 이미지 {n}장 보는 중／생성 중,
     명령 {n}개 실행 중 (also 하위 에이전트, 도구, 플러그인 단계), 조사 중: …. A summary of several
     concepts joins them with a comma, as the counts of one list: 탐색함: 파일 3개, 검색 1회,
-    파일 2개 편집함, 명령 1개 실행함. A group's header keeps the pieces of its first
+    파일 2개 편집함, 명령 1개 실행함. Every concept keeps its verb, also beside one
+    with the same (명령 1개 실행함, 도구 1개 실행함): a concept starts with its noun,
+    so the words two concepts share at the start are no verb (이미지 1장 확인함, 이미지
+    2장 생성함), and the plugin names them once only in the other languages (#470).
+    A group's header keeps the pieces of its first
     concept and adds the rest after the second piece. Approval groups of
     several kinds: 승인 기다리는 중: 명령 1개, 파일 변경 2개, 거부됨: 명령 1개, 도구 1개.
 

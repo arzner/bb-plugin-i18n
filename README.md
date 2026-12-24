@@ -1884,6 +1884,17 @@ express that, so the language's templates read it concept by concept
   the concept starts with its verb before a colon („erkundet: …“, „wird
   erkundet: …“), since a noun keeps its capital („Plan 2-mal
   aktualisiert“).
+- Neighbouring concepts whose translations start with the same words
+  before their count name them once (#470): the later one goes on the
+  first one's list after ", " ("、" after Han or kana), without its words
+  and the separator: «Выполнено: 1 команда, 1 инструмент; изменено: 2
+  файла», „Läuft: 2 Befehle, 1 Tool“, «実行：1件のコマンド、1個のツール»,
+  «已运行 1 条命令、1 个工具» (`WorkSummaryRules.lead`). Only neighbours, and
+  only the same words up to the count («изучено: …» and «изучено в
+  интернете: …» stay apart). Not in Korean, whose concepts start with
+  their noun («이미지 1장 확인함, 이미지 2장 생성함»). In a group's header
+  the first concept's words are bb's verb's piece, so the concept after
+  it names its own («Выполнено» + «1 команда; выполнено: 1 инструмент»).
 - A summary so split is translated whole or not at all: where a concept
   has no template, it stays English, and no other template reads it
   ("Ran {name}" would take "2 commands, explored 1 file" for a name).

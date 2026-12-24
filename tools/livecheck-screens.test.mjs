@@ -685,6 +685,8 @@ describe("summarySources and summaryMatcher (#280)", () => {
     { en: "Edited {n} file|Edited {n} files", text: "Bearbeitet: {n} Datei|Bearbeitet: {n} Dateien" },
     { en: "Ran {n} command|Ran {n} commands", text: "Ausgeführt: {n} Befehl|Ausgeführt: {n} Befehle" },
     { en: "Running {n} command|Running {n} commands", text: "Läuft: {n} Befehl|Läuft: {n} Befehle" },
+    { en: "Ran {n} tool|Ran {n} tools", text: "Ausgeführt: {n} Tool|Ausgeführt: {n} Tools" },
+    { en: "Running {n} tool|Running {n} tools", text: "Läuft: {n} Tool|Läuft: {n} Tools" },
     { en: "Viewed {n} image|Viewed {n} images", text: "Angesehen: {n} Bild|Angesehen: {n} Bilder" },
     { en: "Updated plan {n} time|Updated plan {n} times", text: "Plan {n}-mal aktualisiert" },
     // No part of a summary: a name, an approval group's header (bb's `Sd`)
@@ -830,6 +832,29 @@ describe("summarySources and summaryMatcher (#280)", () => {
     expect(summaryMatcher(ENGINE, { locale: "de", templates })(english, byTemplates)).toBe(true);
   });
 
+  it("names the words of neighbouring concepts once, as the engine does (#470)", () => {
+    for (const [english, translation] of [
+      ["Ran 1 command, ran 2 tools", "Ausgeführt: 1 Befehl, 2 Tools"],
+      ["Explored 1 file, ran 1 command, ran 2 tools", "Erkundet: 1 Datei; ausgeführt: 1 Befehl, 2 Tools"],
+      ["Ran 2 tools, ran 1 command, edited 1 file", "Ausgeführt: 2 Tools, 1 Befehl; bearbeitet: 1 Datei"],
+      ["Running 1 command, running 1 tool, updating plan", "Läuft: 1 Befehl, 1 Tool; Plan wird aktualisiert"],
+      // The rest of a group's header: its first concept's words are bb's verb's piece.
+      ["1 file, ran 1 command, ran 2 tools", "1 Datei; ausgeführt: 1 Befehl, 2 Tools"],
+      ["2 commands, ran 1 tool", "2 Befehle; ausgeführt: 1 Tool"],
+    ]) {
+      expect(plugin(english), english).toBe(translation);
+      expect(isTranslated(translation), translation).toBe(true);
+      expect(isTranslation(english, translation), translation).toBe(true);
+    }
+    // The words twice is no longer what the plugin writes; the counts of
+    // other words or without their words are no item of the list.
+    expect(isTranslation("Ran 1 command, ran 2 tools", "Ausgeführt: 1 Befehl; ausgeführt: 2 Tools")).toBe(false);
+    expect(isTranslated("Ausgeführt: 1 Befehl, 2 Bilder")).toBe(false);
+    expect(isTranslated("Ausgeführt: 1 Befehl; 2 Tools")).toBe(false);
+    expect(isTranslated("Ausgeführt: 1 Befehl, ausgeführt: 2 Tools")).toBe(false);
+    expect(isTranslated("Läuft: 1 Befehl, 2 Tools; erkundet: 1 Datei, 1 Tool")).toBe(false);
+  });
+
   it("counts any plural form as translated: coverage, not the pairing, tells wrong forms (#376 review)", () => {
     expect(isTranslated("Erkundet: 2 Datei; bearbeitet: 3 Datei")).toBe(true);
     expect(isTranslation("Explored 2 files, edited 3 files", "Erkundet: 2 Datei; bearbeitet: 3 Datei")).toBe(false);
@@ -863,6 +888,8 @@ describe("summarySources and summaryMatcher (#280)", () => {
     expect(translated("探索：3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
     expect(translated("3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
     expect(translated("探索：3個のファイル、1回の検索; 編集：2個のファイル")).toBe(false);
+    // Concepts with the same words before their counts: the words once (#470).
+    expect(translated("編集：3個のファイル、2個のファイル")).toBe(true);
     const translation = translationMatcher({
       entries: [],
       punctuation: TRAILING_PUNCTUATION.source,

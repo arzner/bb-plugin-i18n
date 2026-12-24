@@ -583,11 +583,14 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    «Mensagem de» ("Message from"); the title is a fixed slot and stays as
    written.
 10. **Work summaries** (#263). Done, the participle after the count as in
-    «{n} comandos executados»: «{n} arquivo(s) criado(s) / excluído(s) /
+    «{n} arquivos editados»: «{n} arquivo(s) criado(s) / excluído(s) /
     editado(s) / renomeado(s)», «{n} imagem vista / imagens vistas», «{n}
-    imagem gerada / imagens geradas», «{n} subagente(s) executado(s)»,
-    «{n} ferramenta(s) usada(s)» (not «executada(s)»: shorter, so the
-    commonest summaries of two concepts fit a phone's row, #396),
+    imagem gerada / imagens geradas»; bb's "Ran" as the group header's
+    preterite and as «Explorou»: «Executou {n} comando(s) / subagente(s) /
+    ferramenta(s) / etapa(s) de plugin», so neighbouring ones name it once
+    (#470, below; «2 comandos executados; 1 subagente executado» took 346
+    px of a phone's row of 326 px, «Executou 2 comandos, 1 subagente» 251
+    px; not «{n} ferramenta(s) usada(s)», #396, which joined no command),
     «Plano atualizado {n} vez / vezes»; web research as exploration:
     «Pesquisou 2 consultas, 1 página web» («consulta» alone, #396). In progress, the gerund
     first: «Criando / Excluindo / Editando / Renomeando {n} arquivo(s)»,
@@ -595,8 +598,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     subagente(s) / ferramenta(s) / etapa(s) de plugin», «Pesquisando …»,
     «Atualizando plano». A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas), every one after the
-    first lowercased: «Explorou 3 arquivos, 1 busca; 2 arquivos editados; 1
-    comando executado». A group's header keeps the pieces of its first
+    first lowercased: «Explorou 3 arquivos, 1 busca; 2 arquivos editados;
+    executou 1 comando». Neighbouring concepts whose translations start with
+    the same words before the count name them once, the later counts going
+    on as items of the first one's list (#470): «Executou 1 comando, 1
+    ferramenta», «Executando 2 comandos, 1 ferramenta» (with the gerund
+    twice, 359 px; now 272 px). A group's header keeps the pieces of its first
     concept and adds the rest after the second piece; its verb is the
     preterite of «Executou» («Criou», «Excluiu», «Editou», «Renomeou»,
     «Viu», «Gerou» + «2 arquivos»), and running work reads «Executando» +

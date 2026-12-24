@@ -139,7 +139,7 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Diretivas ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | **0, 1:** Usar a branch padrão do repositório. `{n}` worktree pronto, então a conversa começa na hora.<br>**1000000, 2, 3, 4:** Usar a branch padrão do repositório. `{n}` worktrees prontos, então a conversa começa na hora. |
 | Open workspace in `{name}` | Abrir espaço de trabalho em `{name}` |
-| Ran `{n}` tool<br>Ran `{n}` tools | **0, 1:** `{n}` ferramenta usada<br>**1000000, 2, 3, 4:** `{n}` ferramentas usadas |
+| Ran `{n}` tool<br>Ran `{n}` tools | **0, 1:** Executou `{n}` ferramenta<br>**1000000, 2, 3, 4:** Executou `{n}` ferramentas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **0, 1:** Recolher `{n}` conversa filha<br>**1000000, 2, 3, 4:** Recolher `{n}` conversas filhas |
 | `{n}` active child thread<br>`{n}` active child threads | **0, 1:** `{n}` conversa filha ativa<br>**1000000, 2, 3, 4:** `{n}` conversas filhas ativas |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **0, 1:** `{n}` conversa filha ativa, aguardando resposta: `{name}`<br>**1000000, 2, 3, 4:** `{n}` conversas filhas ativas, aguardando resposta: `{name}` |
@@ -216,8 +216,8 @@ examples of the numbers it is used for.
 | `{name}` thread limit | Limite de conversas em `{name}` |
 | Create a worktree from `{name}` | Criar um worktree a partir de `{name}` |
 | Ran `{name}` | Executado: `{name}` |
-| Ran `{n}` command<br>Ran `{n}` commands | **0, 1:** `{n}` comando executado<br>**1000000, 2, 3, 4:** `{n}` comandos executados |
-| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **0, 1:** `{n}` etapa de plugin executada<br>**1000000, 2, 3, 4:** `{n}` etapas de plugin executadas |
+| Ran `{n}` command<br>Ran `{n}` commands | **0, 1:** Executou `{n}` comando<br>**1000000, 2, 3, 4:** Executou `{n}` comandos |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **0, 1:** Executou `{n}` etapa de plugin<br>**1000000, 2, 3, 4:** Executou `{n}` etapas de plugin |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nada a atualizar nas máquinas online (`{n}`). Offline: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Criar um worktree a partir de `{name}`, e worktrees de `{name2}` a partir das branches padrão deles |
 | Steer current run (Enter), `{name}` to queue | Guiar a execução atual (Enter), `{name}` para pôr na fila |
@@ -320,7 +320,7 @@ examples of the numbers it is used for.
 | Editing `{n}` file<br>Editing `{n}` files | **0, 1:** Editando `{n}` arquivo<br>**1000000, 2, 3, 4:** Editando `{n}` arquivos |
 | Renaming `{n}` file<br>Renaming `{n}` files | **0, 1:** Renomeando `{n}` arquivo<br>**1000000, 2, 3, 4:** Renomeando `{n}` arquivos |
 | Running `{n}` command<br>Running `{n}` commands | **0, 1:** Executando `{n}` comando<br>**1000000, 2, 3, 4:** Executando `{n}` comandos |
-| Ran `{n}` subagent<br>Ran `{n}` subagents | **0, 1:** `{n}` subagente executado<br>**1000000, 2, 3, 4:** `{n}` subagentes executados |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | **0, 1:** Executou `{n}` subagente<br>**1000000, 2, 3, 4:** Executou `{n}` subagentes |
 | Running `{n}` subagent<br>Running `{n}` subagents | **0, 1:** Executando `{n}` subagente<br>**1000000, 2, 3, 4:** Executando `{n}` subagentes |
 | Running `{n}` tool<br>Running `{n}` tools | **0, 1:** Executando `{n}` ferramenta<br>**1000000, 2, 3, 4:** Executando `{n}` ferramentas |
 | Running `{n}` plugin step<br>Running `{n}` plugin steps | **0, 1:** Executando `{n}` etapa de plugin<br>**1000000, 2, 3, 4:** Executando `{n}` etapas de plugin |

@@ -432,7 +432,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     summary of several concepts joins them with „; “; a concept after the
     first starts lowercase where it starts with its verb before a colon and
     keeps its capital where it starts with a noun: „Erkundet: 3 Dateien, 1
-    Suche; bearbeitet: 2 Dateien; Plan 2-mal aktualisiert“. So a new
+    Suche; bearbeitet: 2 Dateien; Plan 2-mal aktualisiert“. Neighbouring
+    concepts whose translations start with the same words before the count
+    name them once, the later counts going on as items of the first one's
+    list (#470): „Ausgeführt: 2 Befehle, 1 Subagent“, „Läuft: 2 Befehle,
+    1 Tool“ (the words twice, „Ausgeführt: 2 Befehle; ausgeführt: 1
+    Subagent“, took 328 px of a phone's row of 326 px; now 242 px). So a new
     concept is worded „Partizip: …“ or starts with a noun or a count, never
     with a noun before a colon. A group's header keeps the pieces of its
     first concept and adds the rest after the second piece; files being

@@ -456,7 +456,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     次, web research 已调研 2 个搜索查询、1 个网页; in progress 正在创建／正在删除／正在编辑／正在重命名 …,
     正在查看／正在生成 …, 正在运行 {n} 条命令 (also 个子智能体, 个工具, 个插件步骤), 正在调研 …. A summary
     of several concepts joins its clauses with the full-width comma ，; 、 stays
-    for the counts of one list: 已探索 3 个文件、1 次搜索，已编辑 2 个文件，已运行 1 条命令. A group's
+    for the counts of one list: 已探索 3 个文件、1 次搜索，已编辑 2 个文件，已运行 1 条命令.
+    Neighbouring concepts with the same words before the count name them
+    once, the later counts going on with 、 as items of one list (#470):
+    已运行 1 条命令、1 个工具, 正在运行 2 条命令、1 个子智能体. A group's
     header keeps the pieces of its first concept and adds the rest after the
     second piece. Approval groups of several kinds: 正在等待批准：1 条命令、2 项文件更改,
     已拒绝 1 条命令、1 个工具.

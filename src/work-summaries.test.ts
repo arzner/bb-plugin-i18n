@@ -102,6 +102,11 @@ const CLOSED = [
   // Done work other than exploring first (ja: the bare noun before ：, #396).
   "Edited 2 files, ran 1 tool",
   "Viewed 1 image, ran 1 subagent",
+  // Neighbouring concepts with the same words before their counts (#470).
+  "Ran 1 command, ran 1 tool",
+  "Ran 2 commands, ran 1 subagent",
+  "Explored 1 file, ran 1 command, ran 2 tools",
+  "Ran 1 command, explored 1 file, ran 1 tool",
 ];
 /** Running ones (`kd`): a group's header while the agent works. */
 const RUNNING = [
@@ -116,6 +121,7 @@ const RUNNING = [
   "Updating plan, exploring 1 file",
   "Running 2 plugin steps, editing 1 file",
   "Viewing 2 images, running 1 command",
+  "Running 2 commands, running 1 subagent",
 ];
 /** Single concepts as one node (#263, item 2) and approval groups (item 3). */
 const SINGLE = [
@@ -154,7 +160,12 @@ const EXPECTED: Readonly<
       "Deleted 1 file, explored 2 files": "Удалено: 1 файл; изучено: 2 файла",
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
         "Изучено в интернете: 2 запроса, 1 веб-страница; просмотрено: 1 изображение; сгенерировано: 2 изображения",
-      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Запущено: 1 субагент; выполнено: 2 инструмента; выполнено: 1 шаг плагина",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Выполнено: 1 субагент, 2 инструмента, 1 шаг плагина",
+      // Neighbouring concepts with the same words before their counts name them once (#470).
+      "Ran 1 command, ran 1 tool": "Выполнено: 1 команда, 1 инструмент",
+      "Ran 2 commands, ran 1 subagent": "Выполнено: 2 команды, 1 субагент",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Изучено: 1 файл; выполнено: 1 команда, 2 инструмента",
+      "Ran 1 command, explored 1 file, ran 1 tool": "Выполнено: 1 команда; изучено: 1 файл; выполнено: 1 инструмент",
     },
     headers: [
       ["Renamed 2 files, ran 1 command", "Переименовано:", "2 файла; выполнено: 1 команда"],
@@ -166,6 +177,10 @@ const EXPECTED: Readonly<
       ["Running 1 command, updating plan", "Выполняется", "1 команда; обновление плана"],
       ["Exploring 2 files, running 1 command", "Изучает", "2 файла; выполняется: 1 команда"],
       ["Updating plan, exploring 1 file", "Обновление", "плана; изучает 1 файл"],
+      // The first concept's words are bb's verb's piece: the later concepts
+      // go on after the separator, under their words once among themselves (#470).
+      ["Ran 1 command, ran 1 tool", "Выполнено", "1 команда; выполнено: 1 инструмент"],
+      ["Running 2 subagents, running 1 tool, running 1 plugin step", "Выполняется", "2 субагента; выполняется: 1 инструмент, 1 шаг плагина"],
     ],
   },
   de: {
@@ -175,6 +190,9 @@ const EXPECTED: Readonly<
       "Updated plan 2 times, ran 1 command": "Plan 2-mal aktualisiert; ausgeführt: 1 Befehl",
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
         "Recherchiert: 2 Suchanfragen, 1 Webseite; angesehen: 1 Bild; erzeugt: 2 Bilder",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Ausgeführt: 1 Subagent, 2 Tools, 1 Plugin-Schritt",
+      "Ran 1 command, ran 1 tool": "Ausgeführt: 1 Befehl, 1 Tool",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Erkundet: 1 Datei; ausgeführt: 1 Befehl, 2 Tools",
     },
     headers: [
       ["Renaming 1 file, running 2 commands", "Wird umbenannt:", "1 Datei; läuft: 2 Befehle"],
@@ -193,8 +211,9 @@ const EXPECTED: Readonly<
     step: "探索：3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド",
     steps: {
       "Renamed 2 files, ran 1 command": "名前変更：2個のファイル、実行：1件のコマンド",
-      "Ran 1 subagent, ran 2 tools, ran 1 plugin step":
-        "実行：1件のサブエージェント、実行：2個のツール、実行：1件のプラグインステップ",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "実行：1件のサブエージェント、2個のツール、1件のプラグインステップ",
+      "Ran 1 command, ran 1 tool": "実行：1件のコマンド、1個のツール",
+      "Explored 1 file, ran 1 command, ran 2 tools": "探索：1個のファイル、実行：1件のコマンド、2個のツール",
     },
     headers: [
       ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "探索：", "3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド"],

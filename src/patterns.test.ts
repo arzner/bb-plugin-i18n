@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { patternsFor, REGISTRY } from "./engine.js";
-import { compilePatterns, pluralCategories } from "./patterns.js";
+import { compilePatterns, pluralCategories, workSummaryRules } from "./patterns.js";
 import { translateValue } from "./translate.js";
 
 const RU = compilePatterns("ru", [
@@ -802,7 +802,7 @@ describe("work summaries of several concepts (#263)", () => {
     expect(translateValue({}, long, ru)).toBe(
       "Изучено: 100 файлов, 100 поисков, 100 списков; выполнено: 100 команд; переименовано: 100 файлов; " +
         "изучено в интернете: 100 запросов, 100 веб-страниц; сгенерировано: 100 изображений; " +
-        "просмотрено: 100 изображений; запущено: 100 субагентов; выполнено: 100 инструментов; план обновлён 100 раз; " +
+        "просмотрено: 100 изображений; выполнено: 100 субагентов, 100 инструментов; план обновлён 100 раз; " +
         "выполнено: 100 шагов плагина",
     );
     // Only a summary goes past a label's length, and only to twice that.
@@ -825,6 +825,80 @@ describe("work summaries of several concepts (#263)", () => {
     expect(RU.match("Running 1 command, updating plan")).toBeNull();
     // Only bb's own concept without a count; another needs one.
     expect(RU.match("Running 1 command, updating the plan", label)).toBeNull();
+  });
+
+  it("names the words of neighbouring concepts once where their translations start with the same (#470)", () => {
+    const ru = compilePatterns(
+      "ru",
+      [
+        ...RU_ENTRIES,
+        ...entries({
+          "Ran {n} tool|Ran {n} tools": "Выполнено: {n} инструмент|Выполнено: {n} инструмента|Выполнено: {n} инструментов",
+          "Running {n} tool|Running {n} tools": "Выполняется: {n} инструмент|Выполняется: {n} инструмента|Выполняется: {n} инструментов",
+          "{n} search query|{n} search queries": "{n} запрос|{n} запроса|{n} запросов",
+          "Researched {list}": "Изучено в интернете: {list}",
+        }),
+      ],
+      { workSummaries: true },
+    );
+    expect(ru.translate("Ran 1 command, ran 1 tool")).toBe("Выполнено: 1 команда, 1 инструмент");
+    expect(ru.translate("Explored 1 file, ran 2 commands, ran 1 tool")).toBe("Изучено: 1 файл; выполнено: 2 команды, 1 инструмент");
+    expect(ru.translate("Running 2 tools, running 1 command, edited 1 file")).toBe(
+      "Выполняется: 2 инструмента, 1 команда; изменено: 1 файл",
+    );
+    expect(ru.match("Ran 1 command, ran 1 tool")?.template).toBe(
+      "Ran {n} command|Ran {n} commands + Ran {n} tool|Ran {n} tools",
+    );
+    // Only neighbours, and only the same words up to the count: «Изучено» alone is not.
+    expect(ru.translate("Ran 1 command, explored 1 file, ran 1 tool")).toBe(
+      "Выполнено: 1 команда; изучено: 1 файл; выполнено: 1 инструмент",
+    );
+    expect(ru.translate("Explored 1 file, researched 2 search queries")).toBe("Изучено: 1 файл; изучено в интернете: 2 запроса");
+    // The rest of a group's header: its first concept's words are bb's verb's
+    // piece, so the first later concept keeps its own; the next ones join it.
+    expect(ru.summaryTail("2 commands, ran 1 tool")).toEqual({ head: "2 commands", text: "; выполнено: 1 инструмент" });
+    expect(ru.summaryTail("1 file, ran 1 command, ran 2 tools")).toEqual({
+      head: "1 file",
+      text: "; выполнено: 1 команда, 2 инструмента",
+    });
+    expect(ru.translate("1 file, ran 1 command, ran 2 tools")).toBe("1 файл; выполнено: 1 команда, 2 инструмента");
+    const cjk = (locale: string, command: string, tool: string) =>
+      compilePatterns(
+        locale,
+        [
+          { en: "Ran {n} command|Ran {n} commands", text: command },
+          { en: "Ran {n} tool|Ran {n} tools", text: tool },
+        ],
+        { workSummaries: true },
+      ).translate("Ran 1 command, ran 2 tools");
+    // Chinese and Japanese write the list's 、 after Han or kana.
+    expect(cjk("ja", "実行：{n}件のコマンド", "実行：{n}個のツール")).toBe("実行：1件のコマンド、2個のツール");
+    expect(cjk("zh-CN", "已运行 {n} 条命令", "已运行 {n} 个工具")).toBe("已运行 1 条命令、2 个工具");
+    expect(cjk("es", "Ejecutando {n} comando|Ejecutando {n} comandos", "Ejecutando {n} herramienta|Ejecutando {n} herramientas")).toBe(
+      "Ejecutando 1 comando, 2 herramientas",
+    );
+    // Korean concepts start with their noun: what two share is no verb.
+    expect(cjk("ko", "이미지 {n}장 확인함", "이미지 {n}장 생성함")).toBe("이미지 1장 확인함, 이미지 2장 생성함");
+    // Counts first: no words before them.
+    expect(cjk("pt-BR", "{n} comando executado|{n} comandos executados", "{n} ferramenta usada|{n} ferramentas usadas")).toBe(
+      "1 comando executado; 2 ferramentas usadas",
+    );
+  });
+
+  it("tells the words before a concept's count (workSummaryRules.lead, #470)", () => {
+    const ru = workSummaryRules("ru");
+    expect(ru.lead("Выполнено: 1 команда")).toBe("Выполнено: ");
+    expect(ru.lead("Изучено в интернете: 2 запроса, 1 веб-страница")).toBe("Изучено в интернете: ");
+    expect(ru.lead("План обновлён 2 раза")).toBe("План обновлён ");
+    expect(ru.lead("1 команда")).toBe("");
+    expect(ru.lead("Обновление плана")).toBe("");
+    expect(workSummaryRules("ja").lead("実行：1件のコマンド")).toBe("実行：");
+    expect(workSummaryRules("zh-TW").lead("已執行 1 個命令")).toBe("已執行 ");
+    // A count right after a word is no count after its words.
+    expect(ru.lead("Шаг2 из 3")).toBe("");
+    // Korean names every concept's words; bb's English is bb's own.
+    expect(workSummaryRules("ko").lead("탐색함: 파일 2개")).toBe("");
+    expect(workSummaryRules("en").lead("Ran 1 command")).toBe("");
   });
 
   it("splits off the later concepts for a row (summaryTail)", () => {
