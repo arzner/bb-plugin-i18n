@@ -1079,6 +1079,10 @@ describe("summaries of the shipped dictionaries (#280)", () => {
         ["Ran 2 commands, explored 1 file", "Ran 2 tools, explored 1 file"],
       ]) {
         expect(isTranslation(english, step(other)), step(other)).toBe(false);
+        // Where the first concept's noun is its verb's piece («Команды:» +
+        // «2; изучено: 1 файл», #471), the rest reads the same for commands
+        // and tools: the verb's piece tells them apart.
+        if (restPiece(english) === restPiece(other)) continue;
         expect(isTranslation(restOf(english), restPiece(other)), restPiece(other)).toBe(false);
       }
     });

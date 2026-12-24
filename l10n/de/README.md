@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
-| sentences translated as one unit | 131 |
+| sentences translated as one unit | 133 |
 | window titles | 43 |
 
 ## Strings
@@ -314,11 +314,11 @@ examples of the numbers it is used for.
 | Exploring {list} | Wird erkundet: {list} |
 | Created `{n}` file<br>Created `{n}` files | **1:** Erstellt: `{n}` Datei<br>**0, 2, 3:** Erstellt: `{n}` Dateien |
 | Deleted `{n}` file<br>Deleted `{n}` files | **1:** Gelöscht: `{n}` Datei<br>**0, 2, 3:** Gelöscht: `{n}` Dateien |
-| Edited `{n}` file<br>Edited `{n}` files | **1:** Bearbeitet: `{n}` Datei<br>**0, 2, 3:** Bearbeitet: `{n}` Dateien |
+| Edited `{n}` file<br>Edited `{n}` files | **1:** Geändert: `{n}` Datei<br>**0, 2, 3:** Geändert: `{n}` Dateien |
 | Renamed `{n}` file<br>Renamed `{n}` files | **1:** Umbenannt: `{n}` Datei<br>**0, 2, 3:** Umbenannt: `{n}` Dateien |
 | Creating `{n}` file<br>Creating `{n}` files | **1:** Wird erstellt: `{n}` Datei<br>**0, 2, 3:** Wird erstellt: `{n}` Dateien |
 | Deleting `{n}` file<br>Deleting `{n}` files | **1:** Wird gelöscht: `{n}` Datei<br>**0, 2, 3:** Wird gelöscht: `{n}` Dateien |
-| Editing `{n}` file<br>Editing `{n}` files | **1:** Wird bearbeitet: `{n}` Datei<br>**0, 2, 3:** Wird bearbeitet: `{n}` Dateien |
+| Editing `{n}` file<br>Editing `{n}` files | **1:** Wird geändert: `{n}` Datei<br>**0, 2, 3:** Wird geändert: `{n}` Dateien |
 | Renaming `{n}` file<br>Renaming `{n}` files | **1:** Wird umbenannt: `{n}` Datei<br>**0, 2, 3:** Wird umbenannt: `{n}` Dateien |
 | Running `{n}` command<br>Running `{n}` commands | **1:** Läuft: `{n}` Befehl<br>**0, 2, 3:** Läuft: `{n}` Befehle |
 | Ran `{n}` subagent<br>Ran `{n}` subagents | **1:** Ausgeführt: `{n}` Subagent<br>**0, 2, 3:** Ausgeführt: `{n}` Subagents |
@@ -330,7 +330,7 @@ examples of the numbers it is used for.
 | Generated `{n}` image<br>Generated `{n}` images | **1:** Erzeugt: `{n}` Bild<br>**0, 2, 3:** Erzeugt: `{n}` Bilder |
 | Generating `{n}` image<br>Generating `{n}` images | **1:** Wird erzeugt: `{n}` Bild<br>**0, 2, 3:** Wird erzeugt: `{n}` Bilder |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | Plan `{n}`-mal aktualisiert |
-| `{n}` search query<br>`{n}` search queries | **1:** `{n}` Suchanfrage<br>**0, 2, 3:** `{n}` Suchanfragen |
+| `{n}` search query<br>`{n}` search queries | **1:** `{n}` Anfrage<br>**0, 2, 3:** `{n}` Anfragen |
 | `{n}` plugin step<br>`{n}` plugin steps | **1:** `{n}` Plugin-Schritt<br>**0, 2, 3:** `{n}` Plugin-Schritte |
 | Researched {list} | Recherchiert: {list} |
 | Researching {list} | Wird recherchiert: {list} |
@@ -1461,6 +1461,8 @@ Lines of the English column are spellings of the same sentence.
 | Running │ `{n}` subagent<br>Running │ `{n}` subagents | **1:** Läuft: │ `{n}` Subagent<br>**0, 2, 3:** Läuft: │ `{n}` Subagents | timeline: header of a group of running subagents (bb splits "Running 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
 | Running │ `{n}` tool<br>Running │ `{n}` tools | **1:** Läuft: │ `{n}` Tool<br>**0, 2, 3:** Läuft: │ `{n}` Tools | timeline: header of a group of running tools (bb splits "Running 2 tools" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
 | Running │ `{n}` plugin step<br>Running │ `{n}` plugin steps | **1:** Läuft: │ `{n}` Plugin-Schritt<br>**0, 2, 3:** Läuft: │ `{n}` Plugin-Schritte | timeline: header of a group of running plugin steps (bb splits "Running 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
+| Edited │ `{n}` file<br>Edited │ `{n}` files | **1:** Geändert: │ `{n}` Datei<br>**0, 2, 3:** Geändert: │ `{n}` Dateien | timeline: header of a group of edited files (bb splits "Edited 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template „Geändert: {n} Datei“ (#471); the bare „Bearbeitet“ stays a single file's row. |
+| Editing │ `{n}` file<br>Editing │ `{n}` files | **1:** Wird geändert: │ `{n}` Datei<br>**0, 2, 3:** Wird geändert: │ `{n}` Dateien | timeline: header of a group of files being edited (bb splits "Editing 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template „Wird geändert: {n} Datei“ (#471); the bare „Bearbeitet“ stays a single file's row. |
 | Viewing │ `{n}` image<br>Viewing │ `{n}` images | **1:** Wird angesehen: │ `{n}` Bild<br>**0, 2, 3:** Wird angesehen: │ `{n}` Bilder | timeline: header of a group of images being viewed (bb splits "Viewing 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare „Sieht an“ puts its particle before the count. |
 | Generating │ `{n}` image<br>Generating │ `{n}` images | **1:** Wird erzeugt: │ `{n}` Bild<br>**0, 2, 3:** Wird erzeugt: │ `{n}` Bilder | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template, the colon before the count. |
 | Renaming │ `{n}` file<br>Renaming │ `{n}` files | **1:** Wird umbenannt: │ `{n}` Datei<br>**0, 2, 3:** Wird umbenannt: │ `{n}` Dateien | timeline: header of a group of files being renamed (bb splits "Renaming 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare „Benennt um“ puts its particle before the count. |

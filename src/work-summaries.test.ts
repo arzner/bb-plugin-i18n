@@ -154,55 +154,56 @@ const EXPECTED: Readonly<
   >
 > = {
   ru: {
-    step: "Изучено: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
+    step: "Изучено: 3 файла, 1 поиск; изменено: 2 файла; команды: 1",
     steps: {
-      "Renamed 2 files, ran 1 command": "Переименовано: 2 файла; выполнено: 1 команда",
+      "Renamed 2 files, ran 1 command": "Переименовано: 2 файла; команды: 1",
       "Deleted 1 file, explored 2 files": "Удалено: 1 файл; изучено: 2 файла",
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
-        "Изучено в интернете: 2 запроса, 1 веб-страница; просмотрено: 1 изображение; сгенерировано: 2 изображения",
-      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Выполнено: 1 субагент, 2 инструмента, 1 шаг плагина",
-      // Neighbouring concepts with the same words before their counts name them once (#470).
-      "Ran 1 command, ran 1 tool": "Выполнено: 1 команда, 1 инструмент",
-      "Ran 2 commands, ran 1 subagent": "Выполнено: 2 команды, 1 субагент",
-      "Explored 1 file, ran 1 command, ran 2 tools": "Изучено: 1 файл; выполнено: 1 команда, 2 инструмента",
-      "Ran 1 command, explored 1 file, ran 1 tool": "Выполнено: 1 команда; изучено: 1 файл; выполнено: 1 инструмент",
+        "Изучено в сети: 2 запроса, 1 веб-страница; просмотрено: 1 изображение; сгенерировано: 2 изображения",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Субагенты: 1; инструменты: 2; шаги плагина: 1",
+      // What bb ran is named by its noun (#471), so no two concepts share their words.
+      "Ran 1 command, ran 1 tool": "Команды: 1; инструменты: 1",
+      "Ran 2 commands, ran 1 subagent": "Команды: 2; субагенты: 1",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Изучено: 1 файл; команды: 1; инструменты: 2",
+      "Ran 1 command, explored 1 file, ran 1 tool": "Команды: 1; изучено: 1 файл; инструменты: 1",
     },
     headers: [
-      ["Renamed 2 files, ran 1 command", "Переименовано:", "2 файла; выполнено: 1 команда"],
+      ["Renamed 2 files, ran 1 command", "Переименовано:", "2 файла; команды: 1"],
       ["Deleting 2 files, exploring 1 file", "Удаляет", "2 файла; изучает 1 файл"],
       ["Generating 1 image, running 1 command", "Генерирует", "1 изображение; выполняется: 1 команда"],
-      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Изучено:", "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда"],
-      ["Ran 2 commands, explored 1 file", "Выполнено", "2 команды; изучено: 1 файл"],
-      ["Updated plan 2 times, ran 1 command", "План обновлён", "2 раза; выполнено: 1 команда"],
+      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Изучено:", "3 файла, 1 поиск; изменено: 2 файла; команды: 1"],
+      ["Ran 2 commands, explored 1 file", "Команды:", "2; изучено: 1 файл"],
+      ["Updated plan 2 times, ran 1 command", "План обновлён", "2 раза; команды: 1"],
       ["Running 1 command, updating plan", "Выполняется", "1 команда; обновление плана"],
       ["Exploring 2 files, running 1 command", "Изучает", "2 файла; выполняется: 1 команда"],
       ["Updating plan, exploring 1 file", "Обновление", "плана; изучает 1 файл"],
-      // The first concept's words are bb's verb's piece: the later concepts
-      // go on after the separator, under their words once among themselves (#470).
-      ["Ran 1 command, ran 1 tool", "Выполнено", "1 команда; выполнено: 1 инструмент"],
+      // The first concept's noun is bb's verb's piece (#471).
+      ["Ran 1 command, ran 1 tool", "Команды:", "1; инструменты: 1"],
       ["Running 2 subagents, running 1 tool, running 1 plugin step", "Выполняется", "2 субагента; выполняется: 1 инструмент, 1 шаг плагина"],
     ],
   },
   de: {
-    step: "Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl",
+    step: "Erkundet: 3 Dateien, 1 Suche; geändert: 2 Dateien; ausgeführt: 1 Befehl",
     steps: {
       "Renamed 2 files, ran 1 command": "Umbenannt: 2 Dateien; ausgeführt: 1 Befehl",
       "Updated plan 2 times, ran 1 command": "Plan 2-mal aktualisiert; ausgeführt: 1 Befehl",
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
-        "Recherchiert: 2 Suchanfragen, 1 Webseite; angesehen: 1 Bild; erzeugt: 2 Bilder",
+        "Recherchiert: 2 Anfragen, 1 Webseite; angesehen: 1 Bild; erzeugt: 2 Bilder",
       "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Ausgeführt: 1 Subagent, 2 Tools, 1 Plugin-Schritt",
       "Ran 1 command, ran 1 tool": "Ausgeführt: 1 Befehl, 1 Tool",
       "Explored 1 file, ran 1 command, ran 2 tools": "Erkundet: 1 Datei; ausgeführt: 1 Befehl, 2 Tools",
     },
     headers: [
       ["Renaming 1 file, running 2 commands", "Wird umbenannt:", "1 Datei; läuft: 2 Befehle"],
-      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Erkundet:", "3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl"],
+      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Erkundet:", "3 Dateien, 1 Suche; geändert: 2 Dateien; ausgeführt: 1 Befehl"],
       ["Ran 2 commands, explored 1 file", "Ausgeführt", "2 Befehle; erkundet: 1 Datei"],
       ["Updated plan 2 times, ran 1 command", "Plan", "2-mal aktualisiert; ausgeführt: 1 Befehl"],
       // A German noun keeps its capital after the separator.
       ["Running 1 command, updating plan", "Läuft:", "1 Befehl; Plan wird aktualisiert"],
       ["Viewing 2 images, running 1 command", "Wird angesehen:", "2 Bilder; läuft: 1 Befehl"],
-      ["Ran 1 plugin step, edited 2 files", "Ausgeführt", "1 Plugin-Schritt; bearbeitet: 2 Dateien"],
+      ["Ran 1 plugin step, edited 2 files", "Ausgeführt", "1 Plugin-Schritt; geändert: 2 Dateien"],
+      // A group of edited files reads as its one-node template (#471).
+      ["Edited 2 files, ran 1 tool", "Geändert:", "2 Dateien; ausgeführt: 1 Tool"],
       ["Exploring 2 files, running 1 command", "Wird erkundet:", "2 Dateien; läuft: 1 Befehl"],
       ["Updating plan, exploring 1 file", "Plan", "wird aktualisiert; wird erkundet: 1 Datei"],
     ],
@@ -229,30 +230,32 @@ const EXPECTED: Readonly<
   // The words neighbouring concepts share, named once in every language
   // that starts its concepts with them (#470).
   uk: {
-    step: "Вивчено: 3 файли, 1 пошук; змінено: 2 файли; виконано: 1 команда",
+    step: "Вивчено: 3 файли, 1 пошук; змінено: 2 файли; команди: 1",
     steps: {
-      "Ran 1 command, ran 1 tool": "Виконано: 1 команда, 1 інструмент",
-      "Ran 2 commands, ran 1 subagent": "Виконано: 2 команди, 1 субагент",
-      "Explored 1 file, ran 1 command, ran 2 tools": "Вивчено: 1 файл; виконано: 1 команда, 2 інструменти",
+      "Ran 1 command, ran 1 tool": "Команди: 1; інструменти: 1",
+      "Ran 2 commands, ran 1 subagent": "Команди: 2; субагенти: 1",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Вивчено: 1 файл; команди: 1; інструменти: 2",
+      "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
+        "Вивчено в мережі: 2 запити, 1 вебсторінка; переглянуто: 1 зображення; згенеровано: 2 зображення",
     },
     headers: [],
   },
   es: {
-    step: "Explorado: 3 archivos, 1 búsqueda; 2 archivos editados; ejecutado: 1 comando",
+    step: "Explorado: 3 archivos, 1 búsqueda; 2 archivos editados; comandos: 1",
     steps: {
-      "Ran 2 commands, ran 1 subagent": "Ejecutado: 2 comandos, 1 subagente",
-      // A tool keeps «usada» (#396), so its words are not the command's.
-      "Ran 1 command, ran 1 tool": "Ejecutado: 1 comando; 1 herramienta usada",
-      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Ejecutado: 1 subagente; 2 herramientas usadas; ejecutado: 1 paso de plugin",
+      // What bb ran is named by its noun (#471).
+      "Ran 2 commands, ran 1 subagent": "Comandos: 2; subagentes: 1",
+      "Ran 1 command, ran 1 tool": "Comandos: 1; herramientas: 1",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Subagentes: 1; herramientas: 2; pasos de plugin: 1",
     },
     headers: [],
   },
   "pt-BR": {
-    step: "Explorou 3 arquivos, 1 busca; 2 arquivos editados; executou 1 comando",
+    step: "Explorou 3 arquivos, 1 busca; 2 arquivos editados; comandos: 1",
     steps: {
-      "Ran 1 command, ran 1 tool": "Executou 1 comando, 1 ferramenta",
-      "Ran 2 commands, ran 1 subagent": "Executou 2 comandos, 1 subagente",
-      "Explored 1 file, ran 1 command, ran 2 tools": "Explorou 1 arquivo; executou 1 comando, 2 ferramentas",
+      "Ran 1 command, ran 1 tool": "Comandos: 1; ferramentas: 1",
+      "Ran 2 commands, ran 1 subagent": "Comandos: 2; subagentes: 1",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Explorou 1 arquivo; comandos: 1; ferramentas: 2",
     },
     headers: [],
   },
@@ -360,6 +363,23 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
       const two = `${byId(`two-${index}-0`).textContent} ${byId(`two-${index}-1`).textContent}`;
       expect(two, summary).not.toMatch(ENGLISH);
     });
+  });
+
+  // A header whose row is worded as its template reads as the hint, the
+  // closed step's summary: also where an exact entry knows the count (#471
+  // review: de's "Edited 1 file" kept „Bearbeitet:“ beside „Geändert:“).
+  const ROW_WORDED: Readonly<Partial<Record<(typeof REGISTRY)[number], readonly string[]>>> = {
+    de: ["Edited 1 file", "Edited 2 files", "Edited 3 files", "Editing 1 file", "Editing 2 files"],
+    ru: ["Deleted 1 file", "Deleted 2 files", "Renamed 3 files", "Ran 1 command", "Ran 2 tools", "Ran 1 subagent", "Ran 5 plugin steps"],
+    uk: ["Ran 1 command", "Ran 2 tools", "Ran 1 subagent", "Ran 5 plugin steps"],
+    es: ["Ran 1 command", "Ran 2 tools", "Ran 1 subagent", "Ran 5 plugin steps"],
+    "pt-BR": ["Ran 1 command", "Ran 2 tools", "Ran 1 subagent", "Ran 5 plugin steps"],
+  };
+  it.each(ROW_WORDED[locale] ?? [])("reads a header worded as its template as its hint: %s", (summary) => {
+    start(summaryRow("worded", header(summary), summary.startsWith("Editing") ? "running" : "closed"));
+    const shown = `${byId("worded-0").textContent} ${byId("worded-1").textContent}`;
+    expect(shown, summary).toBe(byId("worded-title").getAttribute("title"));
+    expect(shown, summary).toBe(label(summary));
   });
 
   it("translates a hint with the status of the summary's steps", () => {

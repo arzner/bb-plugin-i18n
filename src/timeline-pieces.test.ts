@@ -320,7 +320,10 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
     // than the bare label ("Ejecutado:", #263).
     const row = rowsFor(locale)?.match([{ text: "Ran", locked: false }, { text: "2 commands", locked: false }], 0);
     expect(byId("summary-0").textContent).toBe(row?.texts[0] ?? bbLabel("Ran"));
-    expect(byId("summary-1").textContent).toBe(bbLabel("2 commands"));
+    // Where the noun is the verb's piece («Команды:» + «2», #471), the count
+    // stands alone beside it, never beside bb's bare verb.
+    expect(byId("summary-1").textContent).toBe(row?.texts[1] ?? bbLabel("2 commands"));
+    if (byId("summary-1").textContent === "2") expect(byId("summary-0").textContent).not.toMatch(/^(?:Ran|Выполнено|Виконано|Ejecutado|Executou)\b/);
     expect(byId("files-1").textContent).toBe(bbLabel("3 files"));
     expect(byId("duration-1").textContent).toBe("Settings");
     expect(byId("duration-duration").textContent).toBe("3s");

@@ -1887,14 +1887,17 @@ express that, so the language's templates read it concept by concept
 - Neighbouring concepts whose translations start with the same words
   before their count name them once (#470): the later one goes on the
   first one's list after ", " ("、" after Han or kana), without its words
-  and the separator: «Выполнено: 1 команда, 1 инструмент; изменено: 2
-  файла», „Läuft: 2 Befehle, 1 Tool“, «実行：1件のコマンド、1個のツール»,
+  and the separator: „Ausgeführt: 1 Befehl, 1 Tool; geändert: 2
+  Dateien“, „Läuft: 2 Befehle, 1 Tool“, «実行：1件のコマンド、1個のツール»,
   «已运行 1 条命令、1 个工具» (`WorkSummaryRules.lead`). Only neighbours, and
   only the same words up to the count («изучено: …» and «изучено в
-  интернете: …» stay apart). Not in Korean, whose concepts start with
+  сети: …» stay apart). Not in Korean, whose concepts start with
   their noun («이미지 1장 확인함, 이미지 2장 생성함»). In a group's header
   the first concept's words are bb's verb's piece, so the concept after
-  it names its own («Выполнено» + «1 команда; выполнено: 1 инструмент»).
+  it names its own („Ausgeführt“ + „1 Befehl; ausgeführt: 1 Tool“).
+  Russian, Ukrainian, Spanish and Portuguese name what bb ran by its noun
+  alone («Команды: 1; инструменты: 1», #471), so those concepts share no
+  words.
   bb 0.52 shows no such header of several concepts: only the rollup of a
   running turn gathers them, and its row shows the latest step instead
   (#378); a group of rows of one concept is "Ran" + "3 commands".
@@ -1903,15 +1906,15 @@ express that, so the language's templates read it concept by concept
   ("Ran {name}" would take "2 commands, explored 1 file" for a name).
 
 As a closed step's header the summary is one text node: «Изучено: 3
-файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». A group's
+файла, 1 поиск; изменено: 2 файла; команды: 1». A group's
 header is two pieces, bb's verb and the rest ("Explored" + "3 files, 1
 search, edited 2 files, ran 1 command"): the [row](#sentences-split-into-pieces)
 of the first concept translates them as it does alone, and the later
 concepts follow in the last piece, translated and joined as above
-(«Изучено:» + «3 файла, 1 поиск; изменено: 2 файла; выполнено: 1
-команда»); without such a row, the verb reads as a label of its own and
-the rest, counts first, as above («Выполнено» + «2 команды; изучено: 1
-файл»). The row's hint, the whole summary, reads as the closed step's
+(«Изучено:» + «3 файла, 1 поиск; изменено: 2 файла; команды: 1»;
+«Команды:» + «2; изучено: 1 файл», the noun in the verb's piece);
+without such a row, the verb reads as a label of its own and the rest,
+counts first, as above („Ausgeführt“ + „2 Befehle; erkundet: 1 Datei“). The row's hint, the whole summary, reads as the closed step's
 header, with the [status of its steps](#templates-with-numbers-and-names)
 after it where there is one.
 
@@ -2848,6 +2851,22 @@ that counts or replaces a member does so on the prototype
 (`Document.prototype.createTreeWalker`), where `src/dom.ts` reads it. The
 live check's scan reads the page the same way (#361).
 
+`node tools/measure-summaries.mjs` measures bb's work summaries on a phone
+without a bb (#471): it builds 11,141 summaries of one, two and three
+concepts, closed and running, translates them with the checkout's engine
+and measures them in Chrome with bb's CSS and its Inter at 15 px against
+the 326 px of the row's title at 390 px. It serves bb's `/assets/` to the
+page, so the fonts load (over `file://` they do not, and a fallback font
+measures Latin and Cyrillic too narrow), and its widths match the live
+check's. It measures each summary as one text, a closed step's header; a
+group's header of two pieces (bb's `gap-1` between them, the rest in
+`font-medium` while it runs) takes a few pixels more. It weighs each summary by how often it is likely seen (`WEIGHTS`:
+exploring, editing and commands with small counts first; a summary of
+several concepts in progress, which bb 0.52 shows nowhere, weighs
+nothing); `--out` and
+`--base` compare two checkouts, `--list <lang>` names what is cut, `--text
+<lang>` measures a wording.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
@@ -3507,6 +3526,20 @@ section.
   English. In a group's header without a row for its first concept ("Ran"
   + "2 commands, …"), the verb and the rest read as two labels, in
   English's order.
+- On a phone (390 px) a closed step's work summary of two concepts is
+  often wider than its row's 326 px in the translation where the English
+  fits, and is cut with an ellipsis; the row's hint shows it whole (#396,
+  #470, #471). The dictionaries use the shortest natural words for the
+  common ones, and `tools/measure-summaries.mjs` measures them. Weighted
+  by how often a summary is likely seen, about half or more of what is left is
+  an exploration with a search beside another concept („Erkundet: 1
+  Datei, 1 Suche; ausgeführt: 1 Befehl“, 332 px; «Explorado: 1 archivo,
+  1 búsqueda; comandos: 1», 329 px), in every language. A summary of
+  three concepts nearly fills the row in English and is cut in most of
+  them. A single concept is cut only with long lists of several kinds
+  («Изучено в сети: 12 запросов, 12 веб-страниц», 331 px;
+  探索中：2個のファイル、2回の検索、2件の一覧, 327 px). Shorter words would be
+  abbreviations or drop a count, so these stay cut.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

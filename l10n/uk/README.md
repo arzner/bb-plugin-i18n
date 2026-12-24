@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 38 |
-| sentences translated as one unit | 127 |
+| sentences translated as one unit | 131 |
 | window titles | 45 |
 
 ## Strings
@@ -213,12 +213,12 @@ examples of the numbers it is used for.
 | `{name}` thread limit | Ліміт тредів на `{name}` |
 | Create a worktree from `{name}` | Створити робоче дерево з `{name}` |
 | Ran `{name}` | Виконано: `{name}` |
-| Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Виконано: `{n}` команда<br>**2, 3, 4:** Виконано: `{n}` команди<br>**0, 5, 6:** Виконано: `{n}` команд<br>**0.5:** Виконано: `{n}` команди |
-| Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Виконано: `{n}` інструмент<br>**2, 3, 4:** Виконано: `{n}` інструменти<br>**0, 5, 6:** Виконано: `{n}` інструментів<br>**0.5:** Виконано: `{n}` інструмента |
+| Ran `{n}` command<br>Ran `{n}` commands | Команди: `{n}` |
+| Ran `{n}` tool<br>Ran `{n}` tools | Інструменти: `{n}` |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | Згорнути дочірні треди (`{n}`) |
 | `{n}` active child thread<br>`{n}` active child threads | Активні дочірні треди (`{n}`) |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | Активні дочірні треди (`{n}`), потрібне введення: `{name}` |
-| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Виконано: `{n}` крок плагіна<br>**2, 3, 4:** Виконано: `{n}` кроки плагіна<br>**0, 5, 6:** Виконано: `{n}` кроків плагіна<br>**0.5:** Виконано: `{n}` кроку плагіна |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | Кроки плагіна: `{n}` |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | На машинах у мережі (`{n}`) нічого оновлювати. Не в мережі: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Створити робоче дерево з `{name}`, а для `{name2}` — робочі дерева з їхніх гілок за замовчуванням |
 | Steer current run (Enter), `{name}` to queue | Скерувати поточний хід (Enter), `{name}` — у чергу |
@@ -321,7 +321,7 @@ examples of the numbers it is used for.
 | Editing `{n}` file<br>Editing `{n}` files | **1, 21, 31:** Редагує `{n}` файл<br>**2, 3, 4:** Редагує `{n}` файли<br>**0, 5, 6:** Редагує `{n}` файлів<br>**0.5:** Редагує `{n}` файлу |
 | Renaming `{n}` file<br>Renaming `{n}` files | **1, 21, 31:** Перейменовує `{n}` файл<br>**2, 3, 4:** Перейменовує `{n}` файли<br>**0, 5, 6:** Перейменовує `{n}` файлів<br>**0.5:** Перейменовує `{n}` файлу |
 | Running `{n}` command<br>Running `{n}` commands | **1, 21, 31:** Виконується: `{n}` команда<br>**2, 3, 4:** Виконується: `{n}` команди<br>**0, 5, 6:** Виконується: `{n}` команд<br>**0.5:** Виконується: `{n}` команди |
-| Ran `{n}` subagent<br>Ran `{n}` subagents | **1, 21, 31:** Виконано: `{n}` субагент<br>**2, 3, 4:** Виконано: `{n}` субагенти<br>**0, 5, 6:** Виконано: `{n}` субагентів<br>**0.5:** Виконано: `{n}` субагента |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | Субагенти: `{n}` |
 | Running `{n}` subagent<br>Running `{n}` subagents | **1, 21, 31:** Виконується: `{n}` субагент<br>**2, 3, 4:** Виконується: `{n}` субагенти<br>**0, 5, 6:** Виконується: `{n}` субагентів<br>**0.5:** Виконується: `{n}` субагента |
 | Running `{n}` tool<br>Running `{n}` tools | **1, 21, 31:** Виконується: `{n}` інструмент<br>**2, 3, 4:** Виконується: `{n}` інструменти<br>**0, 5, 6:** Виконується: `{n}` інструментів<br>**0.5:** Виконується: `{n}` інструмента |
 | Running `{n}` plugin step<br>Running `{n}` plugin steps | **1, 21, 31:** Виконується: `{n}` крок плагіна<br>**2, 3, 4:** Виконується: `{n}` кроки плагіна<br>**0, 5, 6:** Виконується: `{n}` кроків плагіна<br>**0.5:** Виконується: `{n}` кроку плагіна |
@@ -332,8 +332,8 @@ examples of the numbers it is used for.
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План оновлено `{n}` раз<br>**2, 3, 4:** План оновлено `{n}` рази<br>**0, 5, 6:** План оновлено `{n}` разів<br>**0.5:** План оновлено `{n}` раза |
 | `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` запит<br>**2, 3, 4:** `{n}` запити<br>**0, 5, 6:** `{n}` запитів<br>**0.5:** `{n}` запиту |
 | `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` крок плагіна<br>**2, 3, 4:** `{n}` кроки плагіна<br>**0, 5, 6:** `{n}` кроків плагіна<br>**0.5:** `{n}` кроку плагіна |
-| Researched {list} | Вивчено в інтернеті: {list} |
-| Researching {list} | Вивчає в інтернеті: {list} |
+| Researched {list} | Вивчено в мережі: {list} |
+| Researching {list} | Вивчає в мережі: {list} |
 | `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` зміна у файлах<br>**2, 3, 4:** `{n}` зміни у файлах<br>**0, 5, 6:** `{n}` змін у файлах<br>**0.5:** `{n}` зміни у файлах |
 | Waiting for approval on {list} | Очікування схвалення: {list} |
 | Denied {list} | Відхилено: {list} |
@@ -1457,10 +1457,14 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Вивчає │ `{n}` пошук<br>**2, 3, 4:** Вивчає │ `{n}` пошуки<br>**0, 5, 6:** Вивчає │ `{n}` пошуків<br>**0.5:** Вивчає │ `{n}` пошуку | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Вивчає │ `{n}` список<br>**2, 3, 4:** Вивчає │ `{n}` списки<br>**0, 5, 6:** Вивчає │ `{n}` списків<br>**0.5:** Вивчає │ `{n}` списку | timeline: header of a running group of file listings |
 | Exploring │ {list} | Вивчає │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Ran │ `{n}` command<br>Ran │ `{n}` commands | Команди: │ `{n}` | timeline: header of a group of commands run (bb splits "Ran 2 commands" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
+| Ran │ `{n}` subagent<br>Ran │ `{n}` subagents | Субагенти: │ `{n}` | timeline: header of a group of subagents run (bb splits "Ran 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
+| Ran │ `{n}` tool<br>Ran │ `{n}` tools | Інструменти: │ `{n}` | timeline: header of a group of tools run (bb splits "Ran 2 tools" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
+| Ran │ `{n}` plugin step<br>Ran │ `{n}` plugin steps | Кроки плагіна: │ `{n}` | timeline: header of a group of plugin steps run (bb splits "Ran 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The noun carries the concept, as the one-node template (#471). |
 | Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1, 21, 31:** План оновлено │ `{n}` раз<br>**2, 3, 4:** План оновлено │ `{n}` рази<br>**0, 5, 6:** План оновлено │ `{n}` разів<br>**0.5:** План оновлено │ `{n}` раза | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
 | Updating │ plan | Оновлення │ плану | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
-| Researched │ {list} | Вивчено в інтернеті: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
-| Researching │ {list} | Вивчає в інтернеті: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Вивчено в мережі: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Вивчає в мережі: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Очікування │ схвалення: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Відхилено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Generating │ `{n}` image<br>Generating │ `{n}` images | **1, 21, 31:** Генерує │ `{n}` зображення<br>**2, 3, 4:** Генерує │ `{n}` зображення<br>**0, 5, 6:** Генерує │ `{n}` зображень<br>**0.5:** Генерує │ `{n}` зображення | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare noun «Генерація» takes no count in the nominative. |

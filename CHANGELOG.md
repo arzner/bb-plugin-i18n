@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.130 (bb 0.52.0)
+
+- Shorter words in the work summaries a phone's row cuts (#471), measured
+  with bb's Inter (#439 had measured a fallback font, narrower for Latin
+  and Cyrillic). The summary's forms only:
+  - ru, uk, es, pt-BR: what bb ran is named by its noun alone, as a tally:
+    «Команды: {n}», «Инструменты: {n}», «Субагенты: {n}», «Шаги плагина:
+    {n}» (was «Выполнено: {n} команда / …»); uk «Команди / Інструменти /
+    Субагенти / Кроки плагіна: {n}» (was «Виконано:»); es «Comandos /
+    Herramientas / Subagentes / Pasos de plugin: {n}» (was «Ejecutado: {n}
+    comando», «{n} herramienta usada»); pt-BR «Comandos / Ferramentas /
+    Subagentes / Etapas de plugin: {n}» (was «Executou {n} comando»). A
+    group's header of one concept reads the same, the noun in bb's verb's
+    piece (new rows). «Изменено: 2 файла; выполнено: 1 инструмент» took
+    337 px of the row's 326 px, now 263 px. In progress the verb stays
+    («Выполняется: 2 команды, 1 субагент»).
+  - ru: web research «Изучено в сети» / «Изучает в сети» (was «в
+    интернете»); uk «Вивчено в мережі» / «Вивчає в мережі».
+  - de: „Geändert: {n} Datei(en)“ and „Wird geändert:“ (was „Bearbeitet“;
+    a single file's row keeps „Bearbeitet <Datei>“, and a group's header
+    of edited files reads as the template, new rows), web research „{n}
+    Anfrage(n)“ (was „Suchanfrage(n)“).
+  - Closed two-concept summaries cut where the English fits, weighted by
+    how often each is likely seen: ru 39.5 → 13.4 %, uk 30.7 → 11.2 %,
+    pt-BR 22.1 → 7.6 %, es 33.6 → 23.8 %, de 25.4 → 20.1 %. None is newly
+    cut, a single concept neither. ja has no shorter natural wording; what
+    stays cut is in the README's known limitations.
+- `tools/measure-summaries.mjs` measures bb's work summaries offline: the
+  plugin's engine translates 11,141 of them, Chrome measures them with
+  bb's CSS and its fonts served from bb's `/assets/`, and a weighted report
+  compares two checkouts.
+
 ## 0.12.129 (bb 0.52.0)
 
 - A work summary names the words neighbouring concepts share once (#470):
