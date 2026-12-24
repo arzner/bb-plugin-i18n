@@ -3,6 +3,31 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.124 (bb 0.52.0)
+
+- The live check counts a text the plugin translates in its place as
+  translated, by the plugin's own engine (#452): the page runs
+  src/name-hints.ts and pairs bb's English with what the plugin wrote
+  over it by its `translate()` of every place's entries ("Install
+  «<plugin>»" on a plugin card's tooltip, "Fork «<skill>»", "Open in
+  <editor>", a queued message's notice and wait), a name in the language's
+  words by an exact entry; a text the page saw the plugin write so counts
+  as translated, a title tooltip too, and its English is recorded for the
+  clipped-label check. The hand-kept list of the queue's places is gone.
+  The modules inlined in the page leave out their comments.
+- bb's English of a cut label is measured on its twin in a copy of the
+  page's part around it, never in the page's own nodes (#356): the old
+  swap made the plugin forget those nodes, and a restored translation
+  that is itself an English key of bb's was translated again (es «Todo»
+  became «Pendiente»). In the copy every text the plugin translated is
+  bb's English, so a cut piece of a line is measured with its translated
+  siblings in English too (#383, a timeline group's verb beside the
+  rest); labels and placeholders share one copy per root. Measured for
+  #367: the copy loads nothing the page did not (Chrome reuses an image
+  the page loaded, even a no-store one; a block the page skips out of
+  sight is skipped in the copy too), and bb 0.52's CSS has no rule that
+  sees it.
+
 ## 0.12.123 (bb 0.52.0)
 
 - The live check has a popover pass (#132, `tools/livecheck-popovers.mjs`):
