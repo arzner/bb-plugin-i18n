@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.125 (bb 0.52.0)
+## 0.12.126 (bb 0.52.0)
 
 - The live check counts a text the plugin translates in its place as
   translated, by the plugin's own engine (#452): the page runs
@@ -49,6 +49,24 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   ru «Бета», as uk has it; the plugin's full name keeps „Vorabzugang“ and
   «Бета-доступ»), and the skills registry card's byline 「提供 {name}」
   (ja, was 「提供元：{name}」).
+- CI's gate fails on a clipped label in the popover pass too (`--fail-on-popovers`
+  of tools/livecheck-gate.mjs in the job `livecheck`): 0 in all nine languages
+  and both layouts since #456, #461 and this change.
+
+## 0.12.125 (bb 0.52.0)
+
+- A changed file's tooltip in a thread's changed files (the Git plugin's
+  section of its info panel, "Modified · README.md") reads bb's state in
+  the language's words, the path whole and as written (#457, the place
+  `changed-file`, all nine languages). A commit's row, whose tooltip is
+  its subject, stays as written. Russian: the state's icon says
+  «Изменён», «Добавлен» now, as «Удалён» and «Переименован» do.
+- The buttons under a message ("Copy message", "Edit message", "Add to
+  chat", "Message actions") and the tooltips over them are translated
+  (#460). The message's column kept every hint inside it English, so the
+  copy button's tooltip, which reads as its button, stayed English; the
+  message's words and the metadata beside the buttons still stay as
+  written.
 
 ## 0.12.124 (bb 0.52.0)
 

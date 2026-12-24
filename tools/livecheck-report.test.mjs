@@ -1003,7 +1003,7 @@ describe("the popover pass and the plugin's collection in the report", () => {
   it("renders them in sections of their own", () => {
     const report = buildReport({ bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], phoneWidth: 390, results: results(), popovers: meta, collected });
     const text = renderMarkdown(report);
-    expect(text).toContain("## Popovers (not in the CI gate yet)");
+    expect(text).toContain("## Popovers\n");
     expect(text).toContain("| ru | 1 | 75.0 % | 1 | 1 | 0 | 0 | 2 | 1 | 12 s |\n| ru@390 | 1 | 100.0 % | 0 | 0 | 0 | 0 | 0 | 0 | 0 s |");
     expect(text).toContain("### Popover problems");
     expect(text).toContain('- "Тёмная" on home~menu-theme (40px, needs 60px)');

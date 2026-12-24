@@ -704,7 +704,7 @@ export function popoverErrors(run, { locale, acted = [], opened = [] }) {
   check(closedNot(`${slug(POPOVER_ROUTES.stubborn)}~menu-`, PHONE_WIDTH), `the stubborn menu at ${PHONE_WIDTH}px is not one problem of the pass: ${JSON.stringify(problems)}`);
   check(closedNot(`${slug(POPOVER_ROUTES.context)}~context-`, desktop), `the stubborn context menu is not one problem of the pass: ${JSON.stringify(problems)}`);
   check(problems.length === 3, `the pass has ${problems.length} problems, expected the stubborn menus' three: ${JSON.stringify(problems)}`);
-  check(markdown.includes("## Popovers (not in the CI gate yet)"), "report.md has no popover section");
+  check(markdown.includes("## Popovers\n"), "report.md has no popover section");
   return errors;
 }
 

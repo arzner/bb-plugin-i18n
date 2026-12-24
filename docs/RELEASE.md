@@ -947,8 +947,9 @@ there, at desktop width also the context menus, their submenus, the
 tooltips and the title tooltips, scores each inside itself and closes it
 (README, "Development"). `report.md` lists it in its own section,
 "Popovers": its coverage, the English strings left and the clipped
-labels are not part of the coverage above, and CI's gate does not fail on
-them yet; the pull request comment compares the pass with main. Fix a
+labels are not part of the coverage above; CI's gate fails on its clipped
+labels like on a screen's (`--fail-on-popovers`), and the pull request
+comment compares the pass with main. Fix a
 clipped label there like any other, and translate what is a whole string
 of bb's, as on the screens (the names of models, themes and providers
 stay English); the report lists a text left as bb's string or as its
