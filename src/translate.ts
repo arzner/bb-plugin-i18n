@@ -2431,6 +2431,33 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = ATTRIBUTE_PROTECTED_AREAS.join(",");
 export const PROTECTED_BESIDES_PRE = [...new Set([...PROTECTED_AREAS, ...ATTRIBUTE_PROTECTED_AREAS])].filter((area) => area !== "pre").join(",");
 
 /**
+ * bb's own buttons under a message (#460, bb 0.52 thread-detail `vB`):
+ * the actions of its action row ("Copy message", "Edit message", a
+ * plugin's action; `pB`, each with a tooltip of its label, `mB`) and the
+ * button of its menu ("Message actions"), all icons with an `aria-label`.
+ * bb draws the row inside the message's column (`[data-message-column]`),
+ * which keeps every hint as written; these buttons are read all the same
+ * (translator.ts `messageAction`): only their own hints, never what the
+ * message says, nor the row's metadata (`[data-message-action-metadata]`,
+ * a plugin's slots) beside them.
+ */
+export const MESSAGE_ACTION_SELECTOR =
+  "[data-message-column] div.absolute.top-0.flex.w-max.items-center > div.flex.max-w-full.items-center.overflow-hidden > button[aria-label]";
+
+/**
+ * What protects a message's action button besides the message's column
+ * (`MESSAGE_ACTION_SELECTOR`): any other protected area around it, a
+ * message's text, `data-bb-i18n-skip`, and the row's metadata, keeps its
+ * hints as written (so do `translate="no"` and a name a person gave,
+ * which the translator looks at itself).
+ */
+export const ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN = [
+  ...ATTRIBUTE_PROTECTED_AREAS.filter((area) => area !== "[data-message-column]"),
+  // The row's metadata: plugins' slots, whose markup may look like bb's row.
+  "[data-message-action-metadata]",
+].join(",");
+
+/**
  * Values of the HTML `translate` attribute
  * (https://html.spec.whatwg.org/#attr-translate), ASCII case-insensitive:
  * "no" turns translation off, "yes" or an empty value turns it back on, any

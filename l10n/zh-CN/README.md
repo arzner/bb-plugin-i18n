@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 354 |
+| hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
@@ -1277,6 +1277,13 @@ in its place, never for another label of the same shape.
 | Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | 已查看：`{name}` |
 | Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | 展开 `{name}` 的差异 |
 | Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | 收起 `{name}` 的差异 |
+| Modified · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 已修改 · `{name}` |
+| Added · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 已添加 · `{name}` |
+| Deleted · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 已删除 · `{name}` |
+| Renamed · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 已重命名 · `{name}` |
+| Copied · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 已复制 · `{name}` |
+| Conflict · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 冲突 · `{name}` |
+| Unknown · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 未知 · `{name}` |
 | `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | 插件“`{name}`”未运行 |
 | `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | 插件“`{name}`”不兼容 |
 | `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | 插件“`{name}`”未运行：`{name2}` |

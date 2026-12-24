@@ -213,7 +213,7 @@
 | Add vault | Добавить хранилище | plugin docs (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Add your projects | Добавь свои проекты | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Add, choose, configure, route, or coordinate who runs a thread. | Добавляй, выбирай, настраивай, направляй и координируй тех, кто выполняет тред. | index, marketplace (description) | `src/bb-0.50.json` |
-| Added | Добавлено | plugin git, plugin provider-acp (added, label) | `src/wave5.json` |
+| Added | Добавлен | plugin git, plugin provider-acp (added, label) | `src/wave5.json` |
 | Added a case for an empty cart with an active promo. | Добавлена обработка пустой корзины с активной промоакцией. |  | `src/wave2-04.json` |
 | Added the debounce and a test. Verifying. | Добавил дебаунс и тест. Проверяю. |  | `src/wave2-04.json` |
 | Adding the marketplace failed | Не удалось добавить маркетплейс | SettingsView (text) | `src/wave2-07.json` |
