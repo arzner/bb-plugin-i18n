@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "commit": "15fb846e1e005d27fd28a2668dcaf5b0a79acdba",
- "run": 51595837859,
- "date": "2026-12-24T13:53:47.584Z",
+ "commit": "7603f32bb3c8214b2783b69770df5a7ad78222ec",
+ "run": 51612162151,
+ "date": "2026-12-24T15:33:49.916Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 73.2,
-   "translatedNodes": 1607,
-   "englishNodes": 588,
+   "coverage": 73.3,
+   "translatedNodes": 1609,
+   "englishNodes": 586,
    "screens": 35,
    "clipped": 0
   },
   "es": {
-   "coverage": 75.6,
-   "translatedNodes": 1659,
-   "englishNodes": 536,
+   "coverage": 75.7,
+   "translatedNodes": 1661,
+   "englishNodes": 534,
    "screens": 35,
    "clipped": 0
   },
@@ -27,30 +27,30 @@
    "clipped": 0
   },
   "ko": {
-   "coverage": 80.4,
-   "translatedNodes": 1765,
-   "englishNodes": 431,
+   "coverage": 80.5,
+   "translatedNodes": 1767,
+   "englishNodes": 429,
    "screens": 35,
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 74.6,
-   "translatedNodes": 1637,
-   "englishNodes": 558,
+   "coverage": 74.7,
+   "translatedNodes": 1639,
+   "englishNodes": 556,
    "screens": 35,
    "clipped": 0
   },
   "ru": {
-   "coverage": 80.6,
-   "translatedNodes": 1769,
-   "englishNodes": 426,
+   "coverage": 80.7,
+   "translatedNodes": 1771,
+   "englishNodes": 424,
    "screens": 35,
    "clipped": 0
   },
   "uk": {
    "coverage": 79.5,
-   "translatedNodes": 1744,
-   "englishNodes": 451,
+   "translatedNodes": 1746,
+   "englishNodes": 449,
    "screens": 35,
    "clipped": 0
   },
@@ -73,16 +73,16 @@
   "width": 390,
   "locales": {
    "de": {
-    "coverage": 77.1,
-    "translatedNodes": 1484,
-    "englishNodes": 440,
+    "coverage": 77.2,
+    "translatedNodes": 1486,
+    "englishNodes": 438,
     "screens": 37,
     "clipped": 0
    },
    "es": {
-    "coverage": 79.7,
-    "translatedNodes": 1534,
-    "englishNodes": 390,
+    "coverage": 79.8,
+    "translatedNodes": 1536,
+    "englishNodes": 388,
     "screens": 37,
     "clipped": 0
    },
@@ -94,30 +94,30 @@
     "clipped": 0
    },
    "ko": {
-    "coverage": 85.1,
-    "translatedNodes": 1638,
-    "englishNodes": 287,
+    "coverage": 85.2,
+    "translatedNodes": 1640,
+    "englishNodes": 285,
     "screens": 37,
     "clipped": 0
    },
    "pt-BR": {
-    "coverage": 78.6,
-    "translatedNodes": 1512,
-    "englishNodes": 412,
+    "coverage": 78.7,
+    "translatedNodes": 1514,
+    "englishNodes": 410,
     "screens": 37,
     "clipped": 0
    },
    "ru": {
-    "coverage": 85.3,
-    "translatedNodes": 1641,
-    "englishNodes": 283,
+    "coverage": 85.4,
+    "translatedNodes": 1643,
+    "englishNodes": 281,
     "screens": 37,
     "clipped": 0
    },
    "uk": {
-    "coverage": 84,
-    "translatedNodes": 1617,
-    "englishNodes": 307,
+    "coverage": 84.1,
+    "translatedNodes": 1619,
+    "englishNodes": 305,
     "screens": 37,
     "clipped": 0
    },
@@ -323,15 +323,14 @@
    "System",
    "Claude Code",
    "Codex",
-   "GitHub Copilot",
    "Name",
    "Status"
   ],
   "es": [
    "GitHub",
+   "Plugins",
    "Account Pooler",
    "Experimental",
-   "Plugins",
    "bb account",
    "BB guide",
    "bb connect",
@@ -341,9 +340,10 @@
    "General",
    "BB Official",
    "bb cloud AI",
-   "Auto",
    "Open {name}",
    "Plugin Guide",
+   "Auto",
+   "Listed",
    "Plan",
    "Plugin",
    "Claude Code",
@@ -355,9 +355,9 @@
    "Account Pooler",
    "bb account",
    "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "BB Official",
    "bb cloud AI",
    "Open {name}",
@@ -383,25 +383,25 @@
   ],
   "pt-BR": [
    "GitHub",
-   "Account Pooler",
    "Plugins",
-   "bb account",
+   "Account Pooler",
    "Experimental",
+   "bb account",
    "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "Worktree",
+   "Menu",
    "BB Official",
    "bb cloud AI",
-   "Menu",
    "Open {name}",
    "Plugin Guide",
    "Auto",
-   "Listed",
    "Plugin",
    "Claude Code",
    "Codex",
+   "Listed",
    "Status"
   ],
   "ru": [
@@ -443,12 +443,13 @@
    "bb connect",
    "bb harness",
    "Git",
-   "BB Official",
    "bb cloud AI",
-   "Open {name}",
+   "BB Official",
    "Plugin Guide",
+   "Open {name}",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "GitHub Copilot"
   ],
   "zh-TW": [
    "GitHub",
@@ -458,13 +459,13 @@
    "bb connect",
    "bb harness",
    "Git",
-   "bb cloud AI",
    "BB Official",
-   "Plugin Guide",
+   "bb cloud AI",
    "Open {name}",
-   "Listed",
+   "Plugin Guide",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "Listed"
   ]
  }
 }
