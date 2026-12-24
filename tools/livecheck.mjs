@@ -1628,17 +1628,18 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       // On the GitHub plugin's screens nothing reaches GitHub (#255), and only there (`githubUrl`).
       await guardGithub(GITHUB_ROUTES.includes(route));
       const name = slug(route);
-      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], descriptions = false } = routeSteps(route) ?? {};
+      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], fields = [], descriptions = false } = routeSteps(route) ?? {};
       const where = `${code} ${name}@${width}`;
       const labels = [...shows, ...(steps.change ? seeded : [])];
       const prepare =
         expand || labels.length
           ? async () => {
               if (expand) await expandAll(page, expand, where);
-              await expectLabels(page, code, labels, where, screen);
+              const waited = await expectLabels(page, code, labels, where, screen);
               // Without a section to open, what the labels waited for (a
-              // plugin's Capabilities) may have come after the screen settled.
-              if (!expand && !(await settle(page))) throw new Error("no translated label appeared");
+              // plugin's Capabilities) may have come after the screen
+              // settled; labels that were there already settled with it.
+              if (!expand && waited && !(await settle(page))) throw new Error("no translated label appeared");
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
@@ -1668,6 +1669,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       for (const panel of panels) {
         if (lost) notChecked(panel);
         else await checkPanel(page, panel, name, steps);
+      }
+      for (const field of fields) {
+        if (lost) notChecked(field);
+        else await checkField(page, field, name, steps);
       }
       // Every description of the catalog in a card of each width (#448).
       if (descriptions) {
@@ -2014,19 +2019,23 @@ const MENU_ITEMS = menuItems(OPEN_MENUS);
  * spellings, so the section showed what it is meant to and not only a
  * placeholder. A missing one is a problem. The first is waited for as long
  * as `expandAll`'s first trigger: it may come after the screen settled.
+ * Returns whether one was not on the page yet (it was waited for, or is
+ * missing): only then may the screen have changed after it settled.
  */
 async function expectLabels(page, code, labels, where, screen = null) {
   const within = screen ? page.locator(screen) : page;
+  let waited = false;
   for (const [index, label] of labels.entries()) {
-    const found = await within
-      .getByText(exactText(spellings(code, label)))
-      .filter({ visible: true })
-      .first()
+    const shown = within.getByText(exactText(spellings(code, label))).filter({ visible: true }).first();
+    if (await shown.isVisible().catch(() => false)) continue;
+    waited = true;
+    const found = await shown
       .waitFor({ state: "visible", timeout: index === 0 ? FIRST_TRIGGER_MS : 5000 })
       .then(() => true)
       .catch(() => false);
     if (!found) problem(`${where}: "${label}" is not shown`);
   }
+  return waited;
 }
 
 /**
@@ -2173,6 +2182,39 @@ async function checkPanel(page, { open, within, panel, close, name }, screen, { 
   } catch (error) {
     problem(`${code} ${screen}-${name}@${width}: ${stepFailure(error)}`);
   } finally {
+    await page
+      .locator(marks.map((mark) => `[${mark}]`).join(", "))
+      .evaluateAll((list, names) => list.forEach((element) => names.forEach((mark) => element.removeAttribute(mark))), marks)
+      .catch(() => {});
+  }
+}
+
+/**
+ * A text field's popup that opens on its focus (ROUTE_STEPS `fields`, the
+ * GitHub plugin's query suggestions, #255): the field is focused, never
+ * typed into, the popup that opens now is scored as the screen
+ * `<screen>-<name>` (only the popup), and the field is left again, which
+ * closes it.
+ */
+async function checkField(page, { field, popup, name }, screen, { code, width, record }) {
+  const marks = [PANEL_MARK, SEEN_MARK];
+  const input = page.locator(field).first();
+  try {
+    // The popup is the one that opens now, not one that was there before.
+    await page.locator(popup).evaluateAll((list, mark) => list.forEach((element) => element.setAttribute(mark, "")), SEEN_MARK);
+    await input.scrollIntoViewIfNeeded({ timeout: 5000 });
+    await input.focus({ timeout: 5000 });
+    const shown = page.locator(popup).and(page.locator(`:not([${SEEN_MARK}])`)).first();
+    await shown.waitFor({ state: "visible", timeout: 5000 });
+    await shown.evaluate((element, mark) => element.setAttribute(mark, ""), PANEL_MARK);
+    await page.waitForTimeout(500);
+    await record(`${screen}-${name}`, false, [], `[${PANEL_MARK}]`);
+    await input.blur({ timeout: 5000 });
+    await shown.waitFor({ state: "hidden", timeout: 5000 });
+  } catch (error) {
+    problem(`${code} ${screen}-${name}@${width}: ${stepFailure(error)}`);
+  } finally {
+    await input.blur({ timeout: 1000 }).catch(() => {});
     await page
       .locator(marks.map((mark) => `[${mark}]`).join(", "))
       .evaluateAll((list, names) => list.forEach((element) => names.forEach((mark) => element.removeAttribute(mark))), marks)

@@ -108,7 +108,10 @@ export function isoAgo(ago, now) {
  * The fixture (#255): a repository with what each part of the plugin's
  * screens shows. Issues open and closed, with labels, one to three
  * assignees or none, an app as an author ("app/renovate", no user id);
- * pull requests open, merged and closed. The issue the check opens
+ * pull requests open, merged and closed. Two issues are open, the list
+ * the check opens: each row's state menu is a popup of the popover pass
+ * (its label names the issue), so every open one costs time in every
+ * layout. The issue the check opens
  * (GITHUB_ISSUE) has a body, comments and every kind of field its page
  * shows; the pull request GITHUB_PULL its checks, reviews, a review's
  * thread and files. Titles, bodies, labels and logins are people's words
@@ -151,7 +154,7 @@ export const GITHUB_FIXTURE = Object.freeze({
     {
       number: 9,
       title: "Document the release process",
-      state: "OPEN",
+      state: "CLOSED",
       author: GITHUB_VIEWER,
       labels: ["documentation"],
       assignees: [],
@@ -163,7 +166,7 @@ export const GITHUB_FIXTURE = Object.freeze({
     {
       number: 7,
       title: "Dependency Dashboard",
-      state: "OPEN",
+      state: "CLOSED",
       author: "renovate",
       app: true,
       labels: ["dependencies"],

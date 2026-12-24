@@ -37,8 +37,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   host's GitHub token to its agents' environments. On those screens only,
   the browser's requests to GitHub are answered by the check (an avatar
   gets a blank pixel); bb's plugin catalog keeps its publishers' avatars.
-  The popover pass opens the plugin's menus there and picks nothing.
-  `github` on the command line asks for them beside other routes.
+  The query field's suggestions, which open on the field's focus, are a
+  screen of their own (`plugins_github_github-suggestions`, a new step
+  `fields` of `ROUTE_STEPS`: focused, never typed into). The popover pass
+  opens the plugin's menus there and picks nothing. `github` on the
+  command line asks for them beside other routes. To keep CI's time per
+  language within a minute more, two of the fixture's issues are open (a
+  row's state menu is a popup each), and a route whose `shows` labels are
+  on the screen once it settled is not settled a second time (only one
+  that had to wait for them is).
 
 ## 0.12.124 (bb 0.52.0)
 

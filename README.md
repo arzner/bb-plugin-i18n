@@ -2959,11 +2959,14 @@ there, the check answers the browser's requests to GitHub itself (a
 person's avatar is `https://github.com/<login>.png`: a pixel for an
 image, anything else fails); bb's plugin catalog shows a publisher's
 GitHub avatar, and its initials where that does not load, so the other
-screens stay as they were. The popover pass opens the plugin's menus
-there as on every screen (a row's state and "⋮" menus, the "Edit" of the
-assignees and the labels, the issue's state) and picks nothing; a call
-that would change GitHub all the same is refused by the stand-in and is a
-problem of the run. With routes on the command line they are checked with
+screens stay as they were. The query field's suggestions (every
+qualifier and its hint) open when the field gets the focus: the check
+focuses it, never types, scores them as a screen of their own
+(`plugins_github_github-suggestions`) and leaves the field again. The
+popover pass opens the plugin's menus there as on every screen (a row's
+state and "⋮" menus, the "Edit" of the assignees and the labels, the
+issue's state) and picks nothing; a call that would change GitHub all
+the same is refused by the stand-in and is a problem of the run. With routes on the command line they are checked with
 the word `github` among them, or for one of their routes; a bb given with
 `--base` gets no stand-in, and a route of the plugin given there is opened
 as any other.

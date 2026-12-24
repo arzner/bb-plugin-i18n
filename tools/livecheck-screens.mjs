@@ -84,6 +84,14 @@ const inside = (outer, inner) =>
 export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="false"][aria-controls]:not([aria-haspopup])');
 
 /**
+ * The GitHub plugin's query field above its lists (bb 0.52 `fl`, #255):
+ * the input beside its "Clear filter" button, its suggestions the list
+ * under it (`top-full`, the popover's colors), in the plugin's root.
+ */
+export const GITHUB_QUERY_FIELD = '[data-bb-plugin="github"] div.relative > input[autocomplete="off"]';
+export const GITHUB_SUGGESTIONS = '[data-bb-plugin="github"] div.relative > div[class~="top-full"][class~="bg-popover"]';
+
+/**
  * What tools/livecheck.mjs does on a route besides scoring it as it loads
  * (#328), in every layout. Labels are bb's English; the check looks for
  * them in the language's words too, as the plugin writes them.
@@ -113,6 +121,11 @@ export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="fa
  * - `panels`: an inline panel opened by a button with the label `open`,
  *   scored as a screen of its own (`<screen>-<name>`, only `panel`) and
  *   closed again with its button `close`; nothing is saved.
+ * - `fields`: a text field whose popup opens when it gets the focus (the
+ *   GitHub plugin's query suggestions, #255): the field `field` is
+ *   focused, never typed into, the popup `popup` that opens is scored as
+ *   a screen of its own (`<screen>-<name>`, only the popup), and the
+ *   field loses the focus again, which closes it.
  *
  * Every other menu and tooltip is the popover pass's (#132,
  * tools/livecheck-popovers.mjs), which opens them on every screen.
@@ -166,8 +179,13 @@ export const ROUTE_STEPS = Object.freeze({
   // The GitHub plugin's screens (#255, GITHUB_ROUTES of
   // livecheck-github.mjs), from the check's stand-in for gh: the list's
   // rows (their "Start" and "Review", in every layout) and the aside of
-  // the issue's page, so a list that stayed empty is a problem.
-  [GITHUB_ROUTES[0]]: Object.freeze({ shows: Object.freeze(["Start"]) }),
+  // the issue's page, so a list that stayed empty is a problem. The
+  // query's suggestions (bb 0.52 `fl`) open on the field's focus: with the
+  // caret after "is:open " every qualifier and its hint (`Gs`).
+  [GITHUB_ROUTES[0]]: Object.freeze({
+    shows: Object.freeze(["Start"]),
+    fields: Object.freeze([Object.freeze({ field: GITHUB_QUERY_FIELD, popup: GITHUB_SUGGESTIONS, name: "suggestions" })]),
+  }),
   [GITHUB_ROUTES[1]]: Object.freeze({ shows: Object.freeze(["Review"]) }),
   [GITHUB_ROUTES[2]]: Object.freeze({ shows: Object.freeze(["Assignees", "Labels"]) }),
 });

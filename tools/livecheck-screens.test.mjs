@@ -1440,8 +1440,8 @@ describe("coveringOverlay", () => {
 
 describe("ROUTE_STEPS (#328)", () => {
   const steps = Object.entries(ROUTE_STEPS);
-  const named = steps.flatMap(([route, { selects = [], panels = [] }]) =>
-    [...selects, ...panels].map(({ name }) => `${slug(route)}-${name}`),
+  const named = steps.flatMap(([route, { selects = [], panels = [], fields = [] }]) =>
+    [...selects, ...panels, ...fields].map(({ name }) => `${slug(route)}-${name}`),
   );
 
   it("are steps of default routes or the GitHub plugin's (#255), and a route without any has none", () => {
@@ -1455,14 +1455,15 @@ describe("ROUTE_STEPS (#328)", () => {
       "settings_plugins_account_pool-selection",
       "settings_plugins_bb_harness-tools",
       "settings_plugins_bb_harness-key",
+      "plugins_github_github-suggestions",
     ]);
-    const screens = new Set([...DEFAULT_ROUTES.map(slug), "drawer", "thread-menu"]);
+    const screens = new Set([...DEFAULT_ROUTES.map(slug), ...GITHUB_ROUTES.map(slug), "drawer", "thread-menu"]);
     for (const name of named) expect(screens.has(name)).toBe(false);
   });
 
-  it("give every select and panel the labels and selectors they need", () => {
+  it("give every select, panel and field the labels and selectors they need", () => {
     const { document } = new JSDOM("<!doctype html><body></body>").window;
-    for (const [, { screen, expand, selects = [], panels = [] }] of steps) {
+    for (const [, { screen, expand, selects = [], panels = [], fields = [] }] of steps) {
       if (screen) expect(() => document.querySelectorAll(screen)).not.toThrow();
       if (expand) expect(() => document.querySelectorAll(expand)).not.toThrow();
       for (const { label, name } of selects) {
@@ -1475,7 +1476,34 @@ describe("ROUTE_STEPS (#328)", () => {
         expect(name).toMatch(/^[a-z]+$/);
         expect(() => document.querySelectorAll(`${within}, ${panel}`)).not.toThrow();
       }
+      for (const { field, popup, name } of fields) {
+        expect(name).toMatch(/^[a-z]+$/);
+        expect(() => document.querySelectorAll(`${field}, ${popup}`)).not.toThrow();
+      }
     }
+  });
+
+  it("focus the GitHub plugin's query field and score its suggestions only (#255)", () => {
+    // bb 0.52 `fl`: the field, its "Clear filter" button, the suggestions
+    // under it; the list's search box of another plugin is not its own.
+    const { document } = new JSDOM(`<!doctype html><body>
+      <div data-bb-plugin="github">
+        <div class="relative">
+          <input id="query" value="is:open " placeholder="Filter" spellcheck="false" autocomplete="off" class="flex h-9 w-full">
+          <button id="clear" aria-label="Clear filter" class="absolute right-2 top-1/2">x</button>
+          <div id="suggestions" class="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-md border border-border bg-popover py-1 shadow-md">
+            <button><span class="min-w-0 truncate font-medium">is:</span><span class="ml-auto shrink-0 pl-4 text-xs text-muted-foreground">state</span></button>
+          </div>
+        </div>
+        <div class="relative"><div id="badge" class="absolute top-full">1</div></div>
+      </div>
+      <div class="relative"><input id="elsewhere" autocomplete="off"><div class="top-full bg-popover" id="other"></div></div>
+    </body>`).window;
+    const [{ field, popup, name }] = ROUTE_STEPS[GITHUB_ROUTES[0]].fields;
+    expect(name).toBe("suggestions");
+    expect([...document.querySelectorAll(field)].map(({ id }) => id)).toEqual(["query"]);
+    expect([...document.querySelectorAll(popup)].map(({ id }) => id)).toEqual(["suggestions"]);
+    expect(ROUTE_STEPS[GITHUB_ROUTES[1]].fields).toBeUndefined();
   });
 
   it("look for bb's English labels", () => {

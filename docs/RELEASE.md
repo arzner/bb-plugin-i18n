@@ -895,6 +895,7 @@ shelf; a moved panel shows as "no label in …", a plugin that did not turn
 on as `"Capabilities" is not shown`.
 The GitHub plugin's issue list, pull request list and issue page
 (`plugins_github_github`, `…_pulls`, `…_issues_livecheck_demo_12`, #255)
+and the issue list's query suggestions (`plugins_github_github-suggestions`)
 are screens too: the check installs the plugin in the throwaway bb and
 serves it a fixture repository, `livecheck/demo`, from its own stand-in
 for `gh` (`tools/livecheck-github.mjs`). No account, token or request
@@ -905,7 +906,10 @@ asks `gh` (another GraphQL query, new `--json` fields, another endpoint),
 the run fails with "GitHub plugin not set up, its screens not checked"
 and leaves the three screens out (the log names the calls refused):
 compare the calls the plugin makes in `github/dist/server.js` with
-`ghAnswer` and the fixture and update them.
+`ghAnswer` and the fixture and update them. A moved query field or
+suggestion list shows as a problem of `…-suggestions`: update
+`GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in
+`tools/livecheck-screens.mjs`.
 When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
 its route and steps.
 

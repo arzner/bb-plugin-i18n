@@ -84,7 +84,8 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
     expect(all.find(({ number }) => number === 7).author).toEqual({ login: "renovate" });
     expect(all.find(({ number }) => number === GITHUB_ISSUE).author.id).toBeTruthy();
     // Newest first, as the plugin's query orders them.
-    expect(repository.openIssues.nodes.map(({ number }) => number)).toEqual([12, 11, 9, 7]);
+    expect(repository.openIssues.nodes.map(({ number }) => number)).toEqual([12, 11]);
+    expect(repository.closedIssues.nodes.map(({ number }) => number)).toEqual([9, 8, 7]);
   });
 
   it("knows no other repository, and no other query", () => {
@@ -193,7 +194,7 @@ describe("the stand-in's log (#255)", () => {
     expect(version).toMatchObject({ status: 0, stdout: `${STAND_IN_VERSION}\n` });
     const lists = spawnSync(join(standIns.bin, "gh"), listsCall(), { env, encoding: "utf8" });
     expect(lists.status).toBe(0);
-    expect(JSON.parse(lists.stdout).data.repository.openIssues.nodes).toHaveLength(4);
+    expect(JSON.parse(lists.stdout).data.repository.openIssues.nodes).toHaveLength(2);
     const close = spawnSync(join(standIns.bin, "gh"), ["issue", "close", "12", "-R", GITHUB_REPO], { env, encoding: "utf8" });
     expect(close).toMatchObject({ status: 1, stdout: "" });
     expect(close.stderr).toMatch(/does not change GitHub/);
