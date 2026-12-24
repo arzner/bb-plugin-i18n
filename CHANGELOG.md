@@ -10,15 +10,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   context menu of the thread's row, on the home screen after its pass)
   and once on the phone (its long-press menu), on the first agent thread
   or, without agent threads, a placeholder thread, as a step of its own
-  outside the popover pass, which still only opens. From that click until
-  the page goes, the page's clipboard is the check's (`clipboardStandIn`
-  of `tools/livecheck-popovers.mjs`): what bb gives `navigator.clipboard`
-  or `document.execCommand("copy")` is recorded, not copied, and must be
-  one link of the page's origin with the thread's id in its path. The
-  toast bb shows after it, told by its title ("Thread link copied" or
-  "Failed to copy thread link", in either language), is scored inside
-  itself like a popover (`thread-menu~toast-copy_link`, of the kind
-  `toast`); no toast, one that says the copy failed or one without a
+  outside the popover pass, which still only opens. It clicks only the
+  menu's one item with the action's words whose English, as the page
+  recorded it before the plugin wrote over it, is "Copy link"
+  (`markStepItem`); two such items, or one whose English is another, and
+  nothing is clicked (a problem). From that click until the page goes,
+  the page's clipboard is the check's (`clipboardStandIn` of
+  `tools/livecheck-popovers.mjs`): what bb gives `navigator.clipboard` or
+  `document.execCommand("copy")` is recorded, not copied. The toast bb
+  shows after it, told by its title ("Thread link copied" or "Failed to
+  copy thread link", in either language), is scored inside itself like a
+  popover (`thread-menu~toast-copy_link`, of the kind `toast`); then what
+  was recorded must be one link of the page's origin with the thread's id
+  in its path. No toast, one that says the copy failed or one without a
   label is a problem of the pass. `livecheck:smoke` requires the toast in
   both layouts.
 - The live check covers the GitHub plugin (#255): its Issues and Pull
@@ -30,20 +34,33 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   check's stand-in: first on its PATH and on the login PATH bb reads from
   `$SHELL -ilc` (the throwaway bb's SHELL runs the user's shell, with the
   stand-in's directory put first in that read's command), with an empty
-  `GH_CONFIG_DIR` and no GitHub token variables, for bb's server and its
-  CLI alike. Before bb starts, the check reads the login PATH as bb does:
-  unless the first `gh` there is the stand-in, no bb starts. The stand-in
-  answers the plugin's reads of that repository from the fixture, each in
-  the exact shape bb 0.52 asks it (open and closed issues, open, draft,
-  merged and closed pull requests, labels, assignees, comments, a pull
-  request's checks, reviews and files; its times dated back from now),
-  refuses everything else (any method but GET, a GraphQL mutation, an
-  unknown `--json` field) and logs every call. A sync whose lists did not
-  come from it, or without every item of the fixture, leaves the screens
-  out and fails the run; a call that would change GitHub is a problem.
-  The stand-in refuses `gh auth token` too, so the throwaway bb no longer
-  hands the host's GitHub token to its agents' environments. The plugin's
-  routes come last; from the first of them to the end of the layout, the
+  `GH_CONFIG_DIR` and no GitHub token variables, for bb's server, the
+  check's own `bb` CLI calls and the stand-in alike. Before bb starts, the
+  check makes sure of it as bb would see it: SHELL is the shell's
+  stand-in, each read of the login PATH through it succeeds from the home
+  directory, and on each PATH bb looks `gh` up on the first `gh` is the
+  stand-in and answers `--version` and the plugin's sign-in check in the
+  plugin's times (5 s, 10 s); otherwise no bb starts. The stand-in answers
+  its own `gh --version` at once (the plugin keeps the first `gh` that
+  does, before `/opt/homebrew/bin/gh` and `/usr/local/bin/gh`), and the
+  plugin's reads of that repository from the fixture, each only in the
+  shape bb 0.52 sends it, word for word (open and closed issues, open,
+  draft, merged and closed pull requests, labels, assignees, comments, a
+  pull request's checks, reviews and files; its times dated back from
+  now); it refuses everything else (any method but GET, a GraphQL
+  document that is not queries only, `gh issue close` with its options
+  anywhere, an unknown `--json` field, an extra argument) and logs every
+  call. A sync whose lists did not come from it, or without every item of
+  the fixture, leaves the screens out and fails the run; at the end of
+  the run every call it refused is a problem, a write as such, but for
+  `gh auth token` and GitHub PR Status's `gh pr view --json url`, which
+  bb makes on every run. The stand-in refuses `gh auth token`, so the
+  throwaway bb no longer hands the host's GitHub token to its agents'
+  environments. The plugin's routes come last, at desktop width and on
+  the phone only (at 1100 px bb lays its lists out as on the phone, which
+  390 px measures with less room); a route is the plugin's however its
+  address is spelled (`githubRoute`). From the first of them to the end
+  of the layout, the
   browser's requests to GitHub are answered by the check (an avatar gets a
   blank pixel); bb's plugin catalog keeps its publishers' avatars. The
   column "Updated" counts its short times (`githubListTime`) as

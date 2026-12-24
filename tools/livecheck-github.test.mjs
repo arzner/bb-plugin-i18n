@@ -23,6 +23,7 @@ import {
   TOKEN_VARIABLES,
   apiCall,
   callsVerdict,
+  cliStandInEnv,
   ghAnswer,
   githubRequest,
   githubRoute,
@@ -99,9 +100,20 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
     expect(ghAnswer(listsCall("someone", "else"), NOW)).toMatchObject({ code: 1, stdout: "", kind: "read" });
     const other = ["api", "graphql", "-f", "query=query Other { viewer { login } }"];
     expect(ghAnswer(other, NOW)).toMatchObject({ code: 1, stdout: "", kind: "refused" });
-    // The plugin's query, however indented, and in any order of its options.
-    const reflowed = ["api", "-f", `owner=${owner}`, "graphql", "-f", `name=${name}`, "--hostname=github.com", `-fquery=${LISTS_QUERY.replace(/\n\s*/g, " ")}`];
+    // The plugin's query, however indented, in the plugin's shape.
+    const reflowed = listsCall().map((arg) => (arg.startsWith("query=") ? `query=${LISTS_QUERY.replace(/\n\s*/g, " ")}` : arg));
     expect(parsed(ghAnswer(reflowed, NOW)).data.repository.openIssues.nodes).toHaveLength(2);
+    // Another order or form of its options is not how bb 0.52 asks (round 2 of #462).
+    const [, , , , , query, , ownerField, , nameField] = listsCall();
+    for (const args of [
+      ["api", "-f", ownerField, "graphql", "-f", nameField, "--hostname=github.com", `-f${query}`],
+      ["api", "graphql", "-f", query, "-f", ownerField, "-f", nameField],
+      ["api", "graphql", "--hostname", "github.com", "-f", query, "-f", nameField, "-f", ownerField],
+      ["api", "graphql", "--hostname", "github.com", "-F", query, "-f", ownerField, "-f", nameField],
+      ["api", "graphql", "--hostname", "github.com", "-X", "GET", "-f", query, "-f", ownerField, "-f", nameField],
+    ]) {
+      expect(ghAnswer(args, NOW), args.slice(0, 4).join(" ")).toMatchObject({ code: 1, stdout: "" });
+    }
     // A bb that asks for one more field gets a refusal, not lists without it.
     const more = LISTS_QUERY.replace("url body updatedAt", "url body updatedAt milestone { title }");
     expect(ghAnswer(listsCall().map((arg) => (arg.startsWith("query=") ? `query=${more}` : arg)), NOW)).toMatchObject({ code: 1, kind: "refused" });
@@ -114,6 +126,26 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
     const answer = ghAnswer(["issue", "view", String(GITHUB_ISSUE), "-R", GITHUB_REPO, "--json", "title,milestone"], NOW);
     expect(answer).toMatchObject({ code: 1, stdout: "", kind: "refused" });
     expect(ghAnswer(["issue", "view", String(GITHUB_ISSUE), "-R", GITHUB_REPO, "--json", ""], NOW)).toMatchObject({ code: 1, kind: "refused" });
+  });
+
+  it("serves each read only in the shape bb 0.52 sends it (round 2 of #462)", () => {
+    const view = ["issue", "view", String(GITHUB_ISSUE), "-R", GITHUB_REPO, "--json", "title"];
+    expect(parsed(ghAnswer(view, NOW))).toEqual({ title: GITHUB_FIXTURE.issues.find(({ number }) => number === GITHUB_ISSUE).title });
+    for (const args of [
+      // gh would print the title alone: the stand-in would not.
+      [...view, "--jq", ".title"],
+      ["issue", "view", "-R", GITHUB_REPO, String(GITHUB_ISSUE), "--json", "title"],
+      ["issue", "view", String(GITHUB_ISSUE), "--repo", GITHUB_REPO, "--json", "title"],
+      ["auth", "status"],
+      ["auth", "status", "--hostname", "other.example", "--active"],
+      ["auth", "status", "--hostname", "github.com", "--active", "--show-token"],
+      ["api", "user", "--jq", ".login"],
+      ["api", `repos/${GITHUB_REPO}/labels?per_page=100`, "--paginate"],
+      ["api", "--slurp", "--paginate", `repos/${GITHUB_REPO}/pulls/${GITHUB_PULL}/files?per_page=100`],
+      ["--version", "--help"],
+    ]) {
+      expect(ghAnswer(args, NOW), args.join(" ")).toMatchObject({ code: 1, stdout: "" });
+    }
   });
 
   it("serves a repository's labels and assignable users, an issue and the pull request", () => {
@@ -177,6 +209,19 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
       ["api", "graphql", "-f", "query=query A { viewer { login } } mutation B { closeIssue(input: {}) { clientMutationId } }"],
       ["api", "graphql", "-f", "query=subscription { x }"],
       ["api", "graphql", "-f", "owner=x"],
+      // Options before the command, and between its words (round 2 of #462).
+      ["-R", GITHUB_REPO, "issue", "close", "12"],
+      ["issue", "-R", GITHUB_REPO, "close", "12"],
+      ["--repo=livecheck/demo", "pr", "merge", "14"],
+      ["label", "create", "x"],
+      ["workflow", "run", "ci.yml"],
+      // A GraphQL call with any method but POST or GET, whatever its document.
+      [...listsCall(), "-X", "DELETE"],
+      [...listsCall(), "--method=PATCH"],
+      // A mutation after a comma, GraphQL's blank.
+      ["api", "graphql", "-f", "query=query A { viewer { login } },mutation B { closeIssue(input: {}) { clientMutationId } }"],
+      ["api", "graphql", "-f", 'query=query A { search(query: "#") { issueCount } } mutation B { x }'],
+      ["api", "graphql", "-f", "query=query A { viewer { login }"],
     ];
     for (const args of changes) {
       expect(writes(args), args.join(" ")).toBe(true);
@@ -186,6 +231,12 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
     expect(writes(["api", "graphql", "--method", "POST", "-f", `query=${LISTS_QUERY}`])).toBe(false);
     expect(writes(["api", "--method", "POST", "graphql", "-f", `query=${LISTS_QUERY}`])).toBe(false);
     expect(writes(["api", "graphql", "-f", 'query={ search(query: "mutation") { issueCount } }'])).toBe(false);
+    expect(writes(["api", "graphql", "-f", 'query=query A { search(query: "} mutation {") { issueCount } } # mutation\nfragment F on User { login }'])).toBe(false);
+    expect(writes(["api", "graphql", "-f", 'query=query A($q: Input = {a: 1}) { viewer { login } }'])).toBe(false);
+    expect(writes(["api", "graphql", "-f", 'query=query A { search(query: """\nmutation { x }\n""") { issueCount } }'])).toBe(false);
+    expect(writes(["api", "graphql", "-X", "GET", "-f", "query={ viewer { login } }"])).toBe(false);
+    expect(writes(["-R", GITHUB_REPO, "issue", "view", "12"])).toBe(false);
+    expect(writes(["auth", "token"])).toBe(false);
     expect(writes(["api", "-X", "GET", `repos/${GITHUB_REPO}/issues`, "-f", "state=open"])).toBe(false);
     expect(writes(["issue", "view", "12"])).toBe(false);
     expect(writes(["api", "user"])).toBe(false);
@@ -224,14 +275,23 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
 
 describe("the stand-in's log (#255)", () => {
   it("tells whether the lists came from the stand-in, and what was refused or would have written", () => {
-    expect(callsVerdict([])).toEqual({ served: 0, synced: false, writes: [], refused: [] });
+    expect(callsVerdict([])).toEqual({ served: 0, synced: false, writes: [], refused: [], unexpected: [] });
     const calls = [
       { args: ["--version"], kind: "read", code: 0 },
       { args: listsCall(), kind: "read", code: 0 },
       { args: ["pr", "view", "--json", "url"], kind: "refused", code: 1 },
+      { args: ["auth", "token", "--hostname", "github.com"], kind: "refused", code: 1 },
+      { args: ["issue", "view", "12", "-R", GITHUB_REPO, "--json", "title", "--jq", ".title"], kind: "refused", code: 1 },
       { args: ["issue", "close", "12", "-R", GITHUB_REPO], kind: "write", code: 1 },
     ];
-    expect(callsVerdict(calls)).toEqual({ served: 2, synced: true, writes: ["gh issue close 12"], refused: ["gh pr view --json"] });
+    expect(callsVerdict(calls)).toEqual({
+      served: 2,
+      synced: true,
+      writes: ["gh issue close 12"],
+      refused: ["gh pr view --json", "gh auth token --hostname", "gh issue view 12"],
+      // A read bb asks otherwise now; a token and GitHub PR Status's question are refused on every run.
+      unexpected: ["gh issue view 12"],
+    });
     // A list of another repository is not the fixture's.
     expect(callsVerdict([{ args: listsCall("x", "y"), kind: "read", code: 1 }]).synced).toBe(false);
   });
@@ -242,6 +302,10 @@ describe("the stand-in's log (#255)", () => {
     const env = { ...process.env, [LOG_ENV]: standIns.log };
     const version = spawnSync(join(standIns.bin, "gh"), ["--version"], { env, encoding: "utf8" });
     expect(version).toMatchObject({ status: 0, stdout: `${STAND_IN_VERSION}\n` });
+    // Its --version is the script's own, at once and not logged: bb's plugin keeps the first gh that answers it in 5 s.
+    const quick = makeStandIns(join(dir, "quick"), { env: { SHELL: "/bin/sh" }, node: "/nonexistent/node" });
+    expect(spawnSync(join(quick.bin, "gh"), ["--version"], { env, encoding: "utf8" })).toMatchObject({ status: 0, stdout: `${STAND_IN_VERSION}\n` });
+    expect(spawnSync(join(quick.bin, "gh"), ["--version", "x"], { env, encoding: "utf8" }).status).not.toBe(0);
     const lists = spawnSync(join(standIns.bin, "gh"), listsCall(), { env, encoding: "utf8" });
     expect(lists.status).toBe(0);
     expect(JSON.parse(lists.stdout).data.repository.openIssues.nodes).toHaveLength(2);
@@ -249,7 +313,7 @@ describe("the stand-in's log (#255)", () => {
     expect(close).toMatchObject({ status: 1, stdout: "" });
     expect(close.stderr).toMatch(/does not change GitHub/);
     const calls = readCalls(standIns.log);
-    expect(calls.map(({ kind }) => kind)).toEqual(["read", "read", "write"]);
+    expect(calls.map(({ kind }) => kind)).toEqual(["read", "write"]);
     expect(callsVerdict(calls)).toMatchObject({ synced: true, writes: ["gh issue close 12"] });
     // A line that cannot be read is not lost.
     writeFileSync(standIns.log, `${readFileSync(standIns.log, "utf8")}{broken\n`);
@@ -337,19 +401,50 @@ describe("the throwaway bb's environment with the stand-ins (#255)", () => {
     writeFileSync(join(real, "gh"), "#!/bin/sh\necho 'gh version 2.0.0 (a real one)'\n", { mode: 0o755 });
     const standIns = makeStandIns(join(dir, "github"), { env: { SHELL: fakeShell(dir) } });
     const env = standInEnv({ PATH: `${real}:/usr/bin:/bin`, HOME: dir }, standIns);
-    expect(verifyStandIns(standIns, env).every((path) => path.startsWith(`${standIns.bin}:`))).toBe(true);
+    const verified = verifyStandIns(standIns, env, { fallbacks: [join(real, "gh"), join(dir, "none", "gh")] });
+    expect(verified.paths.every((path) => path.startsWith(`${standIns.bin}:`))).toBe(true);
+    // The gh the plugin would try only if the stand-in stopped answering its --version.
+    expect(verified.fallbacks).toEqual([join(real, "gh")]);
+    // bb runs the shell SHELL names, if it can (round 2 of #462).
+    expect(() => verifyStandIns(standIns, { ...env, SHELL: "/bin/sh" })).toThrow(/would run \/bin\/sh as its shell/);
+    chmodSync(standIns.shell, 0o644);
+    expect(() => verifyStandIns(standIns, env)).toThrow(/as its shell, not the check's stand-in/);
+    chmodSync(standIns.shell, 0o755);
     // A stand-in that cannot run: the lookup would go on to the real one.
+    const script = readFileSync(join(standIns.bin, "gh"), "utf8");
     chmodSync(join(standIns.bin, "gh"), 0o644);
     expect(() => verifyStandIns(standIns, env)).toThrow(new RegExp(`would run ${real}/gh as gh`));
     // One that runs but is not the stand-in.
     writeFileSync(join(standIns.bin, "gh"), "#!/bin/sh\necho other\n", { mode: 0o755 });
     chmodSync(join(standIns.bin, "gh"), 0o755);
     expect(() => verifyStandIns(standIns, env)).toThrow(/does not answer as the check's stand-in/);
+    // The stand-in's answer with a failure: the plugin would not take it (round 2 of #462).
+    writeFileSync(join(standIns.bin, "gh"), `#!/bin/sh\nprintf '%s\\n' '${STAND_IN_VERSION}'\nexit 1\n`, { mode: 0o755 });
+    expect(() => verifyStandIns(standIns, env)).toThrow(/gh --version on the throwaway bb's PATH does not answer as the check's stand-in in 5 s \(exit code 1\)/);
+    // A --version that answers, and a node that does not start: the plugin's first call fails.
+    writeFileSync(join(standIns.bin, "gh"), script.replace(/^exec '[^']*'/m, "exec '/nonexistent/node'"), { mode: 0o755 });
+    expect(() => verifyStandIns(standIns, env)).toThrow(/gh auth status on the throwaway bb's PATH does not answer/);
+    writeFileSync(join(standIns.bin, "gh"), script, { mode: 0o755 });
+    expect(verifyStandIns(standIns, env).paths.every((path) => path.startsWith(`${standIns.bin}:/home/someone/.local/bin:`))).toBe(true);
+    // A read of the login PATH that fails leaves bb the PATH it was given only: no bb starts (round 2 of #462).
+    const failing = join(dir, "failing");
+    writeFileSync(failing, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const broken = makeStandIns(join(dir, "broken"), { env: { SHELL: failing } });
+    expect(() => verifyStandIns(broken, standInEnv({ PATH: "/usr/bin:/bin" }, broken))).toThrow(/read of the login PATH \(failing -ilc\) gave none|read of the login PATH \(failing -lc\) gave none \(exit code 1\)/);
     // A login shell whose read puts a real gh first, past the stand-in's prefix (another kind of shell).
     const odd = join(dir, "odd");
     writeFileSync(odd, `#!/bin/sh\nprintf '%s\\n' ${SHELL_ENV_MARKERS[0]} "PATH=${real}:/usr/bin" ${SHELL_ENV_MARKERS[1]}\n`, { mode: 0o755 });
     const other = makeStandIns(join(dir, "other"), { env: { SHELL: odd } });
     expect(() => verifyStandIns(other, standInEnv({ PATH: "/usr/bin:/bin" }, other))).toThrow(new RegExp(`would run ${real}/gh as gh`));
+  });
+
+  it("gives the check's own bb CLI the throwaway bb's environment, and no token with a bb given with --base (round 2 of #462)", () => {
+    const env = { PATH: "/usr/bin:/bin", SHELL: "/bin/bash", GH_TOKEN: "x", GH_CONFIG_DIR: "/home/a/.config/gh", HOME: "/home/a" };
+    const standIns = { bin: "/w/github/bin", shell: "/w/github/shell/bash", config: "/w/github/config", log: "/w/github/calls.jsonl" };
+    expect(cliStandInEnv(env, standIns)).toEqual(standInEnv(env, standIns));
+    expect(cliStandInEnv(env, standIns)).toMatchObject({ PATH: "/w/github/bin:/usr/bin:/bin", SHELL: "/w/github/shell/bash", GH_CONFIG_DIR: "/w/github/config" });
+    expect(cliStandInEnv(env)).toEqual({ PATH: "/usr/bin:/bin", SHELL: "/bin/bash", GH_CONFIG_DIR: "/home/a/.config/gh", HOME: "/home/a" });
+    expect(env.GH_TOKEN).toBe("x");
   });
 
   it("quotes any path in its scripts", () => {
@@ -380,6 +475,10 @@ describe("the GitHub plugin's screens (#255)", () => {
       "/plugins/github/github/pulls?q=x#y",
       "/plugins/github/github/issues/a/b/1",
     ]) {
+      expect(githubRoute(route), route).toBe(true);
+    }
+    // As the browser reads the address, with its segments decoded and the case ignored (round 2 of #462).
+    for (const route of ["/plugins/./github/github", "/plugins/github/../github/github", "/plugins//github/github", "/Plugins/GitHub/github", "/plugins/%67ithub/github", "/plugins/github%2Fgithub", "/x/../plugins/github/github/pulls"]) {
       expect(githubRoute(route), route).toBe(true);
     }
     for (const route of ["/", "/plugins/github", "/plugins/github/githubx", "/plugins/github-pr-status", "/extensions/plugins?q=/plugins/github/github", "/settings#/plugins/github/github"]) {

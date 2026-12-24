@@ -2943,45 +2943,61 @@ stand-in for `gh` first on its PATH: it answers the plugin's reads from
 the fixture (a repository `livecheck/demo` with open and closed issues,
 open, draft, merged and closed pull requests, labels, one to three
 assignees or none, an app as an author, comments; its times dated back
-from now), each in the exact shape bb 0.52 asks it (the lists' GraphQL
-query word for word, an issue's `--json` fields, a REST read with GET),
-refuses everything else, a call that would change GitHub above all (any
-method but GET, a GraphQL mutation, `gh issue close`), never reaches the
-network, and logs every call. bb puts the PATH of the user's login shell
-first (it reads it with `$SHELL -ilc`), where a profile may put a real,
-signed-in `gh` (`~/.local/bin`, Homebrew); so the throwaway bb's SHELL is
-a stand-in too, the user's shell run as it is, except that bb's read of
-the login PATH gets the stand-in's directory put first in its command.
-Before bb starts, the check reads the login PATH as bb does, through that
-shell, and the first `gh` on it must be the stand-in and answer as it
-does; otherwise no bb starts and the run fails. bb's server, its CLI and
-the stand-in get an empty `GH_CONFIG_DIR` and none of the variables of a
-GitHub token or host (an agent thread's commands still run in the user's
-login shell, profile and all, as on any bb; the check's prompts ask them
-for nothing on GitHub).
+from now), each only in the shape bb 0.52 sends it, word for word (the
+lists' GraphQL query, the blanks of its text aside; `auth status
+--hostname github.com --active`; `issue view <n> -R <repo> --json
+<fields>` with fields it knows), refuses everything else, a call that
+would change GitHub above all (any method but GET, a GraphQL document
+that is not queries only, `gh issue close` with its options anywhere),
+never reaches the network, and logs every call. Its `gh --version` is
+the script's own answer, at once: the plugin keeps the first `gh` that
+answers it in 5 s, and tries `/opt/homebrew/bin/gh` and
+`/usr/local/bin/gh` only after one that does not. bb puts the PATH of the
+user's login shell first (it reads it with `$SHELL -ilc`), where a
+profile may put a real, signed-in `gh` (`~/.local/bin`, Homebrew); so the
+throwaway bb's SHELL is a stand-in too, the user's shell run as it is,
+except that bb's read of the login PATH gets the stand-in's directory put
+first in its command. Before bb starts, the check makes sure of all
+that, as bb would see it: SHELL is the shell's stand-in and can be run,
+each read of the login PATH through it succeeds, from the home
+directory, and on each PATH bb would look `gh` up on, the first `gh` is
+the stand-in and answers `--version` and the plugin's check of the
+sign-in as the stand-in, in the plugin's times; otherwise no bb starts and
+the run fails. bb's server, the check's own `bb` CLI calls and the
+stand-in get the same environment: the stand-in first on PATH, the
+shell's stand-in as SHELL, an empty `GH_CONFIG_DIR` and none of the
+variables of a GitHub token or host (an agent thread's commands still
+run in the user's login shell, profile and all, as on any bb; the check's
+prompts ask them for nothing on GitHub).
 Then the check installs the plugin (`bb plugin install builtin:github`),
 sets its `extraRepos` to the fixture's repository (no project gets a
 GitHub remote, so no other plugin asks about the demo) and syncs (`bb
 github sync`): that sync's lists must have come from the stand-in, with
 every item of the fixture, or the plugin is disabled again and its
-screens are not checked (a problem). The plugin's routes are the last of
-a layout's; from the first of them to the end of the layout the check
-answers the browser's requests to GitHub itself, in every page of the
-layout (a person's avatar is `https://github.com/<login>.png`: a pixel
-for an image, anything else fails); bb's plugin catalog shows a
-publisher's GitHub avatar, and its initials where that does not load, so
-the screens before them stay as they were. The column "Updated" counts
-its short times (`githubListTime`, "12 ч") as translated. The lists'
-column headers have fixed widths and let a longer word run over into the
-next column unclipped (#240), which no clipped-label check sees: where
-bb shows them, a header that runs into the next one's text (closer than
-6 px) or wraps, where bb's English in a hidden copy of the row does not,
-is a clipped label in child elements (`plugins_github_github-columns`,
-`columnHeaderClips`). The query
-field's suggestions (every qualifier and its hint) open when the field
-gets the focus: the check focuses it, never types, scores them as a
-screen of their own (`plugins_github_github-suggestions`) and leaves the
-field again. The popover pass opens the plugin's menus there as on every
+screens are not checked (a problem). At the end of the run every call
+the stand-in refused is a problem, a write as such, but for the two it
+refuses on every run (a token, `gh auth token`, and GitHub PR Status's
+`gh pr view --json url`). The plugin's routes are the last of a
+layout's, at desktop width and on the phone (at 1100 px bb shows its
+lists as narrow as on the phone, which 390 px measures with less room);
+a route is the plugin's however its address is spelled (dot segments,
+escapes, case, `githubRoute`). From the first of them to the end of the
+layout the check answers the browser's requests to GitHub itself, in
+every page of the layout (a person's avatar is
+`https://github.com/<login>.png`: a pixel for an image, anything else
+fails); bb's plugin catalog shows a publisher's GitHub avatar, and its
+initials where that does not load, so the screens before them stay as
+they were. The column "Updated" counts its short times (`githubListTime`,
+"12 ч") as translated. The lists' column headers have fixed widths and
+let a longer word run over into the next column unclipped (#240), which
+no clipped-label check sees: where bb shows them, a header that runs into
+the next one's text (closer than 6 px) or wraps, where bb's English in a
+hidden copy of the row does not, is a clipped label in child elements
+(`plugins_github_github-columns`, `columnHeaderClips`). The query field's
+suggestions (every qualifier and its hint) open when the field gets the
+focus: the check focuses it, never types, scores them as a screen of
+their own (`plugins_github_github-suggestions`) and leaves the field
+again. The popover pass opens the plugin's menus there as on every
 screen and picks nothing; a call that would change GitHub all the same is
 refused by the stand-in and is a problem of the run. Each trigger key
 opens once per layout, so of the look-alike menus only the first is
@@ -3070,11 +3086,16 @@ the phone's menu). From that click on, for as long as the page's document
 lasts, the page's clipboard is the check's (`clipboardStandIn`):
 `navigator.clipboard` and `document.execCommand("copy")` only record
 what bb gives them, so the link reaches no clipboard, the browser's own
-neither; the next route opens a new document. What was recorded must be
-one link of the page's origin with the thread's id in its path. Only a
-toast with the step's title ("Thread link copied", or "Failed to copy
-thread link", in English or the language's words) counts; any other is
-not the step's. A missing toast, one that says the copy failed, or one
+neither; the next route opens a new document. The step clicks only the
+one item of the menu with its words whose English, as the page recorded
+it before the plugin wrote over it, is "Copy link" (`markStepItem`): two
+items with those words (a dictionary that gives another action the same
+words) or one whose English is another, and nothing is clicked (a
+problem). Only a toast with the step's title ("Thread link copied", or
+"Failed to copy thread link", in English or the language's words)
+counts; any other is not the step's. Once the toast was scored, what was
+recorded must be one link of the page's origin with the thread's id in
+its path. A missing toast, one that says the copy failed, or one
 without a label is a problem of the pass. Without the pass (`--popovers
 off`) there is no such step.
 

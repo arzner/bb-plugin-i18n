@@ -25,6 +25,7 @@ import {
   ITEM_MARK,
   POPUP_MARK,
   SEEN_MARK,
+  STEP_MARK,
   SKIP_LABEL,
   TOAST_STEP,
   TOASTS,
@@ -39,6 +40,7 @@ import {
   findToast,
   listTriggers,
   markPopups,
+  markStepItem,
   planTriggers,
   popoverScreen,
   popupKind,
@@ -785,11 +787,15 @@ describe("the toast of the one action the check takes (#453)", () => {
         document.querySelector("ol").append(element);
         setTimeout(() => element.setAttribute("data-mounted", "true"), 100);
       };
+      // The test holds the copy's toast back until it lets it go (\`__holdCopyToast\`).
+      let release = null;
+      window.__releaseCopyToast = () => release?.();
       document.getElementById("copy").addEventListener("click", async () => {
         const link = location.origin + "/projects/p_1/threads/thr_1";
         let copied = false;
         try { await navigator.clipboard.writeText(link); copied = true; } catch {}
         if (!copied) copied = document.execCommand("copy");
+        if (window.__holdCopyToast) await new Promise((resolve) => (release = resolve));
         setTimeout(() => toast(copied ? "success" : "error", copied ? "Thread-Link kopiert" : "Thread-Link nicht kopiert"), 150);
       });
       // Someone else's toast, right after the click.
@@ -832,11 +838,13 @@ describe("the toast of the one action the check takes (#453)", () => {
       const find = [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED];
       // The old toast has the step's title, but was there before.
       expect(await page.evaluate(findToast, find)).toBeNull();
+      await page.evaluate(() => (window.__holdCopyToast = true));
       await page.click("#copy");
       await page.click("#other");
       // Another toast shows first: not the step's, never marked.
       await page.waitForFunction(() => [...document.querySelectorAll("[data-sonner-toast]")].some((toast) => toast.textContent.startsWith("Gespeichert") && toast.dataset.mounted === "true"));
       expect(await page.evaluate(findToast, find)).toBeNull();
+      await page.evaluate(() => window.__releaseCopyToast());
       const outcome = await page.waitForFunction(findToast, find, { timeout: 3000, polling: 50 }).then((handle) => handle.jsonValue());
       expect(outcome).toBe("copied");
       expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(1);
@@ -890,6 +898,48 @@ describe("the toast of the one action the check takes (#453)", () => {
       await page.waitForTimeout(300);
       expect(await page.evaluate(findToast, [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED])).toBeNull();
       expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("marks the step's item only where it is the one item of its text whose English is \"Copy link\"", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(`<div role="menu"><div role="menuitem" id="split">Link kopieren</div><div role="menuitem" id="copy">Link kopieren</div><div role="menuitem" id="other">Archivieren</div></div>`);
+      // What the page script records as the plugin translates (\`recordOriginals\`).
+      const originals = (records) =>
+        page.evaluate((records) => {
+          window.__i18nOriginals = new WeakMap();
+          for (const [id, original] of records) {
+            const node = document.getElementById(id).firstChild;
+            window.__i18nOriginals.set(node, { original, written: node.data });
+          }
+        }, records);
+      const mark = (spellings = ["Link kopieren", "Copy link"]) => page.evaluate(markStepItem, ['[role="menu"] [role="menuitem"]', "Copy link", spellings, STEP_MARK]);
+      const marked = () => page.locator(`[${STEP_MARK}]`).evaluateAll((items) => items.map(({ id }) => id));
+      // A dictionary that gives "Open in split" the same words: nothing is clicked.
+      await originals([["split", "Open in split"], ["copy", "Copy link"]]);
+      expect(await mark()).toEqual({ matching: 2, verified: 1 });
+      expect(await marked()).toEqual([]);
+      // One item of that text, verified: marked.
+      await page.evaluate(() => document.getElementById("split").remove());
+      expect(await mark()).toEqual({ matching: 1, verified: 1 });
+      expect(await marked()).toEqual(["copy"]);
+      await page.locator(`[${STEP_MARK}]`).evaluateAll((items, name) => items.forEach((item) => item.removeAttribute(name)), STEP_MARK);
+      // Its English is not known: not verified, not marked.
+      await originals([]);
+      expect(await mark()).toEqual({ matching: 1, verified: 0 });
+      expect(await marked()).toEqual([]);
+      // Its English is another action's: not marked.
+      await originals([["copy", "Open in split"]]);
+      expect(await mark()).toEqual({ matching: 1, verified: 0 });
+      // Left in bb's English: that is its English.
+      await page.evaluate(() => (document.getElementById("copy").firstChild.data = "Copy link"));
+      await originals([]);
+      expect(await mark()).toEqual({ matching: 1, verified: 1 });
+      expect(await marked()).toEqual(["copy"]);
     } finally {
       await page.close();
     }

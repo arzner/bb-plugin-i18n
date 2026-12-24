@@ -900,18 +900,27 @@ are screens too: the check installs the plugin in the throwaway bb and
 serves it a fixture repository, `livecheck/demo`, from its own stand-in
 for `gh` (`tools/livecheck-github.mjs`). No account, token or request
 reaches GitHub: the stand-in answers only the reads of that repository
-in the exact shape bb 0.52 asks them, refuses everything else (also
-`gh auth token`) and records every call; a write is a problem of the
-run, and no bb starts unless the stand-in is the `gh` bb would run (also
-on its login shell's PATH). When a release changes the plugin's
+in the exact shape bb 0.52 sends them, refuses everything else (also
+`gh auth token`) and records every call, and no bb starts unless the
+stand-in is the `gh` bb would run (also on its login shell's PATH, from
+the home directory) and answers there as the plugin expects ("the
+throwaway bb would run … as gh, not the check's stand-in", "… read of the
+login PATH … gave none": the shell's profile or the plugin's lookup of
+`gh` changed; see `verifyStandIns`). When a release changes the plugin's
 lists query (`REPOSITORY_LISTS_QUERY`) or how it sends it, its sync gets
 no lists and the run says "GitHub plugin not set up, its screens not
 checked" and leaves the four screens out. A change to another call (new
-`--json` fields of `issue view`, another endpoint) is refused when a
-screen makes it: the screen shows bb's error instead of the fixture and
-fails as a problem of its own. Either way the log ends with the calls the
-stand-in refused: compare the calls the plugin makes in
-`github/dist/server.js` with `ghAnswer` and the fixture and update them.
+`--json` fields of `issue view`, another endpoint, another argument) is
+refused when a screen makes it: the screen shows bb's error instead of
+the fixture, and every call the stand-in refused is a problem of the run
+("the stand-in for gh refused a call it does not know", or "the GitHub
+plugin tried to change GitHub" for a write), but for the two bb makes on every run, `gh
+auth token` and GitHub PR Status's `gh pr view --json url`. The log ends
+with the calls the stand-in refused: compare the calls the plugin makes
+in `github/dist/server.js` with `ghAnswer` and `expectedRefusal` and the
+fixture and update them. The plugin's screens are checked at desktop
+width and on the phone, not at 1100 px, where bb lays the lists out as on
+the phone.
 A moved query field or suggestion list shows as a problem of
 `…-suggestions`: update `GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in
 `tools/livecheck-screens.mjs`. The lists' column headers run over into
@@ -988,12 +997,15 @@ toast, it clicks "Copy link" in a thread's context menu once per language
 at desktop width (on the home screen after its pass) and once on the
 phone, on the run's first agent thread, or without agent threads on a
 placeholder thread of the throwaway bb, with the browser's clipboard
-replaced by a recorder from that click until the page goes. The toast is
-scored as `thread-menu~toast-copy_link` (and `…@390`); only a toast with
-the step's title counts. A new bb that renames the action or its toasts,
-or copies another way, shows under "Popover problems" ("no toast "Thread
-link copied" or …", "… not one link", "… not the thread's"): update
-`TOAST_STEP` in `tools/livecheck-popovers.mjs`.
+replaced by a recorder from that click until the page goes. It clicks
+only the menu's one item whose English, as the page recorded it, is
+"Copy link". The toast is scored as `thread-menu~toast-copy_link` (and
+`…@390`); only a toast with the step's title counts. A new bb that
+renames the action or its toasts, or copies another way, and a dictionary
+that gives two items of the menu the action's words, show under "Popover
+problems" ("… not clicked, …", "no toast "Thread link copied" or …", "…
+not one link", "… not the thread's"): update `TOAST_STEP` in
+`tools/livecheck-popovers.mjs`, or the dictionary.
 
 The plugin's own collection of untranslated strings runs on the throwaway
 bb during the whole check (#133), and `report.md` lists what it collected

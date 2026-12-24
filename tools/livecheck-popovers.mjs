@@ -721,6 +721,39 @@ export function quietTooltipCopy(mark) {
  */
 export const TOAST_STEP = Object.freeze({ item: "Copy link", toast: "Thread link copied", failed: "Failed to copy thread link" });
 
+/**
+ * In the page: marks with `mark` the item of the step (TOAST_STEP) among
+ * the shown `items` (a selector), before it is clicked: the one item whose
+ * text is one of `spellings` (bb's English and the language's), and whose
+ * English is `english`, as the page recorded it before the plugin wrote
+ * over it (`window.__i18nOriginals`, the text as it is where it was not
+ * translated). Two items with that text (a dictionary that gives another
+ * action the same words), or one whose English is another, and nothing is
+ * marked: the step clicks nothing it has not verified. Returns `{
+ * matching, verified }`, the counts. Uses nothing outside its arguments
+ * and the page script.
+ */
+export function markStepItem([items, english, spellings, mark]) {
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  const originals = window.__i18nOriginals;
+  const englishOf = (item) => {
+    const parts = [];
+    const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.data.trim()) parts.push(originals?.get(node)?.original ?? node.data);
+    }
+    return squeeze(parts.join(" "));
+  };
+  const shown = [...document.querySelectorAll(items)].filter((item) => item.getClientRects().length > 0);
+  const matching = shown.filter((item) => spellings.includes(squeeze(item.textContent)));
+  const verified = matching.filter((item) => englishOf(item) === english);
+  if (matching.length === 1 && verified.length === 1) verified[0].setAttribute(mark, "");
+  return { matching: matching.length, verified: verified.length };
+}
+
+/** Marks the item of the step that was verified (`markStepItem`), the one the step clicks. */
+export const STEP_MARK = "data-livecheck-step";
+
 /** A toast bb shows (sonner's `li`, bb's title and description in it). */
 export const TOASTS = "[data-sonner-toast]";
 

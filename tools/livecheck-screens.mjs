@@ -710,7 +710,7 @@ export const COLUMN_GAP_PX = 6;
  * measured. Returns `{ rows, shown, clipped }`: the rows found, those
  * measured, and each clipped label once, `{ text, english, width, needed }`
  * (its room up to the next text less `gap`, and its text's width), with
- * `height` and `neededHeight` for one that wraps. Uses nothing outside its
+ * `height`, `neededHeight` and `widthCut: false` for one that only wraps. Uses nothing outside its
  * arguments.
  */
 export function columnHeaderClips([row, labels, gap]) {
@@ -738,14 +738,14 @@ export function columnHeaderClips([row, labels, gap]) {
       const needed = Math.ceil(cell.right - cell.left);
       if (cell.right > cell.box.right + 0.5) {
         const next = cells.slice(index + 1).find(({ text }) => text);
-        if (next && cell.right > next.left - gap) found.set(index, { width: Math.floor(next.left - gap - cell.left), needed });
+        if (next && cell.right > next.left - gap) found.set(index, { width: Math.max(0, Math.floor(next.left - gap - cell.left)), needed });
       }
       if (cell.left < cell.box.left - 0.5) {
         const before = cells.slice(0, index).reverse().find(({ text }) => text);
-        if (before && cell.left < before.right + gap) found.set(index, { width: Math.floor(cell.right - before.right - gap), needed });
+        if (before && cell.left < before.right + gap) found.set(index, { width: Math.max(0, Math.floor(cell.right - before.right - gap)), needed });
       }
       if (cell.lines > 1 && !found.has(index)) {
-        found.set(index, { width: Math.floor(cell.box.width), needed, height: Math.round(cell.box.height), neededHeight: Math.round(cell.box.height), lines: cell.lines });
+        found.set(index, { width: Math.floor(cell.box.width), needed, height: Math.round(cell.box.height), neededHeight: Math.round(cell.box.height), widthCut: false, lines: cell.lines });
       }
     });
     return found;

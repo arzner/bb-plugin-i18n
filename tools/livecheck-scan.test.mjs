@@ -658,6 +658,9 @@ describe("columnHeaderClips: a column header that runs into the next one (#255)"
       expect(runs.needed).toBeGreaterThan(runs.width);
       expect(runs.neededHeight).toBeUndefined();
       expect(wraps.neededHeight).toBeGreaterThan(wraps.height);
+      // The report's shape of a label cut by its height only (#382).
+      expect(wraps.widthCut).toBe(false);
+      for (const item of clipped) for (const size of ["width", "needed"]) expect(Number.isInteger(item[size]) && item[size] >= 0, `${item.text} ${size}`).toBe(true);
       expect(await page.evaluate(() => document.body.innerHTML)).toBe(before);
     } finally {
       await page.close();

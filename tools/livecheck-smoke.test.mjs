@@ -124,6 +124,15 @@ function noPageRun() {
 }
 
 describe("shapeErrors", () => {
+  it("takes a label in child elements cut by its height only, as a column header that wraps (#255)", () => {
+    const run = screenRun();
+    const wraps = { text: "Zu Bearb Von", english: "Assignee", width: 50, needed: 48, height: 14, neededHeight: 28, widthCut: false, screen: "plugins_github_github-columns" };
+    run.report.locales.de.clippedNested = [wraps];
+    expect(shapeErrors(run.report)).toEqual([]);
+    delete wraps.widthCut;
+    expect(shapeErrors(run.report)).toEqual([expect.stringContaining("clippedNested is not a list of labels")]);
+  });
+
   it("accepts what tools/livecheck.mjs writes", () => {
     expect(shapeErrors(screenRun().report)).toEqual([]);
     expect(shapeErrors(portTakenRun().report)).toEqual([]);
