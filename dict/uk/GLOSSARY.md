@@ -956,7 +956,7 @@ it. "· refreshing…" after them is an exact entry.
 Kept English whole on purpose, so that a line does not mix languages: bb
 connect's line about the machine limit ("Your <host> account has reached its
 machine limit." + the link "Revoke a device you no longer use" + "in the
-dashboard, then try again."). A row cannot cross a link (#164), the sentence
+dashboard, then try again."). A row cannot translate a link's text (#164), the sentence
 around the link has no entry, and the link has an empty value (#330).
 
 The line of a rejected pairing ("getbb.app rejected the new pairing." + the

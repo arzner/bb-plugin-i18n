@@ -915,7 +915,7 @@ it. "· refreshing…" after them is an exact entry.
 Kept English whole on purpose, so that a line does not mix languages: bb
 connect's line about the machine limit ("Your <host> account has reached its
 machine limit." + the link "Revoke a device you no longer use" + "in the
-dashboard, then try again."). A row cannot cross a link (#164), the sentence
+dashboard, then try again."). A row cannot translate a link's text (#164), the sentence
 around the link has no entry, and the link has an empty value (#330).
 
 The line of a rejected pairing ("getbb.app rejected the new pairing." + the
@@ -937,7 +937,7 @@ Kept English whole on purpose, the tail empty and the text before it
 English next to it only (the same words elsewhere keep their entry):
 
 - Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."): bb's space before the tail would stand inside the sentence.
-- the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."): the tail would follow the Latin name without the half-width space of Typography rule 2, as a text node cannot start with a space.
+- the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."): the tail would follow the Latin name without the half-width space of Typography rule 2, as a translation cannot start with a space (the build trims its edges).
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."): bb's space before the tail would stand inside the sentence.
 
 bb's own space after its words stays where a row puts a full-width colon

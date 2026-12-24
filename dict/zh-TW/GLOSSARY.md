@@ -1039,7 +1039,7 @@ it. "· refreshing…" after them is an exact entry. The hub line's machines fol
 Kept English whole on purpose, so that a line does not mix languages: bb
 connect's line about the machine limit ("Your <host> account has reached its
 machine limit." + the link "Revoke a device you no longer use" + "in the
-dashboard, then try again."). A row cannot cross a link (#164), the sentence
+dashboard, then try again."). A row cannot translate a link's text (#164), the sentence
 around the link has no entry, and the link has an empty value (#330).
 
 The line of a rejected pairing ("getbb.app rejected the new pairing." + the
@@ -1056,7 +1056,7 @@ each such text has an empty value:
 
 - the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): 「熱門代理程式技能，來自 skills.sh。安裝其中任一個，你在 bb 中使用的每個代理程式都能執行它。」
 - the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is 「先安裝」 there only: 「先安裝 TestFlight，然後加入 bb 的 Beta 版測試，即可在 iPhone 上安裝應用程式。」
-- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the leads are 「管理位置：」 and 「繼承來源：」 there only, so that bb's space after them stands next to a full-width mark (the exception to Typography rule 2 for bb's spaces), and the full stop is 「。」: 「管理位置： 全域設定。」, 「繼承來源： 全域設定。」
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the leads are 「管理位置：」 and 「繼承來源：」 there only, so that bb's space after them stands next to a full-width mark (the exception to Typography rule 3 for bb's spaces), and the full stop is 「。」: 「管理位置： 全域設定。」, 「繼承來源： 全域設定。」
 
 Kept English whole on purpose, the tail empty and the text before it
 English next to it only (the same words elsewhere keep their entry):

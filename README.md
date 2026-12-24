@@ -3450,7 +3450,7 @@ section.
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
   `dict/exclude.json` and stay English as a whole, on purpose. A row
-  cannot cross a link (#164), so bb connect's line about the machine
+  cannot translate a link's text (#164), so bb connect's line about the machine
   limit ("Your <host> account has reached its machine limit." + the link
   "Revoke a device you no longer use" + "in the dashboard, then try
   again.") stays English whole, its link too. The line after a rejected
