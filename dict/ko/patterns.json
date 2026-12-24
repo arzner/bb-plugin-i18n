@@ -1187,7 +1187,7 @@
   { "en": "Modified · {name}", "ko": "수정됨 · {name}", "place": "changed-file" },
   { "en": "Added · {name}", "ko": "추가됨 · {name}", "place": "changed-file" },
   { "en": "Deleted · {name}", "ko": "삭제됨 · {name}", "place": "changed-file" },
-  { "en": "Renamed · {name}", "ko": "이름 변경됨 · {name}", "place": "changed-file" },
+  { "en": "Renamed · {name}", "ko": "이름 변경함 · {name}", "place": "changed-file" },
   { "en": "Copied · {name}", "ko": "복사됨 · {name}", "place": "changed-file" },
   { "en": "Conflict · {name}", "ko": "충돌 · {name}", "place": "changed-file" },
   { "en": "Unknown · {name}", "ko": "알 수 없음 · {name}", "place": "changed-file" },

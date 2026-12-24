@@ -6446,7 +6446,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Modified · {name}", text: "수정됨 · {name}", place: "changed-file" },
   { en: "Added · {name}", text: "추가됨 · {name}", place: "changed-file" },
   { en: "Deleted · {name}", text: "삭제됨 · {name}", place: "changed-file" },
-  { en: "Renamed · {name}", text: "이름 변경됨 · {name}", place: "changed-file" },
+  { en: "Renamed · {name}", text: "이름 변경함 · {name}", place: "changed-file" },
   { en: "Copied · {name}", text: "복사됨 · {name}", place: "changed-file" },
   { en: "Conflict · {name}", text: "충돌 · {name}", place: "changed-file" },
   { en: "Unknown · {name}", text: "알 수 없음 · {name}", place: "changed-file" },

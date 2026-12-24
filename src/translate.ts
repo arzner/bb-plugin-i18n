@@ -2447,9 +2447,15 @@ export const MESSAGE_ACTION_SELECTOR =
 /**
  * What protects a message's action button besides the message's column
  * (`MESSAGE_ACTION_SELECTOR`): any other protected area around it, a
- * message's text, `data-bb-i18n-skip`, keeps its hints as written.
+ * message's text, `data-bb-i18n-skip`, and the row's metadata, keeps its
+ * hints as written (so do `translate="no"` and a name a person gave,
+ * which the translator looks at itself).
  */
-export const ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN = ATTRIBUTE_PROTECTED_AREAS.filter((area) => area !== "[data-message-column]").join(",");
+export const ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN = [
+  ...ATTRIBUTE_PROTECTED_AREAS.filter((area) => area !== "[data-message-column]"),
+  // The row's metadata: plugins' slots, whose markup may look like bb's row.
+  "[data-message-action-metadata]",
+].join(",");
 
 /**
  * Values of the HTML `translate` attribute

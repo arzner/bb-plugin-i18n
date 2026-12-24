@@ -530,6 +530,20 @@ const STORAGE_DEV_ROW = '[data-bb-plugin="bb--storage-retention"] div.flex.items
 const CHOICE_MENU = '[role="menu"], div.flex.flex-col.overflow-y-auto.p-2';
 
 /**
+ * A changed file's button in a thread's changed files (#457): the Git
+ * plugin's section of the info panel (git `Pi` in the plugin kit's row,
+ * plugin-frontend `Kd`, in bb's `section[data-info-section]`). It shows
+ * the file's name, a name a person gave (translate.ts `FILE_NAME_SELECTOR`);
+ * its `title` is bb's state (git `Ci`), " · " and the path, kept whole as
+ * written. The state's icon before the button (`role="img"`, its
+ * `aria-label` the state) tells a file's row from a commit's, whose
+ * `title` is the commit's subject; the translator reads the `title` only
+ * where that icon names the state the `title` starts with
+ * (translator.ts `changedFileTitle`).
+ */
+export const CHANGED_FILE_BUTTON = 'section[data-info-section] li:has(> span[role="img"][aria-label]) > span > button[title]:first-child';
+
+/**
  * The places of the table (#375, bb 0.52). A label there reads, in this
  * order: the user's own entry for the whole label (#191), the place's
  * entries with the value read from the label, else English. No other entry
@@ -1373,11 +1387,7 @@ export const LABEL_PLACES = [
     told: { scope: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none', at: ":scope > .truncate.font-mono", english: ["{name}"] },
   },
   // A thread's changed files in the Git plugin's section of its info panel
-  // (git `Pi` in the plugin kit's row, plugin-frontend `Kd`, #457): a
-  // file's button shows its name, its `title` is bb's state (`Ci`), " · "
-  // and the path, kept whole as written. The state's icon before the button
-  // (`role="img"`, its `aria-label` the state) tells a file's row from a
-  // commit's, whose `title` is the commit's subject.
+  // (`CHANGED_FILE_BUTTON`, #457).
   {
     place: "changed-file",
     where: "a thread's changed files (Git), the title of a file's button (the file's path)",
@@ -1391,7 +1401,7 @@ export const LABEL_PLACES = [
       "Unknown · {name}",
     ],
     holds: ["title"],
-    element: '[data-bb-plugin="bb--git"] li:has(> span[role="img"][aria-label]) > span > button[title]',
+    element: CHANGED_FILE_BUTTON,
   },
   // The sidebar's warning of a plugin that is not running (index `Uue`,
   // `Vue`): its link's hint, its text for screen readers and the tooltip

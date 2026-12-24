@@ -16,6 +16,7 @@ import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import {
+  CHANGED_FILE_BUTTON,
   LABEL_PLACES,
   THREAD_INDICATOR_LABELS,
   readLabel,
@@ -243,25 +244,6 @@ const PROTECTED_AREAS = { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUE
  */
 function inProtectedArea(element: Element): boolean {
   return queuedArea(element, PROTECTED_AREAS);
-}
-
-/**
- * Whether `element` is one of bb's own buttons under a message
- * (`MESSAGE_ACTION_SELECTOR`, #460): its hints are read although the
- * message's column around it keeps hints as written, unless another
- * protection holds it.
- */
-function messageAction(element: Element): boolean {
-  return dom.matches(element, MESSAGE_ACTION_SELECTOR) && dom.closest(element, ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN) === null;
-}
-
-/**
- * Whether `element`'s hints keep bb's English for the area around it
- * (`ATTRIBUTE_PROTECTED_SELECTOR`): a message's action button is read
- * (`messageAction`, #460).
- */
-function hintsProtected(element: Element): boolean {
-  return dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null && !messageAction(element);
 }
 
 export interface TranslatorStats {
@@ -3275,7 +3257,7 @@ export class Translator {
       // placeholder there is read for the stylesheet. A row's body is
       // read (#385, #394, `rowDetail`), and so are a message's action
       // buttons, in it or on it (#460, `messageAction`).
-      if (hintsProtected(element) && !(dom.tagName(element) === "PRE" && this.rowDetail(element) !== null)) {
+      if (this.hintsProtected(element) && !(dom.tagName(element) === "PRE" && this.rowDetail(element) !== null)) {
         this.notePlaceholders(element);
         this.restoreWithin(element, moved);
         this.translateMessageActions(element);
@@ -3288,6 +3270,8 @@ export class Translator {
         // bb's editor is translate="no" itself; its placeholder is read.
         if (dom.matches(element, EDITOR_SELECTOR)) this.notePlaceholders(element);
         this.restoreWithin(element, moved);
+        // A changed file's name keeps its text; its `title` is read (#457).
+        if (this.changedFileTitle(element)) this.translateAttributes(element);
         return;
       }
     } catch (error) {
@@ -3342,10 +3326,63 @@ export class Translator {
    */
   private translateMessageActions(root: Element): void {
     if (dom.closest(root, ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN) !== null) return;
-    if (messageAction(root)) this.translateAttributes(root);
+    if (this.messageAction(root)) this.translateAttributes(root);
     for (const button of dom.querySelectorAll(root, MESSAGE_ACTION_SELECTOR)) {
-      if (messageAction(button)) this.translateAttributes(button);
+      if (this.messageAction(button)) this.translateAttributes(button);
     }
+  }
+
+  /**
+   * Whether `element` is one of bb's own buttons under a message
+   * (`MESSAGE_ACTION_SELECTOR`, #460): its hints are read although the
+   * message's column around it keeps hints as written, unless another
+   * protection holds it (another protected area, the row's metadata,
+   * `translate="no"`, a name a person gave).
+   */
+  private messageAction(element: Element): boolean {
+    return (
+      dom.matches(element, MESSAGE_ACTION_SELECTOR) &&
+      dom.closest(element, ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN) === null &&
+      !this.keptAsWritten(element)
+    );
+  }
+
+  /**
+   * Whether `element`'s hints keep bb's English for the area around it
+   * (`ATTRIBUTE_PROTECTED_SELECTOR`): a message's action button is read
+   * (`messageAction`, #460).
+   */
+  private hintsProtected(element: Element): boolean {
+    return dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null && !this.messageAction(element);
+  }
+
+  /**
+   * Whether `element` reads hints of its own in a place that keeps every
+   * other hint as written (`restoreWithin` leaves them): a message's action
+   * button (#460), a changed file's `title` (#457).
+   */
+  private readsOwnHints(element: Element): boolean {
+    return this.messageAction(element) || this.changedFileTitle(element);
+  }
+
+  /**
+   * Whether `element` is a changed file's button whose `title` is read
+   * (`CHANGED_FILE_BUTTON`, #457), although the button is a file's name
+   * that keeps its text and other hints as written: its `title`, read as
+   * bb's English, starts with the state its row's icon names, then " · ";
+   * no protected area, `translate="no"` or name of a person around the
+   * button holds it.
+   */
+  private changedFileTitle(element: Element): boolean {
+    if (!dom.matches(element, CHANGED_FILE_BUTTON)) return false;
+    if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || translationOff(element)) return false;
+    const holder = dom.parent(element);
+    const row = holder === null ? null : dom.parent(holder);
+    if (holder === null || row === null || this.keptAsWritten(holder)) return false;
+    const icon = dom.querySelector(row, ':scope > span[role="img"][aria-label]');
+    const state = icon === null ? null : this.englishAttribute(icon, "aria-label");
+    const title = this.englishAttribute(element, "title");
+    return state !== null && title !== null && state.length > 0 && title.startsWith(`${state} · `);
   }
 
   /** Whether the walk of `walkSubtree` takes `candidate` in (`NodeFilter`). */
@@ -3372,6 +3409,8 @@ export class Translator {
       this.accountDetailsTitle(candidate, false)
     ) {
       this.restoreWithin(candidate, moved);
+      // A changed file's name keeps its text; its `title` is read (#457).
+      if (this.changedFileTitle(candidate)) this.translateAttributes(candidate);
       return NodeFilter.FILTER_REJECT;
     }
     // No name itself, in a parent known to be none and not inside
@@ -3766,13 +3805,17 @@ export class Translator {
     }
     // Hints of ours in a protected area, under translate="no" or on a name
     // a person gave get their English back (never in the prompt editor).
-    // A message's action button is read in its column (#460).
-    if (hintsProtected(element) || this.keptAsWritten(element)) {
+    // A message's action button is read in its column (#460), and a
+    // changed file's `title` on its name (#457).
+    const changedFile = this.changedFileTitle(element);
+    if ((this.hintsProtected(element) || this.keptAsWritten(element)) && !changedFile) {
       this.restoreAttributes(element);
       return;
     }
 
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
+      // A changed file's name keeps its other hints (#457).
+      if (changedFile && attribute !== "title") continue;
       const value = dom.attribute(element, attribute);
       // As for text: a hint bb wrote over (or removed) is bb's, and our own
       // value is looked at again only for a key with context entries or a
@@ -3961,7 +4004,7 @@ export class Translator {
       // editor, a message), or marked it, ends this pass over it and puts
       // back what is still ours: a marker's change is not queued.
       this.writeAttribute(element, attribute, next);
-      if (hintsProtected(element) || this.keptAsWritten(element)) {
+      if ((this.hintsProtected(element) || this.keptAsWritten(element)) && !this.changedFileTitle(element)) {
         this.restoreAttributes(element);
         return;
       }
@@ -4108,7 +4151,7 @@ export class Translator {
     // hint does.
     if (
       this.nameHints.labelRows(english, "tooltip").length > 0 &&
-      !hintsProtected(trigger) &&
+      !this.hintsProtected(trigger) &&
       !this.keptAsWritten(trigger) &&
       !developerPlugin(trigger)
     ) {
@@ -4127,7 +4170,7 @@ export class Translator {
     // button shows, or the name hint the button gets. A message's action
     // button is read in its column (#460): its tooltip reads as it does.
     if (
-      hintsProtected(trigger) ||
+      this.hintsProtected(trigger) ||
       this.keptAsWritten(trigger) ||
       this.keptHint(trigger, "aria-label", hint)
     ) {
@@ -4150,7 +4193,7 @@ export class Translator {
    */
   private placeTooltip(trigger: Element, hint: string, english: string): string | null | undefined {
     if (
-      hintsProtected(trigger) ||
+      this.hintsProtected(trigger) ||
       this.keptAsWritten(trigger) ||
       this.keptHint(trigger, "aria-label", hint)
     ) {
@@ -9607,8 +9650,9 @@ export class Translator {
    * it out of reads it no more (`letGo`; a timer moved into a message).
    */
   private restoreWithin(element: Element, moved: boolean): void {
-    // A message's action buttons keep what they read (#460).
-    if (!messageAction(element)) this.restoreAttributes(element);
+    // A message's action buttons keep what they read (#460), and a changed
+    // file's `title` (#457).
+    if (!this.readsOwnHints(element)) this.restoreAttributes(element);
     const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       if (dom.isText(current)) {
@@ -9617,7 +9661,7 @@ export class Translator {
         if (!this.tracks(text)) continue;
         if (this.keepsEnglish(text.parentElement)) this.giveBack(text);
         else this.forgetOverwrittenText(text);
-      } else if (!messageAction(current as Element)) {
+      } else if (!this.readsOwnHints(current as Element)) {
         this.restoreAttributes(current as Element);
       }
     }

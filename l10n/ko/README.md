@@ -1279,7 +1279,7 @@ in its place, never for another label of the same shape.
 | Modified · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 수정됨 · `{name}` |
 | Added · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 추가됨 · `{name}` |
 | Deleted · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 삭제됨 · `{name}` |
-| Renamed · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 이름 변경됨 · `{name}` |
+| Renamed · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 이름 변경함 · `{name}` |
 | Copied · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 복사됨 · `{name}` |
 | Conflict · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 충돌 · `{name}` |
 | Unknown · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | 알 수 없음 · `{name}` |

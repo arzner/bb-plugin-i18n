@@ -75,8 +75,11 @@ const commitRow = (id: string, subject: string) =>
   `<li class="${ROW}"><span class="flex size-3 shrink-0 items-center justify-center"><span class="size-[7px] rounded-full border"></span></span>` +
   `<span class="flex min-w-0 flex-1 items-center gap-1 pr-2"><button type="button" id="${id}" title="${escape(subject)}" class="${BUTTON}">${escape(subject)}</button></span></li>`;
 
-/** The Git plugin's section of a thread's info panel, its lists. */
-const changes = (rows: string) => plugin("bb--git", `<section><ul class="flex flex-col">${rows}</ul></section>`);
+/** The Git plugin's section of a thread's info panel (the plugin kit's `experimental_InfoSection`), its lists. */
+const changes = (rows: string, root = true) => {
+  const section = `<section data-info-section="" class="min-w-0"><h3 class="text-xs">Changes</h3><ul class="flex flex-col">${rows}</ul></section>`;
+  return root ? plugin("bb--git", section) : section;
+};
 
 /** Radix's tooltip in its portal, while open: its trigger names it in `aria-describedby`. */
 const tooltip = (text: string, id: string) =>
@@ -155,15 +158,41 @@ describe.each(REGISTRY)("the last tooltips in %s", (locale) => {
         expect(expected, english).not.toBe(english);
         expect(expected!.endsWith(` · ${path}`), english).toBe(true);
         expect(byId(`file-${index}`).getAttribute("title"), english).toBe(expected);
-        // The state's icon beside it reads its exact entry.
+        // The state's icon beside it reads its exact entry; the file's name stays a name.
         expect(byId(`file-${index}-state`).getAttribute("aria-label"), state).toBe(translateValue(dictionary, state) ?? state);
+        expect(byId(`file-${index}`).textContent, english).toBe(path.slice(path.lastIndexOf("/") + 1));
       });
+    });
+
+    it("reads it without the plugin's root around the section too", () => {
+      start(changes(fileRow("file", "Deleted", "DiffRemoved", "Settings"), false));
+      expect(byId("file").getAttribute("title")).toBe(hints.translate("changed-file", "Deleted · Settings", "Settings"));
+      expect(byId("file").textContent).toBe("Settings");
     });
 
     it("gives the English back when bb writes another path, and reads the new one", async () => {
       start(changes(fileRow("file", "Modified", "DiffModified", "README.md")));
       expect(byId("file").getAttribute("title")).toBe(hints.translate("changed-file", "Modified · README.md", "README.md"));
+      byId("file-state").setAttribute("aria-label", "Deleted");
       byId("file").setAttribute("title", "Deleted · docs/old.md");
+      await settle();
+      expect(byId("file").getAttribute("title")).toBe(hints.translate("changed-file", "Deleted · docs/old.md", "docs/old.md"));
+      // A state its icon does not name: bb's English, the whole title a name's.
+      byId("file").setAttribute("title", "Renamed · docs/new.md");
+      await settle();
+      expect(byId("file").getAttribute("title")).toBe("Renamed · docs/new.md");
+      byId("file").setAttribute("title", "Deleted · docs/old.md");
+      await settle();
+      expect(byId("file").getAttribute("title")).toBe(hints.translate("changed-file", "Deleted · docs/old.md", "docs/old.md"));
+      // Moved under translate="no": English again.
+      const off = document.createElement("div");
+      off.setAttribute("translate", "no");
+      document.body.append(off);
+      off.append(document.querySelector("section[data-info-section]")!);
+      await settle();
+      expect(byId("file").getAttribute("title")).toBe("Deleted · docs/old.md");
+      // Moved back out: read again.
+      document.body.append(document.querySelector("section[data-info-section]")!);
       await settle();
       expect(byId("file").getAttribute("title")).toBe(hints.translate("changed-file", "Deleted · docs/old.md", "docs/old.md"));
       translator!.stop();
@@ -171,16 +200,21 @@ describe.each(REGISTRY)("the last tooltips in %s", (locale) => {
       expect(byId("file").getAttribute("title")).toBe("Deleted · docs/old.md");
     });
 
-    it("leaves a commit's subject, a title outside the Git plugin and a row without bb's state as written", () => {
+    it("leaves a commit's subject, a title outside an info section, a row without bb's state or with another as written", () => {
       const strayRow = fileRow("stray", "Added", "DiffAdded", "notes.md").replace(/ role="img" id="stray-state" aria-label="Added"/, "");
+      const otherState = fileRow("other", "Modified", "DiffModified", "a.md").replace('title="Modified · a.md"', 'title="Added · a.md"');
       start(
-        changes(commitRow("commit", "Added · docs") + commitRow("commit-2", "Modified · README.md") + strayRow) +
-          `<ul>${fileRow("outside", "Modified", "DiffModified", "README.md")}</ul>`,
+        changes(commitRow("commit", "Added · docs") + commitRow("commit-2", "Modified · README.md") + strayRow + otherState) +
+          `<ul>${fileRow("outside", "Modified", "DiffModified", "README.md")}</ul>` +
+          `<div data-bb-i18n-skip="">${changes(fileRow("skipped", "Modified", "DiffModified", "README.md"))}</div>`,
       );
       expect(byId("commit").getAttribute("title")).toBe("Added · docs");
+      expect(byId("commit").textContent).toBe("Added · docs");
       expect(byId("commit-2").getAttribute("title")).toBe("Modified · README.md");
       expect(byId("stray").getAttribute("title")).toBe("Added · notes.md");
+      expect(byId("other").getAttribute("title")).toBe("Added · a.md");
       expect(byId("outside").getAttribute("title")).toBe("Modified · README.md");
+      expect(byId("skipped").getAttribute("title")).toBe("Modified · README.md");
     });
   });
 
@@ -240,6 +274,29 @@ describe.each(REGISTRY)("the last tooltips in %s", (locale) => {
       expect(byId("lookalike-more").getAttribute("aria-label")).toBe("Message actions");
       expect(byId("copy").getAttribute("aria-label")).toBe("Copy message");
       expect(byId("more").getAttribute("aria-label")).toBe("Message actions");
+    });
+
+    it("keeps a plugin's markup like bb's row in the row's metadata English", () => {
+      const lookalike = actionRow(action("meta-copy", "Copy message", "Copy", "radix-_r_8_")).replace(' id="more"', ' id="meta-more"').replace(' id="metadata"', "");
+      start(agentMessage("Hi", actionRow(ACTIONS, lookalike)) + tooltip("Copy message", "radix-_r_8_"));
+      expect(byId("copy").getAttribute("aria-label")).toBe(word("Copy message"));
+      expect(byId("meta-copy").getAttribute("aria-label")).toBe("Copy message");
+      expect(byId("meta-more").getAttribute("aria-label")).toBe("Message actions");
+      expect(byId("radix-_r_8_-text").textContent).toBe("Copy message");
+    });
+
+    it("gives the English back when bb moves the message under translate=\"no\", the open tooltip too", async () => {
+      start(agentMessage("Hi") + tooltip("Copy message", "radix-_r_7_"));
+      expect(byId("copy").getAttribute("aria-label")).toBe(word("Copy message"));
+      expect(byId("radix-_r_7_-text").textContent).toBe(word("Copy message"));
+      const off = document.createElement("div");
+      off.setAttribute("translate", "no");
+      off.append(document.querySelector("[data-timeline-row-id]")!);
+      document.body.prepend(off);
+      await settle();
+      expect(byId("copy").getAttribute("aria-label")).toBe("Copy message");
+      expect(byId("more").getAttribute("aria-label")).toBe("Message actions");
+      expect(byId("radix-_r_7_-text").textContent).toBe("Copy message");
     });
 
     it("gives the English back to a button bb moves into the message's text", async () => {
