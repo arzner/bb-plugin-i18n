@@ -243,7 +243,7 @@
  *   `thread-project`, `resource-search`, and of rarer plugins
  *   `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`,
  *   `acp-registry`, `storage`, `shared-ports`; `attachment-size` (#445);
- *   `open-in` (#451).
+ *   `open-in` (#451); `changed-file` (#457).
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -1371,6 +1371,27 @@ export const LABEL_PLACES = [
     holds: ["aria-label"],
     element: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none > button[aria-label][aria-expanded]',
     told: { scope: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none', at: ":scope > .truncate.font-mono", english: ["{name}"] },
+  },
+  // A thread's changed files in the Git plugin's section of its info panel
+  // (git `Pi` in the plugin kit's row, plugin-frontend `Kd`, #457): a
+  // file's button shows its name, its `title` is bb's state (`Ci`), " · "
+  // and the path, kept whole as written. The state's icon before the button
+  // (`role="img"`, its `aria-label` the state) tells a file's row from a
+  // commit's, whose `title` is the commit's subject.
+  {
+    place: "changed-file",
+    where: "a thread's changed files (Git), the title of a file's button (the file's path)",
+    shapes: [
+      "Modified · {name}",
+      "Added · {name}",
+      "Deleted · {name}",
+      "Renamed · {name}",
+      "Copied · {name}",
+      "Conflict · {name}",
+      "Unknown · {name}",
+    ],
+    holds: ["title"],
+    element: '[data-bb-plugin="bb--git"] li:has(> span[role="img"][aria-label]) > span > button[title]',
   },
   // The sidebar's warning of a plugin that is not running (index `Uue`,
   // `Vue`): its link's hint, its text for screen readers and the tooltip

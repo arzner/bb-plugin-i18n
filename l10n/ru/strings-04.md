@@ -292,7 +292,7 @@
 | model.isDefault) ?? availableModels\[0\]; const reasoningOptions: PickerOption | *same as English* |  | `src/wave2-12.json` |
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Models | Модели | ModelReasoningMenu (text) | `core.json` |
-| Modified | Изменено | plugin git (label) | `src/wave5.json` |
+| Modified | Изменён | plugin git (label) | `src/wave5.json` |
 | Monaco: copy path of current file | Monaco: копировать путь к текущему файлу | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: copy relative path of current file | Monaco: копировать относительный путь к текущему файлу | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: свернуть до уровня 1 |  | `src/bb-0.52-templates.json` |

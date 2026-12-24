@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 858 |
-| hints with the name their place shows | 354 |
+| hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 38 |
@@ -1278,6 +1278,13 @@ in its place, never for another label of the same shape.
 | Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Переглянуто: `{name}` |
 | Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Розгорнути диф `{name}` |
 | Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Згорнути диф `{name}` |
+| Modified · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Змінено · `{name}` |
+| Added · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Додано · `{name}` |
+| Deleted · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Видалено · `{name}` |
+| Renamed · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Перейменовано · `{name}` |
+| Copied · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Скопійовано · `{name}` |
+| Conflict · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Конфлікт · `{name}` |
+| Unknown · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Невідомо · `{name}` |
 | `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» не запущено |
 | `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» несумісний |
 | `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» не запущено: `{name2}` |
