@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expand | Развернуть | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.50.json` |
 | Expand a one-liner and route it to the right project as a new thread. | Развернуть краткое описание и направить в нужный проект как новый тред. |  | `src/wave3.json` |
 | Expand all files | Развернуть все файлы | plugin git (text) | `src/wave2-08.json` |
 | Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
@@ -1015,6 +1016,5 @@
 | Loading earlier activity... | Загрузка более ранней активности... | thread-detail (text) | `src/bb-0.50.json` |
 | Loading embedded HTML | Загрузка встроенного HTML | thread-detail (aria-label) | `src/bb-0.50.json` |
 | Loading environments | Загрузка окружений | root-compose (text, label) | `src/bb-0.50.json` |
-| Loading file preview | Загрузка превью файла | workspace-route (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

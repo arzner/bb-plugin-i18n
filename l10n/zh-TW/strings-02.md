@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy command | 複製命令 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy CSV | 複製 CSV | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy dev data path | 複製開發資料路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1016,6 +1017,5 @@
 | Guided | 引導式 |  | `src/bb-0.51-12.json` |
 | Haiku 7 day | Haiku 7 天 | plugin account-pool (haiku) | `src/bb-0.52-04.json` |
 | Hand off to a new thread | 交接到新對話 | thread-detail (description) | `src/bb-0.51-03.json` |
-| Hand off to new thread | 交接到新對話 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

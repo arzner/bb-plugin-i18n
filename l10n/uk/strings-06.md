@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update preferences | Налаштування оновлень | SettingsView (title) | `src/bb-0.51-07.json` |
+| Update project path | Оновити шлях до проєкту | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
+| Update retry failed | Не вдалося повторити оновлення | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update the bb app | Оновити застосунок bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Онови застосунок BB для ПК, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | Онови мобільний застосунок BB, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
 | Update this app to reconnect | Онови цей застосунок, щоб під’єднатися знову | SettingsView (text) | `src/bb-0.51-07.json` |
@@ -279,6 +283,8 @@
 | Your browser blocked copying. The code is selected; copy it manually. | Браузер заблокував копіювання. Код виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Браузер заблокував копіювання. URL виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Сеанс Codex завершився. Виконай \`codex login\` на основній машині, щоб увійти | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | панелі керування<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | Твої пристрої мають бути здатні дістатися до цієї адреси; localhost не підійде. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
 | Your enabled plugins are running again. | Увімкнені плагіни знову працюють. | index (description) | `src/bb-0.51-07.json` |
 | Your message edit is in the composer | Правка повідомлення — у полі введення | thread-detail (text) | `src/bb-0.51-07.json` |

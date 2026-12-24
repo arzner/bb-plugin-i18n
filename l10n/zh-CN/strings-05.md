@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugins that ship with bb. | bb 自带的插件。 | marketplace (description) | `src/bb-0.51-07.json` |
+| Plugins → connect | 插件 → connect |  | `src/bb-0.51-03.json` |
 | Point localhost links at this host. | 将 localhost 链接指向此主机。 |  | `src/bb-0.51-03.json` |
 | Port | 端口 | plugin connect (placeholder) | `src/bb-0.51-03.json` |
 | Port module to TS | 将模块移植到 TS |  | `src/bb-0.51-03.json` |
@@ -1004,7 +1006,5 @@
 | Sent to main thread | 已发送到主对话 | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Sent to the agent just now | 刚刚发送给智能体 |  | `src/bb-0.51-04.json` |
 | Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
-| Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

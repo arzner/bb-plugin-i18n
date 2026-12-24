@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Header | Encabezado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | Encabezados | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Headers supplied by a command cannot be imported. | Los encabezados que aporta un comando no se pueden importar. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -864,6 +865,8 @@
 | No results | Sin resultados | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | Ningún resultado coincide con tu búsqueda. | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | Sin revisores | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Todavía no hay ninguna ruta lista. Configura una en<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Aún no hay ejecuciones. | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Sin sandbox ni aprobaciones: el agente puede ejecutar cualquier cosa en tu máquina. | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | Ningún origen con búsqueda | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1018,7 +1021,5 @@
 | Open Folder | Abrir carpeta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | Abrir carpeta en… | thread-detail (label) | `src/bb-0.52-01.json` |
 | Open getbb.app | Abrir getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Open in | Abrir en | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | Abrir en el navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

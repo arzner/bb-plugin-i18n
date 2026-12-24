@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clear shortcut for New window | Очистить горячую клавишу для «Новое окно» |  | `src/wave2-05.json` |
 | Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
 | Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
 | Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
@@ -1016,6 +1017,5 @@
 | Exit Full Screen | Выйти из полноэкранного режима | workspace-route (label, text) | `src/batch3.json` |
 | Exit handoff | Выйти из передачи | thread-and-compose, thread-detail (aria-label) | `src/bb-0.50.json` |
 | Exit plan mode | Выйти из режима плана | thread-detail (label) | `src/batch1.json` |
-| Expand | Развернуть | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

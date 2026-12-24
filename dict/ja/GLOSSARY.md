@@ -980,6 +980,12 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «次でも使用： 設定を開く。どのコマンドが実行されるかはコンテキストで決まります。»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «このショートカットは次で使用中： 設定を開く。次のコマンドに置き換えますか： 新しいスレッド？»
 
+Two lines bb splits with a link read whole by context entries (#475), as
+those of #469, and alone each piece has an empty value:
+
+- Settings → Mobile without a route ("No route is ready yet. Set one up in" + the link "Settings → Machines" + "."): «まだ利用可能なルートがありません。次の場所で設定してください： 設定 → マシン。»
+- bb account, a sign-out whose revocation failed ("Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + the link "your dashboard" + "."), bb's message as written: «… ）。次の場所から削除してください： ダッシュボード。»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ja |

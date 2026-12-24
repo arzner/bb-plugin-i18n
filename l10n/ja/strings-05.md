@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Search results | 検索結果 | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
+| Search scope | 検索範囲 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Search settings | 設定を検索 | SettingsSidebar, app-command-metadata (aria-label, text) | `src/bb-0.51-05.json` |
 | Search shortcuts | ショートカットを検索 | SettingsView (placeholder) | `src/bb-0.51-05.json` |
 | Search skills | スキルを検索 | plugin skills (searchPlaceholder) | `src/bb-0.51-05.json` |
@@ -174,6 +176,8 @@
 | Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | プラグインの起動中は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定の検索結果 | SettingsSidebar (aria-label) | `src/bb-0.51-05.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | 設定 → マシン<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Setup guide | セットアップガイド | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-05.json` |
 | Setup method | セットアップ方法 | root-compose (aria-label) | `src/bb-0.51-05.json` |
@@ -316,6 +320,8 @@
 | Signed in · renews by itself | サインイン済み · 自動で更新 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in. Remote access is starting… | サインインしました。リモートアクセスを開始しています… | plugin connect (text) | `src/bb-0.52-03.json` |
 | Signed in. Turning on bb connect… | サインインしました。bb connect をオンにしています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | ここではサインアウトしましたが、getbb.app はこのサーバーの取り消しを確認できませんでした（<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
@@ -1008,9 +1014,5 @@
 | Unarchive the thread first. | 先にスレッドのアーカイブを解除してください。 | index (body) | `src/bb-0.51-06.json` |
 | Unarchive thread | スレッドのアーカイブを解除 | thread-unarchive-button (aria-label) | `src/bb-0.51-06.json` |
 | Unarchiving... | アーカイブを解除中… | thread-detail (pendingLabel) | `src/bb-0.51-06.json` |
-| Unassign me | 自分の割り当てを解除 | plugin github (text) | `src/bb-0.51-09.json` |
-| Unassigned | 未割り当て | SettingsView (text) | `src/bb-0.51-06.json` |
-| unassigned | 割り当て解除 |  | `core.json` |
-| Unattributed | 分類なし |  | `src/claude-code-context.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

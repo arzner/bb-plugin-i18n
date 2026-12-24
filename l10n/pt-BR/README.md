@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5196 |
-| kept in English on purpose | 66 |
+| kept in English on purpose | 71 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 54 |
+| context-dependent translations | 59 |
 | sentences translated as one unit | 189 |
 | window titles | 45 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy command |
-| [2](strings-02.md) | Copy commit SHA | has label |
-| [3](strings-03.md) | Have a pairing code? | Open getbb.app |
-| [4](strings-04.md) | Open GitHub details | Select model |
-| [5](strings-05.md) | Select OpenAI Codex login method: | Update needs attention |
-| [6](strings-06.md) | Update now | ⚡ agent |
+| [1](strings-01.md) | % left | Copy Codex sign-in code |
+| [2](strings-02.md) | Copy command | Hand off to new thread |
+| [3](strings-03.md) | Handoff to new thread | Open Folder |
+| [4](strings-04.md) | Open folder in… | Select elements in a Browser tab, commen… |
+| [5](strings-05.md) | Select Existing worktree to load worktre… | Update in terminal |
+| [6](strings-06.md) | Update it to keep using bb when sign-in… | ⚡ agent |
 
 ## Templates
 
@@ -1430,6 +1430,11 @@ else the string's own row applies.
 | . Context determines which command runs. | next to "Also used by" | . O contexto determina qual comando é executado. | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
 | Shortcut already used by | next to ". Replace it with" | Atalho já usado por: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | . Replace it with | next to "Shortcut already used by" | . Substituir por: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
+| No route is ready yet. Set one up in | next to "Settings → Machines" | Nenhuma rota pronta ainda. Configure uma em | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Settings → Machines | next to "No route is ready yet. Set one up in" | Ajustes → Máquinas | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | next to "). Remove it from" | Você saiu aqui, mas o getbb.app não confirmou que revogou este servidor ( | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ). Remova-o no | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| your dashboard | next to "). Remove it from" | seu painel | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

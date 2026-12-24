@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next higher supported reasoning effort, wrapping after the highest. | Elige el siguiente esfuerzo de razonamiento admitido más alto, volviendo al principio tras el más alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next lower supported reasoning effort, wrapping before the lowest. | Elige el siguiente esfuerzo de razonamiento admitido más bajo, volviendo al final tras el más bajo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | Elige el siguiente modelo del proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -106,6 +108,8 @@
 | Settings are unavailable while the plugin is missing. | Los ajustes no están disponibles mientras falta el plugin. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Los ajustes no están disponibles mientras el plugin se inicia. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Resultados de búsqueda en ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | Ajustes → Máquinas<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Guía de configuración | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | Método de configuración | root-compose (aria-label) | `src/bb-0.51-06.json` |
@@ -249,6 +253,8 @@
 | Signed in, but this provider offers no models for that kind of sign-in | Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
 | Signed in. Remote access is starting… | Sesión iniciada. El acceso remoto se está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed in. Turning on bb connect… | Sesión iniciada. Activando bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | Se cerró la sesión aquí, pero getbb.app no confirmó que revocó este servidor (<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | Dispositivos con sesión iniciada | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Iniciando sesión… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Cerrando sesión… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
@@ -1008,9 +1014,5 @@
 | Update or reinstall bb. | Actualiza o reinstala bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update outside the version range | Actualización fuera del rango de versiones | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update preferences | Preferencias de actualización | SettingsView (title) | `src/bb-0.51-07.json` |
-| Update project path | Actualizar ruta del proyecto | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | Falló el reintento de actualización | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update the bb app | Actualizar la app de bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | Actualiza la app de escritorio de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

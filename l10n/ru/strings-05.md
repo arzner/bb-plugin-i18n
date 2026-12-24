@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pair again… | Повторить сопряжение… |  | `src/wave2-06.json` |
+| Pair the bb mobile app over bb connect: shows Add mobile device under Remote access and enables bb connect machine-code. | Связать мобильное приложение bb через bb connect: показывает «Добавить мобильное устройство» в разделе «Удалённый доступ» и включает bb connect machine-code. |  | `src/wave3.json` |
 | Pair the new bb | Подключить новый bb |  | `src/wave2-10.json` |
 | Pair your phone | Сопрячь телефон | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Pairing code | Код сопряжения | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.50-plugins.json` |
@@ -1006,7 +1008,5 @@
 | Save Prompt | Сохранить промпт | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Save settings | Сохранить настройки |  | `src/wave2-07.json` |
 | Save title | Сохранить название | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
-| Save variables | Сохранить переменные | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
-| Saved | Сохранено | plugin concurrency-limit, plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

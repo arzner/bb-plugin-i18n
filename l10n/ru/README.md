@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6572 |
-| kept in English on purpose | 101 |
+| kept in English on purpose | 106 |
 | same as English | 186 |
 | not used: sentence fragment | 9 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 55 |
+| context-dependent translations | 60 |
 | sentences translated as one unit | 193 |
 | window titles | 45 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clear shortcut for New window |
-| [2](strings-02.md) | Clear shortcut for Next thread | Expand |
-| [3](strings-03.md) | Expand a one-liner and route it to the r… | Loading file preview |
-| [4](strings-04.md) | Loading files... | Pair the bb mobile app over bb connect:… |
-| [5](strings-05.md) | Pair the new bb | Saved |
-| [6](strings-06.md) | Saved as | This code works once. |
-| [7](strings-07.md) | This code works once. Revoke a device be… | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear shortcut for New thread |
+| [2](strings-02.md) | Clear shortcut for New window | Exit plan mode |
+| [3](strings-03.md) | Expand | Loading environments |
+| [4](strings-04.md) | Loading file preview | Pair again |
+| [5](strings-05.md) | Pair again… | Save title |
+| [6](strings-06.md) | Save variables | This browser can't use a mic. |
+| [7](strings-07.md) | This browser does not expose microphone… | 🧠 Extended |
 
 ## Templates
 
@@ -1433,6 +1433,11 @@ else the string's own row applies.
 | . Context determines which command runs. | next to "Also used by" | . Какая команда сработает, зависит от контекста. | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
 | Shortcut already used by | next to ". Replace it with" | Сочетание уже используется: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | . Replace it with | next to "Shortcut already used by" | . Заменить на: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
+| No route is ready yet. Set one up in | next to "Settings → Machines" | Готового маршрута пока нет. Настрой его в разделе | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Settings → Machines | next to "No route is ready yet. Set one up in" | Настройки → Машины | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | next to "). Remove it from" | Выход здесь выполнен, но getbb.app не подтвердил, что отозвал доступ этого сервера ( | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ). Удали его в | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| your dashboard | next to "). Remove it from" | панели управления | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

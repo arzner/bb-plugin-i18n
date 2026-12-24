@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy file name | 无法复制文件名 | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.51-05.json` |
 | Failed to copy file path | 无法复制文件路径 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.51-05.json` |
 | Failed to copy marketplace link. | 无法复制插件市场链接。 | ToolsView (errorMessage) | `src/bb-0.51-14.json` |
 | Failed to copy message link | 无法复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1016,6 +1017,5 @@
 | Machines | 机器 | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-07.json` |
 | Machines and apps use this address to reach the server on | 机器和应用通过此地址访问服务器，所在机器： | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Machines and configuration | 机器与配置 |  | `src/bb-0.51-03.json` |
-| Machines cannot reach this bb yet | 机器还无法访问此 bb | root-compose (text, title) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

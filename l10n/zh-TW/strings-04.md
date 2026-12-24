@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open folder in… | 開啟資料夾方式… | thread-detail (label) | `src/bb-0.52-01.json` |
+| Open getbb.app | 開啟 getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Open GitHub details | 開啟 GitHub 詳細資訊 |  | `src/bb-0.52-05.json` |
 | Open in | 開啟方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 在瀏覽器中開啟 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
@@ -1006,7 +1008,5 @@
 | Select Anthropic login method: | 選擇 Anthropic 登入方式： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | 選擇分支 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
 | Select elements in a Browser tab, comment on them, and add them to the prompt. | 在瀏覽器分頁中選擇元素，新增留言並加入提示詞。 | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.51-10.json` |
-| Select Existing worktree to load worktrees. | 選擇「現有工作樹」以載入工作樹。 | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
-| Select model | 選擇模型 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

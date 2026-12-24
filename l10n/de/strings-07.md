@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Threads archived | Threads archiviert | index (text) | `src/bb-0.50-04.json` |
+| threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen. |  | `src/bb-0.50-14.json` |
+| Threads in this section will move back to Threads. | Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben. | plugin thread-list (description) | `src/bb-0.50-35.json` |
+| Threads in this section will move back to Unorganized. | Threads in diesem Abschnitt kommen zurück nach „Nicht zugeordnet“. |  | `src/bb-0.50-14.json` |
 | Threads that use its models will say so and wait until someone signs in again. | Threads, die seine Modelle nutzen, weisen darauf hin und warten, bis sich jemand wieder anmeldet. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
 | Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
@@ -609,6 +613,8 @@
 | Your browser blocked copying. The code is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Der Code ist markiert; kopiere ihn manuell. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Die URL ist markiert; kopiere sie manuell. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Deine Codex-Sitzung ist abgelaufen. Führe \`codex login\` auf dem primären Rechner aus, um dich anzumelden | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | deinem Dashboard<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Your enabled plugins are running again. | Deine aktivierten Plugins laufen wieder. | index (description) | `src/bb-0.50-04.json` |
 | Your GitHub account details: name, email address, GitHub login, and avatar URL. | Deine GitHub-Kontodaten: Name, E-Mail-Adresse, GitHub-Login und Avatar-URL. |  | `src/bb-0.50-15.json` |

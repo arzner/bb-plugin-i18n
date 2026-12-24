@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6466 |
-| kept in English on purpose | 41 |
+| kept in English on purpose | 46 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 50 |
+| context-dependent translations | 55 |
 | sentences translated as one unit | 182 |
 | window titles | 43 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close image preview |
-| [2](strings-02.md) | Close issue | Failed automation |
-| [3](strings-03.md) | Failed subagent: | Login session was not found. Start again… |
-| [4](strings-04.md) | Looked for MCP servers to import | Plan Mode |
-| [5](strings-05.md) | Plan mode active | Select a note or HTML page. |
-| [6](strings-06.md) | Select a project… | Threads in this section will move back t… |
-| [7](strings-07.md) | Threads that use its models will say so… | 🧠 Extended |
+| [1](strings-01.md) | % left | Close Hand off |
+| [2](strings-02.md) | Close image preview | failed |
+| [3](strings-03.md) | Failed automation | Local UTF-8 file containing the complete… |
+| [4](strings-04.md) | Login session was not found. Start again… | Plan |
+| [5](strings-05.md) | Plan and track work in BB, delegate task… | Select a machine |
+| [6](strings-06.md) | Select a model. | Threads actions |
+| [7](strings-07.md) | Threads archived | 🧠 Extended |
 
 ## Templates
 
@@ -1426,6 +1426,11 @@ else the string's own row applies.
 | . Context determines which command runs. | next to "Also used by" | . Welcher Befehl ausgeführt wird, hängt vom Kontext ab. | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
 | Shortcut already used by | next to ". Replace it with" | Tastenkürzel bereits belegt durch: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | . Replace it with | next to "Shortcut already used by" | . Ersetzen durch: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
+| No route is ready yet. Set one up in | next to "Settings → Machines" | Noch keine Route bereit. Richte eine ein unter | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Settings → Machines | next to "No route is ready yet. Set one up in" | Einstellungen → Rechner | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | next to "). Remove it from" | Hier abgemeldet, aber getbb.app hat nicht bestätigt, dass dieser Server widerrufen wurde ( | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ). Entferne ihn in | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| your dashboard | next to "). Remove it from" | deinem Dashboard | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

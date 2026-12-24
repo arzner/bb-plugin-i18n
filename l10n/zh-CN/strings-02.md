@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
 | CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
 | Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
@@ -1016,6 +1017,5 @@
 | Failed to copy commit SHA | 无法复制提交 SHA | plugin git, thread-detail (copyErrorMessage, text) | `src/bb-0.51-09.json` |
 | Failed to copy directory | 无法复制目录 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
 | Failed to copy file contents | 无法复制文件内容 | FilePreview (errorMessage) | `src/bb-0.51-05.json` |
-| Failed to copy file name | 无法复制文件名 | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

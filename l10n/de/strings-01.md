@@ -19,6 +19,8 @@
 | (unavailable) | (nicht verfügbar) | plugin tasks (text) | `src/bb-0.50-33.json` |
 | (you) | (du) | plugin github (text) | `src/bb-0.50-31.json` |
 | ) replaces | ) ersetzt |  | `src/bb-0.50-05.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ). Entferne ihn in<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , and | , und |  | `src/bb-0.50-05.json` |
 | , and bb's own processes use your shell's proxy settings and the system's certificates. | , und bbs eigene Prozesse verwenden die Proxy-Einstellungen deiner Shell und die Zertifikate des Systems. |  | `src/bb-0.50-05.json` |
 | , and header thread actions replace | , und Thread-Aktionen in der Kopfzeile ersetzen |  | `src/bb-0.50-05.json` |
@@ -1016,6 +1018,5 @@
 | Close find bar | Suchleiste schließen | BrowserTabDeck (label) | `src/bb-0.50-01.json` |
 | Close focused chat pane | Fokussierten Chatbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Close Hand off | Übergabe schließen |  | `src/bb-0.50-07.json` |
-| Close image preview | Bildvorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

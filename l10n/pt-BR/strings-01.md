@@ -16,6 +16,8 @@
 | (offline) | *same as English* | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (indisponível) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (você) | plugin github (text) | `src/bb-0.51-07.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ). Remova-o no<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | , then join the bb beta to install the app on your iPhone. | , depois entre no beta do bb para instalar o app no seu iPhone.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
@@ -1025,6 +1027,5 @@
 | Copy code login (headless) | Login copiando o código (sem interface) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Copy Codex authorization URL | Copiar a URL de autorização do Codex |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Copiar código de login do Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
-| Copy command | Copiar comando | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

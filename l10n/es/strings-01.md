@@ -16,6 +16,8 @@
 | (offline) | (sin conexión) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (no disponible) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (tú) | plugin github (text) | `src/bb-0.51-07.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ). Quítalo desde<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | , then join the bb beta to install the app on your iPhone. | , luego únete a la beta de bb para instalar la app en tu iPhone.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
@@ -1025,6 +1027,5 @@
 | Copy Codex sign-in code | Copiar el código de inicio de sesión de Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | Copiar comando | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | Copiar SHA del commit | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
-| Copy CSV | Copiar CSV | FilePreview (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

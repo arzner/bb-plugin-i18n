@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select Existing worktree to load worktrees. | 워크트리를 불러오려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Select model | 모델 선택 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Select OpenAI Codex login method: | OpenAI Codex 로그인 방법 선택: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select the next higher supported reasoning effort, wrapping after the highest. | 지원되는 다음으로 높은 추론 수준을 선택하며, 가장 높은 수준 다음에는 처음으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | 지원되는 다음으로 낮은 추론 수준을 선택하며, 가장 낮은 수준 다음에는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -110,6 +112,8 @@
 | Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | 플러그인이 시작되는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings search results | 설정 검색 결과 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | 설정 → 머신<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | 설정… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 설정 가이드 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | 설정 방법 | root-compose (aria-label) | `src/bb-0.51-06.json` |
@@ -255,6 +259,8 @@
 | Signed in, but this provider offers no models for that kind of sign-in | 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | 로그인했습니다. 원격 액세스를 시작하는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed in. Turning on bb connect… | 로그인했습니다. bb connect를 켜는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | 여기서는 로그아웃했지만 getbb.app이 이 서버의 해지를 확인하지 않았습니다(<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | 로그인된 기기 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | 로그인하는 중… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | 로그아웃하는 중… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
@@ -1007,9 +1013,5 @@
 | Update didn't finish | 업데이트가 끝나지 않음 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update failed | 업데이트 실패 | ToolsView (aria-label, text, label) | `src/bb-0.51-07.json` |
 | Update in terminal | 터미널에서 업데이트 | update-state (label) | `src/bb-0.51-07.json` |
-| Update it to keep using bb when sign-in is required. | 로그인이 필수일 때도 bb를 계속 사용하려면 앱을 업데이트하세요. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | 업데이트 로그 복사됨 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
-| Update needed | 업데이트 필요 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
-| Update needs attention | 업데이트 확인 필요 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

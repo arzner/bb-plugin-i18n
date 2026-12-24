@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading file preview | Загрузка превью файла | workspace-route (aria-label) | `src/bb-0.50.json` |
 | Loading files... | Загрузка файлов... |  | `src/wave2-09.json` |
 | Loading files… | Загрузка файлов… | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Loading folders… | Загрузка папок… | root-compose (message) | `src/bb-0.50.json` |
@@ -624,6 +625,8 @@
 | No review | Нет ревью |  | `src/wave2-06.json` |
 | No review ran | Ревью не запускалось |  | `src/wave5.json` |
 | No reviewers | Нет ревьюеров | plugin github (text) | `src/bb-0.50-plugins.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Готового маршрута пока нет. Настрой его в разделе<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Запусков пока нет. | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Без песочницы и подтверждений — агент может запустить на твоей машине что угодно. | thread-and-compose (description) | `src/wave5.json` |
 | No searchable source | Нет источника для поиска | NewTabPage (text) | `src/wave2-09.json` |
@@ -1015,7 +1018,5 @@
 | Pair | Сопрячь | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.50-plugins.json` |
 | Pair a machine to run projects and threads on it. | Подключи машину, чтобы запускать на ней проекты и треды. |  | `src/wave2-10.json` |
 | Pair again | Повторить сопряжение |  | `src/wave2-10.json` |
-| Pair again… | Повторить сопряжение… |  | `src/wave2-06.json` |
-| Pair the bb mobile app over bb connect: shows Add mobile device under Remote access and enables bb connect machine-code. | Связать мобильное приложение bb через bb connect: показывает «Добавить мобильное устройство» в разделе «Удалённый доступ» и включает bb connect machine-code. |  | `src/wave3.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -19,6 +19,8 @@
 | (unavailable) | (недоступно) | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | (you) | (ты) | plugin github (text) | `src/bb-0.50-plugins.json` |
 | ) replaces | ) заменяет |  | `src/wave5.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ). Удали его в<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , and | , и |  | `src/wave5.json` |
 | , and bb's own processes use your shell's proxy settings and the system's certificates. | , а собственные процессы bb используют настройки прокси твоего шелла и системные сертификаты. |  | `src/wave5.json` |
 | , and header thread actions replace | , а действия треда в заголовке заменяют |  | `src/wave5.json` |
@@ -1020,6 +1022,5 @@
 | Clear shortcut for Focus previous chat pane | Очистить горячую клавишу для «Фокус на предыдущей области чата» |  | `src/wave2-05.json` |
 | Clear shortcut for New panel tab | Очистить горячую клавишу для «Новая вкладка панели» |  | `src/wave2-05.json` |
 | Clear shortcut for New thread | Очистить горячую клавишу для «Новый тред» |  | `src/wave2-05.json` |
-| Clear shortcut for New window | Очистить горячую клавишу для «Новое окно» |  | `src/wave2-05.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

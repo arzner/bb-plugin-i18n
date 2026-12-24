@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
@@ -1015,6 +1016,5 @@
 | Local host daemon is unavailable. | Der lokale Host-Daemon ist nicht verfügbar. | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Local network | Lokales Netzwerk | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Lokale UTF-8-Datei mit dem vollständigen vorgeschlagenen Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
-| Login session was not found. Start again. | Anmeldesitzung nicht gefunden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

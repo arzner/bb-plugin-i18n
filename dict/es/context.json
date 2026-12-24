@@ -328,5 +328,35 @@
     "es": ". ¿Reemplazarlo por",
     "siblingText": "Shortcut already used by",
     "note": "Settings → Keyboard shortcuts, a new shortcut that another command has: \"Shortcut already used by\" + \" \" + the commands' titles + \". Replace it with\" + \" \" + the command's title + \"?\" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone \". Replace it with\" stays English (an empty exact value)"
+  },
+  {
+    "en": "No route is ready yet. Set one up in",
+    "es": "Todavía no hay ninguna ruta lista. Configura una en",
+    "siblingText": "Settings → Machines",
+    "note": "Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): \"No route is ready yet. Set one up in\" + \" \" + the link \"Settings → Machines\" + \".\" (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value)"
+  },
+  {
+    "en": "Settings → Machines",
+    "es": "Ajustes → Máquinas",
+    "siblingText": "No route is ready yet. Set one up in",
+    "note": "Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): \"No route is ready yet. Set one up in\" + \" \" + the link \"Settings → Machines\" + \".\" (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value)"
+  },
+  {
+    "en": "Signed out here, but getbb.app didn't confirm it revoked this server (",
+    "es": "Se cerró la sesión aquí, pero getbb.app no confirmó que revocó este servidor (",
+    "siblingText": "). Remove it from",
+    "note": "bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin `Ko`): \"Signed out here, but getbb.app didn't confirm it revoked this server (\" + bb's message + \"). Remove it from\" + \" \" + the link \"your dashboard\" + \".\" (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value)"
+  },
+  {
+    "en": "). Remove it from",
+    "es": "). Quítalo desde",
+    "siblingText": "Signed out here, but getbb.app didn't confirm it revoked this server (",
+    "note": "bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin `Ko`): \"Signed out here, but getbb.app didn't confirm it revoked this server (\" + bb's message + \"). Remove it from\" + \" \" + the link \"your dashboard\" + \".\" (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value)"
+  },
+  {
+    "en": "your dashboard",
+    "es": "tu panel",
+    "siblingText": "). Remove it from",
+    "note": "bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin `Ko`): \"Signed out here, but getbb.app didn't confirm it revoked this server (\" + bb's message + \"). Remove it from\" + \" \" + the link \"your dashboard\" + \".\" (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value)"
   }
 ]

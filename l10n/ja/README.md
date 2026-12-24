@@ -51,14 +51,14 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5308 |
-| kept in English on purpose | 63 |
+| kept in English on purpose | 68 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 49 |
+| context-dependent translations | 56 |
 | sentences translated as one unit | 185 |
 | window titles | 45 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Context compaction failed |
-| [2](strings-02.md) | Context compaction interrupted | Give BB Full Disk Access in System Setti… |
-| [3](strings-03.md) | Give Claude Code its Artifact tools to r… | Only from a thread: a header whose value… |
-| [4](strings-04.md) | Only from a thread: propose it for this… | Search scope |
-| [5](strings-05.md) | Search settings | Unattributed |
-| [6](strings-06.md) | Unavailable | ⚡ agent |
+| [1](strings-01.md) | % left | Context compacted |
+| [2](strings-02.md) | Context compaction failed | Give agents extra instructions and conte… |
+| [3](strings-03.md) | Give BB Full Disk Access in System Setti… | Only available in the bb desktop app. |
+| [4](strings-04.md) | Only failures, interruptions, and blocke… | Search prompts |
+| [5](strings-05.md) | Search results | Unarchiving... |
+| [6](strings-06.md) | Unassign me | ⚡ agent |
 
 ## Templates
 
@@ -1404,6 +1404,13 @@ else the string's own row applies.
 | Shortcut already used by | next to ". Replace it with" | このショートカットは次で使用中： | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | . Replace it with | next to "Shortcut already used by" | 。次のコマンドに置き換えますか： | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | ? | next to "Shortcut already used by" | ？ | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value); the question mark is full-width here (Typography rule 1) |
+| No route is ready yet. Set one up in | next to "Settings → Machines" | まだ利用可能なルートがありません。次の場所で設定してください： | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Settings → Machines | next to "No route is ready yet. Set one up in" | 設定 → マシン | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| . | next to "No route is ready yet. Set one up in" | 。 | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | next to "). Remove it from" | ここではサインアウトしましたが、getbb.app はこのサーバーの取り消しを確認できませんでした（ | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ）。次の場所から削除してください： | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| your dashboard | next to "). Remove it from" | ダッシュボード | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| . | next to "). Remove it from" | 。 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 

@@ -41,6 +41,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   cannot bring such a line unnoticed. Lines its markup cannot render as bb
   does are listed there with the reason and the test that reads them on
   bb's markup (`src/split-line-rows.test.ts` for this release's).
+- Two lines that bb splits with a link and that stayed English whole read
+  whole in every language (#475), by context entries next to each other
+  as for #469: Settings → Mobile without a route ("No route is ready yet.
+  Set one up in" + the link "Settings → Machines" + ".", «Готового
+  маршрута пока нет. Настрой его в разделе Настройки → Машины.») and bb
+  account's sign-out whose revocation failed ("Signed out here, but
+  getbb.app didn't confirm it revoked this server (" + bb's message + ").
+  Remove it from" + the link "your dashboard" + "."), bb's message as
+  written. ja, zh-CN and zh-TW end the leads in a full-width colon before
+  bb's space and the lines in a full-width 。; their five pieces leave
+  `dict/exclude.json` for an empty exact value.
 - `npm run dict` takes the texts of these lines for bb's own: the six
   warnings about the lone "." of the "global settings" lines in ja, zh-CN
   and zh-TW (#469) are gone, since bb writes that "." as a JSX child of its

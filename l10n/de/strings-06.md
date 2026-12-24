@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select a model. | Wähle ein Modell. | root-compose (message) | `src/bb-0.50-17.json` |
+| Select a note or HTML page. | Wähle eine Notiz oder HTML-Seite. | plugin docs (text) | `src/bb-0.50-29.json` |
 | Select a project… | Projekt auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
 | Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
 | Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
@@ -142,6 +144,8 @@
 | Settings are unavailable while the plugin is missing. | Einstellungen sind nicht verfügbar, solange das Plugin fehlt. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Einstellungen sind nicht verfügbar, solange das Plugin startet. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Suchergebnisse in den Einstellungen | SettingsSidebar (aria-label) | `src/bb-0.50-19.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | Einstellungen → Rechner<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | Einstellungen… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Einrichtungsleitfaden | SettingsView, thread-detail (text, label, title) | `src/bb-0.50-21.json` |
 | Setup method | Einrichtungsmethode | root-compose (aria-label) | `src/bb-0.50-19.json` |
@@ -327,6 +331,8 @@
 | Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Angemeldet. Fernzugriff wird gestartet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed in. Turning on bb connect… | Angemeldet. bb connect wird eingeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | Hier abgemeldet, aber getbb.app hat nicht bestätigt, dass dieser Server widerrufen wurde (<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Anmeldung läuft… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Wird abgemeldet… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.50-28.json` |
@@ -1005,9 +1011,5 @@
 | Threads | *same as English* | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.50-01.json` |
 | Threads \& editing | Threads \& Bearbeiten |  | `src/bb-0.50-21.json` |
 | Threads actions | Aktionen für Abschnitt „Threads“ |  | `core.json` |
-| Threads archived | Threads archiviert | index (text) | `src/bb-0.50-04.json` |
-| threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen. |  | `src/bb-0.50-14.json` |
-| Threads in this section will move back to Threads. | Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben. | plugin thread-list (description) | `src/bb-0.50-35.json` |
-| Threads in this section will move back to Unorganized. | Threads in diesem Abschnitt kommen zurück nach „Nicht zugeordnet“. |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

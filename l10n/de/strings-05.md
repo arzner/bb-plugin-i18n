@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
+| Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
 | Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
 | Plan mode controls | Steuerung des Planmodus |  | `src/bb-0.50-11.json` |
 | Plan ready for review | Plan bereit zum Review | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -1005,7 +1007,5 @@
 | See what’s taking up space | Sieh dir an, was Platz belegt | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Select | Auswählen | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.50-17.json` |
 | Select a machine | Wähle einen Rechner | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
-| Select a model. | Wähle ein Modell. | root-compose (message) | `src/bb-0.50-17.json` |
-| Select a note or HTML page. | Wähle eine Notiz oder HTML-Seite. | plugin docs (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

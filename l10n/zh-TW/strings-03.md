@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hand off to new thread | 交接到新對話 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 交接到新對話 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
 | has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
@@ -869,6 +870,8 @@
 | No results | 無結果 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | 沒有符合搜尋條件的結果。 | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | 無審閱者 | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | 還沒有可用的路由。請在以下位置設定：<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | 還沒有執行記錄。 | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | 無沙箱、無需核准 — 代理程式可以在你的機器上執行任何內容。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | 沒有可搜尋的來源 | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1020,7 +1023,5 @@
 | Open file externally | 在外部開啟檔案 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | 在分頁中開啟檔案 | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | 開啟資料夾 | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
-| Open folder in… | 開啟資料夾方式… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | 開啟 getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

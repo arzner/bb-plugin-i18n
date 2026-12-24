@@ -23,5 +23,30 @@
   "en": "global settings",
   "pt-BR": "",
   "context": "ProjectsSettingsSection · link"
+ },
+ {
+  "en": "No route is ready yet. Set one up in",
+  "pt-BR": "",
+  "context": "AddMachineDialog · before a link"
+ },
+ {
+  "en": "Settings → Machines",
+  "pt-BR": "",
+  "context": "AddMachineDialog · link"
+ },
+ {
+  "en": "Signed out here, but getbb.app didn't confirm it revoked this server (",
+  "pt-BR": "",
+  "context": "plugin:bb-account/app · before a value"
+ },
+ {
+  "en": "). Remove it from",
+  "pt-BR": "",
+  "context": "plugin:bb-account/app · before a link"
+ },
+ {
+  "en": "your dashboard",
+  "pt-BR": "",
+  "context": "plugin:bb-account/app · link"
  }
 ]

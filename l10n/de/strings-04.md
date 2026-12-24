@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Login session was not found. Start again. | Anmeldesitzung nicht gefunden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Looked for MCP servers to import | Nach importierbaren MCP-Servern gesucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Looking for git repos you've touched recently… | Suche nach Git-Repos, an denen du kürzlich gearbeitet hast… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Looking for MCP servers to import | Suche nach importierbaren MCP-Servern | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -520,6 +521,8 @@
 | No review | Kein Review |  | `src/bb-0.50-10.json` |
 | No review ran | Kein Review ausgeführt |  | `src/bb-0.50-10.json` |
 | No reviewers | Keine Reviewer | plugin github (text) | `src/bb-0.50-31.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Noch keine Route bereit. Richte eine ein unter<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Noch keine Läufe. | plugin automations (text) | `src/bb-0.50-28.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Keine Sandbox und keine Freigaben – der Agent kann auf deinem Rechner alles ausführen. | thread-and-compose (description) | `src/bb-0.50-17.json` |
 | No searchable source | Keine durchsuchbare Quelle | NewTabPage (text) | `src/bb-0.50-16.json` |
@@ -1015,7 +1018,5 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | plugin thread-list (description) | `src/bb-0.50-35.json` |
 | Pinned — contains a thread open in split | Angeheftet — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
-| Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

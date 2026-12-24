@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select OpenAI Codex login method: | Вибери спосіб входу в OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select the next higher supported reasoning effort, wrapping after the highest. | Вибрати наступний вищий підтримуваний рівень міркування, після найвищого — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | Вибрати наступний нижчий підтримуваний рівень міркування, перед найнижчим — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | Вибрати наступну модель провайдера поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | Вибрати наступного провайдера для поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -107,6 +109,8 @@
 | Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Налаштування недоступні, поки плагін запускається. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результати пошуку в налаштуваннях | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | Налаштування → Машини<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | Налаштування… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Посібник із налаштування | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | Спосіб налаштування | root-compose (aria-label) | `src/bb-0.51-06.json` |
@@ -250,6 +254,8 @@
 | Signed in, but this provider offers no models for that kind of sign-in | Вхід виконано, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 | Signed in. Remote access is starting… | Вхід виконано. Віддалений доступ запускається… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed in. Turning on bb connect… | Вхід виконано. Вмикаємо bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | Тут вихід виконано, але getbb.app не підтвердив, що відкликав доступ цього сервера (<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | Пристрої з виконаним входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Вхід… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Вихід… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
@@ -1008,9 +1014,5 @@
 | Update now | Оновити зараз | SettingsView (label) | `src/bb-0.51-07.json` |
 | Update or reinstall bb. | Онови або перевстанови bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update outside the version range | Оновлення поза діапазоном версій | ToolsView (aria-label) | `src/bb-0.51-07.json` |
-| Update preferences | Налаштування оновлень | SettingsView (title) | `src/bb-0.51-07.json` |
-| Update project path | Оновити шлях до проєкту | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | Не вдалося повторити оновлення | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update the bb app | Оновити застосунок bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

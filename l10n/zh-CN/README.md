@@ -51,14 +51,14 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6506 |
-| kept in English on purpose | 17 |
+| kept in English on purpose | 22 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 50 |
+| context-dependent translations | 57 |
 | sentences translated as one unit | 173 |
 | window titles | 45 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close voice preferences |
-| [2](strings-02.md) | CLOSED | Failed to copy file name |
-| [3](strings-03.md) | Failed to copy file path | Machines cannot reach this bb yet |
-| [4](strings-04.md) | Machines learn every route in Settings →… | Plugins → connect |
-| [5](strings-05.md) | Point localhost links at this host. | Server |
-| [6](strings-06.md) | Server (detected) | Turn finished — reply needed |
-| [7](strings-07.md) | Turn is not steerable | 🧠 Extended |
+| [1](strings-01.md) | % left | Close video preview |
+| [2](strings-02.md) | Close voice preferences | Failed to copy file contents |
+| [3](strings-03.md) | Failed to copy file name | Machines and configuration |
+| [4](strings-04.md) | Machines cannot reach this bb yet | Plugins run as full-trust code with acce… |
+| [5](strings-05.md) | Plugins that ship with bb. | Sentry triage is re-running tests; LIN-4… |
+| [6](strings-06.md) | Serve ports are in use | Try reloading it. |
+| [7](strings-07.md) | Turn bb into … | 🧠 Extended |
 
 ## Templates
 
@@ -1411,6 +1411,13 @@ else the string's own row applies.
 | Shortcut already used by | next to ". Replace it with" | 快捷键已被以下命令使用： | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | . Replace it with | next to "Shortcut already used by" | 。是否替换为： | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 | ? | next to "Shortcut already used by" | ？ | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value); the question mark is full-width here (Typography rule 1) |
+| No route is ready yet. Set one up in | next to "Settings → Machines" | 还没有可用的路由。请在以下位置设置： | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| Settings → Machines | next to "No route is ready yet. Set one up in" | 设置 → 机器 | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) |
+| . | next to "No route is ready yet. Set one up in" | 。 | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | next to "). Remove it from" | 已在此处退出登录，但 getbb.app 未确认已撤销此服务器（ | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ）。请在以下位置将其移除： | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| your dashboard | next to "). Remove it from" | 仪表板 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
+| . | next to "). Remove it from" | 。 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 

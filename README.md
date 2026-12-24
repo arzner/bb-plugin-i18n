@@ -2240,7 +2240,7 @@ alone gives a half-English sentence, so it stays English. A fragment whose
 line reads whole in a language with a [context entry](#context-dependent-translations)
 beside the link leaves the list instead (context entries refuse an excluded
 key): every language gives it an empty exact value, and the context entry
-translates it in its line only (#330, #469). A fragment that a
+translates it in its line only (#330, #469, #475). A fragment that a
 [row](#sentences-split-into-pieces) takes stays on the list: a row may use an
 excluded piece. `src/split-lines.test.ts` fails on a line of bb's whose
 fragment stays English while the rest of it is translated (#474).
@@ -3517,7 +3517,13 @@ section.
   or bb's words in a link (the first run's "your browser"), a row would
   keep it English, so context entries translate the pieces around it;
   Japanese, Korean and Chinese keep the "your browser" line English whole,
-  where the link would lead the sentence. The
+  where the link would lead the sentence. Two more link-split lines read
+  whole by context entries in every language (#475): Settings → Mobile
+  without a route ("No route is ready yet. Set one up in" + the link
+  "Settings → Machines" + ".") and bb account's failed revocation
+  ("Signed out here, but getbb.app didn't confirm it revoked this server
+  (" + bb's message + "). Remove it from" + the link "your dashboard" +
+  "."), the link's words and Japanese and Chinese full stops included. The
   Account Pooler's hub line reads a lone machine named "no machines" (in
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb

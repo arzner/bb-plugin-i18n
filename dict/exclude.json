@@ -380,10 +380,6 @@
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
-  "en": "). Remove it from",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
   "en": ", from this bb's machine or another enrolled machine, answer on the next address too.",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
@@ -425,10 +421,6 @@
  },
  {
   "en": "Revoke all (",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
-  "en": "Signed out here, but getbb.app didn't confirm it revoked this server (",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
@@ -584,10 +576,6 @@
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
-  "en": "your dashboard",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
   "en": "· other accounts preferred from",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
@@ -610,14 +598,6 @@
  {
   "en": "entries; this project is larger.",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
-  "en": "No route is ready yet. Set one up in",
-  "why": "Sentence before the link \"Settings → Machines\" in the Connect your phone section of the Add machine dialog; translated alone it gives a half-English sentence."
- },
- {
-  "en": "Settings → Machines",
-  "why": "Link text inside \"No route is ready yet. Set one up in Settings → Machines.\"; the sentence around it stays English."
  },
  {
   "en": "Always show",

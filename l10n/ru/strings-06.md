@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Save variables | Сохранить переменные | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Saved | Сохранено | plugin concurrency-limit, plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
 | Saved as | Сохранится как |  | `src/pi-gateways.json` |
 | Saved drafts, browser annotations, and live browser previews | Сохранённые черновики, аннотации браузера и живые превью в браузере | SettingsView (headline) | `src/wave5.json` |
 | Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
@@ -293,6 +295,8 @@
 | Settings are unavailable while the plugin is missing. | Настройки недоступны, пока плагин отсутствует. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Настройки недоступны, пока плагин запускается. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
+| Settings → Machines | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| Settings → Machines | Настройки → Машины<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
 | Setup method | Способ настройки | root-compose (aria-label) | `src/batch2.json` |
@@ -479,6 +483,8 @@
 | Signed in, but this provider offers no models for that kind of sign-in | Вход выполнен, но у этого провайдера нет моделей для такого способа входа |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Вход выполнен. Удалённый доступ запускается… | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Signed in. Turning on bb connect… | Вход выполнен. Включаю bb connect… | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| Signed out here, but getbb.app didn't confirm it revoked this server ( | Выход здесь выполнен, но getbb.app не подтвердил, что отозвал доступ этого сервера (<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Signed-in devices | Устройства с выполненным входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Вход… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Выход… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.50-plugins.json` |
@@ -1005,9 +1011,5 @@
 | This becomes your bb’s permanent URL. Lowercase letters, numbers, and dashes. | Это станет постоянным URL твоего bb. Только строчные буквы, цифры и дефисы. |  | `src/wave2-11.json` |
 | This browser | Этот браузер | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | This browser can't use a mic. | Этот браузер не может использовать микрофон. | MicrophonePreferences (text) | `src/bb-0.50.json` |
-| This browser does not expose microphone devices. | Этот браузер не предоставляет доступ к микрофонам. | SettingsView (text) | `src/wave2-11.json` |
-| This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here. | Этот браузер выполнил вход по HTTPS, поэтому не может использовать этот вход на адресе с обычным HTTP. Открой адрес HTTPS или войди здесь заново. | PairingScreen (text) | `src/bb-0.52-01.json` |
-| This build includes changes since | Эта сборка включает изменения начиная с | SettingsView (text) | `src/bb-0.50.json` |
-| This code works once. | Этот код срабатывает один раз. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

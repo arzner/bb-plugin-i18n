@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Handoff to new thread | Transferir para nova conversa | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | Cabeçalhos | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
@@ -868,6 +870,8 @@
 | No results | Sem resultados | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | Nenhum resultado corresponde à sua busca. | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | Sem revisores | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Nenhuma rota pronta ainda. Configure uma em<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Nenhuma execução ainda. | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Sem sandbox e sem aprovações — o agente pode executar qualquer coisa na sua máquina. | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | Nenhuma origem pesquisável | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1020,7 +1024,5 @@
 | Open file externally | Abrir arquivo externamente | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | Abrir arquivo em aba | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Abrir pasta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
-| Open folder in… | Abrir pasta em… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | Abrir getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

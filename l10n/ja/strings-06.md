@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unassign me | 自分の割り当てを解除 | plugin github (text) | `src/bb-0.51-09.json` |
+| Unassigned | 未割り当て | SettingsView (text) | `src/bb-0.51-06.json` |
+| unassigned | 割り当て解除 |  | `core.json` |
+| Unattributed | 分類なし |  | `src/claude-code-context.json` |
 | Unavailable | 利用不可 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-06.json` |
 | Unavailable for this version of BB. | このバージョンの BB では利用できません。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Unavailable plugin | 利用できないプラグイン | SettingsView (title) | `src/bb-0.51-06.json` |
@@ -346,6 +350,8 @@
 | Your browser blocked copying. The code is selected; copy it manually. | ブラウザーがコピーをブロックしました。コードを選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | ブラウザーがコピーをブロックしました。URL を選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Codex のセッションが期限切れになりました。サインインするには、メインのマシンで \`codex login\` を実行してください | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | ダッシュボード<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | デバイスからこのアドレスに到達できる必要があります。localhost は使用できません。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
 | Your enabled plugins are running again. | 有効にしたプラグインが再び実行されています。 | index (description) | `src/bb-0.51-06.json` |
 | Your message edit is in the composer | メッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |

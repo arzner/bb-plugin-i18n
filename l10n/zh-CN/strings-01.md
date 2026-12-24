@@ -19,6 +19,8 @@
 | (unavailable) | （不可用） | plugin tasks (text) | `src/bb-0.51-11.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-09.json` |
 | ) replaces | ）替换 |  | `src/bb-0.51-01.json` |
+| ). Remove it from | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| ). Remove it from | ）。请在以下位置将其移除：<br>*only next to "Signed out here, but getbb.app didn't confirm it revoked this server ("* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | , and | ，以及 |  | `src/bb-0.51-01.json` |
 | , and bb's own processes use your shell's proxy settings and the system's certificates. | ，并且 bb 自身的进程会使用你的 shell 代理设置和系统证书。 |  | `src/bb-0.51-01.json` |
 | , and header thread actions replace | ，且标题栏中的对话操作将替换 |  | `src/bb-0.51-01.json` |
@@ -30,6 +32,8 @@
 | , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
 | . | 。<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
 | . | 。<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "No route is ready yet. Set one up in"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
 | . Context determines which command runs. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
 | . Context determines which command runs. | 。具体运行哪个命令取决于上下文。<br>*only next to "Also used by"* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
@@ -1017,6 +1021,5 @@
 | Close the focused chat pane when more than one is open. | 当打开多个聊天窗格时，关闭当前聚焦的窗格。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Close toast | 关闭通知 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Close video preview | 关闭视频预览 | plugin-sdk-thread-members (text) | `src/bb-0.51-07.json` |
-| Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | 「システム設定 → プライバシーとセキュリティ」で BB にフルディスクアクセスを許可してから、もう一度お試しください。 | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | claude.ai のアーティファクトを読み取り・公開・編集する Artifact ツールを Claude Code に与えます。Claude は確認せずにプライベートなページを claude.ai に公開することがあります。ホストで claude.ai へのログインが必要です。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Give every thread without a project its own personal folder on the machine | プロジェクトのないスレッドごとに、マシン上の個人フォルダーを用意します | marketplace, plugin environment-personal-workspace (description, manifest.description) | `src/bb-0.52-01.json` |
 | Give every thread without a project its own personal workspace on the machine | プロジェクトのないスレッドに、マシン上の専用の個人ワークスペースを用意します |  | `src/bb-0.51-08.json` |
@@ -901,6 +902,8 @@
 | No results | 結果がありません | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | 検索に一致する結果はありません。 | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | レビュアーなし | plugin github (text) | `src/bb-0.51-08.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | まだ利用可能なルートがありません。次の場所で設定してください：<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | まだ実行履歴はありません。 | plugin automations (text) | `src/bb-0.52-03.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | サンドボックスも承認もありません — エージェントはマシン上で何でも実行できます。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | 検索できるソースがありません | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1014,7 +1017,5 @@
 | Only a plugin can ask the Account Pooler for a route. | Account Pooler にルートを要求できるのはプラグインだけです。 | plugin account-pool (message) | `src/bb-0.52-02.json` |
 | Only available in the BB desktop app. | BB デスクトップアプリでのみ利用できます。 |  | `src/bb-0.51-04.json` |
 | Only available in the bb desktop app. | bb デスクトップアプリでのみ利用できます。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Only failures, interruptions, and blockers | 失敗、中断、ブロッカーのみ | ThreadInfoEntries (description) | `src/bb-0.51-04.json` |
-| Only from a thread: a header whose value the person types into a masked card, as "Name" or "Name=what it is" | スレッドからのみ：ユーザーがマスクされたカードに値を入力するヘッダー（"Name" または "Name=説明" 形式） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

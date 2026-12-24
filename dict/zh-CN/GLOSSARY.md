@@ -889,6 +889,12 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «也被以下命令使用： 打开设置。具体运行哪个命令取决于上下文。»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «快捷键已被以下命令使用： 打开设置。是否替换为： 新对话？»
 
+Two lines bb splits with a link read whole by context entries (#475), as
+those of #469, and alone each piece has an empty value:
+
+- Settings → Mobile without a route ("No route is ready yet. Set one up in" + the link "Settings → Machines" + "."): «还没有可用的路由。请在以下位置设置： 设置 → 机器。»
+- bb account, a sign-out whose revocation failed ("Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + the link "your dashboard" + "."), bb's message as written: «… ）。请在以下位置将其移除： 仪表板。»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | zh-CN |

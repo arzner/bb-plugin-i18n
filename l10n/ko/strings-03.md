@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hand off to new thread | 새 스레드로 인계 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 새 스레드로 인계 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
 | has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
@@ -866,6 +867,8 @@
 | No results | 결과 없음 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | 검색과 일치하는 결과가 없습니다. | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | 검토자 없음 | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | 아직 준비된 경로가 없습니다. 다음에서 설정하세요:<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | 아직 실행 기록이 없습니다. | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | 샌드박스도 승인도 없음 — 에이전트가 머신에서 무엇이든 실행할 수 있습니다. | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | 검색 가능한 소스 없음 | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1018,7 +1021,5 @@
 | Open file externally | 파일을 외부에서 열기 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | 탭에서 파일 열기 | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | 폴더 열기 | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
-| Open folder in… | 폴더 열기 앱… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | getbb.app 열기 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

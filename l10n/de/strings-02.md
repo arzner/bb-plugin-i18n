@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close image preview | Bildvorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
 | Close issue | Issue schließen | plugin github (text) | `src/bb-0.50-31.json` |
 | Close other tabs | Andere Tabs schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
 | Close pane | Bereich schließen | thread-detail, workspace-route (aria-label) | `src/bb-0.50-24.json` |
@@ -1016,6 +1017,5 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Einen Workflow nach dieser Gesamtdauer in Millisekunden fehlschlagen lassen (60000–604800000). | plugin workflows (description) | `src/bb-0.50-37.json` |
 | Failed | Fehlgeschlagen | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.50-19.json` |
 | failed | fehlgeschlagen |  | `core.json` |
-| Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

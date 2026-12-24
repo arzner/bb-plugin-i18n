@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This browser does not expose microphone devices. | Этот браузер не предоставляет доступ к микрофонам. | SettingsView (text) | `src/wave2-11.json` |
+| This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here. | Этот браузер выполнил вход по HTTPS, поэтому не может использовать этот вход на адресе с обычным HTTP. Открой адрес HTTPS или войди здесь заново. | PairingScreen (text) | `src/bb-0.52-01.json` |
+| This build includes changes since | Эта сборка включает изменения начиная с | SettingsView (text) | `src/bb-0.50.json` |
+| This code works once. | Этот код срабатывает один раз. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | This code works once. Revoke a device below to sign it out. | Этот код работает один раз. Отзови устройство ниже, чтобы выполнить на нём выход. | SettingsView (text) | `src/bb-0.52-01.json` |
 | This composer can't submit right now. | Это поле ввода сейчас не может отправить сообщение. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This composer cannot submit programmatically. | Это поле ввода не поддерживает программную отправку. | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -837,6 +841,8 @@
 | Your browser blocked copying. The code is selected; copy it manually. | Браузер заблокировал копирование. Код выделен; скопируй его вручную. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Браузер заблокировал копирование. URL выделен; скопируй его вручную. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Сессия Codex истекла. Выполни \`codex login\` на основной машине, чтобы войти | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | панели управления<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | Устройства должны достигать этого адреса; localhost не подойдёт. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Your enabled plugins are running again. | Включённые плагины снова работают. | index (description) | `src/bb-0.50.json` |
 | Your GitHub account details: name, email address, GitHub login, and avatar URL. | Данные твоего аккаунта GitHub: имя, адрес электронной почты, логин GitHub и URL аватара. |  | `src/wave2-11.json` |

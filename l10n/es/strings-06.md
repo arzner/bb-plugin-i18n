@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update project path | Actualizar ruta del proyecto | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
+| Update retry failed | Falló el reintento de actualización | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update the bb app | Actualizar la app de bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
+| Update the BB desktop app to open application links. | Actualiza la app de escritorio de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | Actualiza la app móvil de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
 | Update this app to reconnect | Actualiza esta app para reconectar | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update to | Actualizar a | ToolsView (text) | `src/bb-0.51-07.json` |
@@ -278,6 +282,8 @@
 | Your browser blocked copying. The code is selected; copy it manually. | Tu navegador bloqueó la copia. El código está seleccionado; cópialo a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Tu navegador bloqueó la copia. La URL está seleccionada; cópiala a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Tu sesión de Codex caducó. Ejecuta \`codex login\` en la máquina principal para iniciar sesión | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| your dashboard | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.52-link-tails.json` |
+| your dashboard | tu panel<br>*only next to "). Remove it from"* | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) | `context.json` |
 | Your devices must be able to reach this address; localhost won’t work. | Tus dispositivos deben poder llegar a esta dirección; localhost no sirve. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
 | Your enabled plugins are running again. | Tus plugins activados vuelven a funcionar. | index (description) | `src/bb-0.51-07.json` |
 | Your message edit is in the composer | Tu edición del mensaje está en el cuadro de mensaje | thread-detail (text) | `src/bb-0.51-07.json` |

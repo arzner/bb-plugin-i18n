@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Context compaction failed | コンテキストの圧縮に失敗しました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
 | Context compaction interrupted | コンテキストの圧縮が中断されました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
 | Context compaction skipped | コンテキストの圧縮をスキップしました | plugin bb-harness, plugin provider-acp, plugin provider-pi (summary) | `src/bb-0.51-09.json` |
 | Context window | コンテキストウィンドウ | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1014,6 +1015,5 @@
 | GitHub Star | GitHub スター | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.51-08.json` |
 | GitHub, open in split | GitHub、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | この bb ホストのタスクについて、エージェントに追加の指示とコンテキストを与えます。 | plugin custom-instructions (description) | `src/bb-0.51-10.json` |
-| Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | 「システム設定 → プライバシーとセキュリティ」で BB にフルディスクアクセスを許可してから、もう一度お試しください。 | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Have a pairing code? | Маєш код сполучення? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Заголовок | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | Заголовки | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Headers supplied by a command cannot be imported. | Заголовки, які задає команда, імпортувати не можна. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -866,6 +867,8 @@
 | No results | Немає результатів | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | За цим запитом нічого не знайдено. | NewTabPage (text) | `src/bb-0.51-04.json` |
 | No reviewers | Немає рецензентів | plugin github (text) | `src/bb-0.51-09.json` |
+| No route is ready yet. Set one up in | *kept in English on purpose* | AddMachineDialog (text) | `src/bb-0.52-link-tails.json` |
+| No route is ready yet. Set one up in | Готового маршруту ще немає. Налаштуй його в розділі<br>*only next to "Settings → Machines"* | Settings → Mobile, Connect your phone with no route (bb 0.52, AddMachineDialog): "No route is ready yet. Set one up in" + " " + the link "Settings → Machines" + "." (#475). A row cannot translate the link's text (#164); the link's words go on from the lead here, so the line reads whole. Alone the lead and the link stay English (an empty exact value) | `context.json` |
 | No runs yet. | Запусків ще немає. | plugin automations (text) | `src/bb-0.52-04.json` |
 | No sandbox and no approvals — the agent can run anything on your machine. | Без пісочниці й без схвалень — агент може запускати на твоїй машині будь-що. | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | No searchable source | Немає джерела для пошуку | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -1019,7 +1022,5 @@
 | Open file in tab | Відкрити файл у вкладці | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Відкрити теку | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | Відкрити теку в… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | Відкрити getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Open in | Відкрити в | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
