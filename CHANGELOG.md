@@ -3,6 +3,41 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.129 (bb 0.52.0)
+
+- A work summary names the words neighbouring concepts share once (#470):
+  where a concept's translation starts with the same words before its
+  count as the one before it, it goes on that one's list, «Выполнено: 1
+  команда, 1 инструмент» instead of «Выполнено: 1 команда; выполнено: 1
+  инструмент», which took 361 px of a phone's row of 326 px on an agent
+  thread (now 271 px). A small rule of `workSummaryRules`
+  (`WorkSummaryRules.lead`, the words before the count), in every language
+  but Korean, whose concepts start with their noun: „Ausgeführt: 2 Befehle,
+  1 Subagent“, «Виконано: 1 команда, 1 інструмент», «実行：1件のコマンド、1個の
+  ツール», «已运行 1 条命令、1 个工具», «Ejecutando 2 comandos, 1
+  herramienta». Only neighbours, and only the same words up to the count;
+  in a group's header the first concept's words are bb's verb's piece, so
+  the concept after it keeps its own. The live check's coverage of
+  summaries reads the joined form too (`summarySources`); its pairing and
+  clipped-label check run the engine itself.
+- bb's "Ran" in one wording per language, so neighbouring concepts join:
+  ru «Выполнено: {n} субагент» (was «Запущено:», as «Выполняется: {n}
+  субагент» in progress and the group header's «Выполнено»), uk «Виконано:
+  {n} субагент» (was «Запущено:»), es «Ejecutado: {n} comando / subagente
+  / paso de plugin» (was «{n} comando ejecutado», as the group header's
+  «Ejecutado:»; tools keep «{n} herramienta usada», shorter beside an
+  exploration), pt-BR «Executou {n} comando / subagente / ferramenta /
+  etapa de plugin» (was «{n} comando executado», «{n} ferramenta usada»;
+  as the group header's «Executou» and «Explorou»). The glossaries say so.
+- Two-concept summaries whose English concepts share bb's verb ("Ran 2
+  commands, ran 1 subagent", "Running 1 command, running 1 tool") that
+  fit a phone's row in English but not in the translation, of 376 (counts
+  1, 2, 5, 12): de 136 → 0, uk 364 → 22, pt-BR 360 → 24, ru 374 → 62, es
+  362 → 92, ja 314 → 190, zh-CN 8 → 0, zh-TW 30 → 0, ko 52 → 52. Measured
+  with bb's own fonts: Inter, which bb's CSS loads from `/assets/`, now
+  loads in the measurement, so its widths match the live check's to the
+  pixel (#439 measured a fallback font).
+
 ## 0.12.128 (bb 0.52.0)
 
 - The live check takes one action, on its own throwaway bb only (#453):

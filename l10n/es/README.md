@@ -221,8 +221,8 @@ examples of the numbers it is used for.
 | `{name}` thread limit | Límite de hilos en `{name}` |
 | Create a worktree from `{name}` | Crear un worktree desde `{name}` |
 | Ran `{name}` | Ejecutado: `{name}` |
-| Ran `{n}` command<br>Ran `{n}` commands | **1:** `{n}` comando ejecutado<br>**1000000, 0, 2, 3:** `{n}` comandos ejecutados |
-| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** `{n}` paso de plugin ejecutado<br>**1000000, 0, 2, 3:** `{n}` pasos de plugin ejecutados |
+| Ran `{n}` command<br>Ran `{n}` commands | **1:** Ejecutado: `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutado: `{n}` comandos |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** Ejecutado: `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutado: `{n}` pasos de plugin |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | No hay nada que actualizar en las máquinas conectadas (`{n}`). Sin conexión: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Crear un worktree desde `{name}`, y worktrees de `{name2}` desde sus ramas predeterminadas |
 | Steer current run (Enter), `{name}` to queue | Guiar la ejecución actual (Intro), `{name}` para poner en cola |
@@ -325,7 +325,7 @@ examples of the numbers it is used for.
 | Editing `{n}` file<br>Editing `{n}` files | **1:** Editando `{n}` archivo<br>**1000000, 0, 2, 3:** Editando `{n}` archivos |
 | Renaming `{n}` file<br>Renaming `{n}` files | **1:** Renombrando `{n}` archivo<br>**1000000, 0, 2, 3:** Renombrando `{n}` archivos |
 | Running `{n}` command<br>Running `{n}` commands | **1:** Ejecutando `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutando `{n}` comandos |
-| Ran `{n}` subagent<br>Ran `{n}` subagents | **1:** `{n}` subagente ejecutado<br>**1000000, 0, 2, 3:** `{n}` subagentes ejecutados |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | **1:** Ejecutado: `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutado: `{n}` subagentes |
 | Running `{n}` subagent<br>Running `{n}` subagents | **1:** Ejecutando `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutando `{n}` subagentes |
 | Running `{n}` tool<br>Running `{n}` tools | **1:** Ejecutando `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutando `{n}` herramientas |
 | Running `{n}` plugin step<br>Running `{n}` plugin steps | **1:** Ejecutando `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutando `{n}` pasos de plugin |

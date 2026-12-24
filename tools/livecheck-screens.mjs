@@ -1089,7 +1089,9 @@ const DIGITS = String.raw`\d+`;
  * `rules` is `workSummaryRules(locale)` of src/patterns.ts, the engine's
  * own: where it splits a summary, its shapes of the parts, which tell
  * which entry may read which part (each spelling with a count in its
- * slots, `sampleOf`), and its separator and casing. A template of counts
+ * slots, `sampleOf`), its separator and casing, and the words a
+ * concept's translation starts with that it names once for neighbouring
+ * concepts («Выполнено: 1 команда, 1 инструмент», `lead`, #470). A template of counts
  * (slots `{n}` and `{list}` only) reads a summary's first concept, and a
  * later one with bb's capital again (a spelling with a capital); "Updating
  * plan", without a count, its exact entry in `dictionary`. The rest of a
@@ -1119,10 +1121,26 @@ export function summarySources({ patterns, rows = [], dictionary = {}, rules }) 
     number: DIGITS,
   });
   const parts = { heads: [], rests: [], concepts: [], restConcepts: [] };
-  /** The forms of one entry whose spellings read a part. */
+  /** The Han and kana that end a part or a list item (`listSeparator`). */
+  const wide = new Set();
+  const noteEnd = (form) => {
+    const last = [...form.trim()].at(-1) ?? "";
+    if (ENDS_IN_CJK.test(last)) wide.add(last);
+  };
+  /**
+   * The forms of one entry whose spellings read a part: each the words
+   * before its count that the language names once for neighbouring
+   * concepts that start with them (`rules.lead`, #470), and the source of
+   * the rest.
+   */
   const add = (part, spellings, forms, lists) => {
     if (spellings.length === 0) return;
-    for (const form of forms) parts[part].push(formSource(form, lists.text, DIGITS));
+    for (const form of forms.map((text) => text.trim())) {
+      noteEnd(form);
+      const words = rules.lead(sampleOf(form));
+      const lead = form.startsWith(words) ? words : "";
+      parts[part].push({ lead, source: formSource(form.slice(lead.length), lists.text, DIGITS) });
+    }
   };
   for (const { en, text } of patterns) {
     const spellings = en.split("|").map((spelling) => spelling.trim()).filter(countsOnly);
@@ -1158,14 +1176,59 @@ export function summarySources({ patterns, rows = [], dictionary = {}, rules }) 
     add("concepts", [lowerFirst(rules.countless)], [rules.lowercase(countless)], anyLists);
     add("restConcepts", [lowerFirst(rules.countless)], [rules.lowercase(countless)], bbLists);
   }
+  // A part may end in a {list}, whose items are a count template's forms.
+  for (const { en, text } of patterns) {
+    if ((en ?? "").split("|").some((spelling) => COUNT_ITEM.test(spelling.trim()))) text.split("|").forEach(noteEnd);
+  }
+  const anyOf = (forms) => [...new Set(forms)].map((form) => `(?:${form})`).join("|");
+  /**
+   * What a later part's rest goes on its predecessor's list after: "、"
+   * after Han or kana, ", " after anything else, as src/patterns.ts
+   * `listSeparatorAfter` reads the text so far. The predecessor ends in a
+   * form's last letter or in a count's digit, so a lookbehind on the Han
+   * and kana that end the forms tells them; the coverage regexes take no
+   * `u` flag for `ENDS_IN_CJK` itself.
+   */
+  const narrowLetters = [...wide].filter((letter) => letter.length === 1).join("");
+  const wideEnd = [...(narrowLetters.length > 0 ? [`[${narrowLetters}]`] : []), ...[...wide].filter((letter) => letter.length > 1)].join("|");
+  // The separator first, then what it follows: the regex tells a text that has neither fast.
+  const listSeparator = wideEnd.length === 0 ? ", " : `(?:、(?<=(?:${wideEnd})、)|, (?<!(?:${wideEnd}), ))`;
+  /**
+   * Parts as one source: a part with words before its count goes on with
+   * the rest of each later part that starts with the same words, as items
+   * of its list after `listSeparator` (src/patterns.ts `translateConcepts`),
+   * the words named once («Выполнено: 1 команда, 1 инструмент»); the same
+   * words as the language lowercases them in a later part. With `joined`,
+   * only parts that take at least one such item: a summary whose later
+   * concepts all went on the first one's list has no separator.
+   */
+  const partsSource = (own, later, joined = false) => {
+    const plain = [];
+    const byLead = new Map();
+    for (const { lead, source } of own) {
+      if (lead.length === 0) {
+        if (!joined) plain.push(source);
+      } else byLead.set(lead, [...(byLead.get(lead) ?? []), source]);
+    }
+    for (const [lead, forms] of byLead) {
+      const words = rules.lowercase(lead);
+      const items = later.filter((part) => part.lead.length > 0 && rules.lowercase(part.lead) === words).map((part) => part.source);
+      if (items.length === 0 && joined) continue;
+      const rest = items.length === 0 ? "" : `(?:${listSeparator}(?:${anyOf(items)}))${joined ? "+" : "*"}`;
+      plain.push(`${escapeSource(lead)}(?:${anyOf(forms)})${rest}`);
+    }
+    return anyOf(plain);
+  };
   const sources = [];
   for (const [firsts, laters] of [
     [parts.heads, parts.concepts],
     [parts.rests, parts.restConcepts],
   ]) {
     if (firsts.length === 0 || laters.length === 0) continue;
-    const anyOf = (forms) => [...new Set(forms)].map((form) => `(?:${form})`).join("|");
-    sources.push(`^(?:${anyOf(firsts)})(?:${escapeSource(rules.separator)}(?:${anyOf(laters)}))+$`);
+    const next = `${escapeSource(rules.separator)}(?:${partsSource(laters, laters)})`;
+    const joined = partsSource(firsts, laters, true);
+    sources.push(`^(?:${partsSource(firsts, laters)})(?:${next})+$`);
+    if (joined.length > 0) sources.push(`^(?:${joined})(?:${next})*$`);
   }
   return sources;
 }

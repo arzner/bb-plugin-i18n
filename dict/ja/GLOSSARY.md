@@ -513,7 +513,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     progress 作成中／削除中／編集中／名前を変更中：…, 表示中／生成中：…, 実行中：{n}件のコマンド
     (also 件のサブエージェント, 個のツール, 件のプラグインステップ), 調査中：…. A summary of
     several concepts joins them with 、, as the counts of one list:
-    探索：3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド. A group's
+    探索：3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド.
+    Neighbouring concepts with the same noun before ： name it once, the
+    later counts going on as items of the first one's list (#470):
+    実行：1件のコマンド、1個のツール (237 px; with the noun twice,
+    実行：1件のコマンド、実行：1個のツール, 282 px), 実行中：2件のコマンド、1個のツール. A group's
     header keeps the pieces of its first concept and adds the rest after
     the second piece; its verb is the same bare noun before ： (a row: 実行： +
     2件のコマンド、探索：1個のファイル, not the bare 実行しました), so it reads as the

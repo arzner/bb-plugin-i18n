@@ -453,8 +453,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 10. **Work summaries** (#263). One concept per kind of work, a colon after
     the participle as in items 4 and 6: «Создано / Удалено / Изменено /
     Переименовано: {n} файл», «Просмотрено / Сгенерировано: {n}
-    изображение», «Запущено: {n} субагент», «Выполнено: {n} инструмент / шаг
-    плагина», «План обновлён {n} раз / раза»; web research «Изучено в
+    изображение», «Выполнено: {n} команда / субагент / инструмент / шаг
+    плагина» (bb's one verb "Ran", as «Выполняется: …» in progress and the
+    group header's «Выполнено»; not «Запущено: {n} субагент», which kept
+    «Выполнено: 2 команды; запущено: 1 субагент», 335 px, from a phone's
+    row of 326 px, #470), «План обновлён {n} раз / раза»; web research «Изучено в
     интернете: 2 запроса, 1 веб-страница» («в интернете» keeps it apart from
     exploration, so «запрос» needs no «поисковый», #396). In progress, a verb with the count as its
     object where the noun reads the same («Создаёт / Удаляет / Редактирует /
@@ -464,9 +467,18 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «Обновление плана». A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas) and lowercases every one
     after the first: «Изучено: 3 файла, 1 поиск; изменено: 2 файла;
-    выполнено: 1 команда». A group's header keeps the pieces of its first
+    выполнено: 1 команда». Neighbouring concepts whose translations start
+    with the same words before the count name them once, the later counts
+    going on as items of the first one's list (#470): «Выполнено: 1
+    команда, 1 инструмент; изменено: 2 файла», «Выполняется: 2 команды,
+    1 субагент» (the words twice, «Выполнено: 1 команда; выполнено: 1
+    инструмент», took 361 px of a phone's row of 326 px; now 271 px). Only
+    the same words up to the count: «Изучено: 1 файл; изучено в интернете:
+    2 запроса». A group's header keeps the pieces of its first
     concept and adds the rest after the second piece: «Изучено:» + «3
-    файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». Where the bare
+    файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда»; the first
+    concept's words are the verb's piece there, so the next concept names
+    its own: «Выполнено» + «1 команда; выполнено: 1 инструмент». Where the bare
     verb of a single file's row agrees with no count («Удалён»,
     «Переименован», «Удаляется», «Переименовывается», the noun
     «Генерация»), the group's header has a row worded as its template:

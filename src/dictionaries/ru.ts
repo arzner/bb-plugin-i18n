@@ -6822,7 +6822,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Editing {n} file|Editing {n} files", text: "Редактирует {n} файл|Редактирует {n} файла|Редактирует {n} файлов" },
   { en: "Renaming {n} file|Renaming {n} files", text: "Переименовывает {n} файл|Переименовывает {n} файла|Переименовывает {n} файлов" },
   { en: "Running {n} command|Running {n} commands", text: "Выполняется: {n} команда|Выполняется: {n} команды|Выполняется: {n} команд" },
-  { en: "Ran {n} subagent|Ran {n} subagents", text: "Запущено: {n} субагент|Запущено: {n} субагента|Запущено: {n} субагентов" },
+  { en: "Ran {n} subagent|Ran {n} subagents", text: "Выполнено: {n} субагент|Выполнено: {n} субагента|Выполнено: {n} субагентов" },
   { en: "Running {n} subagent|Running {n} subagents", text: "Выполняется: {n} субагент|Выполняется: {n} субагента|Выполняется: {n} субагентов" },
   { en: "Running {n} tool|Running {n} tools", text: "Выполняется: {n} инструмент|Выполняется: {n} инструмента|Выполняется: {n} инструментов" },
   { en: "Running {n} plugin step|Running {n} plugin steps", text: "Выполняется: {n} шаг плагина|Выполняется: {n} шага плагина|Выполняется: {n} шагов плагина" },

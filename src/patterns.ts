@@ -81,10 +81,13 @@
  *   `translateLabel` (its exact entry), and joins the translations as the
  *   language writes such a list (`SUMMARY_JOINS`): a separator of its own,
  *   and the first letter of a later concept lowercased where the language
- *   writes the verb so inside a sentence. A summary so split is read so
- *   or not at all: no other template reads it ("Ran {name}" would take "2
- *   commands, explored 1 file" for a name). The same holds for the rest of
- *   a group's header after its verb ("Ran" + "2 commands, explored 1
+ *   writes the verb so inside a sentence; a later concept whose
+ *   translation starts with the same words as the one before goes on that
+ *   one's list, the words named once («Выполнено: 1 команда,
+ *   1 инструмент», #470). A summary so split is read so or not at all:
+ *   no other template reads it ("Ran {name}" would take "2 commands,
+ *   explored 1 file" for a name). The same holds for the rest of a
+ *   group's header after its verb ("Ran" + "2 commands, explored 1
  *   file"): its first piece is counts, translated by a count template or
  *   a lone `{list}`; a row entry takes it with its own first piece and
  *   the concepts after it (`PatternMatcher.summaryTail`, rows.ts).
@@ -270,6 +273,9 @@ const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
  */
 const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
 
+/** What the language writes after `text`, a translated item, before the next item of its list (`joinListItems`). */
+const listSeparatorAfter = (text: string): string => (ENDS_IN_CJK.test(text) ? "、" : LIST_SEPARATOR);
+
 /**
  * Translated items of a list bb joined with ", " (`LIST_SEPARATOR`), joined
  * as the language writes such a list: ", ", or "、" after an item that ends
@@ -279,7 +285,7 @@ const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/
 export function joinListItems(items: readonly string[]): string {
   let text = "";
   for (const item of items) {
-    if (text.length > 0) text += ENDS_IN_CJK.test(text) ? "、" : LIST_SEPARATOR;
+    if (text.length > 0) text += listSeparatorAfter(text);
     text += item;
   }
   return text;
@@ -377,23 +383,41 @@ const COUNTLESS_CONCEPT = "Updating plan";
  * the parts of a list whose parts hold commas use it here; Chinese
  * joins clauses with "，" (its "、" joins the items of one list),
  * Japanese with "、"; Korean keeps ASCII marks.
+ *
+ * `leads`: a later concept whose translation starts with the same words
+ * before its count as the concept before it (`SUMMARY_LEAD`) goes on that
+ * one's list, its words named once (#470): «Выполнено: 1 команда,
+ * 1 инструмент», not «…; выполнено: 1 инструмент»; „Läuft: 2 Befehle,
+ * 1 Tool“, «実行：1件のコマンド、1個のツール», «正在运行 1 条命令、1 个工具»,
+ * «Ejecutando 1 comando, 1 herramienta». Not in Korean, whose concepts
+ * start with their noun («이미지 1장 확인함, 이미지 2장 생성함»): the
+ * words two concepts share there are no verb.
  */
 interface SummaryJoin {
   readonly separator: string;
   readonly lowercase: "first" | "verb" | "never";
+  readonly leads: boolean;
 }
 const SUMMARY_JOINS: Readonly<Record<string, SummaryJoin>> = {
-  de: { separator: "; ", lowercase: "verb" },
-  es: { separator: "; ", lowercase: "first" },
-  ja: { separator: "、", lowercase: "never" },
-  ko: { separator: ", ", lowercase: "never" },
-  pt: { separator: "; ", lowercase: "first" },
-  ru: { separator: "; ", lowercase: "first" },
-  uk: { separator: "; ", lowercase: "first" },
-  zh: { separator: "，", lowercase: "never" },
+  de: { separator: "; ", lowercase: "verb", leads: true },
+  es: { separator: "; ", lowercase: "first", leads: true },
+  ja: { separator: "、", lowercase: "never", leads: true },
+  ko: { separator: ", ", lowercase: "never", leads: false },
+  pt: { separator: "; ", lowercase: "first", leads: true },
+  ru: { separator: "; ", lowercase: "first", leads: true },
+  uk: { separator: "; ", lowercase: "first", leads: true },
+  zh: { separator: "，", lowercase: "never", leads: true },
 };
 /** bb's own way, for a language without a rule of its own. */
-const ENGLISH_JOIN: SummaryJoin = { separator: LIST_SEPARATOR, lowercase: "first" };
+const ENGLISH_JOIN: SummaryJoin = { separator: LIST_SEPARATOR, lowercase: "first", leads: false };
+/**
+ * The words a concept's translation starts with before its first count,
+ * up to the space or the colon before it: «Выполнено: » of «Выполнено:
+ * 1 команда», "Ejecutando " of "Ejecutando 2 comandos", "実行：" of
+ * "実行：1件のコマンド". None where it starts with its count ("2 comandos
+ * ejecutados") or has none («Обновление плана»).
+ */
+const SUMMARY_LEAD = /^\D*[\s:：](?=\d)/u;
 /** A capital that starts a word, not an acronym ("CLI"). */
 const LEADING_CAPITAL = /^\p{Lu}(?!\p{Lu})/u;
 /** German: a capitalized verb (or two words) before a colon, „Ausgeführt:“, „Wird erkundet:“. */
@@ -422,7 +446,14 @@ function summaryJoinOf(locale: string): SummaryJoin {
  * - `countless`: bb's one concept without a count, "Updating plan", which
  *   its exact entry translates;
  * - `separator` and `lowercase`: what the language writes before each
- *   later concept's translation, and that translation as it stands there.
+ *   later concept's translation, and that translation as it stands there;
+ * - `lead`: the words a concept's translation starts with before its count
+ *   («Выполнено: »), which the language names once where neighbouring
+ *   concepts start with the same (`SummaryJoin.leads`, #470): the later
+ *   one stands after the one before as an item of its list, without them
+ *   and the separator (", ", "、" after Han or kana, as `joinListItems`
+ *   writes it); "" where the language names every concept's words or the
+ *   translation has none.
  */
 export interface WorkSummaryRules {
   readonly next: RegExp;
@@ -433,6 +464,7 @@ export interface WorkSummaryRules {
   readonly countless: string;
   readonly separator: string;
   lowercase(text: string): string;
+  lead(text: string): string;
 }
 
 export function workSummaryRules(locale: string): WorkSummaryRules {
@@ -450,6 +482,7 @@ export function workSummaryRules(locale: string): WorkSummaryRules {
         join.lowercase === "first" ? LEADING_CAPITAL.test(text) : join.lowercase === "verb" && LEADING_VERB.test(text);
       return lower ? `${text.charAt(0).toLocaleLowerCase(locale)}${text.slice(1)}` : text;
     },
+    lead: (text: string): string => (join.leads ? (SUMMARY_LEAD.exec(text)?.[0] ?? "") : ""),
   };
 }
 
@@ -959,17 +992,31 @@ export function compilePatterns(
     return text === null || text.length === 0 || text === part ? null : { template: part, text };
   };
 
-  /** The later concepts of a summary translated, each with the language's separator before it. */
+  /**
+   * The later concepts of a summary translated, each with the language's
+   * separator before it, or, where it starts with the same words as the
+   * one before, as an item of that one's list (`WorkSummaryRules.lead`,
+   * #470). `before` is the translation before them, the first concept's;
+   * none for the rest of a group's header, whose first concept's words a
+   * row writes in a piece of their own.
+   */
   const translateConcepts = (
     concepts: readonly string[],
     translateLabel?: LabelTranslator,
+    before = "",
   ): { readonly text: string; readonly templates: readonly string[] } | null => {
     let text = "";
+    let lead = join.lead(before);
     const templates: string[] = [];
     for (const concept of concepts) {
       const found = translatePart(`${concept.charAt(0).toUpperCase()}${concept.slice(1)}`, translateLabel);
       if (found === null) return null;
-      text += join.separator + join.lowercase(found.text);
+      const own = join.lead(found.text);
+      text +=
+        own.length > 0 && own === lead
+          ? listSeparatorAfter(text.length > 0 ? text : before) + found.text.slice(own.length)
+          : join.separator + join.lowercase(found.text);
+      lead = own;
       templates.push(found.template);
     }
     return { text, templates };
@@ -982,7 +1029,7 @@ export function compilePatterns(
   ): PatternMatch | null => {
     const head = translatePart(summary.head, translateLabel);
     if (head === null) return null;
-    const rest = translateConcepts(summary.concepts, translateLabel);
+    const rest = translateConcepts(summary.concepts, translateLabel, head.text);
     if (rest === null) return null;
     // The templates that read it, in order: what `explain` names.
     return { template: [head.template, ...rest.templates].join(" + "), text: head.text + rest.text };
