@@ -3,6 +3,60 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.131 (bb 0.52.0)
+
+- A skill's description in the skills registry, on bb's skills page, stays
+  as its author wrote it (#391): it is third-party text, as a plugin's
+  overview is (`SKILL_REGISTRY_DESCRIPTION_SELECTOR` of src/translate.ts, a
+  protected area for its text and its attributes). bb's own words on the
+  card (its button's label, "Fork «<skill>» into a new bb skill", the
+  installs and stars, the byline) are translated as before; a registry
+  skill's own page shows no summary, and its SKILL.md is kept as Markdown
+  already. The live check leaves the descriptions out of its count: on
+  `extensions_skills` in ru 31 labels translated as before and 1 English
+  string left instead of 22 (bb's intro, #469), so coverage rises by 0.5
+  to 0.8 points in every language. The dictionaries' descriptions of
+  third-party plugins are not changed here.
+- The live check reads a one-piece row's title with bb's tail after it
+  ("Read file (13s)", "Provider rate limit reached (error)", "… (3s,
+  error)") as the translator writes it (#464): the DOM-free part of the
+  translator's `onePieceRowHint` is in src/summary-status.ts
+  (`rowHintTail`, `rowHintPieces`, `translateRowHint`), which the
+  translator calls and the live check's page runs with the rest of the
+  engine. The page reads it in a `title` only, as bb wrote it (a
+  provider's message may end in a space), the piece as the translator
+  reads it in its row (the row's lead by its context entry, else its exact
+  entry, with or without its trailing mark as the translator writes it
+  after the value, its spaces squeezed and no longer than the translator
+  looks up; only where none of these reads it, a tool's name after bb's
+  lead and one space by the entries of `tool-row` where bb shows no
+  status, and a warning's, an
+  error's or a diagnostic event's row by the entries of `notice-row`),
+  the status word by the language's `timeline-row-status` context entry. A row's title the
+  plugin wrote so counts as translated, and its English is recorded for
+  the popover pass's title tooltips. The translator still reads a
+  duration as the row's decoration shows it, bb's milliseconds too.
+- The popover pass tells the GitHub plugin's look-alike menus apart
+  (#465): in the plugin a trigger's key holds the heading it stands
+  beside, else its list's selected tab, so the "Edit" of the assignees and
+  the one of the labels, and a row's "⋮" of the issues and the one of the
+  pull requests, each open once per layout; a label or a place with the
+  key's `|` in it cannot pass for another's. A trigger that shows one
+  text, which the plugin wrote over bb's English as the page recorded it
+  and which an entry or a context entry of that English reads so
+  (`knownText`), is not looked up by that text in the language's
+  translations of the skip list, where the same words may be another
+  label's: zh-TW's state menus (開啟, its word for "Open" and for "Turn
+  on") open now.
+  `SKIP_LABEL` still reads its English and its text as shown, a trigger
+  with any other text beside it, shown or hidden, is held to the skip list
+  as before, and one whose English changed under the same text since it
+  was listed is not clicked.
+- The settings search hands a chosen hit to bb's field by an `input` event
+  of the field's window, not of the realm the module loaded in (#468). No
+  change in bb, where the two are one; a tool that runs the module beside
+  a page made later (Node.js with jsdom) no longer turns the search off.
+
 ## 0.12.130 (bb 0.52.0)
 
 - Shorter words in the work summaries a phone's row cuts (#471), measured
