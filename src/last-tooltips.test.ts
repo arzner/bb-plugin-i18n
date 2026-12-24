@@ -200,6 +200,35 @@ describe.each(REGISTRY)("the last tooltips in %s", (locale) => {
       expect(byId("file").getAttribute("title")).toBe("Deleted · docs/old.md");
     });
 
+    it("reads the title again when only the row's icon names another state", async () => {
+      start(changes(fileRow("file", "Modified", "DiffModified", "Settings").replace('title="Modified · Settings"', 'title="Deleted · Settings"')));
+      expect(byId("file").getAttribute("title")).toBe("Deleted · Settings");
+      byId("file-state").setAttribute("aria-label", "Deleted");
+      await settle();
+      expect(byId("file").getAttribute("title")).toBe(hints.translate("changed-file", "Deleted · Settings", "Settings"));
+      byId("file-state").setAttribute("aria-label", "Added");
+      await settle();
+      expect(byId("file").getAttribute("title")).toBe("Deleted · Settings");
+    });
+
+    it("gives a button moved into a file's place its other hints back, its title read there", async () => {
+      start(
+        changes(fileRow("file", "Modified", "DiffModified", "Settings")) +
+          `<div id="elsewhere"><button type="button" id="moved" aria-label="Settings" title="Modified · Settings">Settings</button></div>`,
+      );
+      expect(byId("moved").getAttribute("aria-label")).toBe(translateValue(dictionary, "Settings", templates) ?? "Settings");
+      byId("file").replaceWith(byId("moved"));
+      await settle();
+      expect(byId("moved").getAttribute("aria-label")).toBe("Settings");
+      expect(byId("moved").getAttribute("title")).toBe(hints.translate("changed-file", "Modified · Settings", "Settings"));
+      expect(byId("moved").textContent).toBe("Settings");
+    });
+
+    it("leaves another plugin's row of the same markup as written", () => {
+      start(plugin("acme-notes", changes(fileRow("foreign", "Modified", "CircleQuestion", "Settings"), false)));
+      expect(byId("foreign").getAttribute("title")).toBe("Modified · Settings");
+    });
+
     it("leaves a commit's subject, a title outside an info section, a row without bb's state or with another as written", () => {
       const strayRow = fileRow("stray", "Added", "DiffAdded", "notes.md").replace(/ role="img" id="stray-state" aria-label="Added"/, "");
       const otherState = fileRow("other", "Modified", "DiffModified", "a.md").replace('title="Modified · a.md"', 'title="Added · a.md"');
