@@ -1339,24 +1339,54 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
  * part (`translateCountdown`, `readRetryStatus`, `translateRetryStatus`,
  * with or without a retry cell that tells bb restarted); a queued
  * message's notice by its entries' shapes (queued-status.ts reads its kind
- * by its icon, which the page does not see). A pull request's labels and
- * an update's hint, whose readers import other modules, are not read; nor
- * a switch bb words with a plugin's id, whose name the plugin takes from
- * the card's heading (translator.ts `namePlace`), nor a row's `title`
- * with bb's status after it, which the plugin joins from two translations
- * (translator.ts `onePieceRowHint`, #464). Two names side by side are
- * read up to `MOST` ways of splitting them.
+ * by its icon, which the page does not see). A timeline row's `title` of
+ * one piece with bb's duration or status after it (#464), a `title` only,
+ * is read by src/summary-status.ts as the translator reads it
+ * (`onePieceRowHint`): the piece before bb's tail (`rowHintPieces`,
+ * `rowHintTail`), the piece as its row reads it (translator.ts
+ * `onePieceText`: the row's lead by its context entry, `leadWords`, the
+ * entries of `timelineRow: lead`, else its exact entry, also without its
+ * trailing mark, `punctuation`, its spaces squeezed, up to `scanLimit`
+ * characters, translate.ts `scanLimit`; only where none reads it, a tool's
+ * name after a lead of `VALUE_TOOL_LEAD` by the entries of `tool-row`
+ * where bb shows no status, and the entries
+ * of a warning's, an error's or a diagnostic event's row, never a
+ * body's), the status
+ * word by its context entry (`statusWords`, the entries of `markup:
+ * timeline-row-status`, else its exact entry or a template), joined by
+ * `translateRowHint`. A pull
+ * request's labels and an update's hint, whose readers import other
+ * modules, are not read; nor a switch bb words with a plugin's id, whose
+ * name the plugin takes from the card's heading (translator.ts
+ * `namePlace`). Two names side by side are read up to `MOST` ways of
+ * splitting them.
  *
- * Returns `(lookup) => (before, after)`: given `lookup(english)`, the
- * dictionary's own translation of an English text or undefined (no
- * context entry: those hold in their places only), a
+ * Returns `(lookup) => (before, after, rows = false)`: given
+ * `lookup(english)`, the dictionary's own translation of an English text
+ * or undefined (no context entry: those hold in their places only), a
  * function that returns null where nothing of the places reads `before`,
- * else whether `after` is what the plugin writes for it there. Uses
- * nothing outside its arguments.
+ * else whether `after` is what the plugin writes for it there; with
+ * `rows` (a `title`: `true`, or the `title` as bb wrote it) also as a
+ * row's hint with bb's tail. Uses nothing outside its arguments.
  */
-export function nameHintMatcher(engine, { entries, locale = null, templates = [] }) {
+export function nameHintMatcher(
+  engine,
+  { entries, locale = null, templates = [], statusWords = [], leadWords = [], punctuation = null, scanLimit = null },
+) {
   const rules = entries.length === 0 ? null : engine.names.compileNameHints(entries);
-  const { names: hints, queued } = engine;
+  const { names: hints, queued, status: rowHints } = engine;
+  // bb's status word after a row, and a row's lead, by its context entry:
+  // the first one of the word, as the translator's lookup takes it.
+  const firstOf = (words) => {
+    const found = new Map();
+    for (const { en, text } of words) if (!found.has(en)) found.set(en, text);
+    return found;
+  };
+  const statusEntries = firstOf(statusWords);
+  const leadEntries = firstOf(leadWords);
+  // src/translate.ts TRAILING_PUNCTUATION; its mark after a value as summary-status.ts `trailingMark` writes it.
+  const trailing = punctuation === null ? null : new RegExp(punctuation);
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
   const separator = engine.patterns.LABEL_SEPARATOR;
   // The places read by code of their own; a queued notice's reader is its entries' shapes.
   const ownCode = new Set([...hints.TEXT_NAMES].filter((place) => place !== "queued-notice"));
@@ -1384,6 +1414,8 @@ export function nameHintMatcher(engine, { entries, locale = null, templates = []
     /\{[a-z][a-z0-9]*\}/.test(pattern) ? hints.readingsIn(pattern, text, [], MOST) : pattern === text ? [[]] : [];
   // The kinds of row a warning's or an error's message reads in (name-hints.ts `NoticeRow`, `NoticeBody`).
   const NOTICE_ROWS = [undefined, "warning", "error", "diagnostic", "warning-body", "operation-body", "setup-body"];
+  // The rows whose title is their one piece (translator.ts `noticeRowOf`): not a body's.
+  const ROW_NOTICES = ["warning", "error", "diagnostic"];
   /** Every way of taking one item of each list (`lists`), at most `most`. */
   const each = (lists, most = 64) => {
     let ways = [[]];
@@ -1411,51 +1443,128 @@ export function nameHintMatcher(engine, { entries, locale = null, templates = []
         : place === "thread"
           ? [asWritten, labelValue, threadStatus]
           : [asWritten, labelValue];
-    const verdictOf = (before, after) => {
-      let verdict = null;
+    // bb's status word as a single row shows it (translator.ts `onePieceRowHint`): its context entry, else its exact entry or a template.
+    const statusWord = (word) => statusEntries.get(word) ?? lookup(word) ?? templateText(word) ?? null;
+    /**
+     * What the places of the name hints' table write for `before`, in
+     * turn (`writesOf`), only `only`'s where given; `null` for a reading of
+     * a place that writes none there.
+     */
+    function* placeWrites(before, only = null) {
       for (const shape of shapes) {
+        if (only !== null && shape.place !== only) continue;
         const read = readings(shape.en, before);
         if (read.length === 0) continue;
-        verdict = false;
+        yield null;
         const labels = shape.label ? labelsOf(shape.place) : [asWritten];
         for (const names of read) {
           const shownOf = (name) =>
             [...new Set([name, lookup(name) ?? name, ...(shape.byTemplate ? [templateText(name) ?? name] : [])])];
           const shownWays = shape.shown ? each(names.map(shownOf)) : [names];
           for (const shown of shownWays) {
-            for (const label of labels) {
-              if (rules.translate(shape.place, before, names, shown, label) === after) return true;
-            }
+            for (const label of labels) yield rules.translate(shape.place, before, names, shown, label);
           }
         }
       }
+    }
+    // A row's lead by its context entry, else its exact entry (translator.ts
+    // `onePieceText`: `resolveValue` with the row's context).
+    const leadText = (text) => leadEntries.get(text) ?? lookup(text) ?? null;
+    /**
+     * The one piece of a timeline row as the translator reads it there
+     * (translator.ts `onePieceText`), every text it may write, in turn,
+     * `tail` bb's after it (`rowHintTail`): the piece by the row's context
+     * entry or its exact entry, else the same without its trailing mark and
+     * the mark after it as `trailingMark` writes it, its spaces squeezed for
+     * the lookup and kept at either end, up to `scanLimit` characters
+     * (`resolveValue`); where none of these reads it, a tool's name by the
+     * entries of `tool-row` (`toolRowName`: a lead of `VALUE_TOOL_LEAD`;
+     * bb's own leads, "Running command", have entries of their own), in a
+     * tool's row only, which shows no status; and a warning's, an error's
+     * or a diagnostic event's row by the entries of `notice-row` for that
+     * row, never a body's.
+     */
+    function* pieceWrites(piece, tail) {
+      // translate.ts `EDGES`, without its backtracking over a long run of spaces.
+      const core = piece.trim();
+      const key = squeeze(core);
+      if (key !== "" && (scanLimit === null || piece.length <= scanLimit)) {
+        const before = piece.slice(0, piece.length - piece.trimStart().length);
+        const after = piece.slice(piece.trimEnd().length);
+        const exact = leadText(key);
+        if (exact !== null) {
+          yield `${before}${exact}${after}`;
+          return;
+        }
+        const mark = trailing?.exec(key) ?? null;
+        const base = mark === null ? null : leadText(mark[1]);
+        if (base) {
+          yield `${before}${base}${rowHints.trailingMark(base, mark[2])}${after}`;
+          return;
+        }
+      }
+      if (tail.status === null && hints.VALUE_TOOL_LEAD.test(piece)) yield* placeWrites(piece, "tool-row");
+      for (const row of ROW_NOTICES) {
+        const reading = hints.readNotice(entries, piece, row);
+        if (reading !== null) yield hints.translateNotice(rules, entries, reading);
+      }
+    }
+    /**
+     * Every text the plugin may write for `before` in a place, in turn, and
+     * `null` for a reading of a place that writes none there; nothing
+     * where no place reads it. With `rows`, a `title`'s (`true`, or the
+     * `title` as bb wrote it, its spaces kept), also as a timeline row's
+     * hint of one piece with bb's tail after it (#464), its spaces
+     * squeezed as the page compares texts.
+     */
+    function* writesOf(before, rows = false) {
+      yield* placeWrites(before);
       // What the plugin reads by code of its own.
       for (const row of NOTICE_ROWS) {
         const reading = hints.readNotice(entries, before, row);
-        if (reading === null) continue;
-        verdict = false;
-        if (hints.translateNotice(rules, entries, reading) === after) return true;
+        if (reading !== null) yield hints.translateNotice(rules, entries, reading);
       }
-      if (queued.countdownNumber(before.replace(/^· /, "")) !== null) {
-        verdict = false;
-        if (queued.translateCountdown(before, words) === after) return true;
-      }
+      if (queued.countdownNumber(before.replace(/^· /, "")) !== null) yield queued.translateCountdown(before, words);
       for (const restarted of [null, true, false]) {
         const status = queued.readRetryStatus(before, restarted);
-        if (status === null) continue;
+        if (status !== null) yield queued.translateRetryStatus(status, words);
+      }
+      // A timeline row's hint of one piece, bb's duration or status after it
+      // in parentheses: summary-status.ts reads and joins it as the
+      // translator does.
+      const hint = typeof rows === "string" ? rows : before;
+      if (!rows || !rowHints || !hint.endsWith(")")) return;
+      for (const piece of rowHints.rowHintPieces(hint)) {
+        const tail = rowHints.rowHintTail(hint, piece);
+        if (tail === null) continue;
+        yield null;
+        const word = tail.status === null ? null : statusWord(tail.status);
+        if (tail.status !== null && word === null) continue;
+        const seen = new Set();
+        for (const text of pieceWrites(piece, tail)) {
+          if (text === null || seen.has(text)) continue;
+          seen.add(text);
+          const written = rowHints.translateRowHint(piece, tail, { piece: () => text, status: () => word });
+          yield written === null ? null : squeeze(written);
+        }
+      }
+    }
+    const verdictOf = (before, after, rows) => {
+      let verdict = null;
+      for (const text of writesOf(before, rows)) {
+        if (text === after) return true;
         verdict = false;
-        if (queued.translateRetryStatus(status, words) === after) return true;
       }
       return verdict;
     };
     // Every entry is tried: once per English and what replaced it.
     const known = new Map();
-    return (before, after) => {
+    return (before, after, rows = false) => {
       if (rules === null) return null;
-      const key = JSON.stringify([before, after]);
+      const key = JSON.stringify([before, after, rows]);
       if (!known.has(key)) {
         if (known.size >= 1024) known.clear();
-        known.set(key, verdictOf(before, after));
+        known.set(key, verdictOf(before, after, rows));
       }
       return known.get(key);
     };
@@ -1512,7 +1621,10 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * With `placed` (a `nameHintMatcher`), a text the plugin writes in a
  * place around the place's names (#452) pairs where the plugin's engine of
  * name hints writes it so, given the dictionary's own translations (the
- * first `own` of `entries`, before the context entries).
+ * first `own` of `entries`, before the context entries); a timeline row's
+ * hint with bb's tail only where `attribute`, the fourth argument of what
+ * it returns (`recordOriginals` gives it), is "title" (#464), read from the
+ * fifth, the `title` as bb wrote it.
  */
 export function translationMatcher({ entries, punctuation, templatePairs, summary = null, placed = null, own = entries.length }) {
   // One English key may have several translations: the exact entry and its
@@ -1541,13 +1653,14 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
   // The dictionary's own translation of a text: the first `own` entries are the dictionary's, then come the context entries'.
   const ownTexts = new Map(entries.slice(0, own).map(([english, text]) => [english, text]));
   const place = placed === null ? null : placed((english) => ownTexts.get(english));
-  return (before, after) => {
+  return (before, after, node = null, attribute = null, raw = null) => {
     if (entryOf(before, after)) return true;
     // A summary is read so or not at all: no other template reads it.
     const verdict = summary === null ? null : summary(before, after);
     if (verdict !== null) return verdict;
-    // Out of its place a text of a place reads like any other.
-    if (place !== null && place(before, after) === true) return true;
+    // Out of its place a text of a place reads like any other; a row's
+    // hint with bb's tail is a `title` only (#464), read as bb wrote it.
+    if (place !== null && place(before, after, attribute === "title" ? (raw ?? true) : false) === true) return true;
     return templateOf(before, after);
   };
 }
@@ -1563,7 +1676,9 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
  * element, keyed by the element: the clipped-placeholder check measures
  * the English beside the translation (#336). A node that turns from one
  * translation of its English into another (a context entry that holds in
- * one place and not in the next) keeps its English.
+ * one place and not in the next) keeps its English. `isTranslation` gets
+ * the English and the text, squeezed, the node, `attribute` and the
+ * English as it was.
  */
 export function recordOriginals(isTranslation, attribute = null) {
   const originals = new WeakMap();
@@ -1589,9 +1704,9 @@ export function recordOriginals(isTranslation, attribute = null) {
       const after = squeeze(value ?? "");
       if (value !== null && before === after) continue;
       const known = originals.get(node);
-      if (value !== null && before && isTranslation(before, after, node)) {
+      if (value !== null && before && isTranslation(before, after, node, attribute, record.oldValue)) {
         originals.set(node, { original: record.oldValue, written: value });
-      } else if (value !== null && known && isTranslation(squeeze(known.original), after, node)) {
+      } else if (value !== null && known && isTranslation(squeeze(known.original), after, node, attribute, known.original)) {
         // Another translation of the same English: a context entry of
         // another place ("Clave" next to Save, "Clave de API" elsewhere).
         originals.set(node, { original: known.original, written: value });
@@ -2453,7 +2568,9 @@ export function usageInputs(entries, kinds) {
  * for `summaryMatcher`: `engine`, the source of the plugin's engine
  * (tools/livecheck-engine.mjs `engineSource`), with what it reads,
  * `locale` among them). `punctuation` is the source of
- * TRAILING_PUNCTUATION (src/translate.ts). Without `engine`,
+ * TRAILING_PUNCTUATION (src/translate.ts), `scanLimit` its `scanLimit` of
+ * the dictionary, the longest text the translator looks up (a timeline
+ * row's piece, #464; none where not given). Without `engine`,
  * summary-specific pairing is disabled: a summary pairs with its English
  * only where a template's pair reads both ("Ran {name}"). `nameHints`:
  * the language's entries of every place (src/dictionaries/<lang>.ts
@@ -2478,6 +2595,7 @@ export function pageInputs({
   nameHints = [],
   githubListTime = [],
   punctuation,
+  scanLimit = null,
   rules,
   locale,
   engine = null,
@@ -2517,7 +2635,25 @@ export function pageInputs({
       engine === null
         ? null
         : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {}, exact },
-    names: engine === null ? null : { engine, entries: nameHints.map(({ en, text, place }) => ({ en, text, place })), locale, templates: patterns },
+    names:
+      engine === null
+        ? null
+        : {
+            engine,
+            entries: nameHints.map(({ en, text, place }) => ({ en, text, place })),
+            locale,
+            templates: patterns,
+            // bb's status word after a timeline row, by its context entries (#464), one that keeps the English too.
+            statusWords: context
+              .filter(({ condition, value }) => condition === "markup" && value === "timeline-row-status")
+              .map(({ en, text }) => ({ en, text })),
+            // A timeline row's lead by its context entries, as a row's one piece reads (review of #467).
+            leadWords: context
+              .filter(({ condition, value }) => condition === "timelineRow" && value === "lead")
+              .map(({ en, text }) => ({ en, text })),
+            punctuation,
+            scanLimit,
+          },
     layoutPieces: rowLayoutEntries(rows),
     protection,
     dom,
@@ -2863,7 +2999,7 @@ export function pageScript({
     // The texts of a place (#452), by the plugin's engine of name hints.
     names === null
       ? "window.__i18nNames = null;"
-      : `window.__i18nNames = (${nameHintMatcher})(window.__i18nEngine, ${JSON.stringify({ entries: names.entries, locale: names.locale ?? null, templates: names.templates ?? [] })});`,
+      : `window.__i18nNames = (${nameHintMatcher})(window.__i18nEngine, ${JSON.stringify({ entries: names.entries, locale: names.locale ?? null, templates: names.templates ?? [], statusWords: names.statusWords ?? [], leadWords: names.leadWords ?? [], punctuation: names.punctuation ?? null, scanLimit: names.scanLimit ?? null })});`,
     `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs, own: own ?? entries.length })}, { summary: window.__i18nSummary, placed: window.__i18nNames }));`,
     // A text of a usage window's button is a translation of its English only in its span (#206).
     usage === null

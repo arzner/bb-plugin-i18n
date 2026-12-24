@@ -385,6 +385,7 @@ const {
   TRANSLATE_NO,
   TRANSLATE_YES,
   USER_CONTENT_SELECTOR,
+  scanLimit,
   translateValue,
 } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
@@ -462,6 +463,8 @@ for (const code of locales) {
     // src/github-list-time.ts).
     githubListTime,
     punctuation: TRAILING_PUNCTUATION.source,
+    // The longest text the translator looks up (a row's title too, #464).
+    scanLimit: scanLimit(dictionary),
     rules: workSummaryRules(code),
     locale: code,
     engine,

@@ -2,6 +2,7 @@
  * The plugin's own matching engine for the page of the live check (#280):
  * src/patterns.ts (templates, work summaries), src/rows.ts (rows),
  * src/name-hints.ts and src/queued-status.ts (the texts of a place, #452),
+ * src/summary-status.ts (a timeline row's hint with bb's status, #464),
  * transpiled from TypeScript as they are (comments left out); none imports
  * a module but src/dom.ts, which is inlined in its place. The page runs
  * them to tell what the plugin writes for a work summary of several
@@ -46,15 +47,16 @@ function transpile(root, file) {
 
 /**
  * The source of a function expression that returns `{ patterns, rows,
- * names, queued }`, the exports of src/patterns.ts, src/rows.ts,
- * src/name-hints.ts and src/queued-status.ts of the checkout at `root`,
+ * names, queued, status }`, the exports of src/patterns.ts, src/rows.ts,
+ * src/name-hints.ts, src/queued-status.ts and src/summary-status.ts of the checkout at `root`,
  * each module in a scope of its own. It uses nothing outside itself, so `pageScript` can inline it
  * in the page.
  */
 export function engineSource(root) {
   return (
     `function () {\nreturn { patterns: ${scoped(root, "patterns.ts")}, rows: ${scoped(root, "rows.ts")}, ` +
-    `names: ${scoped(root, "name-hints.ts")}, queued: ${scoped(root, "queued-status.ts")} };\n}`
+    `names: ${scoped(root, "name-hints.ts")}, queued: ${scoped(root, "queued-status.ts")}, ` +
+    `status: ${scoped(root, "summary-status.ts")} };\n}`
   );
 }
 

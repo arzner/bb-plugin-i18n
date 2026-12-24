@@ -1802,11 +1802,14 @@ placeholders:
   изображение (ошибка)», «Файл прочитан (3s, ошибка)»,
   «ファイルを読み取りました（3s、エラー）»); a row that holds an agent's
   words (a command, a path, a command's description, a system row's
-  message, whose error bb writes in the destructive colour) keeps its
-  hint as written whole, also one that reads like a key ("Build (3s,
-  error)") or a template ("Ran (3s, error)"). A command's description that
-  reads exactly like a provider's label ("Read file") cannot be told from
-  that label and is read as it. Without a status, the hint of a row of an
+  message no entry reads, whose error bb writes in the destructive colour)
+  keeps its hint as written whole, also one that reads like a key ("Build
+  (3s, error)") or a template ("Ran (3s, error)"); a system row's message
+  that an entry reads (a warning's, an error's, a failed operation's, of
+  one piece) is translated with its status after it («Prompt durch einen
+  UserPromptSubmit-Hook blockiert: … (Fehler)», #380, #464). A command's
+  description that reads exactly like a provider's label ("Read file")
+  cannot be told from that label and is read as it. Without a status, the hint of a row of an
   agent's work of one piece reads as that piece, bb's duration after it as
   written («Файл прочитан (3s)», «Выполнено: mcp__notes (3s)», #358); a
   piece that stays English keeps its hint English too.
@@ -2899,7 +2902,15 @@ writes it so: a work summary (#280), a text of a place, which the plugin
 translates by the place's name hints around a name the page shows ("Install
 «<plugin>»", "Open in <editor>", a queued message's notice, a retry's status
 part by part, `nameHintMatcher` in `tools/livecheck-screens.mjs`, #452), also
-a title tooltip. It measures
+a title tooltip, and a timeline row's title of one piece with bb's duration
+or status after it, read and joined by `src/summary-status.ts` as the
+translator reads it ("Datei gelesen (13s)", a hook's error «… (Fehler)»,
+#464): in a `title` only, as bb wrote it (a provider's message may end in a
+space), its piece as the row reads it (the row's lead by its context entry,
+its exact entry with or without a trailing mark, its spaces squeezed, no
+longer than the translator looks up; only where none reads it a tool's
+name after bb's lead and one space, where bb shows no status, or a
+warning's or an error's row), never by another place's reading. It measures
 a label by the element whose own text it is, and a label whose words sit in
 a child element (a clamped `<p>` around a `<span>`) by the element that cuts
 it, listed apart (#72); bb's English of a cut label is laid out on the

@@ -2549,9 +2549,10 @@ const scanLimits = new WeakMap<object, number>();
  * The longest raw value worth looking at for this dictionary. A text node
  * longer than twice its longest key cannot normalize down to any key (unless
  * it is mostly whitespace, which interface labels are not), so it is dropped
- * with one length comparison, before any regex touches it.
+ * with one length comparison, before any regex touches it. The live check's
+ * page reads a row's title with the same limit (#464).
  */
-function scanLimit(dictionary: Readonly<Record<string, string>>): number {
+export function scanLimit(dictionary: Readonly<Record<string, string>>): number {
   let limit = scanLimits.get(dictionary);
   if (limit === undefined) {
     let longest = MAX_STRING_LENGTH;

@@ -414,6 +414,16 @@ export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage
 export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait", "pull-request-label", "update-action"]);
 
 /**
+ * A lead of a tool's row with the provider's label built from a value
+ * (bb 0.52 thread-detail `Bf`, `tool-row`): a tool's name after one of
+ * agent-words.ts `TOOL_NAME_LEADS`, or a machine's after bb harness's
+ * "Reading on " and "Read on ", one space, then the name. Here, without
+ * an import, so that the live check's page reads a row's title by it too
+ * (agent-words.ts `isValueToolLead`, #464).
+ */
+export const VALUE_TOOL_LEAD = /^(?:Running|Ran|Reading on|Read on) \S/;
+
+/**
  * What holds a label of a table place (`LABEL_PLACES`): a text node, one
  * of the element's hints, or the text of the tooltip (Radix's, in its
  * portal) whose trigger is the element (part 3: the trigger is the element

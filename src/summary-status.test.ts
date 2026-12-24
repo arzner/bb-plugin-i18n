@@ -8,8 +8,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
-import { joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
-import { translateValue } from "./translate.js";
+import { joinSummaryStatus, rowHintPieces, rowHintTail, splitSummaryStatus, trailingMark, translateRowHint } from "./summary-status.js";
+import { resolveValue, translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
 let translator: Translator | null = null;
@@ -95,6 +95,79 @@ describe("the status in a work summary's hint (summary-status.ts)", () => {
     expect(joinSummaryStatus("已执行 2 条命令", "1 个错误")).toBe("已执行 2 条命令（1 个错误）");
     expect(joinSummaryStatus("探索：2個のファイル", "1件のエラー")).toBe("探索：2個のファイル（1件のエラー）");
     expect(joinSummaryStatus("명령 2개 실행함", "오류 1개")).toBe("명령 2개 실행함 (오류 1개)");
+  });
+});
+
+describe("a row's hint of one piece and bb's tail (summary-status.ts, #464)", () => {
+  it.each([
+    ["Read file", "Read file", null, null],
+    ["Read file (13s)", "Read file", "13s", null],
+    ["Ran JavaScript (1m 5s)", "Ran JavaScript", "1m 5s", null],
+    // bb's formatter's milliseconds after a piece alone (review of #467).
+    ["Read file (250ms)", "Read file", "250ms", null],
+    ["Provider rate limit reached (error)", "Provider rate limit reached", null, "error"],
+    ["Folders missing on this machine (3s, error)", "Folders missing on this machine", "3s", "error"],
+    ["Turn stopped (2h 7s, interrupted)", "Turn stopped", "2h 7s", "interrupted"],
+    // The piece may end in parentheses of its own: only what follows it is the tail.
+    ['Provider "codex" exited unexpectedly (code 1) (error)', 'Provider "codex" exited unexpectedly (code 1)', null, "error"],
+    ["Build (3s)", "Build (3s)", null, null],
+  ])("reads %j after the piece %j", (hint, piece, duration, status) => {
+    expect(rowHintTail(hint, piece)).toEqual({ duration, status });
+  });
+
+  it.each([
+    ["Read file (13s)", "Read"],
+    ["Read file (13s)", "Read file (13"],
+    ["Read file  (13s)", "Read file"],
+    ["Read file (13 s)", "Read file"],
+    ["Read file (error, 3s)", "Read file"],
+    ["Read file (1 error)", "Read file"],
+    ["Read file (bar) (13s)", "Read file"],
+    ["Read file (13s) (error)", "Read file"],
+    ["Read file (Explore)", "Read file"],
+    // Milliseconds before a status are not bb's: it writes those after a piece alone.
+    ["Read file (250ms, error)", "Read file"],
+    ["Read file (250 ms)", "Read file"],
+  ])("reads no tail of bb's in %j after %j", (hint, piece) => {
+    expect(rowHintTail(hint, piece)).toBeNull();
+  });
+
+  it("finds the pieces before a tail where the row is not known, each read again by rowHintTail", () => {
+    expect(rowHintPieces("Read file (13s)")).toEqual(["Read file"]);
+    expect(rowHintPieces("Read file (250ms)")).toEqual(["Read file"]);
+    // A provider's message that ends in a space keeps it (review of #467).
+    expect(rowHintPieces("Exited (code 2): oops  (error)")).toEqual(["Exited (code 2): oops "]);
+    expect(rowHintTail("Exited (code 2): oops  (error)", "Exited (code 2): oops ")).toEqual({ duration: null, status: "error" });
+    // Only a tail near the end is read: a long hint is not read through.
+    expect(rowHintPieces(`${"x (y) ".repeat(5000)}z (13s)`)).toEqual([`${"x (y) ".repeat(5000)}z`]);
+    expect(rowHintPieces("Provider rate limit reached (3s, error)")).toEqual(["Provider rate limit reached"]);
+    expect(rowHintPieces('Exited (code 1) (error)')).toEqual(["Exited (code 1)"]);
+    expect(rowHintPieces("Read file")).toEqual([]);
+    expect(rowHintPieces("Ran 2 commands (1 error)")).toEqual([]);
+    expect(rowHintPieces("(13s)")).toEqual([]);
+    for (const hint of ["Read file (13s)", "Provider rate limit reached (3s, error)", "Exited (code 1) (error)"]) {
+      for (const piece of rowHintPieces(hint)) expect(rowHintTail(hint, piece), hint).not.toBeNull();
+    }
+  });
+
+  it("writes the hint from the piece's translation, bb's duration as written and the status's word", () => {
+    const read = (piece: string | null, status: string | null) => ({ piece: () => piece, status: () => status });
+    expect(translateRowHint("Read file", { duration: "13s", status: null }, read("Datei gelesen", null))).toBe("Datei gelesen (13s)");
+    expect(translateRowHint("Read file", { duration: null, status: null }, read("Datei gelesen", null))).toBe("Datei gelesen");
+    expect(translateRowHint("Read file", { duration: "3s", status: "error" }, read("Datei gelesen", "Fehler"))).toBe("Datei gelesen (3s, Fehler)");
+    expect(translateRowHint("Provider error", { duration: null, status: "error" }, read("提供方错误", "错误"))).toBe("提供方错误（错误）");
+    expect(translateRowHint("Read file", { duration: "3s", status: "error" }, read("ファイルを読み取り", "エラー"))).toBe("ファイルを読み取り（3s、エラー）");
+    // A piece or a status that nothing reads leaves the hint English.
+    expect(translateRowHint("Read file", { duration: "3s", status: "error" }, read(null, "Fehler"))).toBeNull();
+    expect(translateRowHint("Read file", { duration: "3s", status: "error" }, read("Datei gelesen", null))).toBeNull();
+    expect(translateRowHint("Read file", { duration: "3s", status: "error" }, read("Datei gelesen", ""))).toBeNull();
+    // The piece and the status are read with bb's English.
+    const asked: string[] = [];
+    translateRowHint("Read file", { duration: null, status: "interrupted" }, {
+      piece: (english) => (asked.push(english), "x"),
+      status: (english) => (asked.push(english), "y"),
+    });
+    expect(asked).toEqual(["interrupted", "Read file"]);
   });
 });
 
@@ -232,5 +305,20 @@ describe.each(REGISTRY)("a work summary's status (#264) in %s", (locale) => {
       userEntries: { "Ran 2 commands (1 error)": "Mine" },
     });
     expect(byId("ran-title").getAttribute("title")).toBe("Mine");
+  });
+});
+
+describe("a trailing mark after a translation (summary-status.ts `trailingMark`, review of #467)", () => {
+  it.each([
+    ["Datei gelesen", "!", "Datei gelesen!"],
+    ["已读取文件", "!", "已读取文件！"],
+    ["設定", ":", "設定："],
+    ["ファイル", "...", "ファイル…"],
+    ["설정", ":", "설정:"],
+    ["Git", ".", "Git."],
+  ])("writes %j then %j as translate.ts does: %j", (base, mark, written) => {
+    expect(`${base}${trailingMark(base, mark)}`).toBe(written);
+    // translate.ts `resolveValue`, its own copy of the rule.
+    expect(resolveValue({ "Read file": base }, `Read file${mark}`).output).toBe(written);
   });
 });
