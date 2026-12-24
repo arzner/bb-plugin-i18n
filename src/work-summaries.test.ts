@@ -330,7 +330,11 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     expect(label(unknown)).toBeNull();
     start(summaryRow("unknown", [unknown], "step") + summaryRow("unknown-group", header(unknown), "closed"));
     expect(byId("unknown-0").textContent).toBe(unknown);
-    expect(byId("unknown-group-title").getAttribute("title")).toBe(unknown);
+    // The header's `title` says what the header shows (#451).
+    expect(byId("unknown-group-title").getAttribute("title")).toBe(
+      byId("unknown-group-title").textContent!.replace(/\s+/g, " ").trim(),
+    );
+    expect(byId("unknown-group-title").getAttribute("title")).toMatch(/2 commands, indexed 1 folder$/);
     expect(byId("unknown-group-0").textContent).toBe(label("Ran") ?? "Ran");
     expect(byId("unknown-group-1").textContent).toBe("2 commands, indexed 1 folder");
   });

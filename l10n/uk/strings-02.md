@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy filename | Копіювати назву файлу | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy HTML source | Копіювати вихідний HTML | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy install link | Копіювати посилання на встановлення | plugin connect (text) | `src/bb-0.52-04.json` |
+| Copy Link | Копіювати посилання | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
+| Copy link | Копіювати посилання | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
+| Copy Markdown | Копіювати Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Copy markdown | Копіювати Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy marketplace link | Копіювати посилання на маркетплейс | ToolsView (label) | `src/bb-0.51-02.json` |
+| Copy Mermaid source | Копіювати вихідний код Mermaid | thread-detail (label) | `src/bb-0.51-02.json` |
+| Copy message | Копіювати повідомлення | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Копіювати сповіщення | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Копіювати під час виділення | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Копіювати код сполучення | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
@@ -22,6 +32,7 @@
 | Could not change provider availability. | Не вдалося змінити доступність провайдера. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | Не вдалося змінити, чи вимагає bb вхід. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Не вдалося перевірити встановлені браузери. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check machine access. Try again or check the provider's configuration. | Не вдалося перевірити доступ машин. Спробуй ще раз або перевір налаштування провайдера. | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | Не вдалося перевірити, чи існує робоча копія | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Не вдалося перевірити, які ключі треба ввести знову. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | Не вдалося скопіювати шлях до даних розробки |  | `src/bb-0.52-templates.json` |
@@ -316,6 +327,7 @@
 | Device authorization was denied. | В авторизації пристрою відмовлено. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | Вхід за кодом пристрою (без інтерфейсу) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | Пристрої | OnboardingFirstRun, index (label) | `src/bb-0.51-02.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | Пристрої в цій мережі звертаються до bb напряму. Користуватися bb може будь-хто в мережі, тож вмикай це лише для мережі, якій довіряєш. | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | Пристрої в цій мережі входять, але трафік не шифрується. Додавай її, лише якщо довіряєш цій мережі. | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | Пристрої пробують їх згори вниз. Перетягуй, щоб змінити порядок. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51-02.json` |
@@ -1001,17 +1013,5 @@
 | Headless browser | Браузер без інтерфейсу | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | Призупинено |  | `core.json` |
 | Help | Довідка | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | Довідка й спільнота | index (label) | `src/bb-0.52-01.json` |
-| Hibernate after idle (minutes) | Гібернація після простою (хвилини) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
-| Hidden machines | Приховані машини |  | `src/bb-0.52-templates.json` |
-| Hidden projects | Приховані проєкти |  | `src/bb-0.52-templates.json` |
-| Hidden sections | Приховані розділи |  | `src/bb-0.52-templates.json` |
-| Hide | Приховати | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
-| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Приховати вбудовані інструменти субагентів Claude Code, щоб агенти делегували через bb. Зміни перезапускають Claude перед наступним ходом, зберігаючи розмову. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide Claude Code's native Workflow tool for bb threads. | Приховати вбудований інструмент Workflow у Claude Code для тредів bb. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide details | Приховати подробиці | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
-| Hide files | Приховати файли | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
-| Hide footer | Приховати нижню панель | index (text) | `src/bb-0.51-03.json` |
-| Hide from | Приховати з | plugin navigation (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in tab | Відкрити у вкладці | plugin docs (label) | `src/bb-0.51-09.json` |
+| Open Link | Відкрити посилання | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open link again | Відкрити посилання ще раз | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Open links in the in-app browser | Відкривати посилання у вбудованому браузері | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Open local desktop, server, and host daemon logs. | Відкрити локальні журнали застосунку, сервера й демона хоста. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open local logs | Відкрити локальні журнали | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open machine | Відкрити машину | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Open machines | Відкрити машини | plugin tailscale (text) | `src/bb-0.51-09.json` |
+| Open Mermaid diagram | Відкрити діаграму Mermaid | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Open new tab | Нова вкладка | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
+| Open new tab in this pane | Відкрити нову вкладку в цій області | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
+| Open on GitHub | Відкрити на GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
+| Open on GitHub ↗ | Відкрити на GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Відкрити на skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | Відкрити або закрити вибір моделі в полі введення у фокусі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Відкрити плагін | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
@@ -823,6 +836,7 @@
 | Running workflow | Виконує робочий процес | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running workflow: | Запуск робочого процесу: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Runs | Запуски | plugin automations (label) | `src/bb-0.52-04.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | запускається щоранку в будні, перевіряє збої CI основної гілки й відкриває треди з виправленнями лише для нових збоїв | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Запускає git на машині середовища. Позначає файли як переглянуті так само, як вкладка «Диф». | plugin git (description) | `src/bb-0.51-11.json` |
 | Runs unavailable. | Запуски недоступні. | plugin automations (text) | `src/bb-0.52-04.json` |
 | Said | Повідомлення | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -994,19 +1008,5 @@
 | Select the previous provider for the composer, wrapping at the beginning. | Вибрати попереднього провайдера для поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | Вибрати попередню видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Вибери треди на бічній панелі й натисни «Відповісти в N тредів», щоб надіслати всім одне уточнення з одного поля введення. Треди, що працюють, ставлять його в чергу або приймають одразу — за твоїм налаштуванням уточнень. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Selected microphone was not found | Вибраний мікрофон не знайдено | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Selection actions | Дії з виділеним | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Selection copied | Виділення скопійовано | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
-| Select… | Вибрати… | ToolsView (text) | `src/bb-0.51-06.json` |
-| semver range | діапазон semver | ToolsView (label) | `src/bb-0.51-07.json` |
-| Send | Надіслати | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
-| Send a follow-up | Надіслати уточнення | thread-detail (text) | `src/bb-0.51-06.json` |
-| Send a follow-up message | Надіслати уточнення | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | Надіслати уточнення в кожен --thread по черзі | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | Надіслати агента | plugin github (text) | `src/bb-0.51-10.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Надсилати анонімні дані про використання, як-от запуски застосунку, хід налаштування й використання функцій, щоб допомогти покращити bb. Вимкнення діє одразу для цього сервера. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Send BB introduction | Надсилати вступ до BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Send later | Надіслати пізніше | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
-| Send later… | Надіслати пізніше… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

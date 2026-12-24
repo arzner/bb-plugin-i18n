@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Held | 已暫停 |  | `core.json` |
+| Help | 說明 | SettingsView (title) | `src/bb-0.52-01.json` |
+| Help \& community | 說明與社群 | index (label) | `src/bb-0.52-01.json` |
+| Hibernate after idle (minutes) | 閒置後休眠（分鐘） | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | 隱藏的機器 |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 隱藏的專案 |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 隱藏的區段 |  | `src/bb-0.52-templates.json` |
+| Hide | 隱藏 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
+| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 隱藏 Claude Code 原生的子代理程式工具，使代理程式透過 bb 進行委派。變更會在下一回合前重新啟動 Claude，並保留對話內容。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide Claude Code's native Workflow tool for bb threads. | 為 bb 對話隱藏 Claude Code 原生的 Workflow 工具。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide details | 隱藏詳細資訊 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
+| Hide files | 隱藏檔案 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | 隱藏頁尾 | index (text) | `src/bb-0.51-03.json` |
 | Hide from | 隱藏自 | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
@@ -402,6 +414,7 @@
 | Local commits pending merge. | 本機提交待合併。 | plugin git (text) | `src/bb-0.52-04.json` |
 | Local editor integration | 本機編輯器整合 | SettingsView (label) | `src/bb-0.51-04.json` |
 | Local host daemon is unavailable. | 本機主機常駐程式無法使用。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Local network | 本機網路 | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | 包含完整建議 Markdown 的本機 UTF-8 檔案 | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | 找不到登入工作階段，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Looked for MCP servers to import | 已尋找可匯入的 MCP 伺服器 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -459,7 +472,7 @@
 | Manage pending automatic provider retries | 管理待處理的提供者自動重試 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨專案和資料夾管理已排程的 bb 工作。自動化無需手動輸入提示詞即可執行週期性或一次性任務。 | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 管理於 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Manual | 手動 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual | 手動 | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-04.json` |
 | Manual compact buffer | 手動壓縮緩衝區 |  | `src/claude-code-context.json` |
 | Manual install | 手動安裝 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | 依 files 傳回的修訂版本將檔案標記為「已檢視」。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -1005,18 +1018,5 @@
 | Open in external browser | 在外部瀏覽器中開啟 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 在首選應用程式中開啟 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open in right panel | 在右側面板中開啟 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Open in sidebar | 在側邊欄中開啟 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Open in split | 在分割畫面中開啟 | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
-| Open in tab | 在分頁中開啟 | plugin docs (label) | `src/bb-0.51-09.json` |
-| Open Link | 開啟連結 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open link again | 重新開啟連結 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Open links in the in-app browser | 在應用程式內瀏覽器中開啟連結 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Open local desktop, server, and host daemon logs. | 開啟本機的桌面版、伺服器和主機常駐程式記錄。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open local logs | 開啟本機記錄 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open machine | 開啟機器 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Open machines | 開啟機器清單 | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Open Mermaid diagram | 開啟 Mermaid 圖表 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Open new tab | 開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open new tab in this pane | 在此窗格中開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in sidebar | 在側邊欄中開啟 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Open in split | 在分割畫面中開啟 | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| Open in tab | 在分頁中開啟 | plugin docs (label) | `src/bb-0.51-09.json` |
+| Open Link | 開啟連結 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open link again | 重新開啟連結 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Open links in the in-app browser | 在應用程式內瀏覽器中開啟連結 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Open local desktop, server, and host daemon logs. | 開啟本機的桌面版、伺服器和主機常駐程式記錄。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open local logs | 開啟本機記錄 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open machine | 開啟機器 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Open machines | 開啟機器清單 | plugin tailscale (text) | `src/bb-0.51-09.json` |
+| Open Mermaid diagram | 開啟 Mermaid 圖表 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Open new tab | 開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
+| Open new tab in this pane | 在此窗格中開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | 在 GitHub 上開啟 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | 在 skills.sh 上開啟 | plugin skills (text) | `src/bb-0.51-04.json` |
@@ -825,6 +838,7 @@
 | Running workflow | 正在執行工作流程 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running workflow: | 正在執行工作流程： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Runs | 執行記錄 | plugin automations (label) | `src/bb-0.52-04.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | 每個工作日早上執行，檢查主分支上失敗的 CI，並只為新的失敗開啟修正對話 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 在環境所在的機器上執行 git。像「差異」分頁那樣將檔案標記為已檢視。 | plugin git (description) | `src/bb-0.51-11.json` |
 | Runs unavailable. | 無法取得執行記錄。 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Said | 訊息 | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -994,19 +1008,5 @@
 | Select the next visible right-panel tab, wrapping across panel splits. | 選擇右側面板中下一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | 選擇輸入框所用提供者的上一個模型，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | 為輸入框選擇上一個提供者，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | 選擇右側面板中上一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | 在側邊欄中選取對話，然後選擇「回覆 N 個對話」，即可在一個輸入框中向所有對話傳送同一則追問。正在工作的對話會依你的追問設定將其排入佇列或立即接收。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Selected microphone was not found | 找不到所選麥克風 | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Selection actions | 選取範圍操作 | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Selection copied | 已複製所選內容 | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
-| Select… | 選擇… | ToolsView (text) | `src/bb-0.51-06.json` |
-| semver range | semver 範圍 | ToolsView (label) | `src/bb-0.51-07.json` |
-| Send | 傳送 | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
-| Send a follow-up | 傳送追問 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Send a follow-up message | 傳送追問 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | 依序向每個 --thread 傳送追問 | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | 派出代理程式 | plugin github (text) | `src/bb-0.51-10.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | 傳送匿名使用資料（例如應用程式啟動、設定進度和功能使用情況），協助改進 bb。關閉後對此伺服器立即生效。 | SettingsView (description) | `src/bb-0.51-06.json` |
-| Send BB introduction | 傳送 BB 介紹 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

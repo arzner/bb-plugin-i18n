@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to archive thread | Thread konnte nicht archiviert werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to archive thread and children | Thread und Unterelemente konnten nicht archiviert werden |  | `src/bb-0.50-08.json` |
+| Failed to archive thread and children. | Thread und Unter-Threads konnten nicht archiviert werden. |  | `src/bb-0.50-08.json` |
+| Failed to archive thread and its child threads. | Thread und seine Unter-Threads konnten nicht archiviert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to archive thread. | Thread konnte nicht archiviert werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to archive threads. | Threads konnten nicht archiviert werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to assign parent thread. | Übergeordneter Thread konnte nicht zugewiesen werden. | ThreadInfoEntries (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to change folder. | Ordner konnte nicht geändert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
+| Failed to change parent notifications for some threads. | Benachrichtigungen an den übergeordneten Thread konnten für einige Threads nicht geändert werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to change parent notifications. | Benachrichtigungen an den übergeordneten Thread konnten nicht geändert werden. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to change the agent option. | Die Agent-Option konnte nicht geändert werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to change when the queued message sends | Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden | QueuedMessagesList (fallbackMessage) | `src/bb-0.50-19.json` |
 | Failed to check thread state | Thread-Status konnte nicht geprüft werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
@@ -988,6 +1000,7 @@
 | Local commits pending merge. | Lokale Commits warten auf den Merge. | plugin git (text) | `src/bb-0.50-30.json` |
 | Local editor integration | Integration lokaler Editoren | SettingsView (label) | `src/bb-0.50-20.json` |
 | Local host daemon is unavailable. | Der lokale Host-Daemon ist nicht verfügbar. | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Local network | Lokales Netzwerk | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Lokale UTF-8-Datei mit dem vollständigen vorgeschlagenen Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | Anmeldesitzung nicht gefunden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Looked for MCP servers to import | Nach importierbaren MCP-Servern gesucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -998,18 +1011,5 @@
 | Lower agent CPU priority | Niedrigere CPU-Priorität für Agents |  | `src/bb-0.50-20.json` |
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Weniger CPU, schnellerer Start und stabilere Runden – dazu bb harness, MCP-Verbindungen, Geräteanmeldung und Sammelantwort | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Kleinere Zahlen kommen in der Failover-Reihenfolge zuerst. Bei Gleichstand gilt die Reihenfolge, in der die Konten hinzugefügt wurden. Bestehende Unterhaltungen bleiben angeheftet. | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Lowercase letters, numbers, and dashes only. | Nur Kleinbuchstaben, Ziffern und Bindestriche. |  | `src/bb-0.50-09.json` |
-| Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.50-18.json` |
-| Machine access | Rechnerzugriff |  | `src/bb-0.50-01.json` |
-| Machine cleanup failed | Aufräumen des Rechners fehlgeschlagen | plugin-frontend (cleanup-failed, text) | `src/bb-0.50-16.json` |
-| Machine connected | Rechner verbunden | server (report.step) | `src/bb-0.52-03.json` |
-| Machine creation cancelled | Erstellen des Rechners abgebrochen | index (text) | `src/bb-0.50-03.json` |
-| Machine environment variable names must be unique | Namen von Umgebungsvariablen des Rechners müssen eindeutig sein | index (message) | `src/bb-0.50-03.json` |
-| Machine ids whose rows are collapsed. | IDs der Rechner, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Machine information | Rechnerinformationen | MachineSettingsView (title) | `src/bb-0.50-15.json` |
-| Machine is no longer paired. | Der Rechner ist nicht mehr gekoppelt. | MachineSettingsView (text) | `src/bb-0.50-15.json` |
-| Machine is paused | Rechner ist pausiert |  | `src/bb-0.52-templates.json` |
-| Machine is pausing… | Rechner wird pausiert… |  | `src/bb-0.52-templates.json` |
-| Machine is resuming… | Rechner wird fortgesetzt… |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

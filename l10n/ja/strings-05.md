@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Search threads | スレッドを検索 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-05.json` |
+| Search threads in the quick palette. | クイックパレットでスレッドを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Search threads options | スレッド検索のオプション |  | `src/bb-0.52-templates.json` |
+| Search threads… | スレッドを検索… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-05.json` |
+| Search title, project, or message… | タイトル、プロジェクト、メッセージを検索… | CommandPaletteDialog (placeholder) | `src/bb-0.51-05.json` |
+| Search titles | タイトルを検索 | plugin storage-retention (placeholder) | `src/bb-0.51-09.json` |
+| Search workspace files in a new panel tab. | 新しいパネルタブでワークスペース内のファイルを検索します。 |  | `src/bb-0.51-05.json` |
+| Search worktrees | ワークツリーを検索 | plugin environment-git-worktree (ariaLabel, placeholder) | `src/bb-0.51-09.json` |
+| Searched | 検索しました | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-05.json` |
+| Searched bb tools | bb ツールを検索しました | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
+| Searched files | ファイルを検索しました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Searched MCP tools | MCP ツールを検索しました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
+| Searched the web | Web を検索しました | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Searched tools | ツールを検索しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Searching | 検索中 | plugin provider-acp, thread-detail (pending, text) | `src/bb-0.51-05.json` |
 | Searching bb tools | bb ツールを検索中 | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
 | Searching commands… | コマンドを検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
@@ -113,6 +127,7 @@
 | Session Mode: Bypass Permissions | セッションモード：権限をバイパス |  | `core.json` |
 | Session Mode: Code | セッションモード：コード |  | `core.json` |
 | Session Mode: Plan | セッションモード：プラン |  | `core.json` |
+| Set a server URL reachable by machines | マシンから到達できるサーバー URL を設定してください | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
@@ -722,6 +737,7 @@
 | This composer is not ready yet. | この入力欄はまだ準備ができていません。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | この入力欄は画面に表示されていません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | このコンピューター | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer has no private local network address | このコンピューターにはローカルネットワークのプライベートアドレスがありません | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | このコンピューターが bb サーバーです。ノートPCやクラウドマシンを追加すると、このサーバーに接続してエージェントを実行します。マシンは「設定 \> マシン」でいつでも管理できます。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | アカウントのシークレットファイルを削除します。プール内にほかに使えるアカウントがない場合、スレッドはマシンのログインに戻ります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | This desktop app | このデスクトップアプリ | plugin push-notifications (text) | `src/bb-0.51-09.json` |
@@ -749,6 +765,7 @@
 | this machine | このマシン | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | このマシンはオフラインです。再接続すると、スキャンとクリーンアップができるようになります。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | This machine is waiting for approval in your tailnet. | このマシンは tailnet での承認を待っています。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| This machine no longer exists. | このマシンはもう存在しません。 | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | すぐに完了します。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | このペインには右パネルがありません。 | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | このパネルのビューは利用できません。 | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
@@ -761,6 +778,8 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | このプラグインはプロバイダー間でメモリを共有します。重複や競合を避けるため、「設定 → プラグイン → Claude Code プロバイダー」と「Codex プロバイダー」でプロバイダー独自のメモリを無効にすることをおすすめします。 | plugin memory (text) | `src/bb-0.51-09.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | このプラグインのタブは利用できません。プラグインがまだ読み込み中か、無効化または削除された可能性があります。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This prefix cannot start a valid git branch name. | このプレフィックスでは有効な Git ブランチ名を始められません。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| This project checkout could not be inspected. | このプロジェクトの作業コピーを確認できませんでした。 | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | このプロジェクトの作業コピーには使える git ブランチがありません。 | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | このプロジェクトは削除中です。 | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | このプロジェクトはもう存在しません。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
 | This project only | このプロジェクトのみ | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -941,7 +960,9 @@
 | Turn on HTTPS certificates | HTTPS 証明書をオンにする | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Turn on MagicDNS | MagicDNS をオンにする | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Turn on plugin safe mode | プラグインのセーフモードをオンにする | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Turn on remote access with bb connect on | bb connect on でリモートアクセスをオンにしてください | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | ローカルネットワークのルート、Tailscale、プロキシを通じて bb を他のデバイスに公開する前に、「サインインを必須にする」をオンにしてください。このコンピューターはサインイン不要です。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | 「設定 → デバイス」で「サインインを必須にする」をオンにすると（または \`bb access require-sign-in on\` を実行すると）、bb はこのネットワークのサインイン済みデバイスにだけ公開されます | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | ツールをオンにする | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | エージェントの CLI を bb の外で更新している場合は、これをオフにしてください。このページには引き続きアップデートが表示されます。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | オフにすると、キュー内メッセージやオートメーションを含むすべての新規ターンでデフォルトのサービスティアを使用します。 | SettingsView (description) | `src/bb-0.51-06.json` |
@@ -987,26 +1008,5 @@
 | Uncommitted | 未コミット | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.51-11.json` |
 | Uncommitted changes | コミットされていない変更 | plugin git (label) | `src/bb-0.52-03.json` |
 | Uncommitted files | コミットされていないファイル | plugin git (label) | `src/bb-0.51-09.json` |
-| Understand or control token, context-window, and provider-quota use. | トークン、コンテキストウィンドウ、プロバイダーのクォータの使用状況を把握・管理します。 | index, marketplace (description) | `src/bb-0.51-06.json` |
-| Understand, inspect, build, or debug bb and its plugin surfaces. | bb とプラグインの表示領域を理解・調査・構築・デバッグします。 | index, marketplace (description) | `src/bb-0.51-06.json` |
-| Undo | 元に戻す | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.51-06.json` |
-| Unexpected cleanup result | 予期しないクリーンアップの結果 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Unexpected status payload. | 予期しないステータスのデータです。 | plugin connect, plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Unidentified sources | 特定できないソース | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Unified | 統合 | plugin git (text) | `src/bb-0.52-03.json` |
-| Unified and split diffs from the bb code theme. | bb のコードテーマによる統合表示と分割表示の差分。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Uninstall | アンインストール | ToolsView (text) | `src/bb-0.51-06.json` |
-| Uninstall plugin? | プラグインをアンインストールしますか？ | ToolsView (title) | `src/bb-0.51-06.json` |
-| Unknown | 不明 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
-| Unknown (detected) | 不明（自動検出） |  | `src/bb-0.52-02.json` |
-| Unknown checkout | 不明な作業コピー | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| unknown checkout | 不明な作業コピー | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
-| Unknown error | 不明なエラー | SettingsView (text) | `src/bb-0.51-06.json` |
-| unknown error | 不明なエラー |  | `src/bb-0.52-notices.json` |
-| Unknown folder resolution failure | フォルダーの解決で不明なエラーが発生しました | plugin git (message) | `src/bb-0.52-02.json` |
-| Unknown machine | 不明なマシン | plugin thread-list (label) | `src/bb-0.51-09.json` |
-| Unknown machine — contains a thread open in split | 不明なマシン — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
-| Unknown project | 不明なプロジェクト | SettingsView, plugin storage-retention (text) | `src/bb-0.51-06.json` |
-| unknown reason | 不明な理由 | plugin connect (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Panel | Панель | thread-detail, workspace-route (label, text) | `src/wave2-06.json` |
+| panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
+| Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
+| Parent | Родитель | ThreadInfoEntries, thread-detail (label, verb) | `src/batch3.json` |
+| parent | родительский тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | Доступен родительский Account Pooler | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Parent change operation message requires a status | Сообщению об операции смены родителя нужен статус |  | `src/wave2-10.json` |
+| Parent thread | Родительский тред | ThreadInfoEntries, thread-detail (text, title) | `src/wave2-01.json` |
+| Parent thread unavailable | Родительский тред недоступен | index (text) | `src/wave2-01.json` |
+| Parent … | Родитель… |  | `src/wave2-06.json` |
+| parsePersistedPluginPanelParams(tab.paramsJson), \[tab.paramsJson\], ); if (action === null) return | *kept in English on purpose* |  | `src/wave2-07.json` |
+| part !== null); return ( | *same as English* |  | `src/wave2-12.json` |
+| Pass --origin with the address you open bb at. | Передай --origin с адресом, по которому ты открываешь bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | Проверки прошли | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Password | Пароль |  | `src/wave2-10.json` |
 | Paste | Вставить | ThreadTerminalView (text, label) | `src/bb-0.50.json` |
 | Paste code#state here | Вставь сюда code#state | plugin account-pool (placeholder) | `src/bb-0.50-plugins.json` |
@@ -956,6 +970,7 @@
 | Running workflow: | Запуск воркфлоу: | thread-detail (text) | `src/wave2-07.json` |
 | Runningpnpm test | *kept in English on purpose* |  | `src/wave2-10.json` |
 | Runs | Запуски | plugin automations (label) | `src/bb-0.50-plugins.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | запускается каждое утро по будням, проверяет упавший CI основной ветки и открывает треды-исправления только для новых падений | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Запускает git на машине окружения. Отмечай файлы просмотренными так же, как во вкладке «Дифф». | plugin git (description) | `src/bb-0.50-plugins.json` |
 | Runs unavailable. | Запуски недоступны. | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Safer files and updates: | Безопаснее файлы и обновления: |  | `src/wave5.json` |
@@ -993,19 +1008,5 @@
 | Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
 | Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
 | Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
-| Saving the filesystem before terminating compute. | Сохранение файловой системы перед остановкой вычислительного ресурса. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Saving… | Сохранение… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `core.json` |
-| Sawyer Hood | *kept in English on purpose* |  | `src/wave2-01.json` |
-| Sawyer’s Hermes | *kept in English on purpose* |  | `src/wave2-10.json` |
-| Sawyer’s MacBook Air | *kept in English on purpose* |  | `src/wave2-10.json` |
-| Sawyer’s MacBook Pro | *kept in English on purpose* |  | `src/wave2-10.json` |
-| Scan | Сканировать | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Scan again | Сканировать снова | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Scan all | Сканировать все | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| scan failed | сканирование не удалось |  | `src/bb-0.52-templates.json` |
-| Scan failed: | Сканирование не удалось: | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Scan machine | Сканировать машину | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Scan or enter a code. | Отсканируй или введи код. | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan. | Просканируй эту машину, чтобы оценить файлы тредов и найти то, что можно очистить. При сканировании ничего не удаляется. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

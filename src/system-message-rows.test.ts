@@ -59,6 +59,8 @@ const start = (locale: (typeof REGISTRY)[number]) => {
 };
 
 const title = () => document.getElementById("title")!;
+/** The row as it shows its pieces, bb's spaces between them as the row leaves them: what its `title` says (#451). */
+const shown = () => title().textContent!.replace(/\s+/g, " ").trim();
 /** The row's words without the spaces between its spans, which bb's flex layout does not show. */
 const words = (text: string) => text.replace(/\s+/g, "");
 
@@ -81,8 +83,9 @@ describe.each(REGISTRY)("a system message's title in the timeline (#403) in %s",
       if (tool !== "Delivered") expect(text, id).not.toContain("Delivered");
       if (tool !== "result") expect(text, id).not.toContain("result");
     }
-    // The row's hint stays as bb wrote it, as for every system message (#403).
-    expect(title().getAttribute("title")).toBe(`Delivered ${tool} result`);
+    // The row's hint says what the row shows (#451), the tool as written.
+    expect(title().getAttribute("title")).toBe(shown());
+    expect(title().getAttribute("title")).toContain(tool);
   });
 
   it("puts the English back on stop and follows a renamed tool", async () => {
@@ -110,7 +113,8 @@ describe.each(REGISTRY)("a system message's title in the timeline (#403) in %s",
     start(locale);
     expect(document.getElementById("s1")!.textContent).toBe(path);
     expect(words(title().textContent!)).toBe(words(queued(`Continued in ${path}`, path)!));
-    expect(title().getAttribute("title")).toBe(`Continued in ${path}`);
+    expect(title().getAttribute("title")).toBe(shown());
+    expect(title().getAttribute("title")).toContain(path);
   });
 });
 

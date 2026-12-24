@@ -513,6 +513,7 @@
   { "en": "held by {name} · {name2}", "uk": "утримує {name} · {name2}", "place": "queued-wait" },
   { "en": "{name} answer", "uk": "Відповідь на запитання «{name}»", "place": "answer-field" },
   { "en": "Open in {name}", "uk": "Відкрити в {name}", "place": "menu-item" },
+  { "en": "Open in {name}", "uk": "Відкрити в {name}", "place": "open-in" },
   { "en": "Open with {name}", "uk": "Відкрити за допомогою {name}", "place": "menu-item" },
   { "en": "Switch to {name}", "uk": "Перемкнутися на {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "uk": "Машину «{name}» від’єднано", "place": "host-notice" },

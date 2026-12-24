@@ -511,6 +511,7 @@
   { "en": "held by {name} · {name2}", "ko": "{name}에서 보류 · {name2}", "place": "queued-wait" },
   { "en": "{name} answer", "ko": "“{name}” 질문 답변", "place": "answer-field" },
   { "en": "Open in {name}", "ko": "{name}에서 열기", "place": "menu-item" },
+  { "en": "Open in {name}", "ko": "{name}에서 열기", "place": "open-in" },
   { "en": "Open with {name}", "ko": "{name}에서 열기", "place": "menu-item" },
   { "en": "Switch to {name}", "ko": "{name} 서버로 전환", "place": "menu-item" },
   { "en": "{name} disconnected", "ko": "{name} 연결 끊김", "place": "host-notice" },

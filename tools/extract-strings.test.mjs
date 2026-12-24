@@ -212,6 +212,28 @@ describe("extract", () => {
         "export const t11=items[`Key ${k}`];",
       ].join("\n"),
     );
+    // A menu's items mapped from a list (#451, bb 0.52 thread-detail's "New
+    // plugin" menu): the list's `brief` shown as the item's `description`.
+    file(
+      "app/dist/assets/NewPluginMenu-Cx9kq2Lm.js",
+      [
+        "var pu=[{id:`panel`,label:`Fixture panel`,brief:`adds a fixture panel that lists my prompts`},{id:`opener`,label:`Fixture opener`,brief:wide?`adds a fixture opener for CSV files`:`adds a narrow fixture opener`}];",
+        "var du=[{title:`Fixture example`,hook:`Fixture hook shown`,brief:`adds a fixture example only sent to the agent`}].map(e=>({...e,id:e.title}));",
+        "function fu({brief:e}){return`Create a plugin that ${e}.`}",
+        "var mu=du.map(e=>({label:e.title,description:e.hook,prompt:fu(e)}));",
+        "var hu=[{label:`Capabilities`,templates:pu.map(e=>({label:e.label,icon:e.icon,description:e.brief,prompt:fu(e)}))}];",
+        "var nb=[{note:`Fixture block note shown`}].map(function(x){let y=1;return{title:x.note}});",
+        "var tw=[{summary:`Fixture twice summary`}];function g(){var tw=[];return tw.map(e=>({description:e.summary}))}",
+        "var same=[{description:`Fixture description as itself`}].map(e=>({description:e.description}));",
+        // A list's name a function binds again: its `map` is of another value.
+        "var sh=[{brief:`Fixture brief of a shadowed list`}];function menu(sh){return sh.map(e=>({description:e.brief}))}",
+        // A list assigned again, by destructuring or by a loop: no telling which value is mapped.
+        "let ra=[{brief:`Fixture brief of a list destructured again`}];({items:ra}=config);ra.map(e=>({description:e.brief}));",
+        "let rb=[{brief:`Fixture brief of a list a loop assigns`}];for(rb of menus)rb.map(e=>({description:e.brief}));",
+        // One property shown twice: as a description and as a label.
+        "var two=[{note:`Fixture note shown two ways`}];var t1=two.map(e=>({description:e.note}));var t2=two.map(e=>({label:e.note}));",
+      ].join("\n"),
+    );
     file(
       "app/dist/assets/boot-vendor-Oh_yRdtO.js",
       "export const v={label:`Vendor label`,title:`Vendor ${x} title`};",
@@ -541,6 +563,15 @@ describe("extract", () => {
         'const mention = { kind: "command", source: "command", origin: "builtin", label: "Compact mention label" };',
         'const branches = { source: "command", origin: "builtin", description: (mode ?? "Default mode") ? "Compact now" : ready && "Compact when idle" };',
         'const computedKeys = { ["source"]: "command", origin: "builtin", ["description"]: "Computed key description" };',
+        // bb's own server access providers and availabilities (#451).
+        'var LOCAL_FIXTURE_PROVIDER = { id: LOCAL_ID, displayName: "Fixture network", description: "Fixture devices reach bb directly.", pluginId: null, routeKind: "local-network", record: null };',
+        'const passedOn = { id: r.id, displayName: r.provider.displayName, description: r.provider.description, routeKind: r.provider.routeKind };',
+        'const noRoute = { id: "x", displayName: "Fixture display without a route", description: "Fixture description without a route" };',
+        'function fixtureAvailability(on) { return { availability: { status: "setup-required", message: on ? "Turn on the fixture sign-in" : "Add the fixture route" }, urls: [] }; }',
+        'function fixtureCheckout() { return { status: "unavailable", message: "This fixture checkout could not be inspected." }; }',
+        'const availableFixture = { status: "available", message: "Available fixture message" };',
+        'const computedStatus = { status: s, message: "Computed fixture status message" };',
+        'const templated = { status: "unavailable", message: `Fixture ${x} unavailable` };',
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
@@ -668,6 +699,47 @@ describe("extract", () => {
     // A description with a value is a template, as everywhere.
     const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
     expect(shapes.get("Run {} later")).toEqual({ shape: "Run {} later", where: ["server"], as: ["description"] });
+  });
+
+  it("files a list's property that a menu shows under another name as that name too (#451)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    for (const text of ["adds a fixture panel that lists my prompts", "adds a fixture opener for CSV files", "adds a narrow fixture opener"]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["NewPluginMenu"], as: ["brief", "description"] });
+    }
+    expect(byText.get("Fixture block note shown")?.as).toEqual(["note", "title"]);
+    // Only sent to the agent (`fu(e)`); a list that is a call's result, one
+    // declared twice, a property shown as itself: their own property only.
+    expect(byText.get("adds a fixture example only sent to the agent")?.as).toEqual(["brief"]);
+    expect(byText.get("Fixture hook shown")?.as).toEqual(["hook"]);
+    expect(byText.get("Fixture twice summary")?.as).toEqual(["summary"]);
+    expect(byText.get("Fixture description as itself")?.as).toEqual(["description"]);
+    expect(byText.get("Fixture brief of a shadowed list")?.as).toEqual(["brief"]);
+    expect(byText.get("Fixture brief of a list destructured again")?.as).toEqual(["brief"]);
+    expect(byText.get("Fixture brief of a list a loop assigns")?.as).toEqual(["brief"]);
+    expect(byText.get("Fixture note shown two ways")?.as).toEqual(["description", "label", "note"]);
+  });
+
+  it("reads bb's own server access providers and the availabilities of its providers (#451)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    expect(byText.get("Fixture network")).toEqual({ en: "Fixture network", where: ["server"], as: ["displayName"] });
+    expect(byText.get("Fixture devices reach bb directly.")).toEqual({ en: "Fixture devices reach bb directly.", where: ["server"], as: ["description"] });
+    for (const text of ["Turn on the fixture sign-in", "Add the fixture route", "This fixture checkout could not be inspected."]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["message"] });
+      expect(tierOf(byText.get(text)), text).toBe(1);
+    }
+    // No route kind, an availability without a message to show, a status
+    // that is no literal: not read.
+    for (const absent of [
+      "Fixture display without a route",
+      "Fixture description without a route",
+      "Available fixture message",
+      "Computed fixture status message",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    // A message with a value is a template, as everywhere.
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    expect(shapes.get("Fixture {} unavailable")).toEqual({ shape: "Fixture {} unavailable", where: ["server"], as: ["message"] });
   });
 
   it("reads a model provider's display name in a plugin's server, not a model's (#338)", () => {

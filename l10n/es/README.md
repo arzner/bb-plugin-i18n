@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5174 |
+| translated | 5196 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 862 |
-| hints with the name their place shows | 353 |
+| hints with the name their place shows | 354 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 39 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy message |
-| [2](strings-02.md) | Copy notification | Hide from footer |
-| [3](strings-03.md) | Hide from list | Open on skills.sh |
-| [4](strings-04.md) | Open or close the focused composer's mod… | Send now |
-| [5](strings-05.md) | Send one message to several threads | Usage could not be collected. Showing la… |
-| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
+| [1](strings-01.md) | % left | Copy file path |
+| [2](strings-02.md) | Copy filename | Help \& community |
+| [3](strings-03.md) | Hibernate after idle (minutes) | Open in tab |
+| [4](strings-04.md) | Open Link | Selected microphone was not found |
+| [5](strings-05.md) | Selection actions | Updates |
+| [6](strings-06.md) | Updates skipped from the sidebar update… | ⚡ agent |
 
 ## Templates
 
@@ -1076,6 +1076,7 @@ in its place, never for another label of the same shape.
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | retenido por `{name}` · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Respuesta a la pregunta «`{name}`» |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir en `{name}` |
+| Open in `{name}` | a thread's header, the tooltip of the button that opens its folder in an app (the app's name) | Abrir en `{name}` |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir con `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Cambiar a `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` desconectado |

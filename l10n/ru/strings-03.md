@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expand Pinned section | Развернуть раздел «Закреплённые» |  | `core.json` |
+| Expand queued messages | Развернуть сообщения в очереди |  | `src/wave2-01.json` |
+| Expand the right panel over the conversation, or restore the conversation. | Развернуть правую панель поверх переписки или вернуть переписку. | app-command-metadata (text) | `src/wave5.json` |
+| Expand Threads section | Развернуть раздел «Треды» |  | `core.json` |
+| Expanded image | Развёрнутое изображение | thread-detail (imageAlt) | `src/wave2-08.json` |
+| Expanded image preview | Развёрнутый просмотр изображения | thread-detail (title) | `src/batch3.json` |
+| Expanded Mermaid diagram preview with zoom and pan controls. | Развёрнутый просмотр диаграммы Mermaid с масштабированием и панорамированием. | thread-detail (text) | `src/batch3.json` |
+| Expected commit action response. | Ожидался ответ на действие коммита. |  | `src/wave2-08.json` |
+| Expected parsed prompt input | Ожидался разобранный ввод промпта |  | `src/wave2-08.json` |
+| Expected pull request draft action response. | Ожидался ответ на действие перевода пул-реквеста в черновик. |  | `src/wave2-08.json` |
+| Expected pull request merge action response. | Ожидался ответ на действие слияния пул-реквеста. |  | `src/wave2-08.json` |
+| Expected pull request ready action response. | Ожидался ответ на действие готовности пул-реквеста. |  | `src/wave2-08.json` |
 | Expected squash merge action response. | Ожидался ответ на действие squash-слияния. |  | `src/wave2-08.json` |
 | Experimental | Эксперимент | plugin-display-name (label) | `src/wave5.json` |
 | Experiments | Эксперименты | index (label) | `src/batch1.json` |
@@ -999,17 +1011,5 @@
 | Loading grilling | Загрузка grilling |  | `src/wave2-03.json` |
 | Loading handoff | Загрузка handoff |  | `src/wave2-03.json` |
 | Loading hosts… | Загрузка хостов… | plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
-| Loading image | Загрузка изображения | plugin-sdk-thread-members (aria-label) | `src/bb-0.50.json` |
-| Loading image… | Загрузка изображения… | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
-| Loading implement | Загрузка implement |  | `src/wave2-06.json` |
-| Loading latest messages… | Загрузка последних сообщений… | thread-detail (text) | `src/wave5.json` |
-| Loading launch options… | Загрузка параметров запуска… | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
-| Loading limits… | Загрузка лимитов… | plugin concurrency-limit (text) | `src/bb-0.50-plugins.json` |
-| Loading machine models… | Загрузка моделей машин… |  | `core.json` |
-| Loading memories… | Загрузка воспоминаний… | plugin memory (text) | `src/bb-0.50-plugins.json` |
-| Loading microphones | Загрузка микрофонов | SettingsView, plugin-frontend (label, text) | `src/wave2-03.json` |
-| Loading microphones. | Загрузка микрофонов. | SettingsView (text) | `src/wave2-03.json` |
-| Loading model picker | Загрузка выбора модели | thread-and-compose (label) | `src/bb-0.50.json` |
-| Loading models | Загрузка моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/batch1.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

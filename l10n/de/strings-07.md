@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Tier | Stufe | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Tightening the type so | Der Typ wird verschärft, damit |  | `src/bb-0.50-14.json` |
+| Time | Uhrzeit | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
+| Timed out | Zeitüberschreitung | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Timeline image preview | Bildvorschau im Verlauf | thread-detail (title) | `src/bb-0.50-23.json` |
+| Timeline windowing | Fensterung des Verlaufs |  | `src/bb-0.50-14.json` |
+| Tint browser tabs to tell instances apart. | Browser-Tabs einfärben, um Instanzen zu unterscheiden. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.50-22.json` |
+| Title | Titel | plugin github (text, placeholder) | `src/bb-0.50-31.json` |
+| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Zeilen mit Bash-Befehlen mit Claudes Kurzbeschreibung des Befehls statt mit dem Befehl selbst betiteln. Freigabeabfragen zeigen weiterhin den Befehl. Gilt ab der nächsten Nachricht des jeweiligen Threads; bestehende Zeilen behalten ihre Titel. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
+| Titles use the start of the prompt. | Titel verwenden den Anfang des Prompts. | SettingsView (offDescription) | `src/bb-0.50-21.json` |
+| To | An | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
+| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Um den Rechner zu ändern, auf dem der Server läuft, öffne das Menü ⋯ eines anderen Rechners unten und wähle | SettingsView (text) | `src/bb-0.50-21.json` |
+| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Drücke die Leertaste, um ein ziehbares Element aufzunehmen. Verschiebe es beim Ziehen mit den Pfeiltasten. Drücke erneut die Leertaste, um es an der neuen Position abzulegen, oder Escape zum Abbrechen. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.50-27.json` |
+| To-do list | To-do-Liste | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
+| Today | Heute | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.50-05.json` |
+| Todo | Zu erledigen | ToolsView, plugin tasks (label, todo) | `src/bb-0.50-26.json` |
+| Toggle diff | Diff ein-/ausblenden | plugin git (title) | `src/bb-0.50-30.json` |
+| Toggle focused chat pane size | Größe des fokussierten Chatbereichs umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Toggle model picker | Modellauswahl umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel | Bereich umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel full screen | Bereich im Vollbild umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle queued messages | Nachrichten in der Warteschlange umschalten | QueuedMessagesList (aria-label) | `src/bb-0.50-19.json` |
@@ -70,7 +89,9 @@
 | Turn on HTTPS certificates | HTTPS-Zertifikate aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Plugin-Sicherheitsmodus einschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Turn on remote access with bb connect on | Schalte den Fernzugriff mit bb connect on ein | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Schalte „Anmeldung verlangen“ ein, bevor du bb über die Route im lokalen Netzwerk, Tailscale oder einen Proxy für andere Geräte öffnest. Dieser Computer muss sich nie anmelden. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | Schalte „Anmeldung verlangen“ unter Einstellungen → Geräte ein (oder führe \`bb access require-sign-in on\` aus), damit sich bb diesem Netzwerk nur für angemeldete Geräte öffnet | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | Tools einschalten | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen. | SettingsView (description) | `src/bb-0.50-21.json` |
@@ -295,6 +316,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Gibt die endgültige Antwort des Agents im angeforderten strukturierten Format zurück. Der Agent MUSS dieses Tool am Ende seiner Antwort genau einmal mit {"value": ...} aufrufen, um die strukturierte Ausgabe zu liefern. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Verwende Großbuchstaben, Ziffern und Unterstriche; beginne mit einem Buchstaben oder Unterstrich. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Verwende deine eigene Domain oder eine Adresse im gemeinsamen Netzwerk. Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. |  | `src/bb-0.50-01.json` |
+| Use your own domain or network address. | Deine eigene Domain oder Netzwerkadresse verwenden. | server (description) | `src/bb-0.52-popovers.json` |
 | Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by | Genutzt von | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |

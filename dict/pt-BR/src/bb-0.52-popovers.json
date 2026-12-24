@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "pt-BR": "Adicione-a para que dispositivos nesta rede acessem o bb"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "pt-BR": "Não foi possível verificar o acesso das máquinas. Tente de novo ou confira a configuração do provedor."
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "pt-BR": "Dispositivos nesta rede acessam o bb diretamente. Qualquer pessoa na rede pode usar o bb, então ative isso só em uma rede confiável."
+ },
+ {
+  "en": "Local network",
+  "pt-BR": "Rede local"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "pt-BR": "Defina uma URL do servidor que as máquinas consigam acessar"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "pt-BR": "Este computador não tem um endereço privado na rede local"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "pt-BR": "Esta máquina não existe mais."
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "pt-BR": "Não foi possível inspecionar esta cópia do projeto."
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "pt-BR": "Esta cópia do projeto não tem uma branch do git utilizável."
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "pt-BR": "Ative Exigir login em Ajustes → Dispositivos (ou rode `bb access require-sign-in on`) para que o bb se abra a esta rede só para dispositivos que entraram"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "pt-BR": "Ative o acesso remoto com bb connect on"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "pt-BR": "Usar seu próprio domínio ou endereço de rede."
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "pt-BR": "adiciona um serviço em segundo plano que publica falhas de conversas em um webhook do Slack"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "pt-BR": "adiciona um comando da CLI do bb que faz o deploy da branch atual em staging e informa o status"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "pt-BR": "adiciona um abridor de arquivos que exibe arquivos CSV como tabelas ordenáveis e filtráveis"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "pt-BR": "adiciona uma seção à página inicial com os PRs mesclados ontem e minha fila de revisão"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "pt-BR": "adiciona um painel de navegação que lista meus prompts salvos e insere um deles na caixa de mensagem com um clique"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "pt-BR": "verifica worktrees obsoletos todo dia e só abre conversas de limpeza depois que eles passam do prazo de retenção da equipe"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "pt-BR": "verifica a branch de release a cada hora, resume as verificações que bloqueiam e só avisa quando o status muda"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "pt-BR": "verifica dependências desatualizadas toda semana e abre uma conversa de atualização quando o risco é baixo"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "pt-BR": "conecta issues do Linear à caixa de mensagem como @-menções pesquisáveis"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "pt-BR": "roda toda manhã em dias úteis, verifica a CI com falha na branch principal e abre conversas de correção só para falhas novas"
+ }
+]

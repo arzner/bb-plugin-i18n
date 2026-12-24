@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Help | Ajuda | SettingsView (title) | `src/bb-0.52-01.json` |
+| Help \& community | Ajuda e comunidade | index (label) | `src/bb-0.52-01.json` |
+| Hibernate after idle (minutes) | Hibernar após inatividade (minutos) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | Máquinas ocultas |  | `src/bb-0.52-templates.json` |
+| Hidden projects | Projetos ocultos |  | `src/bb-0.52-templates.json` |
+| Hidden sections | Seções ocultas |  | `src/bb-0.52-templates.json` |
+| Hide | Ocultar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
+| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Ocultar as ferramentas de subagentes nativas do Claude Code para que os agentes usem o bb para delegar. Mudanças reiniciam o Claude antes do próximo turno, preservando a conversa. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide Claude Code's native Workflow tool for bb threads. | Ocultar a ferramenta Workflow nativa do Claude Code nas conversas do bb. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide details | Ocultar detalhes | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
+| Hide files | Ocultar arquivos | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
+| Hide footer | Ocultar rodapé | index (text) | `src/bb-0.51-03.json` |
 | Hide from | Ocultar de | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | Ocultar do rodapé | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | Ocultar da lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
@@ -401,6 +413,7 @@
 | Local commits pending merge. | Commits locais aguardando mesclagem. | plugin git (text) | `src/bb-0.52-04.json` |
 | Local editor integration | Integração com editor local | SettingsView (label) | `src/bb-0.51-04.json` |
 | Local host daemon is unavailable. | O daemon do host local está indisponível. | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Local network | Rede local | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Arquivo local UTF-8 com o Markdown proposto completo | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | A sessão de login não foi encontrada. Comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Looked for MCP servers to import | Procurou servidores MCP para importar | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -458,7 +471,7 @@
 | Manage pending automatic provider retries | Gerenciar as novas tentativas automáticas pendentes do provedor | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Gerencie trabalho agendado do bb em projetos e pastas. As automações rodam tarefas recorrentes ou únicas sem prompt manual. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Gerenciado em | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Manual | *same as English* | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual | *same as English* | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-04.json` |
 | Manual compact buffer | Buffer de compactação manual |  | `src/claude-code-context.json` |
 | Manual install | Instalação manual | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | Marcar um arquivo como Visto numa revisão retornada por files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -1005,18 +1018,5 @@
 | Open in external browser | Abrir no navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | Abrir no app preferido | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open in right panel | Abrir no painel direito | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Open in sidebar | Abrir na barra lateral | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Open in split | Abrir em divisão | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
-| Open in tab | Abrir em aba | plugin docs (label) | `src/bb-0.51-09.json` |
-| Open Link | Abrir link | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open link again | Abrir o link de novo | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Open links in the in-app browser | Abrir links no navegador do app | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Open local desktop, server, and host daemon logs. | Abrir os logs locais do desktop, do servidor e do daemon do host. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open local logs | Abrir logs locais | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open machine | Abrir máquina | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Open machines | Abrir máquinas | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Open Mermaid diagram | Abrir diagrama Mermaid | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Open new tab | Abrir nova aba | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open new tab in this pane | Abrir nova aba neste painel | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

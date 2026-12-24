@@ -81,6 +81,8 @@ function timelineRow(id: string, pieces: readonly string[], options: RowOptions 
 }
 
 const titleOf = (id: string) => byId(`${id}-0`).parentElement!.getAttribute("title");
+/** The row's pieces as the row shows them, joined as bb joins them for its `title` (#451). */
+const shownOf = (id: string) => byId(`${id}-0`).parentElement!.textContent!.replace(/\s+/g, " ").trim();
 
 // ---------------------------------------------------------------------------
 
@@ -348,9 +350,10 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
     expect(byId("tail-1").textContent).toBe("2 commands, Settings");
   });
 
-  it("keeps a search row's hint as bb wrote it, which holds the agent's query", () => {
+  it("reads a search row's hint as the row shows it, the agent's query as written (#451)", () => {
     start(timelineRow("search", ["Searched files", "for QA thread limit"]) + timelineRow("files", ["Searched", "files"]));
-    expect(titleOf("search")).toBe("Searched files for QA thread limit");
+    expect(titleOf("search")).toBe(shownOf("search"));
+    expect(titleOf("search")).toContain("QA thread limit");
     expect(byId("search-1").textContent).toContain("QA thread limit");
   });
 
@@ -388,15 +391,15 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
     }
   });
 
-  it("keeps the row's hint as bb wrote it where the row shows an agent's piece, which no template reads apart", () => {
+  it("reads the row's hint as the row shows it where the row shows an agent's piece, which no template reads apart (#451)", () => {
     start(
       timelineRow("ran", ["Ran", "QA thread limit"], { em: 1 }) +
         timelineRow("granted", ["Permission granted for this session:", "Settings"], { em: 1 }) +
         timelineRow("summary", ["Ran", "2 commands"], { em: 1 }),
     );
-    expect(titleOf("ran")).toBe("Ran QA thread limit");
+    expect(titleOf("ran")).toBe(`${byId("ran-0").textContent!.trim()} QA thread limit`);
     expect(byId("ran-1").textContent).toBe("QA thread limit");
-    expect(titleOf("granted")).toBe("Permission granted for this session: Settings");
+    expect(titleOf("granted")).toBe(`${byId("granted-0").textContent!.trim()} Settings`);
     // bb's summary is bb's sentence: translated as before.
     expect(titleOf("summary")).toBe(bbLabel("Ran 2 commands"));
   });

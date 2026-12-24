@@ -346,7 +346,7 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
 
   describe("a tool's row with the provider's title", () => {
     it.each(["Settings", "Search the notes", "Open README.md in editor", "Running tests"])(
-      "translates the label built from the tool's name and keeps the title %j, the row's title too",
+      "translates the label built from the tool's name and keeps the title %j, the row's title as the row shows it (#451)",
       (title) => {
         start(
           row("ran", "Ran mcp__notes", { icon: "Toolbox", more: [[title]], decorations: [[duration("ran", "3s"), "(3s)"]] }) +
@@ -358,8 +358,8 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
         expect(byId("running").textContent).toBe(toolLabel("Running mcp__notes", "mcp__notes"));
         expect(byId("acp").textContent).toBe(toolLabel("Running read_text", "read_text"));
         for (const id of ["ran", "running", "acp"]) expect(byId(`${id}-1`).textContent, id).toBe(title);
-        expect(titleOf("ran")).toBe(`Ran mcp__notes ${title} (3s)`);
-        expect(titleOf("running")).toBe(`Running mcp__notes ${title}`);
+        expect(titleOf("ran")).toBe(joinSummaryStatus(`${toolLabel("Ran mcp__notes", "mcp__notes")} ${title}`, "3s"));
+        expect(titleOf("running")).toBe(`${toolLabel("Running mcp__notes", "mcp__notes")} ${title}`);
       },
     );
 
@@ -370,16 +370,17 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
       );
       expect(byId("t").textContent).toBe(toolLabel("Ran mcp__notes", "mcp__notes"));
       expect(byId("t-1").textContent).toBe("3s");
-      expect(titleOf("t")).toBe("Ran mcp__notes 3s");
+      expect(titleOf("t")).toBe(`${toolLabel("Ran mcp__notes", "mcp__notes")} 3s`);
       expect(byId("m").textContent).toBe(toolLabel("Running mcp__notes", "mcp__notes"));
       expect(byId("m-1").textContent).toBe("1m");
-      expect(titleOf("m")).toBe("Running mcp__notes 1m");
+      expect(titleOf("m")).toBe(`${toolLabel("Running mcp__notes", "mcp__notes")} 1m`);
     });
 
     it("keeps the path after bb harness's label of a file read on a machine", () => {
       start(row("h", "Read on Studio", { icon: "FileText", first: { truncate: false }, more: [["Settings", { em: true }]] }));
       expect(byId("h-1").textContent).toBe("Settings");
-      expect(titleOf("h")).toBe("Read on Studio Settings");
+      expect(titleOf("h")).toBe(`${byId("h").textContent} Settings`);
+      expect(titleOf("h")).toMatch(/ Settings$/);
     });
 
     it("reads bb harness's label of a file read on a machine around the machine's name (#273, tier 3)", () => {
