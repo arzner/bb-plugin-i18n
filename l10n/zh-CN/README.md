@@ -51,15 +51,15 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6506 |
-| kept in English on purpose | 12 |
+| kept in English on purpose | 17 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 43 |
-| sentences translated as one unit | 124 |
+| context-dependent translations | 50 |
+| sentences translated as one unit | 173 |
 | window titles | 45 |
 
 ## Strings
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Closed agent |
-| [2](strings-02.md) | Closed Pull Request | Failed to copy message link |
-| [3](strings-03.md) | Failed to copy path. | macOS or Linux |
-| [4](strings-04.md) | Main | Port must be an integer between 1 and 65… |
-| [5](strings-05.md) | Port the settings panel | Server move |
-| [6](strings-06.md) | Server move abandoned | Turn off remote access? |
-| [7](strings-07.md) | Turn on | 🧠 Extended |
+| [1](strings-01.md) | % left | Close voice preferences |
+| [2](strings-02.md) | CLOSED | Failed to copy file name |
+| [3](strings-03.md) | Failed to copy file path | Machines cannot reach this bb yet |
+| [4](strings-04.md) | Machines learn every route in Settings →… | Plugins → connect |
+| [5](strings-05.md) | Point localhost links at this host. | Server |
+| [6](strings-06.md) | Server (detected) | Turn finished — reply needed |
+| [7](strings-07.md) | Turn is not steerable | 🧠 Extended |
 
 ## Templates
 
@@ -1404,6 +1404,13 @@ else the string's own row applies.
 | Inherited from | next to "global settings" | 继承来源： | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only |
 | global settings | next to "Inherited from" | 全局设置 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
 | . | next to "Inherited from" | 。 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| Sign in | next to "your browser" | *kept in English on purpose* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) |
+| Enter this code | next to "your browser" | *kept in English on purpose* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) |
+| Also used by | next to ". Context determines which command runs." | 也被以下命令使用： | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
+| . Context determines which command runs. | next to "Also used by" | 。具体运行哪个命令取决于上下文。 | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
+| Shortcut already used by | next to ". Replace it with" | 快捷键已被以下命令使用： | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
+| . Replace it with | next to "Shortcut already used by" | 。是否替换为： | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
+| ? | next to "Shortcut already used by" | ？ | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value); the question mark is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 
@@ -1540,6 +1547,55 @@ Lines of the English column are spellings of the same sentence.
 | Unavailable — │ \[…\] | 不可用 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 | `{n}` │ plugins · | `{n}` │ 个插件 · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
 | `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 个插件 · │ 刷新于 `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
+| Open this │ \[…\] │ link? | 打开此 │ \[…\] │ 链接？ | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
+| Always allow │ \[…\] │ links for this BB site on this device | 在此设备上始终允许此 BB 站点的 │ \[…\] │ 链接 | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ 正在控制此标签页 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | 你的对话、设置和插件数据将迁移到 │ \[…\] │ 。完成后，所有机器和应用都会切换过去，当前的服务器机器会作为普通机器继续运行。 | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
+| Machines and apps use this address to reach the server on │ \[…\] │ after the move. | 迁移后，机器和应用将通过此地址访问位于 │ \[…\] │ 上的服务器。 | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
+| \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ 。bb 会将它重命名为旁边的备份文件夹，绝不会合并。 | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
+| On the server machine run │ \[…\] │ , or open Settings → Devices on a device that is already signed in, then enter the code. | 在服务器机器上运行 │ \[…\] │ ，或在已登录的设备上打开“设置 → 设备”，然后输入代码。 | the pairing screen (bb 0.52, PairingScreen): "On the server machine run " + the command \`bb access pair\` + ", or open Settings → Devices on a device that is already signed in, then enter the code."; the command stays as written (#474) |
+| Forwarded to other machines using │ \[…\] │ . The primary machine uses its local Git authentication. | 通过以下命令转发到其他机器： │ \[…\] │ 。主机器使用其本地 Git 身份验证。 | Settings → Projects, a project's GitHub token: "Forwarded to other machines using" + " " + the command \`gh auth token --hostname \<host\>\` + ". The primary machine uses its local Git authentication." (bb 0.52, ProjectsSettingsSection); the command stays as written (#474) |
+| · │ \[…\] │ from bb | · │ \[…\] │ 条来自 bb | a thread's queue of messages (bb 0.52, QueuedMessagesList): after "Queue", "· " + the count of bb's own queued messages + " from bb"; the count stays as written (#474) |
+| Also from the CLI: │ \[…\] │ and │ \[…\] │ . | 也可通过 CLI： │ \[…\] │ 和 │ \[…\] │ 。 | Settings → Browser: "Also from the CLI: " + \`bb browser import-sources\` + " and" + " " + \`bb browser import-cookies\` + "." (bb 0.52, SettingsView); the commands stay as written (#474) |
+| An https manifest URL, │ \[…\] │ , or │ \[…\] │ on the bb server’s machine. | HTTPS 清单 URL、 │ \[…\] │ ，或 │ \[…\] │ 指向 bb 服务器所在机器上的目录。 | Settings → Plugin marketplaces → Add: the source field's hint "An https manifest URL, " + \`git:\<url\>\[@\<ref\>\]\` + ", or" + " " + \`path:\<directory\>\` + " on the bb server’s machine." (bb 0.52, SettingsView); the forms stay as written (#474) |
+| Listed by │ \[…\] │ , a third-party marketplace that BB does not review. | 上架者： │ \[…\] │ （BB 不审核的第三方市场） | a plugin's page, its marketplace: "Listed by" + " " + the marketplace's name + ", a third-party marketplace that BB does not review." (bb 0.52, ToolsView); the name stays as written (#474) |
+| Listed by │ \[…\] │ . BB does not review its plugins. | 上架者： │ \[…\] │ 。BB 不审核其插件。 | a plugin's page, its marketplace when bb marks it official: "Listed by" + " " + the marketplace's name + ". BB does not review its plugins." (bb 0.52, ToolsView); the name stays as written (#474) |
+| bb couldn’t activate │ \[…\] │ . It restored │ \[…\] │ and its data. | bb 无法激活 │ \[…\] │ 。已恢复 │ \[…\] │ 及其数据。 | a plugin's page after a failed update: "bb couldn’t activate " + the plugin's name + ". It restored" + " " + the version + " and its data." (bb 0.52, ToolsView); the name and the version stay as written (#474) |
+| Update │ \[…\] │ to │ \[…\] │ ? | 将 │ \[…\] │ 更新到 │ \[…\] │ ？ | a plugin's page, the update dialog's title: "Update " + the plugin's name + " to " + the version + "?" (bb 0.52, ToolsView); the name and the version stay as written (#474) |
+| Keep using │ \[…\] │ and check again when a compatible plugin version is available. | 继续使用 │ \[…\] │ 并在有兼容的插件版本时再次检查。 | a plugin's page, an update that waits for a compatible version: "Keep using " + the version + " and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written (#474) |
+| Opens these files in a plugin-provided viewer: │ \[…\] │ and files named │ \[…\] | 在插件提供的查看器中打开以下文件： │ \[…\] │ 以及以下名称的文件： │ \[…\] | a plugin's page, the files it opens in its viewer: "Opens these files in a plugin-provided viewer:" + the extensions + "and files named" + the file names, each in a span of its own (bb 0.52, ToolsView); the extensions and the names stay as written (#474) |
+| Switched from │ \[…\] │ to │ \[…\] | 已从 │ \[…\] │ 切换到 │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
+| \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}` │ 个 token | a thread's goal: the tokens used + " " + "/ " + the token budget + " tokens" (bb 0.52, thread-detail); the counts stay as written, the budget picks the plural form (#474) |
+| The plugin form crashed. │ Cancel │ to continue. | 插件表单崩溃了。 │ 点击“取消”以继续。 │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| The plugin form crashed. │ Stop turn │ to continue. | 插件表单崩溃了。 │ 点击“停止轮次”以继续。 │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| The plugin form is unavailable. │ Cancel │ to continue. | 插件表单不可用。 │ 点击“取消”以继续。 │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| The plugin form is unavailable. │ Stop turn │ to continue. | 插件表单不可用。 │ 点击“停止轮次”以继续。 │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| Browse │ \[…\] │ 's files and point at a checkout you already have. | 浏览以下机器上的文件，并指定已有的工作副本： │ \[…\] │ 。 | New project, an existing folder on a machine: "Browse " + the machine's name + "'s files and point at a checkout you already have." (bb 0.52, root-compose); the name stays as written (#474) |
+| Cloning onto │ \[…\] │ … This can take a while. | 正在克隆到 │ \[…\] │ …可能需要一些时间。 | New project, cloning the project onto a machine: "Cloning onto " + the machine's name + "… This can take a while." (bb 0.52, root-compose); the name stays as written (#474) |
+| Set up │ \[…\] │ on │ \[…\] | 设置 │ \[…\] │ 于 │ \[…\] | New project, setting up a project on a machine: the dialog's title "Set up " + the project's name + " on " + the machine's name (bb 0.52, root-compose); the names stay as written (#474) |
+| last seen │ just now | 上次在线： │ 刚刚 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`m ago | 上次在线： │ `{n}` 分钟前 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`h ago | 上次在线： │ `{n}` 小时前 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ Yesterday | 上次在线： │ 昨天 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`d ago | 上次在线： │ `{n}` 天前 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`w ago | 上次在线： │ `{n}` 周前 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ \[…\] | 上次在线： │ \[…\] | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); a date the browser writes stays as written; worded as the template "last seen {label}" (#474) |
+| `{n}` │ s timeout | 超时 `{n}` 秒 │ ∅ | Automations, a script's details: the timeout, the seconds + "s timeout" (bb 0.52, automations plugin) (#474) |
+| `{n}` │ more │ argument │ not shown | 另有 `{n}` 个参数未显示 │ ∅ │ ∅ │ ∅ | Codex, an approval card's arguments: the count + " more" + " " + "argument" + " " + "not shown" (bb 0.52, provider-codex plugin) (#474) |
+| `{n}` │ more │ arguments │ not shown | 另有 `{n}` 个参数未显示 │ ∅ │ ∅ │ ∅ | Codex, an approval card's arguments: the count + " more" + " " + "arguments" + " " + "not shown" (bb 0.52, provider-codex plugin) (#474) |
+| Enable │ web │ notifications above to receive updates. | ∅ │ 启用上方的网页通知以接收更新。 │ ∅ | Push notifications, Settings → Plugins: "Enable " + bb's channel "web" + " notifications above to receive updates." (bb 0.52, push-notifications plugin) (#474) |
+| Enable │ desktop │ notifications above to receive updates. | ∅ │ 启用上方的桌面端通知以接收更新。 │ ∅ | Push notifications, Settings → Plugins: "Enable " + bb's channel "desktop" + " notifications above to receive updates." (bb 0.52, push-notifications plugin) (#474) |
+| Disk space: │ \[…\] │ free of │ \[…\] | 磁盘空间： │ \[…\] │ 可用，共 │ \[…\] | Storage \& retention: "Disk space: " + the free space + " free of" + " " + the disk's size (bb 0.52, storage-retention plugin); the sizes stay as written (#474) |
+| Active │ agents working now | 活跃 │ 正在工作的智能体 | Tasks, the Agents view's tab: "Active" + "agents working now", two spans (bb 0.52, tasks plugin) (#474) |
+| Agent threads │ `{n}` │ working now | 智能体对话 │ `{n}` │ 个正在工作 | Tasks, a task's agent threads: "Agent threads" + the count + " working now" (bb 0.52, tasks plugin) (#474) |
+| Task │ \[…\] │ was not found. | 任务 │ \[…\] │ 未找到。 | Tasks, a task that is not there: "Task " + the task's key + " was not found." (bb 0.52, tasks plugin); the key stays as written (#474) |
+| Task │ \[…\] │ was created, but │ `{n}` │ attachment │ failed to upload. | 任务 │ \[…\] │ 已创建，但有 │ `{n}` │ 个附件上传失败。 │ ∅ | Tasks, a new task whose attachment did not upload: "Task " + the task's key + " was created, but " + the count + " attachment" + " failed to upload." (bb 0.52, tasks plugin); the key stays as written (#474) |
+| Task │ \[…\] │ was created, but │ `{n}` │ attachment │ s │ failed to upload. | 任务 │ \[…\] │ 已创建，但有 │ `{n}` │ 个附件上传失败。 │ ∅ │ ∅ | Tasks, a new task whose attachment did not upload: "Task " + the task's key + " was created, but " + the count + " attachment" + "s" + " failed to upload." (bb 0.52, tasks plugin); the key stays as written (#474) |
+| Sign in to │ \[…\] │ in the terminal. | 在终端中登录 │ \[…\] │ ∅ | the first run, an agent's sign-in: "Sign in to " + the agent's name + " in the terminal." (bb 0.52, OnboardingFirstRun \`bn\`); the name stays as written (#474) |
+| Sign in to │ \[…\] │ in the terminal below. | 在下方终端中登录 │ \[…\] │ ∅ | the first run, an agent's sign-in: "Sign in to " + the agent's name + " in the terminal below." (bb 0.52, OnboardingFirstRun \`bn\`); the name stays as written (#474) |
+| Sign in │ on │ \[…\] │ , then paste the code it shows you. | 请在以下网站登录，然后粘贴其显示的代码： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Sign in │ on │ \[…\] │ . | 请在以下网站登录： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Enter this code │ on │ \[…\] │ . | 请在以下网站输入此代码： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 
 ## Window titles
 

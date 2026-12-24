@@ -39,6 +39,17 @@ git diff --stat dict/source/
 The snapshot diff is the list of strings bb added or removed. Keep removed
 strings in the dictionaries: users on older bb versions still see them.
 
+The same run rewrites `dict/source/bb-lines.jsonl`, the lines bb splits
+into pieces (#474, README "Strings of a bb release"). `src/split-lines.test.ts`
+then fails on a new line whose piece of `dict/exclude.json` stays English
+while the rest of it is translated, «Продолжить использовать 1.2.0 and
+check again …». Give such a line a row in every language (the value as a
+fixed slot), or context entries where the value is one of bb's own labels;
+leave the whole line English where a language's word order cannot place
+the value. A line the test cannot render as bb does (a value bb formats,
+branches that never come together) goes into its `READ_ELSEWHERE` with the
+reason and the test that reads it on bb's markup.
+
 bb's label templates are listed apart, in `dict/source/bb-templates.jsonl`
 (#198): the template literals with a value in them that pass the filters
 of a string, each by its shape, every `${…}` written `{}` (`` `${n}

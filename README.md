@@ -1338,10 +1338,32 @@ npm run strings -- --todo ru --out /tmp/todo-ru.json
 
 `--write` updates the committed snapshot `dict/source/bb-app.jsonl` (one
 candidate per line with the bundle it came from and the property it is
-assigned to), `dict/source/bb-templates.jsonl` (the templates) and
+assigned to), `dict/source/bb-templates.jsonl` (the templates),
+`dict/source/bb-lines.jsonl` (the lines bb splits into pieces, below) and
 `dict/source/meta.json` (the bb version and the counts). The diff of the
 snapshot in a pull request is the list of strings and templates a bb
 release added or removed.
+
+`dict/source/bb-lines.jsonl` holds each line that an app of bb's renders
+as pieces side by side (#474): an element's children in which a literal
+text stands next to a value, a link or another text,
+`{"children": ["Keep using ", {"value": true}, " and check again …"],
+"where": ["ToolsView"]}`. `tools/split-lines.mjs` reads them from the
+minified bundles: a local variable where its own declaration assigns it,
+also through the React compiler's cache (`t[3] === a ? c = t[4] : (c = …)`),
+a fragment and an inline element (`span`, `code`, a link) as part of the
+line, a block or a component without an address as a value; a
+conditional gives each branch a variant of the line, at most 16. The
+test `src/split-lines.test.ts` renders every line that holds a piece left
+English on purpose (a fragment of `dict/exclude.json`, or a piece with an
+empty value that a context entry translates beside its line) with the real
+translator in every language, each value as the text "2", and fails on one
+whose other pieces are translated while that piece stays English: a half
+translated line. The markup is close to bb's, not bb's (a value bb formats,
+which branches go together), so a line it cannot render as bb does is listed
+in the test with its reason and the test that reads it on bb's markup.
+`npm run dict` takes the texts of these lines for bb's own as well: a context
+entry's lone "." after a link is bb's JSX child, not in `bb-app.jsonl`.
 
 `--todo <lang>` lists candidates the language neither translates nor excludes,
 ranked by visibility: `tier` 1 is bb itself, 2 the interface of a built-in
@@ -2218,7 +2240,10 @@ alone gives a half-English sentence, so it stays English. A fragment whose
 line reads whole in a language with a [context entry](#context-dependent-translations)
 beside the link leaves the list instead (context entries refuse an excluded
 key): every language gives it an empty exact value, and the context entry
-translates it in its line only (#330, #469).
+translates it in its line only (#330, #469). A fragment that a
+[row](#sentences-split-into-pieces) takes stays on the list: a row may use an
+excluded piece. `src/split-lines.test.ts` fails on a line of bb's whose
+fragment stays English while the rest of it is translated (#474).
 
 ### Context-dependent translations
 
@@ -3474,7 +3499,25 @@ section.
   microphone's, the TestFlight and the pairing screen's lines English
   whole, Chinese the microphone's and the pairing screen's, where bb's
   space would stand inside the sentence or the tail would follow a Latin
-  name without the space their typography asks for. The
+  name without the space their typography asks for. Sentences that bb
+  splits around a value (#474) read in one language by a row each, the
+  value as a fixed slot: a plugin update that waits ("Keep using <version>
+  and check again …"), a failed activation, the plugin's marketplace,
+  Settings → Machines' move of the server, the pairing screen's `bb access
+  pair` line, a project's GitHub token, the Browser settings' CLI line, the
+  marketplace source's hint, New project's existing folder, cloning, setup
+  and machine picker ("last seen <time>"), the first run's sign-in in the
+  terminal and on the sign-in page's host, a thread's model fallback, goal
+  tokens and plugin form fallback, the application link dialog, a browser
+  tab an agent controls, the queue's count from bb, and plugin lines
+  (Automations' timeout, Codex's hidden arguments, push notifications'
+  hint, Storage & retention's disk space, Tasks' Active tab, agent threads,
+  a missing task and an attachment that did not upload). Where the value
+  is bb's own label (a command's title under Settings → Keyboard shortcuts)
+  or bb's words in a link (the first run's "your browser"), a row would
+  keep it English, so context entries translate the pieces around it;
+  Japanese, Korean and Chinese keep the "your browser" line English whole,
+  where the link would lead the sentence. The
   Account Pooler's hub line reads a lone machine named "no machines" (in
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb

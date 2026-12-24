@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading files... | Загрузка файлов... |  | `src/wave2-09.json` |
+| Loading files… | Загрузка файлов… | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Loading folders… | Загрузка папок… | root-compose (message) | `src/bb-0.50.json` |
+| Loading footer customization | Загрузка настроек подвала | index (aria-label) | `src/wave6.json` |
 | Loading grilling | Загрузка grilling |  | `src/wave2-03.json` |
 | Loading handoff | Загрузка handoff |  | `src/wave2-03.json` |
 | Loading hosts… | Загрузка хостов… | plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
@@ -1013,9 +1017,5 @@
 | Pair again | Повторить сопряжение |  | `src/wave2-10.json` |
 | Pair again… | Повторить сопряжение… |  | `src/wave2-06.json` |
 | Pair the bb mobile app over bb connect: shows Add mobile device under Remote access and enables bb connect machine-code. | Связать мобильное приложение bb через bb connect: показывает «Добавить мобильное устройство» в разделе «Удалённый доступ» и включает bb connect machine-code. |  | `src/wave3.json` |
-| Pair the new bb | Подключить новый bb |  | `src/wave2-10.json` |
-| Pair your phone | Сопрячь телефон | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Pairing code | Код сопряжения | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.50-plugins.json` |
-| Palette | Палитра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -51,15 +51,15 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5247 |
-| kept in English on purpose | 58 |
+| kept in English on purpose | 63 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 40 |
-| sentences translated as one unit | 126 |
+| context-dependent translations | 46 |
+| sentences translated as one unit | 175 |
 | window titles | 45 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy dev data path |
-| [2](strings-02.md) | Copy directory | Header |
-| [3](strings-03.md) | Headers | Open in Docs |
-| [4](strings-04.md) | Open in editor | Select the next model of the composer's… |
-| [5](strings-05.md) | Select the next provider for the compose… | Update preferences |
-| [6](strings-06.md) | Update project path | ⚡ agent |
+| [1](strings-01.md) | % left | Copy command |
+| [2](strings-02.md) | Copy commit SHA | Hand off to new thread |
+| [3](strings-03.md) | Handoff to new thread | Open getbb.app |
+| [4](strings-04.md) | Open GitHub details | Select model |
+| [5](strings-05.md) | Select OpenAI Codex login method: | Update needs attention |
+| [6](strings-06.md) | Update now | ⚡ agent |
 
 ## Templates
 
@@ -1400,6 +1400,12 @@ else the string's own row applies.
 | and it signs in for you, or enter a code below. | next to "Get the latest app" | 자동으로 로그인됩니다. 또는 아래에 코드를 입력하세요. | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
 | global settings | next to "Managed in" | 전역 설정 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
 | global settings | next to "Inherited from" | 전역 설정 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
+| Sign in | next to "your browser" | *kept in English on purpose* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) |
+| Enter this code | next to "your browser" | *kept in English on purpose* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) |
+| Also used by | next to ". Context determines which command runs." | 다음에서도 사용: | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
+| . Context determines which command runs. | next to "Also used by" | . 어떤 명령이 실행될지는 컨텍스트에 따라 정해집니다. | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) |
+| Shortcut already used by | next to ". Replace it with" | 이미 사용 중인 단축키: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
+| . Replace it with | next to "Shortcut already used by" | . 다음으로 바꿀까요: | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 
@@ -1538,6 +1544,55 @@ Lines of the English column are spellings of the same sentence.
 | Unavailable — │ \[…\] | 사용할 수 없음 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 | `{n}` │ plugins · | 플러그인 `{n}`개 │ · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
 | `{n}` │ plugins · │ Refreshed `{name}` | 플러그인 `{n}`개 │ · │ 마지막 새로 고침: `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
+| Open this │ \[…\] │ link? | 이 │ \[…\] │ 링크를 여시겠습니까? | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
+| Always allow │ \[…\] │ links for this BB site on this device | 이 기기에서 이 BB 사이트의 │ \[…\] │ 링크를 항상 허용 | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ 이 탭을 제어하는 중 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | 스레드, 설정, 플러그인 데이터가 │ \[…\] │ (으)로 이전됩니다. 완료되면 모든 머신과 앱이 전환되고, 현재 서버 머신은 일반 머신으로 계속 실행됩니다. | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
+| Machines and apps use this address to reach the server on │ \[…\] │ after the move. | 이전 후 머신과 앱은 이 주소로 │ \[…\] │ 의 서버에 접속합니다. | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
+| \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ . bb는 이 폴더의 이름을 바꿔 옆에 백업 폴더로 두며 병합하지 않습니다. | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
+| On the server machine run │ \[…\] │ , or open Settings → Devices on a device that is already signed in, then enter the code. | 서버 머신에서 │ \[…\] │ 을(를) 실행하거나, 이미 로그인한 기기에서 설정 → 기기를 연 다음 코드를 입력하세요. | the pairing screen (bb 0.52, PairingScreen): "On the server machine run " + the command \`bb access pair\` + ", or open Settings → Devices on a device that is already signed in, then enter the code."; the command stays as written (#474) |
+| Forwarded to other machines using │ \[…\] │ . The primary machine uses its local Git authentication. | 다음 명령으로 다른 머신에 전달: │ \[…\] │ . 기본 머신은 로컬 Git 인증을 사용합니다. | Settings → Projects, a project's GitHub token: "Forwarded to other machines using" + " " + the command \`gh auth token --hostname \<host\>\` + ". The primary machine uses its local Git authentication." (bb 0.52, ProjectsSettingsSection); the command stays as written (#474) |
+| · │ \[…\] │ from bb | · │ \[…\] │ bb에서 보냄 | a thread's queue of messages (bb 0.52, QueuedMessagesList): after "Queue", "· " + the count of bb's own queued messages + " from bb"; the count stays as written (#474) |
+| Also from the CLI: │ \[…\] │ and │ \[…\] │ . | CLI에서도 가능: │ \[…\] │ 및 │ \[…\] │ . | Settings → Browser: "Also from the CLI: " + \`bb browser import-sources\` + " and" + " " + \`bb browser import-cookies\` + "." (bb 0.52, SettingsView); the commands stay as written (#474) |
+| An https manifest URL, │ \[…\] │ , or │ \[…\] │ on the bb server’s machine. | HTTPS 매니페스트 URL, │ \[…\] │ , 또는 │ \[…\] │ (bb 서버 머신의 경로) | Settings → Plugin marketplaces → Add: the source field's hint "An https manifest URL, " + \`git:\<url\>\[@\<ref\>\]\` + ", or" + " " + \`path:\<directory\>\` + " on the bb server’s machine." (bb 0.52, SettingsView); the forms stay as written (#474) |
+| Listed by │ \[…\] │ , a third-party marketplace that BB does not review. | 등록자: │ \[…\] │ (BB가 검토하지 않는 서드파티 마켓플레이스) | a plugin's page, its marketplace: "Listed by" + " " + the marketplace's name + ", a third-party marketplace that BB does not review." (bb 0.52, ToolsView); the name stays as written (#474) |
+| Listed by │ \[…\] │ . BB does not review its plugins. | 등록자: │ \[…\] │ . BB는 이 마켓플레이스의 플러그인을 검토하지 않습니다. | a plugin's page, its marketplace when bb marks it official: "Listed by" + " " + the marketplace's name + ". BB does not review its plugins." (bb 0.52, ToolsView); the name stays as written (#474) |
+| bb couldn’t activate │ \[…\] │ . It restored │ \[…\] │ and its data. | bb가 다음을 활성화하지 못했습니다: │ \[…\] │ . │ \[…\] │ 버전과 해당 데이터를 복원했습니다. | a plugin's page after a failed update: "bb couldn’t activate " + the plugin's name + ". It restored" + " " + the version + " and its data." (bb 0.52, ToolsView); the name and the version stay as written (#474) |
+| Update │ \[…\] │ to │ \[…\] │ ? | ∅ │ \[…\] │ ∅ │ \[…\] │ (으)로 업데이트할까요? | a plugin's page, the update dialog's title: "Update " + the plugin's name + " to " + the version + "?" (bb 0.52, ToolsView); the name and the version stay as written (#474) |
+| Keep using │ \[…\] │ and check again when a compatible plugin version is available. | ∅ │ \[…\] │ 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요. | a plugin's page, an update that waits for a compatible version: "Keep using " + the version + " and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written (#474) |
+| Opens these files in a plugin-provided viewer: │ \[…\] │ and files named │ \[…\] | 다음 파일을 플러그인이 제공하는 뷰어에서 엽니다: │ \[…\] │ 및 다음 이름의 파일: │ \[…\] | a plugin's page, the files it opens in its viewer: "Opens these files in a plugin-provided viewer:" + the extensions + "and files named" + the file names, each in a span of its own (bb 0.52, ToolsView); the extensions and the names stay as written (#474) |
+| Switched from │ \[…\] │ to │ \[…\] | 전환: │ \[…\] │ → │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
+| \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}` │ 토큰 | a thread's goal: the tokens used + " " + "/ " + the token budget + " tokens" (bb 0.52, thread-detail); the counts stay as written, the budget picks the plural form (#474) |
+| The plugin form crashed. │ Cancel │ to continue. | 플러그인 양식이 충돌했습니다. 계속하려면 │ “취소”를 누르세요. │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| The plugin form crashed. │ Stop turn │ to continue. | 플러그인 양식이 충돌했습니다. 계속하려면 │ “턴 중지”를 누르세요. │ ∅ | a pending interaction whose plugin form crashed: "The plugin form crashed. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| The plugin form is unavailable. │ Cancel │ to continue. | 플러그인 양식을 사용할 수 없습니다. 계속하려면 │ “취소”를 누르세요. │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Cancel" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| The plugin form is unavailable. │ Stop turn │ to continue. | 플러그인 양식을 사용할 수 없습니다. 계속하려면 │ “턴 중지”를 누르세요. │ ∅ | a pending interaction whose plugin form is unavailable: "The plugin form is unavailable. " + bb's button label "Stop turn" + " to continue.", above the button (bb 0.52, thread-detail); the label reads as the button's (#474) |
+| Browse │ \[…\] │ 's files and point at a checkout you already have. | ∅ │ \[…\] │ 의 파일을 찾아보고 이미 있는 작업 사본을 지정하세요. | New project, an existing folder on a machine: "Browse " + the machine's name + "'s files and point at a checkout you already have." (bb 0.52, root-compose); the name stays as written (#474) |
+| Cloning onto │ \[…\] │ … This can take a while. | ∅ │ \[…\] │ 에 복제하는 중… 시간이 걸릴 수 있습니다. | New project, cloning the project onto a machine: "Cloning onto " + the machine's name + "… This can take a while." (bb 0.52, root-compose); the name stays as written (#474) |
+| Set up │ \[…\] │ on │ \[…\] | 설정: │ \[…\] │ → │ \[…\] | New project, setting up a project on a machine: the dialog's title "Set up " + the project's name + " on " + the machine's name (bb 0.52, root-compose); the names stay as written (#474) |
+| last seen │ just now | 마지막 접속: │ 방금 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`m ago | 마지막 접속: │ `{n}`분 전 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`h ago | 마지막 접속: │ `{n}`시간 전 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ Yesterday | 마지막 접속: │ 어제 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`d ago | 마지막 접속: │ `{n}`일 전 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ `{n}`w ago | 마지막 접속: │ `{n}`주 전 | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); worded as the template "last seen {label}" (#474) |
+| last seen │ \[…\] | 마지막 접속: │ \[…\] | New project, the machine picker: a machine's "last seen" + " " + the time (bb 0.52, root-compose); a date the browser writes stays as written; worded as the template "last seen {label}" (#474) |
+| `{n}` │ s timeout | 제한 시간 `{n}` │ 초 | Automations, a script's details: the timeout, the seconds + "s timeout" (bb 0.52, automations plugin) (#474) |
+| `{n}` │ more │ argument │ not shown | 인수 `{n}`개 더 표시 안 함 │ ∅ │ ∅ │ ∅ | Codex, an approval card's arguments: the count + " more" + " " + "argument" + " " + "not shown" (bb 0.52, provider-codex plugin) (#474) |
+| `{n}` │ more │ arguments │ not shown | 인수 `{n}`개 더 표시 안 함 │ ∅ │ ∅ │ ∅ | Codex, an approval card's arguments: the count + " more" + " " + "arguments" + " " + "not shown" (bb 0.52, provider-codex plugin) (#474) |
+| Enable │ web │ notifications above to receive updates. | 위의 │ 웹 알림을 켜면 업데이트를 받을 수 있습니다. │ ∅ | Push notifications, Settings → Plugins: "Enable " + bb's channel "web" + " notifications above to receive updates." (bb 0.52, push-notifications plugin) (#474) |
+| Enable │ desktop │ notifications above to receive updates. | 위의 │ 데스크톱 알림을 켜면 업데이트를 받을 수 있습니다. │ ∅ | Push notifications, Settings → Plugins: "Enable " + bb's channel "desktop" + " notifications above to receive updates." (bb 0.52, push-notifications plugin) (#474) |
+| Disk space: │ \[…\] │ free of │ \[…\] | 디스크 공간: │ \[…\] │ 사용 가능 / │ \[…\] | Storage \& retention: "Disk space: " + the free space + " free of" + " " + the disk's size (bb 0.52, storage-retention plugin); the sizes stay as written (#474) |
+| Active │ agents working now | 활성 │ 지금 작업 중인 에이전트 | Tasks, the Agents view's tab: "Active" + "agents working now", two spans (bb 0.52, tasks plugin) (#474) |
+| Agent threads │ `{n}` │ working now | 에이전트 스레드 │ `{n}`개 │ 작업 중 | Tasks, a task's agent threads: "Agent threads" + the count + " working now" (bb 0.52, tasks plugin) (#474) |
+| Task │ \[…\] │ was not found. | 작업을 찾을 수 없습니다: │ \[…\] │ ∅ | Tasks, a task that is not there: "Task " + the task's key + " was not found." (bb 0.52, tasks plugin); the key stays as written (#474) |
+| Task │ \[…\] │ was created, but │ `{n}` │ attachment │ failed to upload. | 작업 │ \[…\] │ 생성 완료. 단, 첨부 파일 │ `{n}`개를 │ 업로드하지 못했습니다. │ ∅ | Tasks, a new task whose attachment did not upload: "Task " + the task's key + " was created, but " + the count + " attachment" + " failed to upload." (bb 0.52, tasks plugin); the key stays as written (#474) |
+| Task │ \[…\] │ was created, but │ `{n}` │ attachment │ s │ failed to upload. | 작업 │ \[…\] │ 생성 완료. 단, 첨부 파일 │ `{n}`개를 │ 업로드하지 못했습니다. │ ∅ │ ∅ | Tasks, a new task whose attachment did not upload: "Task " + the task's key + " was created, but " + the count + " attachment" + "s" + " failed to upload." (bb 0.52, tasks plugin); the key stays as written (#474) |
+| Sign in to │ \[…\] │ in the terminal. | 터미널에서 다음에 로그인하세요: │ \[…\] │ ∅ | the first run, an agent's sign-in: "Sign in to " + the agent's name + " in the terminal." (bb 0.52, OnboardingFirstRun \`bn\`); the name stays as written (#474) |
+| Sign in to │ \[…\] │ in the terminal below. | 아래 터미널에서 다음에 로그인하세요: │ \[…\] │ ∅ | the first run, an agent's sign-in: "Sign in to " + the agent's name + " in the terminal below." (bb 0.52, OnboardingFirstRun \`bn\`); the name stays as written (#474) |
+| Sign in │ on │ \[…\] │ , then paste the code it shows you. | ∅ │ ∅ │ \[…\] │ 에서 로그인한 다음 표시되는 코드를 붙여넣으세요. | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Sign in │ on │ \[…\] │ . | ∅ │ ∅ │ \[…\] │ 에서 로그인하세요. | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
+| Enter this code │ on │ \[…\] │ . | 이 코드를 │ ∅ │ \[…\] │ 에서 입력하세요. | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 
 ## Window titles
 

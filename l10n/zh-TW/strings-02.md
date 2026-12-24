@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy CSV | 複製 CSV | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy dev data path | 複製開發資料路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy directory | 複製目錄 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | 複製所有可匯入的定義 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | 複製檔案內容 | FilePreview (text) | `src/bb-0.51-02.json` |
@@ -495,6 +498,7 @@
 | Enter Stand-in API key | 輸入 Stand-in API 金鑰 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter 立即引導目前執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）新增稍後的追問。 | SettingsView (description) | `src/bb-0.51-02.json` |
 | Enter this code | 輸入此代碼 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Enter this code | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Enter this code at | 在以下網址輸入此代碼： | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | 在另一台裝置的登入畫面輸入此代碼。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | 輸入值 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1013,9 +1017,5 @@
 | Haiku 7 day | Haiku 7 天 | plugin account-pool (haiku) | `src/bb-0.52-04.json` |
 | Hand off to a new thread | 交接到新對話 | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 交接到新對話 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
-| Handoff to new thread | 交接到新對話 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
-| Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Header | 標頭 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

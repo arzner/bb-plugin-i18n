@@ -1071,6 +1071,31 @@ and a row never removes them (README, "Sentences split into pieces"). An
 exception to Typography rules 1 and 3, until a native reviewer chooses
 otherwise (#102).
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «繼續使用 1.2.0 並在有相容的外掛版本時再次檢查。»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «bb 無法啟用 Acme Tools。已還原 1.2.0 及其資料。»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «上架者：Acme Plugins（BB 不審核的第三方市集）»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «你的對話、設定和外掛資料將遷移到 studio。完成後，所有機器和應用程式都會切換過去，目前的伺服器機器會作為一般機器繼續執行。»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «瀏覽以下機器上的檔案，並指定已有的工作副本： studio。»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «正在 clone 到 studio…可能需要一些時間。»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «上次上線：3 小時前»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «磁碟空間： 12.3 GB 可用，共 500 GB»
+- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 個 token»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «在伺服器機器上執行 bb access pair，或在已登入的裝置上開啟「設定 → 裝置」，然後輸入代碼。»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «在下方終端機中登入 Claude Code»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «請在以下網站登入，然後貼上它顯示的代碼： github.com。»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «也被以下命令使用： 開啟設定。實際執行哪個命令取決於上下文。»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «快速鍵已被以下命令使用： 開啟設定。是否取代為： 新對話？»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | zh-TW |

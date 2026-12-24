@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update the BB desktop app to open application links. | Онови застосунок BB для ПК, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
+| Update the BB mobile app to open application links. | Онови мобільний застосунок BB, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
+| Update this app to reconnect | Онови цей застосунок, щоб під’єднатися знову | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update to | Оновити до | ToolsView (text) | `src/bb-0.51-07.json` |
 | Updated | Оновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Updated at | Дата оновлення | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
 | Updated plan | План оновлено | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
@@ -269,6 +273,8 @@
 | You can close this window. | Можна закрити це вікно. | index (message) | `src/bb-0.51-07.json` |
 | You do not have permission to rename this item. | Немає дозволу на перейменування цього елемента. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
 | Your bb will be reachable again at: | Твій bb знову буде доступний за адресою: | plugin connect (text) | `src/bb-0.52-04.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
+| your browser | браузері<br>*only next to "in"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Браузер заблокував доступ до bb на цьому пристрої. Дозволь доступ до локальної мережі для цього сайту в налаштуваннях браузера, а потім перезавантаж bb. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | Браузер заблокував копіювання. Код виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Браузер заблокував копіювання. URL виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |

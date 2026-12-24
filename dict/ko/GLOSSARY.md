@@ -996,6 +996,31 @@ each such text has an empty value:
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is “최신 앱을 받으면” there only: “이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. 최신 앱을 받으면 자동으로 로그인됩니다. 또는 아래에 코드를 입력하세요.”
 - Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: “관리 위치: 전역 설정.”, “상속 위치: 전역 설정.”
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «1.2.0 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요.»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «bb가 다음을 활성화하지 못했습니다: Acme Tools. 1.2.0 버전과 해당 데이터를 복원했습니다.»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «등록자: Acme Plugins(BB가 검토하지 않는 서드파티 마켓플레이스)»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «스레드, 설정, 플러그인 데이터가 studio(으)로 이전됩니다. 완료되면 모든 머신과 앱이 전환되고, 현재 서버 머신은 일반 머신으로 계속 실행됩니다.»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «studio의 파일을 찾아보고 이미 있는 작업 사본을 지정하세요.»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «studio에 복제하는 중… 시간이 걸릴 수 있습니다.»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «마지막 접속: 3시간 전»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «디스크 공간: 12.3 GB 사용 가능 / 500 GB»
+- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 토큰»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «서버 머신에서 bb access pair을(를) 실행하거나, 이미 로그인한 기기에서 설정 → 기기를 연 다음 코드를 입력하세요.»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «아래 터미널에서 다음에 로그인하세요: Claude Code»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «github.com에서 로그인한 다음 표시되는 코드를 붙여넣으세요.»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «다음에서도 사용: 설정 열기. 어떤 명령이 실행될지는 컨텍스트에 따라 정해집니다.»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «이미 사용 중인 단축키: 설정 열기. 다음으로 바꿀까요: 새 스레드?»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ko |

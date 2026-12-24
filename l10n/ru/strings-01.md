@@ -27,8 +27,14 @@
 | , as it did before 0.47.0. Turn on the new | , как было до 0.47.0. Включи новую |  | `src/wave5.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | , then join the bb beta to install the app on your iPhone. | , затем присоединись к бета-тестированию bb, чтобы установить приложение на iPhone.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
+| , then paste the code it shows you. | , затем вставь код, который там покажут.<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
+| . Context determines which command runs. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Context determines which command runs. | . Какая команда сработает, зависит от контекста.<br>*only next to "Also used by"* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
 | . Install one and every agent you use in bb can run it. | . Установи один из них, и любой агент, которым ты пользуешься в bb, сможет его запускать.<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Replace it with | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Replace it with | . Заменить на:<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | . SDK RPC calls also accept an abort signal. | . RPC-вызовы SDK также принимают сигнал прерывания. |  | `src/wave5.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
@@ -346,6 +352,7 @@
 | Also linked to | Также связано с | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Also look in this absolute project directory on that machine | Также искать в этой абсолютной папке проекта на той машине | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Also used by | Также используется в | SettingsView (text) | `src/bb-0.50.json` |
+| Also used by | Также используется:<br>*only next to ". Context determines which command runs."* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | Always | Всегда | plugin account-pool, plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Always allow | Всегда разрешать | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.50.json` |
 | Always allowed | Всегда разрешены | SettingsView (text) | `src/bb-0.50.json` |
@@ -1014,8 +1021,5 @@
 | Clear shortcut for New panel tab | Очистить горячую клавишу для «Новая вкладка панели» |  | `src/wave2-05.json` |
 | Clear shortcut for New thread | Очистить горячую клавишу для «Новый тред» |  | `src/wave2-05.json` |
 | Clear shortcut for New window | Очистить горячую клавишу для «Новое окно» |  | `src/wave2-05.json` |
-| Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
-| Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
-| Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

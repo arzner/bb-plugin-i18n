@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select OpenAI Codex login method: | 選擇 OpenAI Codex 登入方式： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select the next higher supported reasoning effort, wrapping after the highest. | 選擇下一個更高的受支援推理強度，到最高後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next lower supported reasoning effort, wrapping before the lowest. | 選擇下一個更低的受支援推理強度，到最低後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next model of the composer's provider, wrapping at the end. | 選擇輸入框所用提供者的下一個模型，到末尾後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | 為輸入框選擇下一個提供者，到末尾後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | 選擇右側面板中下一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | 選擇輸入框所用提供者的上一個模型，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -124,6 +128,7 @@
 | Short name | 簡短名稱 | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作為伺服器工具名稱前綴的簡短名稱，如 linear\_\_create\_issue：小寫字母、數字和單個底線，最多 32 個字元。預設依名稱產生 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | 此快速鍵已被以下項目使用： | SettingsView (text) | `src/bb-0.51-06.json` |
+| Shortcut already used by | 快速鍵已被以下命令使用：<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Show | 顯示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | 再顯示 1 行 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此機器離線時在側邊欄顯示警告。雲端機器預設：開。 |  | `src/bb-0.52-02.json` |
@@ -208,6 +213,7 @@
 | Sidebar tab groups must map one-to-one to panes | 側邊欄分頁群組必須與窗格一一對應 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar thread list | 側邊欄對話清單 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Sign in | 登入 | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | 重新登入 | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Sign in again from the app | 請在應用程式中重新登入 | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | 重新登入… | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1005,9 +1011,5 @@
 | Update log copied | 更新記錄已複製 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
 | Update needed | 需要更新 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
 | Update needs attention | 更新需要處理 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
-| Update now | 立即更新 | SettingsView (label) | `src/bb-0.51-07.json` |
-| Update or reinstall bb. | 請更新或重新安裝 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Update outside the version range | 更新超出版本範圍 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
-| Update preferences | 更新偏好設定 | SettingsView (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

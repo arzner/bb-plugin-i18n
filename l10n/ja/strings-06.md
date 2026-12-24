@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unavailable | 利用不可 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-06.json` |
+| Unavailable for this version of BB. | このバージョンの BB では利用できません。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Unavailable plugin | 利用できないプラグイン | SettingsView (title) | `src/bb-0.51-06.json` |
+| Unavailable thread | 利用できないスレッド | index, root-compose (label, text) | `src/bb-0.51-06.json` |
 | Unavailable while offline | オフライン中は利用不可 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Unavailable — machine removed | 利用不可 — マシンは削除されました | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Uncommitted | 未コミット | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.51-11.json` |
@@ -337,6 +341,7 @@
 | You can close this window. | このウィンドウは閉じてかまいません。 | index (message) | `src/bb-0.51-06.json` |
 | You do not have permission to rename this item. | この項目の名前を変更する権限がありません。 | index, plugin thread-list (error) | `src/bb-0.51-06.json` |
 | Your bb will be reachable again at: | bb には再び次のアドレスで接続できます： | plugin connect (text) | `src/bb-0.52-03.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | ブラウザーがこのデバイス上の bb へのアクセスをブロックしました。ブラウザーの設定でこのサイトにローカルネットワークへのアクセスを許可してから、bb を再読み込みしてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | ブラウザーがコピーをブロックしました。コードを選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | ブラウザーがコピーをブロックしました。URL を選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |

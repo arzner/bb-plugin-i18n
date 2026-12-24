@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
+| Plan mode controls | Steuerung des Planmodus |  | `src/bb-0.50-11.json` |
+| Plan ready for review | Plan bereit zum Review | thread-detail (text) | `src/bb-0.50-23.json` |
+| Plan review | Plan-Review | thread-detail (label) | `src/bb-0.50-23.json` |
 | Plan usage | Nutzung im Tarif | plugin provider-acp (label) | `src/bb-0.50-36.json` |
 | Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
@@ -1003,9 +1007,5 @@
 | Select a machine | Wähle einen Rechner | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Select a model. | Wähle ein Modell. | root-compose (message) | `src/bb-0.50-17.json` |
 | Select a note or HTML page. | Wähle eine Notiz oder HTML-Seite. | plugin docs (text) | `src/bb-0.50-29.json` |
-| Select a project… | Projekt auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
-| Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
-| Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Select all archived threads | Alle archivierten Threads auswählen |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

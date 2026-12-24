@@ -79,20 +79,36 @@ const COUNTS = [1, 2, 5, 21];
  * Brazilian Portuguese keep "host", their glossaries' word (bb connect's
  * reasons, #421).
  */
+// Product names and abbreviations every glossary keeps as written (rule 1):
+// "Git" and "CLI" in the lines split around a value (#474).
+const NAMES = ["Git", "CLI"];
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
-  es: ["plan", "plugin", "plugins", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "host"],
+  // Spanish and Brazilian Portuguese spell these words as English does
+  // ("apps", "https", "local", "terminal", "web", "marketplace", "tokens"
+  // by the glossary, #474).
+  "pt-BR": [
+    ...NAMES,
+    ...["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
+    ...["apps", "backup", "desktop", "https", "local", "marketplace", "site", "terminal", "tokens", "web"],
+  ],
+  es: [
+    ...NAMES,
+    ...["plan", "plugin", "plugins", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "host"],
+    ...["apps", "compatible", "https", "local", "marketplace", "terminal", "tokens", "web"],
+  ],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
-  uk: ["URL"],
+  uk: [...NAMES, "URL"],
   // bb connect's "private URL like …" (#330), German's adjective spelled
   // as the English one («eine private URL»); German, Spanish and Brazilian
-  // Portuguese say "Hub" for the Account Pooler's hub, as in its settings.
-  ru: ["URL"],
-  de: ["URL", "private", "Hub", "PRs", "Host"],
-  "zh-CN": ["URL"],
-  ja: ["URL"],
+  // Portuguese say "Hub" for the Account Pooler's hub, as in its settings,
+  // German "Agent" for an agent (Agent-Threads).
+  ru: [...NAMES, "URL"],
+  de: [...NAMES, "URL", "private", "Hub", "PRs", "Host", "Agent"],
+  "zh-CN": [...NAMES, "URL"],
+  ja: [...NAMES, "URL"],
+  ko: [...NAMES, "URL"],
   // Latin abbreviations stay in zh-TW (glossary: API, CLI, SSH, URL).
-  "zh-TW": ["URL"],
+  "zh-TW": [...NAMES, "URL"],
 };
 
 /**

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Looked for MCP servers to import | Nach importierbaren MCP-Servern gesucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
+| Looking for git repos you've touched recently… | Suche nach Git-Repos, an denen du kürzlich gearbeitet hast… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Looking for MCP servers to import | Suche nach importierbaren MCP-Servern | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
+| Looking for servers… | Suche nach Servern… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Low | Niedrig | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `src/bb-0.50-17.json` |
 | Lower agent CPU priority | Niedrigere CPU-Priorität für Agents |  | `src/bb-0.50-20.json` |
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Weniger CPU, schnellerer Start und stabilere Runden – dazu bb harness, MCP-Verbindungen, Geräteanmeldung und Sammelantwort | SettingsView (headline) | `src/bb-0.52-01.json` |
@@ -1013,9 +1017,5 @@
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
 | Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
-| Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
-| Plan mode controls | Steuerung des Planmodus |  | `src/bb-0.50-11.json` |
-| Plan ready for review | Plan bereit zum Review | thread-detail (text) | `src/bb-0.50-23.json` |
-| Plan review | Plan-Review | thread-detail (label) | `src/bb-0.50-23.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

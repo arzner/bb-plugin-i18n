@@ -3,6 +3,49 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.133 (bb 0.52.0)
+
+- Sentences that bb splits around a value read in one language (#474). The
+  piece before the value had an exact entry and the piece after it was a
+  fragment of `dict/exclude.json`, so they read half translated
+  («Продолжить использовать 1.2.0 and check again …»). A row in every
+  language now takes each line, the value (a name, a version, a command, a
+  count, a host) as a fixed slot that stays as written: the issue's lines
+  (the first run's sign-in in the terminal and on the sign-in page's host, a
+  plugin update that waits, a failed activation, push notifications' hint,
+  New project's existing folder and cloning, Settings → Machines' move of
+  the server and its address hint, Storage & retention's disk space, the
+  application link dialog, a project's GitHub token, the Tasks plugin's
+  attachments that did not upload and its Active tab) and the rest of the
+  class: the pairing screen's `bb access pair` line, the Browser settings'
+  CLI line, the marketplace source's hint, a plugin's marketplace (both
+  variants), the update dialog's title, a plugin's viewer files, a thread's
+  model fallback, goal tokens and plugin form fallback, a browser tab an
+  agent controls, the queue's count from bb, New project's setup title and
+  machine picker ("last seen <time>"), Automations' timeout, Codex's
+  hidden arguments, Tasks' agent threads and a missing task. ru and uk give
+  the sizes their own units («1.2 ГБ»). Where the value is bb's own label
+  (a command's title under Settings → Keyboard shortcuts) or bb's words in a
+  link (the first run's "your browser"), a row would keep it English, so
+  context entries translate the pieces around it, as for #469; "in",
+  "your browser", ", then paste the code it shows you.", ". Context
+  determines which command runs." and ". Replace it with" leave
+  `dict/exclude.json` for an empty exact value in every language. ja, ko,
+  zh-CN and zh-TW keep the "your browser" line English whole, where the
+  link would lead the sentence.
+- The whole class is now checked: `npm run strings` writes the lines bb
+  splits into pieces to `dict/source/bb-lines.jsonl` (`tools/split-lines.mjs`,
+  1243 lines in bb 0.52.0), and `src/split-lines.test.ts` renders each that
+  holds a piece left English on purpose with the real translator in every
+  language and fails on one that reads half translated, so a new bb release
+  cannot bring such a line unnoticed. Lines its markup cannot render as bb
+  does are listed there with the reason and the test that reads them on
+  bb's markup (`src/split-line-rows.test.ts` for this release's).
+- `npm run dict` takes the texts of these lines for bb's own: the six
+  warnings about the lone "." of the "global settings" lines in ja, zh-CN
+  and zh-TW (#469) are gone, since bb writes that "." as a JSX child of its
+  own.
+
 ## 0.12.132 (bb 0.52.0)
 
 - Lines that bb splits with a link or a button read in one language

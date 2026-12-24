@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Handoff to new thread | 새 스레드로 인계 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
+| Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Header | 헤더 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | 헤더 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 제목 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -89,6 +93,7 @@
 | Importing from this browser isn't possible on this platform. | 이 플랫폼에서는 이 브라우저에서 가져올 수 없습니다. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | 가져오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | 가져오기… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
 | In 1 hour | 1시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 10 minutes | 10분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 2 hours | 2시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
@@ -1015,9 +1020,5 @@
 | Open Folder | 폴더 열기 | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | 폴더 열기 앱… | thread-detail (label) | `src/bb-0.52-01.json` |
 | Open getbb.app | getbb.app 열기 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Open GitHub details | GitHub 세부 정보 열기 |  | `src/bb-0.52-04.json` |
-| Open in | 다음에서 열기 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | 브라우저에서 열기 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | ‘문서’에서 열기 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

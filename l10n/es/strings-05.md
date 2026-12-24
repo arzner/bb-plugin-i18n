@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next model of the composer's provider, wrapping at the end. | Elige el siguiente modelo del proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next provider for the composer, wrapping at the end. | Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next visible right-panel tab, wrapping across panel splits. | Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous model of the composer's provider, wrapping at the beginning. | Elige el modelo anterior del proveedor del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | Elige el proveedor anterior del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | Elige la pestaña visible anterior del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Selecciona hilos en la barra lateral y elige Responder a N hilos para enviar un mismo seguimiento a todos desde un solo cuadro de mensaje. Los hilos que están trabajando lo ponen en cola o lo reciben ya, según tu ajuste de seguimiento. | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -120,6 +124,7 @@
 | Short name | Nombre corto | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Nombre corto que precede a las herramientas del servidor, como en linear\_\_create\_issue: letras minúsculas, dígitos y guiones bajos sueltos, 32 caracteres como máximo. Por defecto, uno creado a partir del nombre | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | Atajo ya usado por | SettingsView (text) | `src/bb-0.51-06.json` |
+| Shortcut already used by | El atajo ya lo usa:<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Show | Mostrar | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | Mostrar 1 línea más | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para máquinas en la nube: activado. |  | `src/bb-0.52-02.json` |
@@ -204,6 +209,7 @@
 | Sidebar tab groups must map one-to-one to panes | Los grupos de pestañas de la barra lateral deben corresponder uno a uno con los paneles | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar thread list | Lista de hilos de la barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Sign in | Iniciar sesión | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in | Inicia sesión<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | Volver a iniciar sesión | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Sign in again | Entrar<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in | `context.json` |
 | Sign in again from the app | Vuelve a iniciar sesión desde la app | PairingScreen (text) | `src/bb-0.52-01.json` |
@@ -1006,9 +1012,5 @@
 | Update retry failed | Falló el reintento de actualización | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | Actualizar la app de bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Actualiza la app de escritorio de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
-| Update the BB mobile app to open application links. | Actualiza la app móvil de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
-| Update this app to reconnect | Actualiza esta app para reconectar | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update to | Actualizar a | ToolsView (text) | `src/bb-0.51-07.json` |
-| Updated | Actualizado | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

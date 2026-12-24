@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update now | 立即更新 | SettingsView (label) | `src/bb-0.51-07.json` |
+| Update or reinstall bb. | 請更新或重新安裝 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Update outside the version range | 更新超出版本範圍 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
+| Update preferences | 更新偏好設定 | SettingsView (title) | `src/bb-0.51-07.json` |
 | Update project path | 更新專案路徑 | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
 | Update retry failed | 重試更新失敗 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | 更新 bb 應用程式 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
@@ -276,6 +280,7 @@
 | You can close this window. | 你可以關閉此視窗。 | index (message) | `src/bb-0.51-07.json` |
 | You do not have permission to rename this item. | 你沒有重新命名此項目的權限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
 | Your bb will be reachable again at: | 你的 bb 將可再次透過以下網址存取： | plugin connect (text) | `src/bb-0.52-04.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 瀏覽器封鎖了對此裝置上 bb 的存取。請在瀏覽器設定中允許此網站存取本機網路，然後重新載入 bb。 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | 你的瀏覽器封鎖了複製。代碼已選取，請手動複製。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | 你的瀏覽器封鎖了複製。URL 已選取，請手動複製。 | plugin account-pool (text) | `src/bb-0.52-04.json` |

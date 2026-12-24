@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
+| Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
+| closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | 已关闭<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
+| Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -846,6 +853,7 @@
 | Enter Stand-in API key | 输入 Stand-in API 密钥 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter 立即引导当前运行。Command+Enter（Windows 和 Linux 上为 Ctrl+Enter）添加稍后的追问。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Enter this code | 输入此代码 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Enter this code | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Enter this code at | 在以下网址输入此代码： | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | 在另一台设备的登录界面输入此代码。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | 输入值 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1009,8 +1017,5 @@
 | Failed to copy directory | 无法复制目录 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
 | Failed to copy file contents | 无法复制文件内容 | FilePreview (errorMessage) | `src/bb-0.51-05.json` |
 | Failed to copy file name | 无法复制文件名 | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.51-05.json` |
-| Failed to copy file path | 无法复制文件路径 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.51-05.json` |
-| Failed to copy marketplace link. | 无法复制插件市场链接。 | ToolsView (errorMessage) | `src/bb-0.51-14.json` |
-| Failed to copy message link | 无法复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

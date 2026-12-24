@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy dev data path | Copiar ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Copy directory | Copiar directorio | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
+| Copy every importable definition | Copiar todas las definiciones importables | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | Copiar contenido del archivo | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy file name | Copiar nombre de archivo | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
 | Copy file path | Copiar ruta del archivo | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
@@ -1013,8 +1016,5 @@
 | has label | con etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | ¿Tienes un código de vinculación? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Encabezado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | Encabezados | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
-| Headers supplied by a command cannot be imported. | Los encabezados que aporta un comando no se pueden importar. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

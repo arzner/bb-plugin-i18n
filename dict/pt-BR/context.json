@@ -274,5 +274,53 @@
     "pt-BR": "ajustes globais",
     "siblingText": "Inherited from",
     "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Inherited from\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value)"
+  },
+  {
+    "en": "Sign in",
+    "pt-BR": "Entre",
+    "siblingText": "your browser",
+    "note": "the first run, an agent's sign-in in the browser when bb knows no host: \"Sign in \" or \"Enter this code \" + \"in \" + the link \"your browser\" + \".\" or \", then paste the code it shows you.\" (bb 0.52, OnboardingFirstRun `bn`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone \"in\", the link and the tail stay English (an empty exact value)"
+  },
+  {
+    "en": "in",
+    "pt-BR": "no",
+    "siblingText": "your browser",
+    "note": "the first run, an agent's sign-in in the browser when bb knows no host: \"Sign in \" or \"Enter this code \" + \"in \" + the link \"your browser\" + \".\" or \", then paste the code it shows you.\" (bb 0.52, OnboardingFirstRun `bn`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone \"in\", the link and the tail stay English (an empty exact value)"
+  },
+  {
+    "en": "your browser",
+    "pt-BR": "seu navegador",
+    "siblingText": "in",
+    "note": "the first run, an agent's sign-in in the browser when bb knows no host: \"Sign in \" or \"Enter this code \" + \"in \" + the link \"your browser\" + \".\" or \", then paste the code it shows you.\" (bb 0.52, OnboardingFirstRun `bn`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone \"in\", the link and the tail stay English (an empty exact value)"
+  },
+  {
+    "en": ", then paste the code it shows you.",
+    "pt-BR": ", depois cole o código que aparecer.",
+    "siblingText": "your browser",
+    "note": "the first run, an agent's sign-in in the browser when bb knows no host: \"Sign in \" or \"Enter this code \" + \"in \" + the link \"your browser\" + \".\" or \", then paste the code it shows you.\" (bb 0.52, OnboardingFirstRun `bn`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone \"in\", the link and the tail stay English (an empty exact value)"
+  },
+  {
+    "en": "Also used by",
+    "pt-BR": "Também usado por:",
+    "siblingText": ". Context determines which command runs.",
+    "note": "Settings → Keyboard shortcuts, a shortcut that other commands use too: \"Also used by \" + the commands' titles + \". Context determines which command runs.\" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value)"
+  },
+  {
+    "en": ". Context determines which command runs.",
+    "pt-BR": ". O contexto determina qual comando é executado.",
+    "siblingText": "Also used by",
+    "note": "Settings → Keyboard shortcuts, a shortcut that other commands use too: \"Also used by \" + the commands' titles + \". Context determines which command runs.\" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value)"
+  },
+  {
+    "en": "Shortcut already used by",
+    "pt-BR": "Atalho já usado por:",
+    "siblingText": ". Replace it with",
+    "note": "Settings → Keyboard shortcuts, a new shortcut that another command has: \"Shortcut already used by\" + \" \" + the commands' titles + \". Replace it with\" + \" \" + the command's title + \"?\" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone \". Replace it with\" stays English (an empty exact value)"
+  },
+  {
+    "en": ". Replace it with",
+    "pt-BR": ". Substituir por:",
+    "siblingText": "Shortcut already used by",
+    "note": "Settings → Keyboard shortcuts, a new shortcut that another command has: \"Shortcut already used by\" + \" \" + the commands' titles + \". Replace it with\" + \" \" + the command's title + \"?\" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone \". Replace it with\" stays English (an empty exact value)"
   }
 ]

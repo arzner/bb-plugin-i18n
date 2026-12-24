@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
+| Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
 | Clear shortcut for Open settings | Очистить горячую клавишу для «Открыть настройки» |  | `src/wave2-05.json` |
 | Clear shortcut for Open terminal | Очистить горячую клавишу для «Открыть терминал» |  | `src/wave2-05.json` |
 | Clear shortcut for Previous thread | Очистить горячую клавишу для «Предыдущий тред» |  | `src/wave2-05.json` |
@@ -1014,8 +1017,5 @@
 | Exit handoff | Выйти из передачи | thread-and-compose, thread-detail (aria-label) | `src/bb-0.50.json` |
 | Exit plan mode | Выйти из режима плана | thread-detail (label) | `src/batch1.json` |
 | Expand | Развернуть | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.50.json` |
-| Expand a one-liner and route it to the right project as a new thread. | Развернуть краткое описание и направить в нужный проект как новый тред. |  | `src/wave3.json` |
-| Expand all files | Развернуть все файлы | plugin git (text) | `src/wave2-08.json` |
-| Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

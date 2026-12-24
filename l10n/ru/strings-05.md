@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pair the new bb | Подключить новый bb |  | `src/wave2-10.json` |
+| Pair your phone | Сопрячь телефон | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Pairing code | Код сопряжения | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.50-plugins.json` |
+| Palette | Палитра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `core.json` |
 | Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палитры меняют цвета bb, включая цвета подсветки синтаксиса в диффах и предпросмотрах файлов. Выбери встроенную палитру или создай свою по промпту. | SettingsView, plugin theme-preview (text) | `src/wave3.json` |
 | Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
 | Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
@@ -1004,9 +1008,5 @@
 | Save title | Сохранить название | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
 | Save variables | Сохранить переменные | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Saved | Сохранено | plugin concurrency-limit, plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
-| Saved as | Сохранится как |  | `src/pi-gateways.json` |
-| Saved drafts, browser annotations, and live browser previews | Сохранённые черновики, аннотации браузера и живые превью в браузере | SettingsView (headline) | `src/wave5.json` |
-| Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
-| Saved secret · enter to replace | Секрет сохранён · введи, чтобы заменить | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

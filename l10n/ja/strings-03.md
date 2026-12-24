@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | claude.ai のアーティファクトを読み取り・公開・編集する Artifact ツールを Claude Code に与えます。Claude は確認せずにプライベートなページを claude.ai に公開することがあります。ホストで claude.ai へのログインが必要です。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
+| Give every thread without a project its own personal folder on the machine | プロジェクトのないスレッドごとに、マシン上の個人フォルダーを用意します | marketplace, plugin environment-personal-workspace (description, manifest.description) | `src/bb-0.52-01.json` |
+| Give every thread without a project its own personal workspace on the machine | プロジェクトのないスレッドに、マシン上の専用の個人ワークスペースを用意します |  | `src/bb-0.51-08.json` |
 | Give the server's full address, for example https://mcp.example.com/mcp. | サーバーの完全なアドレスを指定してください（例：https://mcp.example.com/mcp）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Gives bb a private HTTPS address on your tailnet. | tailnet 上のプライベートな HTTPS アドレスを bb に割り当てます。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 | Global | グローバル | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
@@ -126,6 +129,7 @@
 | Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | インポート… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
 | In 1 hour | 1時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 2 hours | 2時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
@@ -1012,9 +1016,5 @@
 | Only available in the bb desktop app. | bb デスクトップアプリでのみ利用できます。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Only failures, interruptions, and blockers | 失敗、中断、ブロッカーのみ | ThreadInfoEntries (description) | `src/bb-0.51-04.json` |
 | Only from a thread: a header whose value the person types into a masked card, as "Name" or "Name=what it is" | スレッドからのみ：ユーザーがマスクされたカードに値を入力するヘッダー（"Name" または "Name=説明" 形式） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Only from a thread: propose it for this thread only. The person can change it on the card | スレッドからのみ：このスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Only from a thread: propose the copies for this thread only. The person can change it on the card | スレッドからのみ：コピーをこのスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Only plugins included with bb are running. | bb に同梱のプラグインだけが実行中です。 | index (description) | `src/bb-0.51-04.json` |
-| Only SKILL.md can be edited | 編集できるのは SKILL.md だけです | plugin skills (disabledReason) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

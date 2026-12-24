@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn is not steerable | 此轮次无法引导 |  | `src/bb-0.51-05.json` |
+| Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
+| Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
 | Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
 | Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
@@ -511,6 +515,7 @@
 | Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |
 | Your bbs | 你的 bb |  | `src/bb-0.51-05.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 浏览器阻止了对此设备上 bb 的访问。请在浏览器设置中允许此网站访问本地网络，然后重新加载 bb。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | 你的浏览器阻止了复制。代码已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | 你的浏览器阻止了复制。URL 已选中，请手动复制。 | plugin account-pool (text) | `src/bb-0.51-05.json` |

@@ -27,10 +27,15 @@
 | , as it did before 0.47.0. Turn on the new | ，与 0.47.0 之前一样。开启新的 |  | `src/bb-0.51-01.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | , then join the bb beta to install the app on your iPhone. | ，然后加入 bb 的 Beta 版测试，即可在 iPhone 上安装应用。<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
 | . | 。<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
 | . | 。<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . Context determines which command runs. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Context determines which command runs. | 。具体运行哪个命令取决于上下文。<br>*only next to "Also used by"* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
 | . Install one and every agent you use in bb can run it. | 。安装其中任意一个，你在 bb 中使用的每个智能体都能运行它。<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Replace it with | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Replace it with | 。是否替换为：<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | . SDK RPC calls also accept an abort signal. | 。SDK RPC 调用也接受中止信号。 |  | `src/bb-0.51-01.json` |
 | . The old "Show Git changes and Commit button" setting is now | 。旧的“Show Git changes and Commit button”设置现在是 |  | `src/bb-0.51-01.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | 。旧成员仍可使用，插件构建时会提示替代项。 |  | `src/bb-0.51-01.json` |
@@ -72,6 +77,7 @@
 | 5 hour | 5 小时 | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-09.json` |
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.51-01.json` |
 | 9 open | 9 个未完成 | ToolsView (text) | `src/bb-0.51-14.json` |
+| ? | ？<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value); the question mark is full-width here (Typography rule 1) | `context.json` |
 | A BB environment now uses this worktree | 现在有一个 BB 环境正在使用此工作树 | plugin storage-retention (inUseByBb) | `src/bb-0.51-10.json` |
 | A bb mcp-gateway command run in this thread asks. | 此对话中运行的 bb mcp-gateway 命令发起了请求。 |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | 更改后的服务 URL 必须先测试才能保存。 |  | `src/bb-0.51-01.json` |
@@ -333,6 +339,7 @@
 | Also from the CLI: | 也可通过 CLI： | SettingsView (text) | `src/bb-0.51-12.json` |
 | Also linked to | 也关联到 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Also look in this absolute project directory on that machine | 同时在那台机器上的这个绝对项目目录中查找 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Also used by | 也被以下命令使用：<br>*only next to ". Context determines which command runs."* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | Always | 始终 | plugin account-pool, plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Always allow | 始终允许 | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.51-05.json` |
 | Always allowed | 始终允许 | SettingsView (text) | `src/bb-0.51-12.json` |
@@ -1011,12 +1018,5 @@
 | Close toast | 关闭通知 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Close video preview | 关闭视频预览 | plugin-sdk-thread-members (text) | `src/bb-0.51-07.json` |
 | Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
-| CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
-| Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
-| closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
-| closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
-| closed | 已关闭<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
-| Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

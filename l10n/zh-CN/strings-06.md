@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
+| Server address | 服务器地址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
+| Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Server move abandoned | 已放弃服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
@@ -93,6 +97,7 @@
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作为服务器工具名前缀的短名称，如 linear\_\_create\_issue：小写字母、数字和单个下划线，最多 32 个字符。默认根据名称生成 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Short TTL cache | 短 TTL 缓存 |  | `src/bb-0.51-04.json` |
 | Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | 短时有效的配对码，以及账号操作（如注册或撤销机器）的审计日志。 |  | `src/bb-0.51-04.json` |
+| Shortcut already used by | 快捷键已被以下命令使用：<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Should fix | 建议修复 |  | `src/bb-0.51-04.json` |
 | Show | 显示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-12.json` |
 | Show 1 more line | 再显示 1 行 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -207,6 +212,7 @@
 | Sidebar tab groups must map one-to-one to panes | 侧边栏标签页分组必须与窗格一一对应 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
 | Sidebar thread list | 侧边栏对话列表 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
 | Sign in | 登录 | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-07.json` |
+| Sign in | *kept in English next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | 重新登录 | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | Sign in again from the app | 请在应用中重新登录 | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | 重新登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
@@ -1005,9 +1011,5 @@
 | Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | 轮次已结束 — 需要回复 |  | `src/bb-0.51-05.json` |
-| Turn is not steerable | 此轮次无法引导 |  | `src/bb-0.51-05.json` |
-| Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
-| Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

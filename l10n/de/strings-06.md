@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select a project… | Projekt auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
+| Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
+| Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Select all archived threads | Alle archivierten Threads auswählen |  | `src/bb-0.52-templates.json` |
 | Select all free | Alle kostenlosen auswählen |  | `src/bb-0.50-13.json` |
 | Select all linked threads | Alle verknüpften Threads auswählen |  | `src/bb-0.52-templates.json` |
 | Select all listed | Alle aufgeführten auswählen |  | `src/bb-0.50-13.json` |
@@ -163,6 +167,7 @@
 | Short TTL cache | Cache mit kurzer TTL |  | `src/bb-0.50-13.json` |
 | Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Kurzlebige Kopplungscodes und ein Audit-Protokoll der Kontoaktionen, etwa beim Registrieren oder Widerrufen eines Rechners. |  | `src/bb-0.50-13.json` |
 | Shortcut already used by | Tastenkürzel wird bereits verwendet von | SettingsView (text) | `src/bb-0.50-21.json` |
+| Shortcut already used by | Tastenkürzel bereits belegt durch:<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Should fix | Sollte behoben werden |  | `src/bb-0.50-13.json` |
 | Show | Anzeigen | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50-18.json` |
 | Show 1 more line | 1 weitere Zeile anzeigen | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -278,6 +283,7 @@
 | Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Sidebar thread list | Thread-Liste der Seitenleiste | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
 | Sign in | Anmelden | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.50-16.json` |
+| Sign in | Anmelden<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | Erneut anmelden | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
 | Sign in again from the app | Melde dich in der App erneut an | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | Erneut anmelden… | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -1003,9 +1009,5 @@
 | threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen. |  | `src/bb-0.50-14.json` |
 | Threads in this section will move back to Threads. | Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben. | plugin thread-list (description) | `src/bb-0.50-35.json` |
 | Threads in this section will move back to Unorganized. | Threads in diesem Abschnitt kommen zurück nach „Nicht zugeordnet“. |  | `src/bb-0.50-14.json` |
-| Threads that use its models will say so and wait until someone signs in again. | Threads, die seine Modelle nutzen, weisen darauf hin und warten, bis sich jemand wieder anmeldet. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
-| Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
-| Threads · Archived | Threads · Archiviert | index (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

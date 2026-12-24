@@ -12,6 +12,7 @@ import {
   CARD_ROW_VALUE,
   CLI_COMMAND_SUMMARY,
   extract,
+  extractSnapshot,
   extractTemplates,
   importsOf,
   isPlaceLineText,
@@ -1234,7 +1235,8 @@ describe("extract", () => {
       "dict/source/bb-templates.jsonl":
         '{"shape":"Old {} gone","where":["index"],"as":["text"]}\n' +
         '{"shape":"Save {}","where":["SettingsView"],"as":["text"]}\n',
-      "dict/source/meta.json": '{\n  "bbApp": "9.9.8",\n  "strings": 1,\n  "templates": 2\n}\n',
+      "dict/source/bb-lines.jsonl": '{"children":["Old ",{"value":true}," line"],"where":["index"]}\n',
+      "dict/source/meta.json": '{\n  "bbApp": "9.9.8",\n  "strings": 1,\n  "templates": 2,\n  "lines": 1\n}\n',
     };
 
     beforeAll(() => {
@@ -1263,7 +1265,7 @@ describe("extract", () => {
       for (const [path, body] of Object.entries(PREVIOUS)) expect(read(path), path).toBe(body);
     });
 
-    it("leaves all three files as they were when one of them cannot be written", () => {
+    it("leaves all four files as they were when one of them cannot be written", () => {
       for (const [path, body] of Object.entries(PREVIOUS)) put(path, body);
       put("dict/source/templates-excluded.json", [{ why: "Not looked at yet.", shapes: ["Save {}"] }]);
       // The second file's temporary copy cannot be written: a directory is in the way.
@@ -1273,14 +1275,21 @@ describe("extract", () => {
         expect(() => main(["--bb-app", dir, "--write"], { root: repo, log: () => {} })).toThrow(/EISDIR/);
         for (const [path, body] of Object.entries(PREVIOUS)) expect(read(path), path).toBe(body);
         expect(readdirSync(join(repo, "dict/source")).sort()).toEqual(
-          ["bb-app.jsonl", "bb-templates.jsonl", `bb-templates.jsonl.${process.pid}.tmp`, "meta.json", "templates-excluded.json"].sort(),
+          [
+            "bb-app.jsonl",
+            "bb-lines.jsonl",
+            "bb-templates.jsonl",
+            `bb-templates.jsonl.${process.pid}.tmp`,
+            "meta.json",
+            "templates-excluded.json",
+          ].sort(),
         );
       } finally {
         rmSync(blocked, { recursive: true, force: true });
       }
     });
 
-    it("writes both snapshots, lists the templates a release added and removed, and warns", () => {
+    it("writes the snapshots, lists the templates a release added and removed, and warns", () => {
       for (const [path, body] of Object.entries(PREVIOUS)) put(path, body);
       put("dict/source/templates-excluded.json", [{ why: "Not looked at yet.", shapes: ["Gone {}", "Save {}"] }]);
       const lines = [];
@@ -1293,10 +1302,16 @@ describe("extract", () => {
       expect(read("dict/source/bb-app.jsonl")).toBe(
         extract(dir).map((entry) => JSON.stringify(entry)).join("\n") + "\n",
       );
+      const { lines: split } = extractSnapshot(dir);
+      expect(split.length).toBeGreaterThan(0);
+      expect(read("dict/source/bb-lines.jsonl")).toBe(split.map((entry) => JSON.stringify(entry)).join("\n") + "\n");
+      // `children: [n, " files"]` in SettingsView: a value and a text.
+      expect(split).toContainEqual({ children: [{ value: true }, " files"], where: ["SettingsView"] });
       expect(JSON.parse(read("dict/source/meta.json"))).toEqual({
         bbApp: "9.9.9",
         strings: extract(dir).length,
         templates: templates.length,
+        lines: split.length,
       });
 
       // "Save {}" was there before, "Old {} gone" is gone.

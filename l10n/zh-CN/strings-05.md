@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Point localhost links at this host. | 将 localhost 链接指向此主机。 |  | `src/bb-0.51-03.json` |
+| Port | 端口 | plugin connect (placeholder) | `src/bb-0.51-03.json` |
+| Port module to TS | 将模块移植到 TS |  | `src/bb-0.51-03.json` |
+| Port must be an integer between 1 and 65535 | 端口必须是 1 到 65535 之间的整数 | plugin connect (text) | `src/bb-0.51-03.json` |
 | Port the settings panel | 移植设置面板 |  | `src/bb-0.51-03.json` |
 | Port to share | 要共享的端口 | plugin connect (aria-label) | `src/bb-0.51-03.json` |
 | Post front matter is not closed | 文章的 front matter 未闭合 |  | `src/bb-0.51-03.json` |
@@ -1002,9 +1006,5 @@
 | Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
 | Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
-| Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
-| Server address | 服务器地址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
-| Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

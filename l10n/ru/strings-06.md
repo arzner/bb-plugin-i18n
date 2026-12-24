@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Saved as | Сохранится как |  | `src/pi-gateways.json` |
+| Saved drafts, browser annotations, and live browser previews | Сохранённые черновики, аннотации браузера и живые превью в браузере | SettingsView (headline) | `src/wave5.json` |
+| Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
+| Saved secret · enter to replace | Секрет сохранён · введи, чтобы заменить | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
 | Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
 | Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
@@ -315,6 +319,7 @@
 | Short TTL cache | Кеш с коротким TTL |  | `src/wave2-07.json` |
 | Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Недолговечные коды сопряжения и журнал действий с аккаунтом — например, подключение или отзыв машины. |  | `src/wave2-10.json` |
 | Shortcut already used by | Сочетание уже используется в | SettingsView (text) | `src/bb-0.50.json` |
+| Shortcut already used by | Сочетание уже используется:<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Should fix | Стоит исправить |  | `src/wave2-07.json` |
 | shouldStartComposingFromLocationState(location.state), ); const \[navigateToThreadAfterCreate\] = useNavigateToThreadAfterCreatePreference(); const \[forkSeed, setForkSeed\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Show | Показать | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50.json` |
@@ -430,6 +435,7 @@
 | Sidebar tab groups must map one-to-one to panes | Группы вкладок боковой панели должны однозначно соответствовать областям | ThreadSecondaryPanel (message) | `src/wave3.json` |
 | Sidebar thread list | Список тредов в боковой панели | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/batch2.json` |
 | Sign in | Войти | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/wave2-01.json` |
+| Sign in | Войди<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | Войти снова | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.50-plugins.json` |
 | Sign in again from the app | Войди снова из приложения | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | Войти снова… | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
@@ -1003,9 +1009,5 @@
 | This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here. | Этот браузер выполнил вход по HTTPS, поэтому не может использовать этот вход на адресе с обычным HTTP. Открой адрес HTTPS или войди здесь заново. | PairingScreen (text) | `src/bb-0.52-01.json` |
 | This build includes changes since | Эта сборка включает изменения начиная с | SettingsView (text) | `src/bb-0.50.json` |
 | This code works once. | Этот код срабатывает один раз. | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| This code works once. Revoke a device below to sign it out. | Этот код работает один раз. Отзови устройство ниже, чтобы выполнить на нём выход. | SettingsView (text) | `src/bb-0.52-01.json` |
-| This composer can't submit right now. | Это поле ввода сейчас не может отправить сообщение. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer cannot submit programmatically. | Это поле ввода не поддерживает программную отправку. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer has no pickers to set. | В этом поле ввода нет параметров для выбора. | plugin-frontend (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

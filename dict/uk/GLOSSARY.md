@@ -976,6 +976,31 @@ each such text has an empty value:
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Завантаж новий застосунок» there only: «Ця версія застосунку bb не може сама увійти в bb. Завантаж новий застосунок — він сам виконає вхід. Або введи код нижче.»
 - Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: «Керується в глобальних налаштуваннях.», «Успадковано від глобальних налаштувань.»
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «Користуйся далі 1.2.0 і перевір знову, коли з’явиться сумісна версія плагіна.»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «bb не вдалося активувати Acme Tools. Відновлено версію 1.2.0 та її дані.»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «Джерело: Acme Plugins, сторонній маркетплейс, який BB не перевіряє.»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «Твої треди, налаштування й дані плагінів переносяться на studio. Коли перенесення завершиться, усі машини й застосунки перемкнуться, а поточна машина сервера працюватиме далі як звичайна машина.»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «Переглянь файли на studio, щоб указати наявну робочу копію.»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «Клонування на studio… Це може тривати якийсь час.»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «була в мережі 3 год тому»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «Місце на диску: 12.3 ГБ вільно з 500 ГБ»
+- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 токенів»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «На машині сервера виконай bb access pair, або відкрий «Налаштування → Пристрої» на пристрої, де вже виконано вхід, і введи код.»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Увійди в Claude Code у терміналі нижче.»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Увійди на github.com, потім встав код, який там покажуть.»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Увійди у браузері, потім встав код, який там покажуть.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «Також використовується: Відкрити налаштування. Яка команда спрацює, залежить від контексту.»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «Сполучення вже використовується: Відкрити налаштування. Замінити на: Новий тред?»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | uk |

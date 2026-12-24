@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Handoff to new thread | 交接到新對話 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
+| Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Header | 標頭 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | 標頭 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -90,6 +94,7 @@
 | Importing from this browser isn't possible on this platform. | 此平台不支援從該瀏覽器匯入。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | 正在匯入… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | 匯入… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| in | *kept in English on purpose* | OnboardingFirstRun, thread-detail (text) | `src/bb-0.52-split-lines.json` |
 | In 1 hour | 1 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 10 minutes | 10 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 2 hours | 2 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
@@ -1017,9 +1022,5 @@
 | Open Folder | 開啟資料夾 | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | 開啟資料夾方式… | thread-detail (label) | `src/bb-0.52-01.json` |
 | Open getbb.app | 開啟 getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Open GitHub details | 開啟 GitHub 詳細資訊 |  | `src/bb-0.52-05.json` |
-| Open in | 開啟方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | 在瀏覽器中開啟 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | 在「文件」中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update the BB mobile app to open application links. | Actualiza la app móvil de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
+| Update this app to reconnect | Actualiza esta app para reconectar | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update to | Actualizar a | ToolsView (text) | `src/bb-0.51-07.json` |
+| Updated | Actualizado | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Updated at | Fecha de actualización | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
 | Updated plan | Plan actualizado | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
 | Updated task | Tarea actualizada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
@@ -268,6 +272,8 @@
 | You can close this window. | Puedes cerrar esta ventana. | index (message) | `src/bb-0.51-07.json` |
 | You do not have permission to rename this item. | No tienes permiso para renombrar este elemento. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
 | Your bb will be reachable again at: | Tu bb volverá a estar disponible en: | plugin connect (text) | `src/bb-0.52-04.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
+| your browser | tu navegador<br>*only next to "in"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Tu navegador bloqueó el acceso a bb en este dispositivo. Permite el acceso a la red local para este sitio en los ajustes del navegador y recarga bb. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | Tu navegador bloqueó la copia. El código está seleccionado; cópialo a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Tu navegador bloqueó la copia. La URL está seleccionada; cópiala a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |

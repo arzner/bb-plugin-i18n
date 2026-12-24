@@ -1,0 +1,27 @@
+[
+ {
+  "en": "in",
+  "pt-BR": "",
+  "context": "OnboardingFirstRun · before a link"
+ },
+ {
+  "en": ", then paste the code it shows you.",
+  "pt-BR": "",
+  "context": "OnboardingFirstRun · tail"
+ },
+ {
+  "en": "your browser",
+  "pt-BR": "",
+  "context": "OnboardingFirstRun · link"
+ },
+ {
+  "en": ". Context determines which command runs.",
+  "pt-BR": "",
+  "context": "SettingsView · tail"
+ },
+ {
+  "en": ". Replace it with",
+  "pt-BR": "",
+  "context": "SettingsView · piece"
+ }
+]

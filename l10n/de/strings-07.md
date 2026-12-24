@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Threads that use its models will say so and wait until someone signs in again. | Threads, die seine Modelle nutzen, weisen darauf hin und warten, bis sich jemand wieder anmeldet. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
+| Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Threads · Archived | Threads · Archiviert | index (text) | `src/bb-0.50-04.json` |
 | Threads — contains a thread open in split | Threads — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
 | throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
@@ -599,6 +603,8 @@
 | Your bb will live at | Dein bb wird erreichbar sein unter |  | `src/bb-0.50-15.json` |
 | Your bb, reachable anywhere | Dein bb, überall erreichbar |  | `src/bb-0.50-15.json` |
 | Your bbs | Deine bbs |  | `src/bb-0.50-15.json` |
+| your browser | *kept in English on purpose* |  | `src/bb-0.52-split-lines.json` |
+| your browser | Browser<br>*only next to "in"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Dein Browser hat den Zugriff auf bb auf diesem Gerät blockiert. Erlaube dieser Website in den Browsereinstellungen den Zugriff auf das lokale Netzwerk und lade bb dann neu. | SettingsView (text) | `src/bb-0.50-21.json` |
 | Your browser blocked copying. The code is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Der Code ist markiert; kopiere ihn manuell. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Your browser blocked copying. The URL is selected; copy it manually. | Dein Browser hat das Kopieren blockiert. Die URL ist markiert; kopiere sie manuell. | plugin account-pool (text) | `src/bb-0.50-27.json` |

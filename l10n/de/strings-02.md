@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close issue | Issue schließen | plugin github (text) | `src/bb-0.50-31.json` |
+| Close other tabs | Andere Tabs schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
+| Close pane | Bereich schließen | thread-detail, workspace-route (aria-label) | `src/bb-0.50-24.json` |
 | Close panel tab | Tab im Seitenbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Close popup | Popup schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Close search | Suche schließen | ThreadInfoEntries, plugin docs (aria-label) | `src/bb-0.50-18.json` |
@@ -881,6 +884,7 @@
 | Enter Stand-in API key | Stand-in-API-Schlüssel eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter lenkt den Lauf sofort. Command+Enter (Ctrl+Enter unter Windows und Linux) fügt eine Nachfrage für später hinzu. | SettingsView (description) | `src/bb-0.50-20.json` |
 | Enter this code | Gib diesen Code ein | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Enter this code | Diesen Code eingeben<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Enter this code at | Gib diesen Code ein unter | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | Gib diesen Code auf dem Anmeldebildschirm des anderen Geräts ein. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | Werte eingeben | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1013,8 +1017,5 @@
 | Failed | Fehlgeschlagen | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.50-19.json` |
 | failed | fehlgeschlagen |  | `core.json` |
 | Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
-| Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
-| Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

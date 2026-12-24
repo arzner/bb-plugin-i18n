@@ -27,8 +27,14 @@
 | , as it did before 0.47.0. Turn on the new | , wie vor 0.47.0. Aktiviere die neue |  | `src/bb-0.50-05.json` |
 | , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | , then join the bb beta to install the app on your iPhone. | , tritt dann der bb-Beta bei, um die App auf deinem iPhone zu installieren.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| , then paste the code it shows you. | *kept in English on purpose* | OnboardingFirstRun (text) | `src/bb-0.52-split-lines.json` |
+| , then paste the code it shows you. | , dann den angezeigten Code einfügen.<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
+| . Context determines which command runs. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Context determines which command runs. | . Welcher Befehl ausgeführt wird, hängt vom Kontext ab.<br>*only next to "Also used by"* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
 | . Install one and every agent you use in bb can run it. | . Installiere einen, und jeder Agent, den du in bb nutzt, kann ihn ausführen.<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Replace it with | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-split-lines.json` |
+| . Replace it with | . Ersetzen durch:<br>*only next to "Shortcut already used by"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | . SDK RPC calls also accept an abort signal. | . SDK-RPC-Aufrufe akzeptieren auch ein Abbruchsignal. |  | `src/bb-0.50-05.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Die alte Einstellung „Show Git changes and Commit button“ ist jetzt |  | `src/bb-0.50-05.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz. |  | `src/bb-0.50-05.json` |
@@ -335,6 +341,7 @@
 | Also linked to | Auch verknüpft mit | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | Also look in this absolute project directory on that machine | Auch in diesem absoluten Projektordner auf jenem Rechner suchen | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Also used by | Auch verwendet von | SettingsView (text) | `src/bb-0.50-19.json` |
+| Also used by | Auch verwendet von:<br>*only next to ". Context determines which command runs."* | Settings → Keyboard shortcuts, a shortcut that other commands use too: "Also used by " + the commands' titles + ". Context determines which command runs." (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the lead and the tail read whole around them here. Alone the tail stays English (an empty exact value) | `context.json` |
 | Always | Immer | plugin account-pool, plugin thread-list (text) | `src/bb-0.50-27.json` |
 | Always allow | Immer erlauben | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.50-01.json` |
 | Always allowed | Immer erlaubt | SettingsView (text) | `src/bb-0.50-19.json` |
@@ -1010,8 +1017,5 @@
 | Close focused chat pane | Fokussierten Chatbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Close Hand off | Übergabe schließen |  | `src/bb-0.50-07.json` |
 | Close image preview | Bildvorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
-| Close issue | Issue schließen | plugin github (text) | `src/bb-0.50-31.json` |
-| Close other tabs | Andere Tabs schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
-| Close pane | Bereich schließen | thread-detail, workspace-route (aria-label) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

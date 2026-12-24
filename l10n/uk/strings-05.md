@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next lower supported reasoning effort, wrapping before the lowest. | Вибрати наступний нижчий підтримуваний рівень міркування, перед найнижчим — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next model of the composer's provider, wrapping at the end. | Вибрати наступну модель провайдера поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next provider for the composer, wrapping at the end. | Вибрати наступного провайдера для поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next visible right-panel tab, wrapping across panel splits. | Вибрати наступну видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Вибрати попередню модель провайдера поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | Вибрати попереднього провайдера для поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | Вибрати попередню видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -121,6 +125,7 @@
 | Short name | Коротка назва | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Коротка назва, з якої починаються назви інструментів сервера, як у linear\_\_create\_issue: малі літери, цифри й поодинокі підкреслення, не більше 32 символів. Типово складається з назви | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | Сполучення вже використовує | SettingsView (text) | `src/bb-0.51-06.json` |
+| Shortcut already used by | Сполучення вже використовується:<br>*only next to ". Replace it with"* | Settings → Keyboard shortcuts, a new shortcut that another command has: "Shortcut already used by" + " " + the commands' titles + ". Replace it with" + " " + the command's title + "?" (bb 0.52, SettingsView, #474). The titles are bb's labels, translated alone, which a row would keep English; the pieces read whole around them here. Alone ". Replace it with" stays English (an empty exact value) | `context.json` |
 | Show | Показати | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | Показати ще 1 рядок | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для хмарних машин: увімкнено. |  | `src/bb-0.52-02.json` |
@@ -205,6 +210,7 @@
 | Sidebar tab groups must map one-to-one to panes | Групи вкладок бічної панелі мають відповідати областям один до одного | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar thread list | Список тредів на бічній панелі | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Sign in | Увійти | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in | Увійди<br>*only next to "your browser"* | the first run, an agent's sign-in in the browser when bb knows no host: "Sign in " or "Enter this code " + "in " + the link "your browser" + "." or ", then paste the code it shows you." (bb 0.52, OnboardingFirstRun \`bn\`, #474). A row cannot translate the link's text (#164); the pieces read whole around it here. Alone "in", the link and the tail stay English (an empty exact value) | `context.json` |
 | Sign in again | Увійти знову | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Sign in again | Увійти<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) | `context.json` |
 | Sign in again from the app | Увійди знову із застосунку | PairingScreen (text) | `src/bb-0.52-01.json` |
@@ -1006,9 +1012,5 @@
 | Update project path | Оновити шлях до проєкту | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
 | Update retry failed | Не вдалося повторити оновлення | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | Оновити застосунок bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | Онови застосунок BB для ПК, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
-| Update the BB mobile app to open application links. | Онови мобільний застосунок BB, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
-| Update this app to reconnect | Онови цей застосунок, щоб під’єднатися знову | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update to | Оновити до | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

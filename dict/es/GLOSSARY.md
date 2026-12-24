@@ -997,6 +997,31 @@ each such text has an empty value:
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Descarga la última app» there only: «Esta versión de la app de bb no puede iniciar sesión en bb por sí sola. Descarga la última app e iniciará sesión por ti, o introduce un código abajo.»
 - Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: «Gestionado en los ajustes globales.», «Heredado de los ajustes globales.»
 
+The lines bb splits around a value (#474): a row (`rows.json`) takes each
+line, the value (a name, a version, a command, a count, a host) as a fixed
+slot that stays as written, the words around it in this language's order.
+Where the value is one of bb's own labels (a command's title) or bb's
+words in a link ("your browser"), context entries (`siblingText`) translate
+the pieces around it instead, and alone those pieces have an empty value.
+The test `src/split-lines.test.ts` fails on a line of bb's that reads half
+translated, `src/split-line-rows.test.ts` reads these on bb's markup:
+
+- a plugin update that waits ("Keep using " + the version + " and check again …"): «Sigue usando 1.2.0 y vuelve a comprobarlo cuando haya una versión compatible del plugin.»
+- a failed activation ("bb couldn’t activate " + the name + ". It restored" + the version + " and its data."): «bb no pudo activar Acme Tools. Restauró la versión 1.2.0 y sus datos.»
+- a plugin's marketplace ("Listed by" + the name + ", a third-party marketplace that BB does not review."): «Publicado por Acme Plugins, un marketplace de terceros que BB no revisa.»
+- Move the server ("Your threads, settings and plugin data move to " + the machine + ". Every machine …"): «Tus hilos, ajustes y datos de plugins se trasladan a studio. Cuando termine, todas las máquinas y apps cambiarán, y la máquina servidor actual seguirá funcionando como una máquina normal.»
+- New project, an existing folder ("Browse " + the machine + "'s files and point at a checkout you already have."): «Explora los archivos de studio, para elegir una copia de trabajo que ya tengas.»
+- New project, cloning ("Cloning onto " + the machine + "… This can take a while."): «Clonando en studio… Esto puede tardar un poco.»
+- New project, the machine picker ("last seen" + the time), worded as the template "last seen {label}": «última conexión hace 3 h»
+- Storage & retention ("Disk space: " + the free space + " free of" + the size): «Espacio en disco: 12.3 GB libres de 500 GB»
+- a thread's goal (the tokens used + "/ " + the budget + " tokens"): «1,234 / 5,000 tokens»
+- the pairing screen ("On the server machine run " + `bb access pair` + ", or open Settings → Devices …"): «En la máquina servidor, ejecuta bb access pair, o abre Ajustes → Dispositivos en un dispositivo que ya haya iniciado sesión y luego introduce el código.»
+- the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Inicia sesión en Claude Code en la terminal de abajo.»
+- the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «Inicia sesión en github.com. Luego, pega el código que te muestre.»
+- the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: «Inicia sesión en tu navegador. Luego, pega el código que te muestre.»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: the commands' titles keep their translation: «También lo usa: Abrir ajustes. El contexto determina qué comando se ejecuta.»
+- a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «El atajo ya lo usa: Abrir ajustes. ¿Reemplazarlo por Nuevo hilo?»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | es |

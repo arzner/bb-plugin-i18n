@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接，失效时切换到下一条。启用后可以添加本地网络路由。在每台机器下次连接时生效。 |  | `src/bb-0.51-12.json` |
+| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接。新增“设置 → 设备”，可在其中登录其他浏览器、手机和电脑，并要求登录（本地网络路由需要此项）。关闭此项也会关闭“要求登录”。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| Machines offline | 机器离线 | sidebar-update-preferences (text) | `src/bb-0.51-06.json` |
+| macOS or Linux | macOS 或 Linux | AddMachineDialog (label) | `src/bb-0.51-05.json` |
 | Main | 主要 | plugin-frontend (aria-label) | `src/bb-0.51-08.json` |
 | Make bb yours | 打造属于你的 bb | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
 | Make default | 设为默认 | plugin bb-harness (text) | `src/bb-0.51-03.json` |
@@ -1013,9 +1017,5 @@
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 插件以完全受信任的代码运行，可以访问你的计算机。请只从你信任的来源安装。 | plugin-ui (text) | `src/bb-0.51-08.json` |
 | Plugins that ship with bb. | bb 自带的插件。 | marketplace (description) | `src/bb-0.51-07.json` |
 | Plugins → connect | 插件 → connect |  | `src/bb-0.51-03.json` |
-| Point localhost links at this host. | 将 localhost 链接指向此主机。 |  | `src/bb-0.51-03.json` |
-| Port | 端口 | plugin connect (placeholder) | `src/bb-0.51-03.json` |
-| Port module to TS | 将模块移植到 TS |  | `src/bb-0.51-03.json` |
-| Port must be an integer between 1 and 65535 | 端口必须是 1 到 65535 之间的整数 | plugin connect (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

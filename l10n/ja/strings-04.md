@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Only from a thread: propose it for this thread only. The person can change it on the card | スレッドからのみ：このスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Only from a thread: propose the copies for this thread only. The person can change it on the card | スレッドからのみ：コピーをこのスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Only plugins included with bb are running. | bb に同梱のプラグインだけが実行中です。 | index (description) | `src/bb-0.51-04.json` |
+| Only SKILL.md can be edited | 編集できるのは SKILL.md だけです | plugin skills (disabledReason) | `src/bb-0.51-04.json` |
 | Only some projects | 一部のプロジェクトのみ | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
 | only the connect plugin can read the server credential | *kept in English on purpose* | plugin bb-account (message) | `src/bb-0.51-10.json` |
 | Only the definitions are copied: no keys, and nothing runs. | コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
@@ -1010,9 +1014,5 @@
 | Search prompts | プロンプトを検索 | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.51-09.json` |
 | Search results | 検索結果 | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Search scope | 検索範囲 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
-| Search settings | 設定を検索 | SettingsSidebar, app-command-metadata (aria-label, text) | `src/bb-0.51-05.json` |
-| Search shortcuts | ショートカットを検索 | SettingsView (placeholder) | `src/bb-0.51-05.json` |
-| Search skills | スキルを検索 | plugin skills (searchPlaceholder) | `src/bb-0.51-05.json` |
-| Search tasks | タスクを検索 | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
