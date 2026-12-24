@@ -22,6 +22,7 @@
  * title then simply stays as bb wrote it.
  */
 
+import * as dom from "./dom.js";
 import type { TitleRules } from "./titles.js";
 
 /** How often the address is compared without the Navigation API, ms. */
@@ -34,7 +35,7 @@ const XHTML = "http://www.w3.org/1999/xhtml";
  * document. Another `<title>` added after it changes nothing.
  */
 function activeTitle(document: Document): Element | null {
-  for (const element of document.getElementsByTagName("title")) {
+  for (const element of dom.getElementsByTagName(document, "title")) {
     if (element.namespaceURI === XHTML) return element;
   }
   return null;
@@ -42,12 +43,12 @@ function activeTitle(document: Document): Element | null {
 
 /** The text of a `<title>` as `document.title` reads it: ASCII spaces stripped and collapsed. */
 function readTitle(title: Element): string {
-  return (title.textContent ?? "").replace(/[\t\n\f\r ]+/g, " ").replace(/^ | $/g, "");
+  return (dom.textContent(title) ?? "").replace(/[\t\n\f\r ]+/g, " ").replace(/^ | $/g, "");
 }
 
 /** Whether `records` show a write to the text of `title`. */
 function textChanged(title: Element, records: readonly MutationRecord[]): boolean {
-  return records.some((record) => record.target === title || record.target.parentNode === title);
+  return records.some((record) => record.target === title || dom.parentNode(record.target) === title);
 }
 
 /** The part of the Navigation API used here (not in every browser). */
@@ -114,7 +115,7 @@ export class TitleTranslator {
 
   /** Whether a translation of ours is the title now. */
   isTranslated(): boolean {
-    return this.written !== null && this.document.title === this.written;
+    return this.written !== null && dom.title(this.document) === this.written;
   }
 
   /**
@@ -138,7 +139,7 @@ export class TitleTranslator {
   private release(title: Element, records: readonly MutationRecord[]): void {
     if (this.written === null || this.original === null) return;
     if (textChanged(title, records) || readTitle(title) !== this.written) return;
-    title.textContent = this.original;
+    dom.setTextContent(title, this.original);
   }
 
   /**
@@ -154,12 +155,12 @@ export class TitleTranslator {
     // Another <title> is the active one now: the one before gets bb's title back.
     if (this.observed && activeTitle(this.document) !== this.observed) this.release(this.observed, records);
     this.observe();
-    const location = this.document.defaultView?.location;
+    const location = dom.defaultView(this.document)?.location;
     const pathname = location?.pathname ?? "/";
     const search = location?.search ?? "";
     this.address = `${pathname}${search}`;
 
-    const current = this.document.title;
+    const current = dom.title(this.document);
     const ours = !foreign && this.written !== null && current === this.written;
     const english = ours ? this.original! : current;
     const title = activeTitle(this.document);
@@ -169,7 +170,7 @@ export class TitleTranslator {
     if (translation !== null && translation !== english) {
       this.original = english;
       if (current !== translation) this.write(translation);
-      this.written = this.document.title;
+      this.written = dom.title(this.document);
       return;
     }
     // No translation here: a translation of ours goes back to bb's title.
@@ -180,7 +181,7 @@ export class TitleTranslator {
 
   /** Writes the title; the mutations of our own write are no news. */
   private write(value: string): void {
-    this.document.title = value;
+    dom.setTitle(this.document, value);
     this.observer?.takeRecords();
     this.observe();
   }
@@ -196,7 +197,7 @@ export class TitleTranslator {
     const title = activeTitle(this.document);
     if (title === this.observed) return;
     observer.disconnect();
-    const head = this.document.head;
+    const head = dom.head(this.document);
     if (head !== null) observer.observe(head, { childList: true });
     if (title !== null) observer.observe(title, { childList: true, characterData: true, subtree: true });
     this.observed = title;
@@ -204,7 +205,7 @@ export class TitleTranslator {
 
   /** Re-decides the title when the address changes, its search included. */
   private listen(): void {
-    const view = this.document.defaultView;
+    const view = dom.defaultView(this.document);
     if (view === null) return;
     const onAddress = () =>
       this.guard(() => {
