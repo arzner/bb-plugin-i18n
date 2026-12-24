@@ -66,13 +66,15 @@ const ADDRESS = "http://bb.test/settings/general";
  * A page of bb's labels: a paragraph, a button with a hint, and the dialog
  * that removes a plugin marketplace, whose title the plugin translates
  * only with the description its `aria-describedby` names, found by its id
- * (`getElementById`). `{name}` stands for a form's name: the name of a
- * document's member where the names hide them, with a prefix where they
- * do not.
+ * (`getElementById`). The dialog names no description at first (its
+ * title stays English); the run names it later, and the title, found by
+ * its id again, is translated then. `{name}` stands for a form's name: the
+ * name of a document's member where the names hide them, with a prefix
+ * where they do not.
  */
 const PAGE =
   `<p>Settings</p><button type="button" aria-label="Settings">Archive</button>` +
-  `<div role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text"><h2 id="dialog-title">Remove Acme?</h2>` +
+  `<div role="dialog" aria-labelledby="dialog-title" aria-describedby="other-text"><h2 id="dialog-title">Remove Acme?</h2>` +
   `<p id="dialog-text">Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.</p></div>` +
   `<form name="{createTreeWalker}"><p>Archive</p></form><form name="{getElementById}"><span>Settings</span></form>` +
   `<form name="{querySelectorAll}"></form><form name="{defaultView}"></form><form name="{body}"></form><form name="{title}"></form>`;
@@ -83,8 +85,9 @@ interface Styles {
   readonly placeholders: number;
 }
 
-/** What a run gives back: the page's main part, the window title and the plugin's stylesheets, after the work and after the stop. */
+/** What a run gives back: the page's main part before the dialog names its description and after; the window title and the plugin's stylesheets after the work and after the stop. */
 interface Run {
+  readonly before: string;
   readonly main: string;
   readonly title: string;
   readonly styles: Styles;
@@ -145,7 +148,7 @@ async function run(page: Page, locale: string, scenario: "start" | "added" | "re
           placeholders: queryAll(head, "style[data-bb-i18n-placeholders]").length,
         });
         let translator: Made | null = null;
-        let after = { main: "", title: "", styles: { layout: 0, placeholders: 0 } };
+        let after = { before: "", main: "", title: "", styles: { layout: 0, placeholders: 0 } };
         try {
           if (scenario === "start") {
             Node.prototype.appendChild.call(body, images);
@@ -167,11 +170,12 @@ async function run(page: Page, locale: string, scenario: "start" | "added" | "re
               translator.flush();
             }
           }
-          // bb changes the dialog's description, found by its id: it is read again.
-          Node.prototype.appendChild.call(query(body, "#dialog-text"), Document.prototype.createTextNode.call(document, ""));
+          const before = query(body, "main").innerHTML;
+          // bb names the dialog's description: the title, found by its id, is read again.
+          Element.prototype.setAttribute.call(query(body, '[role="dialog"]'), "aria-describedby", "dialog-text");
           await settle();
           translator.flush();
-          after = { main: query(body, "main").innerHTML, title: title(), styles: styles() };
+          after = { before, main: query(body, "main").innerHTML, title: title(), styles: styles() };
         } catch (error) {
           thrown.push(String(error));
         }
@@ -220,6 +224,7 @@ describe.each(["de", "ru"])("a page whose named elements hide the document's mem
         const plain = await run(page, locale, scenario, false);
         expect(plain.errors).toEqual([]);
         expect(plain.main).toContain(`<p>${settings}</p><button type="button" aria-label="${settings}">${archive}</button>`);
+        expect(plain.before).toContain(`<h2 id="dialog-title">Remove Acme?</h2>`);
         expect(plain.main).toContain(`<h2 id="dialog-title">${remove}</h2>`);
         expect(plain.main).not.toContain("Its catalog");
         expect(plain.main).toContain(`<p>${archive}</p></form>`);
@@ -228,6 +233,7 @@ describe.each(["de", "ru"])("a page whose named elements hide the document's mem
         expect([plain.stoppedTitle, plain.stoppedStyles]).toEqual(["Settings", { layout: 0, placeholders: 0 }]);
         const hiding = await run(page, locale, scenario, true);
         expect(hiding.errors).toEqual([]);
+        expect(hiding.before.replaceAll('name="', 'name="field-')).toBe(plain.before);
         expect(hiding.main.replaceAll('name="', 'name="field-')).toBe(plain.main);
         expect(hiding.title).toBe(plain.title);
         expect(hiding.styles).toEqual(plain.styles);
