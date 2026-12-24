@@ -149,11 +149,30 @@ export function englishByText(dictionary, context = []) {
 }
 
 /**
+ * Whether a trigger's text is bb's English the page recorded under it
+ * (#465): it shows one text, which the plugin wrote over that English
+ * (`textKnown` of `listTriggers`), and an entry of the dictionary or a
+ * context entry pairs the two exactly (`byText`, `englishByText`). The
+ * page also records what it took for a translation by a template's shape
+ * alone, which may be another label's words ("Auf die oberste Ebene
+ * verschieben" over "On studio-mac" by "On {name}"): that one is not known
+ * (review of #467).
+ */
+export function knownText(trigger, byText) {
+  if (!trigger.textKnown || !trigger.fullText || !trigger.textEnglish || !byText) return false;
+  return (byText.get(trigger.fullText) ?? []).includes(trigger.textEnglish);
+}
+
+/**
  * bb's English of a trigger (`listTriggers`), as far as it can be told: the
  * English the plugin put its translation over (`textEnglish`), else the
  * entries whose translation its `aria-label`, text or `title` is
  * (`englishByText`), else what it shows. The first is its label in the
- * report and in `triggerKey`.
+ * report and in `triggerKey`. A text whose English the page recorded whole
+ * (`knownText`) is not read back by the entries, which would add the other
+ * English of the same translation: zh-TW's 開啟 of the GitHub plugin's
+ * "Open" is its "Turn on" too (#465). Its text as shown stays in the list,
+ * for `SKIP_LABEL`.
  */
 export function englishOf(trigger, byText) {
   const out = [];
@@ -162,17 +181,24 @@ export function englishOf(trigger, byText) {
   };
   // Its `aria-label` names it best (a picker's text is its value), then its text.
   const english = (shown) => byText.get(shown ?? "") ?? [];
+  // A text whose English the page recorded whole (`knownText`) is that
+  // English: the entries that share its translation are other labels
+  // (zh-TW 開啟 is "Open" and "Turn on", #465). Its `title` and the rest
+  // are read back as before, and its text as shown is still added below.
+  const known = knownText(trigger, byText);
+  const unknownText = known ? null : trigger.text;
+  const unknownFullText = known ? null : trigger.fullText;
   if (trigger.aria) {
-    for (const text of english(trigger.aria)) add(text);
+    for (const each of english(trigger.aria)) add(each);
     add(trigger.aria);
   }
   add(trigger.textEnglish);
-  for (const shown of [trigger.text, trigger.title]) for (const text of english(shown)) add(text);
+  for (const shown of [unknownText, trigger.title]) for (const each of english(shown)) add(each);
   for (const shown of [trigger.text, trigger.title, trigger.label]) add(shown);
   // What `aria-labelledby` names, and the whole of a long text: not a
   // label of the report, but what the skip list reads too.
   add(trigger.namedEnglish);
-  for (const shown of [trigger.named, ...(trigger.namedParts ?? []), trigger.fullText]) for (const text of english(shown)) add(text);
+  for (const shown of [trigger.named, ...(trigger.namedParts ?? []), unknownFullText]) for (const each of english(shown)) add(each);
   add(trigger.named);
   for (const part of trigger.namedParts ?? []) add(part);
   add(trigger.fullText);
@@ -195,14 +221,17 @@ export function englishOf(trigger, byText) {
  * summary, a native select or option, a switch, a checkbox, a radio, a
  * tab, anything checked or selected; any of the roles its `role` lists); `inside a control` (a button, a link, a menu item… around
  * it: a click on it is a click on that one too);
- * `skip list` (`SKIP_LABEL` on any of its English, `englishOf`, or a label
- * of the language's skip list, `skipTexts`). An element of a context menu
+ * `skip list` (`SKIP_LABEL` on any of its English and of its texts as
+ * shown, `englishOf`, or a label of the language's skip list, `skipTexts`;
+ * where the page recorded its English whole, `knownText` with `byText`,
+ * its text is not looked up in the language's skip list, whose other
+ * English of the same words is another label, #465). An element of a context menu
  * (`signature`) is right-clicked only, which activates nothing: only its
  * own label can say it acts (a control's "Start voice input"), not its
  * text, which is a name (a thread titled "Release"), and a row that is a
  * link is clicked nowhere.
  */
-export function skipReason(trigger, english, skipped = new Set()) {
+export function skipReason(trigger, english, skipped = new Set(), byText = null) {
   if (trigger.disabled) return "disabled";
   if (trigger.tag === "input" || trigger.tag === "textarea" || trigger.editable) return "text field";
   if (trigger.signature) {
@@ -219,7 +248,20 @@ export function skipReason(trigger, english, skipped = new Set()) {
   if (trigger.submit) return "submit";
   if (trigger.reset) return "reset";
   if (english.some((text) => SKIP_LABEL.test(text))) return "skip list";
-  const shown = [trigger.aria, trigger.text, trigger.fullText, trigger.title, trigger.label, trigger.named, ...(trigger.namedParts ?? [])];
+  // A text whose English the page recorded whole is held to `SKIP_LABEL`
+  // above, by that English and as shown, not to the language's skip list
+  // (#465), and so is a label that is that text; every other label is held
+  // to both.
+  const known = knownText(trigger, byText);
+  const label = known && !trigger.aria && trigger.text ? null : trigger.label;
+  const shown = [
+    trigger.aria,
+    ...(known ? [] : [trigger.text, trigger.fullText]),
+    trigger.title,
+    label,
+    trigger.named,
+    ...(trigger.namedParts ?? []),
+  ];
   if (shown.some((text) => text && skipped.has(text))) return "skip list";
   return null;
 }
@@ -233,11 +275,17 @@ export function skipReason(trigger, english, skipped = new Set()) {
  * its label, which is a name (a thread's title). Not the screen: bb's
  * frame (the rail, the settings' sidebar, the plugin catalog behind a
  * plugin's details) is on many screens, and its triggers are opened on the
- * first; so is the "More" of every row of a list.
+ * first; so is the "More" of every row of a list. In the GitHub plugin
+ * also its `place` (#465): its menus that read the same open once each,
+ * the "Edit" of the assignees and of the labels, a row's "⋮" of the issues
+ * and of the pull requests.
  */
 export function triggerKey(trigger, english) {
   const what = trigger.signature ? `context ${trigger.signature}` : (trigger.haspopup ?? trigger.role ?? trigger.tag);
-  return `${trigger.region}|${what}|${trigger.signature ? "" : (english[0] ?? "")}`;
+  // A label or place with the separator in it cannot pass for another's.
+  const part = (text) => String(text).replace(/[\\|]/g, "\\$&");
+  const place = trigger.place ? `|${part(trigger.place)}` : "";
+  return `${trigger.region}|${what}|${trigger.signature ? "" : part(english[0] ?? "")}${place}`;
 }
 
 /**
@@ -261,7 +309,7 @@ export function planTriggers(triggers, { byText, skipped: skipList = new Set(), 
     const key = `${hover ? "hover|" : ""}${triggerKey(trigger, english)}`;
     if (seen.has(key) || planned.has(key)) continue;
     // A hover acts on nothing; without a label there is nothing to tell the tooltip by.
-    const why = hover ? (trigger.label ? null : "no label") : skipReason(trigger, english, skipList);
+    const why = hover ? (trigger.label ? null : "no label") : skipReason(trigger, english, skipList, byText);
     if (why) {
       if (!left.has(`${why}|${key}`)) skipped[why] = (skipped[why] ?? 0) + 1;
       left.add(`${why}|${key}`);
@@ -301,16 +349,21 @@ export const labelSlug = (label) =>
  * In the page: every shown trigger of `selector` in the page's order, each
  * marked with `mark` and its index (`[mark="<index>"]` finds it again), as
  * `{ index, tag, role, haspopup, label, aria, text, title, textEnglish,
- * history, href, submit, reset, toggle, item, editable, disabled, region,
- * signature }`. `textEnglish` is bb's English of its text where the
- * plugin wrote over it (`window.__i18nOriginals`), else null; `history`
+ * textKnown, history, href, submit, reset, toggle, item, editable,
+ * disabled, region, place, signature }`. `textEnglish` is bb's English of
+ * its text where the plugin wrote over it (`window.__i18nOriginals`), else
+ * null; `textKnown` whether its text is one text, which the plugin wrote
+ * over, and is all it shows (no other text beside it, shown or hidden), so
+ * that `textEnglish` is the English of what it shows (#465); `history`
  * what its `aria-label` and `title` were before they changed
  * (`recordLabels`, `window.__livecheckLabels`): bb's English under the
  * plugin's translation. `submit` and `reset` as the browser has them (its
  * type, its form wherever it stands: `form="…"`); `toggle`: it has
  * `aria-pressed`; `item`: it is an item of a menu or a list; `editable`: one
  * types into it. `region` the part of bb it is in (`sidebar`, `rail`: the
- * navigation rail, `dialog`, `aside`, `header`, else `main`). With
+ * navigation rail, `dialog`, `aside`, `header`, else `main`); `place`, in
+ * the GitHub plugin only, the heading it stands beside, else the tab its
+ * list is on (#465), null elsewhere. With
  * `within` (a selector, a route's screen: livecheck-screens.mjs ROUTE_STEPS
  * `screen`) only the sidebar's, the rail's and those inside it. With
  * `context`, the elements that open a context menu instead, whatever
@@ -356,6 +409,45 @@ export function listTriggers([selector, mark, within = null, context = false, on
     }
     return written ? squeeze(parts.join(" ")) : null;
   };
+  // bb's English of `element`'s text (`english`), in the same walk, and
+  // whether it is the English of all the trigger shows (`known`, #465): one
+  // text, which the plugin wrote over as the page recorded it, and which is
+  // the whole of `visible`, its text as shown. A text the page cannot tell
+  // (bb's, or a translation it did not record) or one beside it, shown or
+  // hidden, and it is not.
+  const textOf = (element, visible) => {
+    const parts = [];
+    let written = 0;
+    let last = null;
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.data.trim()) continue;
+      const record = originals?.get(node);
+      if (record && record.written === node.data) {
+        parts.push(record.original);
+        written += 1;
+      } else parts.push(node.data);
+      last = node;
+    }
+    return {
+      english: written > 0 ? squeeze(parts.join(" ")) : null,
+      known: parts.length === 1 && written === 1 && squeeze(last.data) === visible,
+    };
+  };
+  // In the GitHub plugin, what tells its look-alike menus apart (#465): the
+  // heading the trigger stands beside ("Edit" of "Assignees", of "Labels"),
+  // else the tab its list is on (a row's "⋮" of "Issues", of "Pull
+  // requests"); bb's English where the page recorded it.
+  const placeOf = (element) => {
+    const plugin = element.closest('[data-bb-plugin="github"]');
+    if (!plugin) return null;
+    const named = (node) => english(node) ?? (squeeze(node.textContent) || null);
+    for (let sibling = element.previousElementSibling; sibling; sibling = sibling.previousElementSibling) {
+      if (/^h[1-6]$/i.test(sibling.tagName)) return named(sibling);
+    }
+    const tab = plugin.querySelector('[role="tab"][aria-selected="true"]');
+    return tab ? named(tab) : null;
+  };
   const regionOf = (element) => {
     if (element.closest('[data-sidebar="sidebar"]')) return "sidebar";
     if (element.closest('[data-testid="app-nav-rail"]')) return "rail";
@@ -371,8 +463,10 @@ export function listTriggers([selector, mark, within = null, context = false, on
     '[role="option"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="combobox"], [onclick]';
   const describe = (element, index) => {
     const aria = squeeze(element.getAttribute("aria-label")) || null;
-    const fullText = squeeze(element.innerText).slice(0, 500) || null;
+    const visible = squeeze(element.innerText);
+    const fullText = visible.slice(0, 500) || null;
     const text = fullText && fullText.length <= 80 ? fullText : null;
+    const read = fullText ? textOf(element, visible) : null;
     const title = squeeze(element.getAttribute("title")) || null;
     // The texts `aria-labelledby` names, and bb's English of them.
     const labelledBy = (element.getAttribute("aria-labelledby") ?? "")
@@ -411,7 +505,8 @@ export function listTriggers([selector, mark, within = null, context = false, on
       named,
       namedParts,
       hoverIntent,
-      textEnglish: fullText ? english(element) : null,
+      textEnglish: read?.english ?? null,
+      textKnown: read?.known ?? false,
       namedEnglish,
       history: [...(labels?.get(element)?.values() ?? [])].flat(),
       inside: around ? `${around.tagName.toLowerCase()}${around.getAttribute("role") ? ` ${around.getAttribute("role")}` : ""}` : null,
@@ -432,6 +527,7 @@ export function listTriggers([selector, mark, within = null, context = false, on
       editable: element.isContentEditable,
       disabled: element.matches(":disabled") || element.getAttribute("aria-disabled") === "true",
       region: regionOf(element),
+      place: placeOf(element),
       signature: context
         ? [element.tagName.toLowerCase(), ...[...element.attributes].map(({ name }) => name).filter((name) => name !== mark && !name.startsWith("data-livecheck")).sort()].join(" ")
         : null,
@@ -483,8 +579,9 @@ export function listTriggers([selector, mark, within = null, context = false, on
 /**
  * Whether the trigger `now` (`listTriggers` with `only`) is still the one
  * `planned` was: the same element, role, popup, labels (its whole text, what
- * `aria-labelledby` names) and the same answers to what keeps a trigger
- * closed, and a click at its centre lands on it (`hit`; for a context
+ * `aria-labelledby` names, the English the plugin wrote its text over and
+ * whether that is its one text, `textEnglish`, `textKnown`) and the same
+ * answers to what keeps a trigger closed, and a click at its centre lands on it (`hit`; for a context
  * menu's element, also on a control inside it: a right click activates
  * nothing). React may have
  * given the element another purpose since it was listed (also on the
@@ -497,7 +594,7 @@ export function sameTrigger(planned, now) {
   if (!now || !lands) return false;
   const fields = [
     "tag", "role", "haspopup", "aria", "fullText", "title", "named", "href", "submit", "reset", "toggle", "acts",
-    "item", "editable", "inside", "hoverIntent", "disabled", "region",
+    "item", "editable", "inside", "hoverIntent", "disabled", "region", "place", "textEnglish", "textKnown",
   ];
   return fields.every((field) => planned[field] === now[field]);
 }

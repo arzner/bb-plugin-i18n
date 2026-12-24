@@ -2668,7 +2668,7 @@ async function openPopover(page, trigger, ctx) {
       ctx.budget.left -= 1;
     } else {
       const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index), [x, y]]);
-      if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped)) {
+      if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped, popoverWords[code].byText)) {
         notOpened("changed");
         return true;
       }

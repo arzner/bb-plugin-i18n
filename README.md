@@ -3114,10 +3114,18 @@ their own (`plugins_github_github-suggestions`) and leaves the field
 again. The popover pass opens the plugin's menus there as on every
 screen and picks nothing; a call that would change GitHub all the same is
 refused by the stand-in and is a problem of the run. Each trigger key
-opens once per layout, so of the look-alike menus only the first is
-opened (the "Edit" of the assignees, not of the labels; the issues' row
-"⋮", not the pull requests'), and in zh-TW the state menus, whose 開啟
-("Open") is also the skip list's "Turn on", are left closed (#465). With
+opens once per layout; in the plugin the key holds the heading a trigger
+stands beside, else the tab of its list, so its look-alike menus open
+once each: the "Edit" of the assignees and of the labels, a row's "⋮" of
+the issues and of the pull requests (#465). A trigger that shows one
+text, which the plugin wrote over bb's English as the page recorded it
+and which an entry or a context entry translates so, is not looked up in
+the language's translations of the skip list by that text, whose other
+English is another label; the skip list still reads its English and its
+text as shown, a pair the page took by a template's shape alone is no
+such English, and a trigger whose English changed under the same text
+since it was listed is not clicked. zh-TW's state menus read 開啟, the plugin's
+word for "Open" and for "Turn on", and open (#465). With
 routes on the command line they are checked with the word `github` among
 them, or for one of their routes; a bb given with `--base` gets no
 stand-in, and a route of the plugin given there is opened as any other.
@@ -3154,7 +3162,10 @@ or menu item too), a text field, or its label says it acts (`SKIP_LABEL`: it del
 in, installs, changes a state or a layout, or leaves bb; tested on bb's
 English, which the check keeps for every label the plugin writes over, a
 label built around a name too, on what `aria-labelledby` names, on the
-whole of a long text, and on the language's translations of the list).
+whole of a long text, and on the language's translations of the list,
+but not for the one text of a trigger that shows nothing else, which the
+plugin wrote over as the page recorded it, by an entry of that English:
+its English is known, #465).
 The pointer goes onto a trigger first, at the point the click is to land
 (the middle of its part in the window), for 450 ms, longer than bb's hover
 delays; a popup that hover opens is scored and closed without a click, and
@@ -3165,7 +3176,8 @@ where the click would land on something else (it moved, a control inside
 it, a cover) is left alone; else the button goes down and up there. Each trigger is opened once per layout, on the first screen
 that has it, by the part of bb it is in, what it opens and its English
 label (bb's frame and the "More" of every row of a list once; a disabled
-one does not stand in for the next), in the page's order: at most 12
+one does not stand in for the next; in the GitHub plugin also by the
+heading beside it, else its list's tab, #465), in the page's order: at most 12
 triggers per screen, two submenus per menu, and 150 popups per layout,
 submenus and tooltips included (`POPOVER_LIMITS`; `--popovers sample`: 4
 triggers and 40 popups; `--popovers off`: none). CI runs the full pass:
