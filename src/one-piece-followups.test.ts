@@ -1002,16 +1002,17 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
     it("does not walk a code block again when bb adds a text to it", async () => {
       start(`<div data-markdown-preview=""><pre id="code"><code>${"<span>x</span>".repeat(50)}</code></pre></div>`);
       const roots: Node[] = [];
-      const create = document.createTreeWalker.bind(document);
-      document.createTreeWalker = ((root: Node, ...rest: Parameters<typeof create> extends [Node, ...infer R] ? R : never) => {
+      // The document's prototype: the translator reads the document's members there (src/dom.ts, #433).
+      const create = Document.prototype.createTreeWalker;
+      Document.prototype.createTreeWalker = function (this: Document, root: Node, ...rest: Parameters<typeof create> extends [Node, ...infer R] ? R : never) {
         roots.push(root);
-        return create(root, ...rest);
-      }) as typeof document.createTreeWalker;
+        return create.call(this, root, ...rest);
+      } as typeof create;
       try {
         byId("code").append("y");
         await settle();
       } finally {
-        document.createTreeWalker = create;
+        Document.prototype.createTreeWalker = create;
       }
       expect(roots).not.toContain(byId("code"));
     });

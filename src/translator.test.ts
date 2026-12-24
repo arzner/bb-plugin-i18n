@@ -983,7 +983,7 @@ describe("context entries", () => {
 
   it("reads the rows of a list once per pass, not once per row", () => {
     html(`<ul>${"<li>Clean</li>".repeat(200)}</ul>`);
-    const walkers = vi.spyOn(document, "createTreeWalker");
+    const walkers = vi.spyOn(Document.prototype, "createTreeWalker");
     startWithContext();
     // The pass's own walker plus one per row read as a sibling.
     expect(walkers.mock.calls.length).toBeLessThanOrEqual(201);

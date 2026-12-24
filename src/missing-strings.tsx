@@ -14,6 +14,7 @@ import type { Locale } from "./locale";
 import type { Messages } from "./messages";
 import { issueUrl, MAX_COLLECTED_PER_LOCALE, missingTemplate } from "./missing-report";
 import { SETTING_ANCHORS } from "./bb-settings-form";
+import { copyText } from "./copy-text";
 import { PLUGIN_VERSION, REPOSITORY_URL } from "./plugin-info";
 import type { MissingRow } from "./runtime";
 
@@ -22,37 +23,6 @@ export const MISSING_LIMIT = 500;
 /** How often the open list reads the collection again while collecting. */
 export const MISSING_POLL_MS = 5000;
 export const ENABLE_COMMAND = "bb plugin config i18n set collectMissing true";
-
-/**
- * Copies `text`. The Clipboard API needs a secure context, and bb is often
- * opened over plain HTTP on another machine; there the selection of a
- * temporary text area is copied instead. It goes into `container`, not the
- * body, so a dialog's focus trap does not stop the selection.
- */
-export async function copyText(text: string, container: HTMLElement = document.body): Promise<boolean> {
-  try {
-    if (typeof navigator.clipboard?.writeText === "function") {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // Refused (no permission, no focus): try the selection.
-  }
-  const area = document.createElement("textarea");
-  try {
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    container.appendChild(area);
-    area.select();
-    return document.execCommand("copy");
-  } catch {
-    return false;
-  } finally {
-    area.remove();
-  }
-}
 
 export interface CollectSwitchProps {
   t: Messages;
