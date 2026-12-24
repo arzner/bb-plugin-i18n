@@ -5181,7 +5181,7 @@ export class Translator {
         body !== null && body.id === dom.attribute(element, "aria-controls")
           ? (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!)
           : null;
-      toggle = named?.matches(WORKFLOW_TOGGLE_SELECTOR) === true && named.getAttribute("aria-controls") === body!.id ? named : null;
+      toggle = named !== null && named.matches(WORKFLOW_TOGGLE_SELECTOR) && named.getAttribute("aria-controls") === body!.id ? named : null;
     }
     const shown = toggle?.querySelector(WORKFLOW_NAME);
     if (shown == null) return null;
@@ -5232,7 +5232,7 @@ export class Translator {
     const body = dom.closest(element, CARD_BODY);
     if (body === null || body.id !== dom.attribute(element, "aria-controls")) return null;
     const toggle = (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!);
-    const label = toggle?.getAttribute("aria-controls") === body.id ? toggle.querySelector(CARD_TITLE) : null;
+    const label = toggle !== null && toggle.getAttribute("aria-controls") === body.id ? toggle.querySelector(CARD_TITLE) : null;
     if (label == null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 || english !== `${COLLAPSE_LEAD}${name}` ? null : { name, label };
@@ -5555,7 +5555,8 @@ export class Translator {
    * A header named "Key" or a tool named "Default" stays so.
    */
   private mcpCardShowsName(element: Element): boolean {
-    const row = element.parentElement?.localName === "dd" ? element.parentElement.parentElement : element.parentElement;
+    const parent = element.parentElement;
+    const row = parent !== null && parent.localName === "dd" ? parent.parentElement : parent;
     const label = row?.firstElementChild ?? null;
     if (label === null || label.localName !== "dt") return false;
     const english = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
@@ -5755,7 +5756,7 @@ export class Translator {
     // Any text's parent: it may be a form (`dom`); a `dd` is none.
     if (element === null || dom.localName(element) !== "dd" || element.childNodes.length !== 1) return false;
     const term = element.previousElementSibling;
-    if (term?.localName !== "dt" || element.parentElement?.localName !== "dl") return false;
+    if (term === null || term.localName !== "dt" || element.parentElement?.localName !== "dl") return false;
     return element.closest(ACCOUNT_DIALOG_SELECTOR) !== null && this.englishTextOf(term) === ACCOUNT_LAST_USED;
   }
 
@@ -5845,7 +5846,7 @@ export class Translator {
   private providerNoticeName(alert: Element): { name: string; title: string; verb: string } | null {
     const heading = dom.querySelector(alert, PROVIDER_NOTICE_OWN_TITLE);
     const description = heading?.nextElementSibling;
-    if (heading == null || description?.localName !== "p") return null;
+    if (heading == null || description == null || description.localName !== "p") return null;
     const title = dom.firstChild(heading);
     const first = dom.firstChild(description);
     if (dom.childNodes(heading).length !== 1 || title?.nodeType !== Node.TEXT_NODE || first?.nodeType !== Node.TEXT_NODE) return null;
@@ -6237,7 +6238,8 @@ export class Translator {
   private pluginNamesAt(heading: Element, hint: string): { readonly heading: Element; readonly names: readonly string[] } | null {
     const name = this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
     if (name.trim().length === 0) return null;
-    const tag = heading.nextElementSibling === null ? "" : this.englishTextOf(heading.nextElementSibling, true).trim();
+    const next = heading.nextElementSibling;
+    const tag = next === null ? "" : this.englishTextOf(next, true).trim();
     if (tag.length === 0) return { heading, names: [name] };
     return { heading, names: [name, ...taggedPluginNames(hint, name, tag)] };
   }
@@ -6256,7 +6258,7 @@ export class Translator {
     if (handle == null || body == null || !handle.matches(SORT_HANDLE) || handle.parentElement?.childElementCount !== 2) return null;
     if (element !== handle && dom.parent(element) !== body) return null;
     const open = body.firstElementChild;
-    const label = open?.matches("button[aria-label]") === true ? open.querySelector(ACCOUNT_LABEL) : null;
+    const label = open !== null && open.matches("button[aria-label]") ? open.querySelector(ACCOUNT_LABEL) : null;
     if (label == null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6499,7 +6501,7 @@ export class Translator {
   ): { readonly heading: Element; readonly names: readonly string[]; readonly id: string } | null {
     if (!dom.matches(element, 'button[role="switch"]')) return null;
     const header = dom.parent(element);
-    if (header?.localName !== "header" || header.lastElementChild !== element) return null;
+    if (header === null || header.localName !== "header" || header.lastElementChild !== element) return null;
     const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
     const id = pluginIdOfPath(path);
     if (id === null || !isPluginSettingsPath(path)) return null;
@@ -7813,7 +7815,7 @@ export class Translator {
     // bb's card sits in a box of the panel; a plugin's request in bb's
     // wrapper inside the box (#359).
     let box = card?.parentElement ?? null;
-    if (box?.matches(PLUGIN_REQUEST) === true) box = box.parentElement;
+    if (box !== null && box.matches(PLUGIN_REQUEST)) box = box.parentElement;
     const prompt = box?.parentElement?.querySelector(CHILD_PROMPT_IN_PANEL);
     if (prompt == null || !prompt.matches(CHILD_PROMPT_SELECTOR)) return;
     for (const child of prompt.childNodes) {
@@ -8305,7 +8307,8 @@ export class Translator {
         if (
           english === null ||
           !english.startsWith(`${label}: `) ||
-          lead?.getAttribute("data-icon") !== icon ||
+          lead === null ||
+          lead.getAttribute("data-icon") !== icon ||
           lead.hasAttribute("data-plugin-icon-asset") ||
           !this.mentionProviderItem(row, english)
         ) {
@@ -9191,7 +9194,7 @@ export class Translator {
     }
 
     const item = dom.parent(parent);
-    if (item?.localName !== "li" || texts[0] !== element || dom.closest(element, "button") !== null) return false;
+    if (item === null || item.localName !== "li" || texts[0] !== element || dom.closest(element, "button") !== null) return false;
     const label = `${VIEW_DETAILS_FOR}${key}`;
     const named = [...item.querySelectorAll("button")].some(
       (button) =>
@@ -10030,7 +10033,7 @@ class NamedPlaces {
     if (banner !== null) this.read(banner, ":scope > button[aria-label]");
     this.changed.add(element);
     const section = dom.closest(element, AUTHOR_SECTION);
-    if (section?.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
+    if (section !== null && section.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
     const heading = dom.closest(element, "h1") ?? (deep ? dom.querySelector(element, "h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");

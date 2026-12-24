@@ -275,7 +275,7 @@ export class SettingsSearch {
 
   private readonly onListClick = (event: MouseEvent): void => {
     this.guard(() => {
-      const button = (event.target as Element | null)?.closest?.("button");
+      const button = (event.target as Element | null)?.closest("button");
       if (button === null || button === undefined || !this.list?.contains(button)) return;
       if (button.hasAttribute("data-more")) {
         const first = this.limit;
