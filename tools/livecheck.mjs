@@ -84,14 +84,15 @@
  * throwaway bb the check installs the plugin and serves it a fixture
  * through a stand-in for `gh` (first on the bb's PATH, and on its login
  * shell's, `makeStandIns`; no bb starts unless it is the gh bb would run,
- * `verifyStandIns`), which never reaches GitHub, refuses every call
- * but the reads it knows and fails the run on one it did not expect; the
- * Issues and Pull requests tabs and an issue's page are routes then
- * (GITHUB_ROUTES, last, at desktop width and on the phone), and from the
- * first of them on the browser's requests to GitHub (avatars) are
- * answered by the check. Without routes on the command line, or with the word `github`
- * or a route of the plugin's panel among them; never on a bb given with
- * --base.
+ * `verifyStandIns`; no plugin where this machine has a gh the plugin would
+ * fall back to), which never reaches GitHub, refuses every call but the
+ * reads it knows and fails the run on one it did not expect; the Issues
+ * and Pull requests tabs and an issue's page are routes then
+ * (GITHUB_ROUTES, last; at 1100 px without the pull requests' list), and
+ * from the first of them on the browser's requests to GitHub (avatars) are
+ * answered by the check. Without routes on the command line, or with the
+ * word `github` or a route of the plugin's panel among them; never on a bb
+ * given with --base.
  *
  * The one action the check takes (#453, TOAST_STEP of
  * tools/livecheck-popovers.mjs), on its throwaway bb with the popover
@@ -319,6 +320,7 @@ import {
   callsVerdict,
   cliStandInEnv,
   githubRequest,
+  githubPath,
   githubRoute,
   githubUrl,
   makeStandIns,
@@ -603,6 +605,13 @@ let bb = null;
  */
 let standIns = null;
 /**
+ * The gh of this machine that bb's GitHub plugin would run if the stand-in
+ * did not answer its `gh --version` in time (#255, `verifyStandIns`): with
+ * one, the plugin is not set up, as that gh may read this machine's
+ * account from its credential store whatever its environment says.
+ */
+let ghFallbacks = [];
+/**
  * The throwaway bb's plugin build toolchain (#425): `{ seeded, name, from }`
  * or `{ seeded: false, reason }` (tools/livecheck-toolchain.mjs `seed`), and
  * after the plugin's install `downloaded`, whether bb downloaded one itself.
@@ -736,23 +745,23 @@ async function startBb() {
       ? `toolchain ${toolchain.name}: seeded from ${toolchain.from}`
       : `toolchain not seeded (${toolchain.reason}); bb downloads its own at plugin install`,
   );
-  // The toolchain may have taken minutes (an install, a lock of another
-  // run): the ports again, right before bb starts, unless the run ends.
-  await portsFree();
-  if (preparing.signal.aborted) throw new Error("the run is ending: no bb started");
-  const logPath = join(work, "bb.log");
-  const logFile = openSync(logPath, "a");
   // The stand-ins for gh and the user's shell (#255): the GitHub plugin
   // reads its fixture, and no gh of this machine is found, nor its account.
   // No bb starts unless the gh it would run is the stand-in.
   standIns = makeStandIns(join(work, "github"));
   const env = standInEnv({ ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work }, standIns);
   try {
-    const { fallbacks } = verifyStandIns(standIns, env);
-    if (fallbacks.length) log(`gh on this machine that bb's GitHub plugin would try only if the stand-in stopped answering, signed in nowhere there: ${fallbacks.join(", ")}`);
+    ghFallbacks = verifyStandIns(standIns, env).fallbacks;
   } catch (error) {
     throw new Error(`no bb started: ${failureOf(error)} (#255)`);
   }
+  // The toolchain and the login shell's reads may have taken minutes (an
+  // install, a lock of another run, a slow profile): the ports again, right
+  // before bb starts, unless the run ends (#347).
+  await portsFree();
+  if (preparing.signal.aborted) throw new Error("the run is ending: no bb started");
+  const logPath = join(work, "bb.log");
+  const logFile = openSync(logPath, "a");
   const child = spawn(
     process.execPath,
     [
@@ -1166,9 +1175,18 @@ function turnOnExperiments() {
  * have come from the check's stand-in for gh in this sync (its log,
  * `callsVerdict`: the plugin's exact query of the fixture's repository)
  * with every item of the fixture; otherwise the plugin is disabled again
- * and its screens are not checked. What fails is a problem.
+ * and its screens are not checked. Not installed at all where this machine
+ * has a gh the plugin would fall back to (`ghFallbacks`). What fails is a
+ * problem.
  */
 function turnOnGithub() {
+  if (ghFallbacks.length) {
+    problem(
+      `GitHub plugin not set up, its screens not checked: bb's GitHub plugin would run ${ghFallbacks.join(" or ")} ` +
+        "if the stand-in for gh did not answer in time, and that gh may read this machine's account from its credential store (#255)",
+    );
+    return false;
+  }
   try {
     bbCli(["plugin", "install", "builtin:github", "--yes"]);
     bbCli(["plugin", "config", "github", "set", "extraRepos", GITHUB_REPO]);
@@ -1719,16 +1737,18 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       if (githubRoute(route)) {
         // Not set up: one problem says so (`turnOnGithub`).
         if (GITHUB && !githubReady) continue;
-        // Not in the layout that only measures clipped labels (#255): at
-        // 1100 px bb shows the plugin's lists as narrow as on the phone
-        // (its container below 48rem), which the phone's 390 px measures
-        // with less room, and CI's time per language is short.
-        if (kind === "clip") continue;
+        // The pull requests' list is not in the layout that only measures
+        // clipped labels (#255): at 1100 px it is the issues' page with
+        // other rows, its header the same (Refresh, the sync's summary) and
+        // its rows laid out as on the phone (the lists' container is below
+        // 48rem), which 390 px measures with less room; CI's time per
+        // language is short. The issues' list and the issue's page are.
+        if (kind === "clip" && githubPath(route) === GITHUB_ROUTES[1]) continue;
         // From the plugin's first screen on, nothing reaches GitHub (#255, `githubUrl`).
         await guardGithub();
       }
       const name = slug(route);
-      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], fields = [], columns = null, descriptions = false } = routeSteps(route) ?? {};
+      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], fields = [], columns = null, descriptions = false } = routeSteps(githubPath(route) ?? route) ?? {};
       const where = `${code} ${name}@${width}`;
       const labels = [...shows, ...(steps.change ? seeded : [])];
       const prepare =

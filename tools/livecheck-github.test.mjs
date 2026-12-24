@@ -24,8 +24,10 @@ import {
   apiCall,
   callsVerdict,
   cliStandInEnv,
+  expectedRefusal,
   ghAnswer,
   githubRequest,
+  githubPath,
   githubRoute,
   githubUrl,
   isoAgo,
@@ -39,7 +41,7 @@ import {
   verifyStandIns,
   writes,
 } from "./livecheck-github.mjs";
-import { GITHUB_SCREENS, checksGithub, screenRoutes } from "./livecheck-screens.mjs";
+import { GITHUB_SCREENS, checksGithub, routeSteps, screenRoutes } from "./livecheck-screens.mjs";
 
 const NOW = Date.parse("2026-12-24T12:00:00Z");
 /** The query bb 0.52's GitHub plugin sends (`fetchRepoItems`). */
@@ -222,6 +224,12 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
       ["api", "graphql", "-f", "query=query A { viewer { login } },mutation B { closeIssue(input: {}) { clientMutationId } }"],
       ["api", "graphql", "-f", 'query=query A { search(query: "#") { issueCount } } mutation B { x }'],
       ["api", "graphql", "-f", "query=query A { viewer { login }"],
+      // A comment ends at a carriage return too (round 3 of #462).
+      ["api", "graphql", "-f", "query=fragment F on User { login } # c\rmutation M { x }"],
+      // A method at the end of a group of short flags.
+      ["api", "-iXDELETE", `repos/${GITHUB_REPO}/labels/bug`],
+      ["api", "-iX", "PATCH", `repos/${GITHUB_REPO}/issues/12`],
+      ["api", "-X=PUT", `repos/${GITHUB_REPO}/issues/12/lock`],
     ];
     for (const args of changes) {
       expect(writes(args), args.join(" ")).toBe(true);
@@ -234,6 +242,8 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
     expect(writes(["api", "graphql", "-f", 'query=query A { search(query: "} mutation {") { issueCount } } # mutation\nfragment F on User { login }'])).toBe(false);
     expect(writes(["api", "graphql", "-f", 'query=query A($q: Input = {a: 1}) { viewer { login } }'])).toBe(false);
     expect(writes(["api", "graphql", "-f", 'query=query A { search(query: """\nmutation { x }\n""") { issueCount } }'])).toBe(false);
+    // An escaped """ does not end a block string (round 3 of #462).
+    expect(writes(["api", "graphql", "-f", 'query=query A { search(query: """ \\""" mutation B { x } """) { issueCount } }'])).toBe(false);
     expect(writes(["api", "graphql", "-X", "GET", "-f", "query={ viewer { login } }"])).toBe(false);
     expect(writes(["-R", GITHUB_REPO, "issue", "view", "12"])).toBe(false);
     expect(writes(["auth", "token"])).toBe(false);
@@ -255,6 +265,11 @@ describe("the stand-in for gh: the GitHub plugin's reads (#255)", () => {
     });
     expect(apiCall(["graphql", "--hostname", "github.com", "-f", "query=q"])).toMatchObject({ endpoint: "graphql", method: "POST", hostname: "github.com" });
     expect(apiCall(["repos/a/b/issues", "--input", "body.json"])).toMatchObject({ method: "POST", input: "body.json" });
+    // Short flags grouped as gh reads them (round 3 of #462).
+    expect(apiCall(["-iXDELETE", "repos/a/b/labels/x"])).toMatchObject({ endpoint: "repos/a/b/labels/x", method: "DELETE", flags: ["-i"] });
+    expect(apiCall(["-iX", "PATCH", "repos/a/b/issues/1"])).toMatchObject({ endpoint: "repos/a/b/issues/1", method: "PATCH", flags: ["-i"] });
+    expect(apiCall(["-X=PUT", "repos/a/b/issues/1/lock"])).toMatchObject({ method: "PUT" });
+    expect(apiCall(["-i", "repos/a/b/issues"])).toMatchObject({ method: "GET", flags: ["-i"] });
   });
 
   it("reads a mutation in a file given to --input", () => {
@@ -294,6 +309,33 @@ describe("the stand-in's log (#255)", () => {
     });
     // A list of another repository is not the fixture's.
     expect(callsVerdict([{ args: listsCall("x", "y"), kind: "read", code: 1 }]).synced).toBe(false);
+  });
+
+  it("expects only the refusals bb 0.52 makes on every run, in their exact shape (round 3 of #462)", () => {
+    for (const args of [
+      ["auth", "token", "--hostname", "github.com"],
+      ["pr", "view", "--json", "url"],
+      ["pr", "view", "feat/x", "--json", "url"],
+      ["pr", "view", "someone:feat/x", "--json", "url"],
+    ]) {
+      expect(expectedRefusal(args), args.join(" ")).toBe(true);
+    }
+    for (const args of [
+      ["auth", "token"],
+      ["auth", "token", "--hostname", "other.example"],
+      ["auth", "token", "--hostname", "github.com", "--user", "x"],
+      ["pr", "view", "--web", "--json", "url"],
+      ["pr", "view", "", "--json", "url"],
+      ["pr", "view", "14", "-R", GITHUB_REPO, "--json", "url"],
+      ["pr", "view", "--json", "title"],
+    ]) {
+      expect(expectedRefusal(args), args.join(" ")).toBe(false);
+    }
+    const refusals = [
+      { args: ["auth", "token", "--hostname", "other.example"], kind: "refused", code: 1 },
+      { args: ["pr", "view", "--web", "--json", "url"], kind: "refused", code: 1 },
+    ];
+    expect(callsVerdict(refusals).unexpected).toEqual(["gh auth token --hostname", "gh pr view --web"]);
   });
 
   it("is written by the stand-in run as a program, one line per call", () => {
@@ -418,8 +460,12 @@ describe("the throwaway bb's environment with the stand-ins (#255)", () => {
     writeFileSync(join(standIns.bin, "gh"), "#!/bin/sh\necho other\n", { mode: 0o755 });
     chmodSync(join(standIns.bin, "gh"), 0o755);
     expect(() => verifyStandIns(standIns, env)).toThrow(/does not answer as the check's stand-in/);
-    // The stand-in's answer with a failure: the plugin would not take it (round 2 of #462).
-    writeFileSync(join(standIns.bin, "gh"), `#!/bin/sh\nprintf '%s\\n' '${STAND_IN_VERSION}'\nexit 1\n`, { mode: 0o755 });
+    // The stand-in's own answer, with a failure: the plugin would not take it (round 2 of #462).
+    const failed = script.replace("; exit 0; fi", "; exit 1; fi");
+    expect(failed).not.toBe(script);
+    writeFileSync(join(standIns.bin, "gh"), failed, { mode: 0o755 });
+    const answer = spawnSync(join(standIns.bin, "gh"), ["--version"], { encoding: "utf8" });
+    expect({ status: answer.status, stdout: answer.stdout }).toEqual({ status: 1, stdout: `${STAND_IN_VERSION}\n` });
     expect(() => verifyStandIns(standIns, env)).toThrow(/gh --version on the throwaway bb's PATH does not answer as the check's stand-in in 5 s \(exit code 1\)/);
     // A --version that answers, and a node that does not start: the plugin's first call fails.
     writeFileSync(join(standIns.bin, "gh"), script.replace(/^exec '[^']*'/m, "exec '/nonexistent/node'"), { mode: 0o755 });
@@ -481,9 +527,28 @@ describe("the GitHub plugin's screens (#255)", () => {
     for (const route of ["/plugins/./github/github", "/plugins/github/../github/github", "/plugins//github/github", "/Plugins/GitHub/github", "/plugins/%67ithub/github", "/plugins/github%2Fgithub", "/x/../plugins/github/github/pulls"]) {
       expect(githubRoute(route), route).toBe(true);
     }
-    for (const route of ["/", "/plugins/github", "/plugins/github/githubx", "/plugins/github-pr-status", "/extensions/plugins?q=/plugins/github/github", "/settings#/plugins/github/github"]) {
+    // bb 0.52 redirects an old address to the panel (`/tools/plugins/<rest>`, round 3 of #462).
+    for (const route of ["/tools/plugins/github/github", "/TOOLS/plugins/github/github/pulls", "/tools/plugins/./github/github?q=1"]) {
+      expect(githubRoute(route), route).toBe(true);
+    }
+    for (const route of ["/", "/plugins/github", "/plugins/github/githubx", "/plugins/github-pr-status", "/extensions/plugins?q=/plugins/github/github", "/settings#/plugins/github/github", "/tools/github/github", "/tools/tools/plugins/github/github"]) {
       expect(githubRoute(route), route).toBe(false);
     }
+  });
+
+  it("are named by their path in GITHUB_ROUTES however they are spelled, for their steps (round 3 of #462)", () => {
+    for (const route of GITHUB_ROUTES) expect(githubPath(route)).toBe(route);
+    expect(githubPath("/plugins/./github/github")).toBe(GITHUB_ROUTES[0]);
+    expect(githubPath("/plugins/github/github?x=1")).toBe(GITHUB_ROUTES[0]);
+    expect(githubPath("/tools/plugins/github/github/")).toBe(GITHUB_ROUTES[0]);
+    expect(githubPath("/Plugins/GitHub/github/pulls#x")).toBe(GITHUB_ROUTES[1]);
+    expect(githubPath(`/plugins/github/github/issues/${GITHUB_REPO}/12/`)).toBe(GITHUB_ROUTES[2]);
+    expect(githubPath("/settings")).toBeNull();
+    // Each of them has the steps of its route.
+    for (const route of ["/plugins/./github/github", "/plugins/github/github?x=1", "/tools/plugins/github/github"]) {
+      expect(routeSteps(githubPath(route)), route).toEqual(routeSteps(GITHUB_ROUTES[0]));
+    }
+    expect(routeSteps(GITHUB_ROUTES[0])?.shows?.length).toBeGreaterThan(0);
   });
 
   it("answer the browser's requests to GitHub themselves: an avatar gets a pixel, anything else fails", async () => {

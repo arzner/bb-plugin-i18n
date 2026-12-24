@@ -909,12 +909,18 @@ serves it a fixture repository, `livecheck/demo`, from its own stand-in
 for `gh` (`tools/livecheck-github.mjs`). No account, token or request
 reaches GitHub: the stand-in answers only the reads of that repository
 in the exact shape bb 0.52 sends them, refuses everything else (also
-`gh auth token`) and records every call, and no bb starts unless the
+`gh auth token`) and records every call but its `gh --version`, which
+the script answers itself, and no bb starts unless the
 stand-in is the `gh` bb would run (also on its login shell's PATH, from
 the home directory) and answers there as the plugin expects ("the
 throwaway bb would run … as gh, not the check's stand-in", "… read of the
 login PATH … gave none": the shell's profile or the plugin's lookup of
-`gh` changed; see `verifyStandIns`). When a release changes the plugin's
+`gh` changed; see `verifyStandIns`). On a machine with a `gh` the plugin
+falls back to (`/opt/homebrew/bin/gh`, `/usr/local/bin/gh`), the run
+says "GitHub plugin not set up, its screens not checked: bb's GitHub
+plugin would run …": that `gh` may read the machine's account, so the
+check does not install the plugin there; check the plugin's screens on a
+machine without one (CI's runners have none). When a release changes the plugin's
 lists query (`REPOSITORY_LISTS_QUERY`) or how it sends it, its sync gets
 no lists and the run says "GitHub plugin not set up, its screens not
 checked" and leaves the four screens out. A change to another call (new
@@ -922,13 +928,14 @@ checked" and leaves the four screens out. A change to another call (new
 refused when a screen makes it: the screen shows bb's error instead of
 the fixture, and every call the stand-in refused is a problem of the run
 ("the stand-in for gh refused a call it does not know", or "the GitHub
-plugin tried to change GitHub" for a write), but for the two bb makes on every run, `gh
-auth token` and GitHub PR Status's `gh pr view --json url`. The log ends
+plugin tried to change GitHub" for a write), but for the two bb makes on
+every run in their exact shape, `gh auth token --hostname github.com`
+and GitHub PR Status's `gh pr view [<branch>] --json url`. The log ends
 with the calls the stand-in refused: compare the calls the plugin makes
 in `github/dist/server.js` with `ghAnswer` and `expectedRefusal` and the
-fixture and update them. The plugin's screens are checked at desktop
-width and on the phone, not at 1100 px, where bb lays the lists out as on
-the phone.
+fixture and update them. At 1100 px the pull requests' list is not
+checked: there it is the issues' page with other rows, laid out as on the
+phone.
 A moved query field or suggestion list shows as a problem of
 `…-suggestions`: update `GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in
 `tools/livecheck-screens.mjs`. The lists' column headers run over into

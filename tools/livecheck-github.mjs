@@ -305,22 +305,25 @@ export const GITHUB_ROUTES = Object.freeze([
 const GITHUB_PANEL = Object.freeze(["plugins", "github", "github"]);
 
 /**
- * Whether `route` (a route of the command line, `/…` with a query or a
- * fragment perhaps) opens the GitHub plugin's panel or a page of it
- * (#255): every route its screens may show GitHub's images on. Read as the
- * browser reads the address (`new URL`: dot segments resolved), then with
- * each segment decoded, empty ones dropped and the case ignored, so that
- * no spelling of the panel's address bb's router may take escapes it: a
- * route that only looks like it is guarded too, which costs nothing.
+ * The GitHub plugin's panel or page `route` opens (a route of the command
+ * line, `/…` with a query or a fragment perhaps), as one of GITHUB_ROUTES
+ * would name it, or null for any other route (#255). Read as the browser
+ * reads the address (`new URL`: dot segments resolved), then with each
+ * segment decoded, empty ones dropped and the case ignored, and through bb
+ * 0.52's redirect of an old address (`/tools/plugins/<rest>` to
+ * `/plugins/<rest>`), so that no spelling of the panel's address bb's
+ * router may take escapes it: a route that only looks like it counts too,
+ * which costs nothing. `/plugins/./github/github?q=1` is
+ * `/plugins/github/github`.
  */
-export function githubRoute(route) {
+export function githubPath(route) {
   let path;
   try {
     path = new URL(route, "http://127.0.0.1/").pathname;
   } catch {
-    return false;
+    return null;
   }
-  const segments = path
+  let segments = path
     .split("/")
     .map((segment) => {
       try {
@@ -333,8 +336,12 @@ export function githubRoute(route) {
     .split("/")
     .filter(Boolean)
     .map((segment) => segment.toLowerCase());
-  return GITHUB_PANEL.every((segment, index) => segments[index] === segment);
+  if (segments[0] === "tools" && segments[1] === "plugins") segments = segments.slice(1);
+  return GITHUB_PANEL.every((segment, index) => segments[index] === segment) ? `/${segments.join("/")}` : null;
 }
+
+/** Whether `route` opens the GitHub plugin's panel or a page of it (`githubPath`): every route its screens may show GitHub's images on. */
+export const githubRoute = (route) => githubPath(route) !== null;
 
 const url = (kind, number) => `https://github.com/${GITHUB_REPO}/${kind === "pr" ? "pull" : "issues"}/${number}`;
 /** An author as GitHub's GraphQL has it: a user has an id, an app does not (the plugin writes "app/<login>"). */
@@ -502,7 +509,8 @@ export const pullFiles = (pull) => [(pull.files ?? []).map((file) => ({ ...file 
 /**
  * `gh api`'s options that take a value (gh 2.x `api`): the value is the
  * next argument, or after `=` (`--method=POST`), or right after a short
- * option (`-XPOST`, `-ftitle=x`).
+ * option (`-XPOST`, `-ftitle=x`), also at the end of a group of short
+ * flags (`-iXDELETE`).
  */
 const API_VALUE_OPTIONS = Object.freeze({
   "-X": "method",
@@ -544,9 +552,25 @@ export function apiCall(args) {
     } else if (/^--[a-z-]+=/.test(arg) && Object.hasOwn(API_VALUE_OPTIONS, arg.slice(0, arg.indexOf("=")))) {
       name = API_VALUE_OPTIONS[arg.slice(0, arg.indexOf("="))];
       value = arg.slice(arg.indexOf("=") + 1);
-    } else if (/^-[A-Za-z]./.test(arg) && Object.hasOwn(API_VALUE_OPTIONS, arg.slice(0, 2))) {
-      name = API_VALUE_OPTIONS[arg.slice(0, 2)];
-      value = arg.slice(2);
+    } else if (/^-[A-Za-z]./.test(arg)) {
+      // Short options grouped as gh reads them (pflag): flags without a
+      // value, then perhaps one that takes the rest of the word (`-XPOST`,
+      // `-iXDELETE`, `-X=PATCH`) or else the next argument (`-iX DELETE`).
+      for (let at = 1; at < arg.length; at += 1) {
+        const short = `-${arg[at]}`;
+        if (!Object.hasOwn(API_VALUE_OPTIONS, short)) {
+          call.flags.push(short);
+          continue;
+        }
+        name = API_VALUE_OPTIONS[short];
+        if (at + 1 < arg.length) value = arg.slice(arg[at + 1] === "=" ? at + 2 : at + 1);
+        else {
+          value = args[index + 1] ?? "";
+          index += 1;
+        }
+        break;
+      }
+      if (name === null) continue;
     } else if (arg.startsWith("-")) {
       call.flags.push(arg);
       continue;
@@ -637,22 +661,27 @@ const READ_ONLY = Object.freeze({
  * definition, an unclosed brace) is not a query.
  */
 export function queryOnly(document) {
+  const LINE_END = /[\n\r]/;
   let text = "";
   for (let index = 0; index < document.length; ) {
     if (document.startsWith('"""', index)) {
-      const end = document.indexOf('"""', index + 3);
-      if (end < 0) return false;
+      // A block string ends at three quotes not escaped (`\"""` is text).
+      let end = index + 3;
+      while (end < document.length && !document.startsWith('"""', end)) end += document.startsWith('\\"""', end) ? 4 : 1;
+      if (end >= document.length) return false;
       text += " ";
       index = end + 3;
     } else if (document[index] === '"') {
       let end = index + 1;
-      while (end < document.length && document[end] !== '"' && document[end] !== "\n") end += document[end] === "\\" ? 2 : 1;
+      while (end < document.length && document[end] !== '"' && !LINE_END.test(document[end])) end += document[end] === "\\" ? 2 : 1;
       if (document[end] !== '"') return false;
       text += " ";
       index = end + 1;
     } else if (document[index] === "#") {
-      const end = document.indexOf("\n", index);
-      index = end < 0 ? document.length : end;
+      // A comment ends at a line's end, as GraphQL has it: LF, CR or both.
+      let end = index + 1;
+      while (end < document.length && !LINE_END.test(document[end])) end += 1;
+      index = end;
     } else {
       text += document[index] === "," ? " " : document[index];
       index += 1;
@@ -818,15 +847,18 @@ const listsOf = (args) => {
 };
 
 /**
- * The calls the stand-in refuses on every run, as it should: a token
- * (`gh auth token`: bb's machine credentials, and the GitHub plugin after a
+ * The calls the stand-in refuses on every run, as it should, each in the
+ * exact shape bb 0.52 sends it: a token (`gh auth token --hostname
+ * github.com`: bb's machine credentials, and the GitHub plugin after a
  * failed check of the sign-in), and bb's GitHub PR Status plugin asking for
  * the pull request of a checkout's branch (`gh pr view [<branch>] --json
  * url`): there is none on the throwaway bb.
  */
 export function expectedRefusal(args) {
-  if (args[0] === "auth" && args[1] === "token") return true;
-  return args[0] === "pr" && args[1] === "view" && (args.length === 4 || args.length === 5) && exactly(args.slice(-2), ["--json", "url"]);
+  if (exactly(args, ["auth", "token", "--hostname", HOST])) return true;
+  if (args[0] !== "pr" || args[1] !== "view" || !exactly(args.slice(-2), ["--json", "url"])) return false;
+  // The branch, where bb gives one, is a word of its own, never an option.
+  return args.length === 4 || (args.length === 5 && args[2] !== "" && !args[2].startsWith("-"));
 }
 
 /**
@@ -967,9 +999,11 @@ const STATUS_WAIT_MS = 10000;
  *   does not start) would let the lookup go on to a real one.
  *
  * Returns `{ paths, fallbacks }`: the PATHs checked, and the `gh`s of
- * GH_FALLBACKS on this machine, which the plugin would try only if the
- * stand-in stopped answering `--version` (signed in nowhere: an empty
- * GH_CONFIG_DIR, no token variables).
+ * GH_FALLBACKS on this machine, which the plugin would try if the stand-in
+ * did not answer `--version` in time. An empty GH_CONFIG_DIR and no token
+ * variables do not keep such a gh from this machine's account (gh reads a
+ * token from the system's credential store too), so the run does not set
+ * the plugin up where there is one (tools/livecheck.mjs `turnOnGithub`).
  */
 export function verifyStandIns(standIns, env, { timeout = 30000, cwd = homedir(), fallbacks = GH_FALLBACKS } = {}) {
   const own = join(standIns.bin, "gh");

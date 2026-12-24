@@ -40,31 +40,35 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   stand-in, each read of the login PATH through it succeeds from the home
   directory, and on each PATH bb looks `gh` up on the first `gh` is the
   stand-in and answers `--version` and the plugin's sign-in check in the
-  plugin's times (5 s, 10 s); otherwise no bb starts. The stand-in answers
-  its own `gh --version` at once (the plugin keeps the first `gh` that
-  does, before `/opt/homebrew/bin/gh` and `/usr/local/bin/gh`), and the
+  plugin's times (5 s, 10 s); otherwise no bb starts (the ports are
+  checked again after that, right before bb starts). The stand-in answers
+  its own `gh --version` at once, logged nowhere (the plugin keeps the
+  first `gh` that does, before `/opt/homebrew/bin/gh` and
+  `/usr/local/bin/gh`; where the machine has one of those, which may read
+  its account from the system's credential store, the plugin is not set
+  up and its screens are not checked, a problem), and the
   plugin's reads of that repository from the fixture, each only in the
   shape bb 0.52 sends it, word for word (open and closed issues, open,
   draft, merged and closed pull requests, labels, assignees, comments, a
   pull request's checks, reviews and files; its times dated back from
-  now); it refuses everything else (any method but GET, a GraphQL
-  document that is not queries only, `gh issue close` with its options
-  anywhere, an unknown `--json` field, an extra argument) and logs every
-  call. A sync whose lists did not come from it, or without every item of
+  now); it refuses everything else (any method but GET, and on GraphQL's
+  endpoint any but POST or GET, a GraphQL document that is not queries
+  only, `gh issue close` with its options anywhere, an unknown `--json`
+  field, an extra argument) and logs every other call. A sync whose lists did not come from it, or without every item of
   the fixture, leaves the screens out and fails the run; at the end of
   the run every call it refused is a problem, a write as such, but for
-  `gh auth token` and GitHub PR Status's `gh pr view --json url`, which
-  bb makes on every run. The stand-in refuses `gh auth token`, so the
+  `gh auth token --hostname github.com` and GitHub PR Status's `gh pr
+  view [<branch>] --json url`, which bb makes on every run. The stand-in refuses `gh auth token`, so the
   throwaway bb no longer hands the host's GitHub token to its agents'
-  environments. The plugin's routes come last, at desktop width and on
-  the phone only (at 1100 px bb lays its lists out as on the phone, which
-  390 px measures with less room); a route is the plugin's however its
-  address is spelled (`githubRoute`). From the first of them to the end
-  of the layout, the
-  browser's requests to GitHub are answered by the check (an avatar gets a
-  blank pixel); bb's plugin catalog keeps its publishers' avatars. The
-  column "Updated" counts its short times (`githubListTime`) as
-  translated. The lists' column headers, which run over into the next
+  environments. The plugin's routes come last; at 1100 px without the
+  pull requests' list (there the issues' page with other rows, laid out
+  as on the phone, which 390 px measures with less room). A route is the
+  plugin's however its address is spelled (bb's redirect of
+  `/tools/plugins/…` too, `githubPath`), with the steps of the route it
+  opens. From the first of them to the end of the layout, the browser's
+  requests to GitHub are answered by the check (an avatar gets a blank
+  pixel); bb's plugin catalog keeps its publishers' avatars. The column
+  "Updated" counts its short times (`githubListTime`) as translated. The lists' column headers, which run over into the next
   column rather than clip, are measured: one that runs into the next
   header or wraps where bb's English does not is a clipped label in
   child elements (`…-columns`, a new step `columns` of `ROUTE_STEPS`).

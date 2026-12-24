@@ -2961,12 +2961,18 @@ from now), each only in the shape bb 0.52 sends it, word for word (the
 lists' GraphQL query, the blanks of its text aside; `auth status
 --hostname github.com --active`; `issue view <n> -R <repo> --json
 <fields>` with fields it knows), refuses everything else, a call that
-would change GitHub above all (any method but GET, a GraphQL document
-that is not queries only, `gh issue close` with its options anywhere),
-never reaches the network, and logs every call. Its `gh --version` is
-the script's own answer, at once: the plugin keeps the first `gh` that
-answers it in 5 s, and tries `/opt/homebrew/bin/gh` and
-`/usr/local/bin/gh` only after one that does not. bb puts the PATH of the
+would change GitHub above all (any method but GET, and on GraphQL's
+endpoint, where a query is a POST, any but POST or GET, a GraphQL
+document that is not queries only, `gh issue close` with its options
+anywhere), never reaches the network, and logs every call but its `gh
+--version`. That is the script's own answer, at once, logged nowhere:
+the plugin keeps the first `gh` that answers it in 5 s, and tries
+`/opt/homebrew/bin/gh` and `/usr/local/bin/gh` only after one that does
+not. Where this machine has one of those, the check does not set the
+plugin up (a problem, its screens not checked): an empty
+`GH_CONFIG_DIR` and no token variables do not keep a real `gh` from the
+machine's account, which it may read from the system's credential
+store. bb puts the PATH of the
 user's login shell first (it reads it with `$SHELL -ilc`), where a
 profile may put a real, signed-in `gh` (`~/.local/bin`, Homebrew); so the
 throwaway bb's SHELL is a stand-in too, the user's shell run as it is,
@@ -2977,7 +2983,8 @@ each read of the login PATH through it succeeds, from the home
 directory, and on each PATH bb would look `gh` up on, the first `gh` is
 the stand-in and answers `--version` and the plugin's check of the
 sign-in as the stand-in, in the plugin's times; otherwise no bb starts and
-the run fails. bb's server, the check's own `bb` CLI calls and the
+the run fails. The ports are checked once more after that, right before
+bb starts. bb's server, the check's own `bb` CLI calls and the
 stand-in get the same environment: the stand-in first on PATH, the
 shell's stand-in as SHELL, an empty `GH_CONFIG_DIR` and none of the
 variables of a GitHub token or host (an agent thread's commands still
@@ -2990,12 +2997,16 @@ github sync`): that sync's lists must have come from the stand-in, with
 every item of the fixture, or the plugin is disabled again and its
 screens are not checked (a problem). At the end of the run every call
 the stand-in refused is a problem, a write as such, but for the two it
-refuses on every run (a token, `gh auth token`, and GitHub PR Status's
-`gh pr view --json url`). The plugin's routes are the last of a
-layout's, at desktop width and on the phone (at 1100 px bb shows its
-lists as narrow as on the phone, which 390 px measures with less room);
-a route is the plugin's however its address is spelled (dot segments,
-escapes, case, `githubRoute`). From the first of them to the end of the
+refuses on every run, each in the exact shape bb sends it (a token, `gh
+auth token --hostname github.com`, and GitHub PR Status's `gh pr view
+[<branch>] --json url`, `expectedRefusal`). The plugin's routes are the
+last of a layout's; at 1100 px without the pull requests' list, which
+there is the issues' page with other rows, laid out as on the phone
+(the lists' container is below 48rem), which 390 px measures with less
+room. A route is the plugin's however its address is spelled (dot
+segments, escapes, case, bb's redirect of `/tools/plugins/…`,
+`githubPath`), and gets the steps of the route of GITHUB_ROUTES it
+opens. From the first of them to the end of the
 layout the check answers the browser's requests to GitHub itself, in
 every page of the layout (a person's avatar is
 `https://github.com/<login>.png`: a pixel for an image, anything else
