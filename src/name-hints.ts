@@ -243,7 +243,7 @@
  *   `thread-project`, `resource-search`, and of rarer plugins
  *   `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`,
  *   `acp-registry`, `storage`, `shared-ports`; `attachment-size` (#445);
- *   `open-in` (#451).
+ *   `open-in` (#451); `changed-file` (#457).
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -528,6 +528,20 @@ const STORAGE_DEV_ROW = '[data-bb-plugin="bb--storage-retention"] div.flex.items
  * or on a phone the drawer's list bb draws instead (index `vL`).
  */
 const CHOICE_MENU = '[role="menu"], div.flex.flex-col.overflow-y-auto.p-2';
+
+/**
+ * A changed file's button in a thread's changed files (#457): the Git
+ * plugin's section of the info panel (git `Pi` in the plugin kit's row,
+ * plugin-frontend `Kd`, in bb's `section[data-info-section]`). It shows
+ * the file's name, a name a person gave (translate.ts `FILE_NAME_SELECTOR`);
+ * its `title` is bb's state (git `Ci`), " · " and the path, kept whole as
+ * written. The state's icon before the button (`role="img"`, its
+ * `aria-label` the state) tells a file's row from a commit's, whose
+ * `title` is the commit's subject; the translator reads the `title` only
+ * where that icon names the state the `title` starts with
+ * (translator.ts `changedFileTitle`).
+ */
+export const CHANGED_FILE_BUTTON = 'section[data-info-section] li:has(> span[role="img"][aria-label]) > span > button[title]:first-child';
 
 /**
  * The places of the table (#375, bb 0.52). A label there reads, in this
@@ -1371,6 +1385,23 @@ export const LABEL_PLACES = [
     holds: ["aria-label"],
     element: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none > button[aria-label][aria-expanded]',
     told: { scope: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none', at: ":scope > .truncate.font-mono", english: ["{name}"] },
+  },
+  // A thread's changed files in the Git plugin's section of its info panel
+  // (`CHANGED_FILE_BUTTON`, #457).
+  {
+    place: "changed-file",
+    where: "a thread's changed files (Git), the title of a file's button (the file's path)",
+    shapes: [
+      "Modified · {name}",
+      "Added · {name}",
+      "Deleted · {name}",
+      "Renamed · {name}",
+      "Copied · {name}",
+      "Conflict · {name}",
+      "Unknown · {name}",
+    ],
+    holds: ["title"],
+    element: CHANGED_FILE_BUTTON,
   },
   // The sidebar's warning of a plugin that is not running (index `Uue`,
   // `Vue`): its link's hint, its text for screen readers and the tooltip

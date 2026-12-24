@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 856 |
-| hints with the name their place shows | 354 |
+| hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
@@ -1277,6 +1277,13 @@ in its place, never for another label of the same shape.
 | Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Angesehen: `{name}` |
 | Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Diff von `{name}` aufklappen |
 | Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Diff von `{name}` einklappen |
+| Modified · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Geändert · `{name}` |
+| Added · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Hinzugefügt · `{name}` |
+| Deleted · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Gelöscht · `{name}` |
+| Renamed · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Umbenannt · `{name}` |
+| Copied · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Kopiert · `{name}` |
+| Conflict · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Konflikt · `{name}` |
+| Unknown · `{name}` | a thread's changed files (Git), the title of a file's button (the file's path) | Unbekannt · `{name}` |
 | `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ läuft nicht |
 | `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ ist inkompatibel |
 | `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ läuft nicht: `{name2}` |
