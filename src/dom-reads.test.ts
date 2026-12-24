@@ -12,19 +12,26 @@
  *
  * - a DOM interface a form or a document is (`Node`, `Element`,
  *   `HTMLElement`, `ChildNode`, `ARIAMixin`, `Document`, `HTMLDocument`, …,
- *   after their prototype chains in lib.dom);
+ *   after their prototype chains in lib.dom), a class or an interface
+ *   that extends HTMLFormElement or Document;
+ * - `Readonly`, `Partial`, `Required`, `Pick`, `Omit` of one;
  * - another type a form or a document is assignable to, with members
- *   lib.dom declares (`Pick<Document, "body">`, not a type of the
- *   plugin's that a form's `id` and `name` would satisfy);
+ *   lib.dom declares, not a type of the plugin's that a form's `id` and
+ *   `name` would satisfy;
  * - a type parameter whose constraint is one (`T extends Element`), a
  *   union with one (`Element | null`), an intersection with one and no
  *   part a form or a document is not (`HTMLElement & { extra?: string }`,
  *   but `EventTarget & HTMLInputElement` is an input).
  *
  * A read is a property access, also through an optional chain, an index,
- * a destructuring (of a declaration, a parameter, a `for…of`, an
- * assignment, nested), an `in` and the reflective reads (`Reflect.get`,
- * `Object.hasOwn`, `Object.prototype.hasOwnProperty.call`, …). What is read
+ * a destructuring (of a declaration by its initializer, of a parameter,
+ * of a `for…of`, of an assignment, nested with its default), an `in`, a
+ * `for…in` and the reflective reads of `REFLECTIVE_READS` by the callee's
+ * name (`Reflect.get`, `Object.hasOwn`, `Object.hasOwnProperty.call`, …,
+ * also parenthesized, by a static index or after `globalThis.`). The
+ * lint goes by the types: a value typed `any`, or by a type of the
+ * plugin's own that a form happens to fit, and a reflective read by
+ * another name (an alias of `Reflect.get`) are not seen. What is read
  * directly:
  *
  * - a value typed as something that is never a form nor a document: a text
@@ -58,7 +65,7 @@ const EXCEPTIONS: Readonly<Record<string, string>> = {
 function own(file: string): boolean {
   return (
     !file.startsWith("../") &&
-    !file.startsWith("node_modules/") &&
+    !/(^|\/)node_modules\//.test(file) &&
     !/\.d\.[cm]?ts$/.test(file) &&
     !/\.test\.[cm]?tsx?$/.test(file) &&
     !file.startsWith("vitest.") &&
@@ -80,11 +87,19 @@ function project(): ts.ParsedCommandLine {
   })!;
 }
 
-/** The plugin's modules the project has (paths from the root). */
+/** The project's files (paths from the root). */
+function projectFiles(): string[] {
+  return project().fileNames.map((file) => relative(root, file).replaceAll("\\", "/"));
+}
+
+/** The plugin's modules the project has. */
 function sources(): string[] {
-  return project()
-    .fileNames.map((file) => relative(root, file).replaceAll("\\", "/"))
-    .filter(own);
+  return projectFiles().filter(own);
+}
+
+/** The project's own declarations (`.d.ts`): not linted, but the types of the modules that are may come from them. */
+function declarations(): string[] {
+  return projectFiles().filter((file) => /\.d\.[cm]?ts$/.test(file) && !/(^|\/)node_modules\//.test(file));
 }
 
 /** What a part of a type is to a form or a document `x`: one of its types, none of them, or a type that says nothing of it. */
@@ -115,8 +130,7 @@ function hiddenTypes(program: ts.Program): (type: ts.Type) => boolean {
       const file = declaration.getSourceFile();
       return program.isSourceFileDefaultLibrary(file) && /(^|\/)lib\.dom(\.[a-z]+)?\.d\.ts$/.test(file.fileName);
     });
-  const isDom = (symbol: ts.Symbol | undefined): symbol is ts.Symbol =>
-    symbol !== undefined && (symbol.flags & (ts.SymbolFlags.Interface | ts.SymbolFlags.Class)) !== 0 && fromDom(symbol);
+  const isDom = (symbol: ts.Symbol): boolean => (symbol.flags & (ts.SymbolFlags.Interface | ts.SymbolFlags.Class)) !== 0 && fromDom(symbol);
   const targets = ["HTMLFormElement", "Document"].map((name) => {
     const type = declared(name);
     const names = new Set(checker.getPropertiesOfType(type).map((property) => property.getName()));
@@ -125,6 +139,19 @@ function hiddenTypes(program: ts.Program): (type: ts.Type) => boolean {
   type Target = (typeof targets)[number];
 
   const verdict = (part: ts.Type, x: Target): Verdict => {
+    // `Readonly<T>`, `Partial<T>`, `Pick<T, K>`…: by the type they are
+    // made of, also a type parameter (`Readonly<T>` of a `T extends
+    // Document`); `Partial<HTMLInputElement>` is no form, though a form
+    // would fit it.
+    const alias = part.aliasSymbol;
+    if (
+      alias !== undefined &&
+      UTILITY_TYPES.has(alias.getName()) &&
+      (alias.declarations ?? []).some((declaration) => program.isSourceFileDefaultLibrary(declaration.getSourceFile())) &&
+      part.aliasTypeArguments?.[0] !== undefined
+    ) {
+      return partOf(part.aliasTypeArguments[0], x);
+    }
     if (part.flags & ts.TypeFlags.Instantiable) {
       const constraint = checker.getBaseConstraintOfType(part);
       return constraint === undefined || constraint === part ? "neutral" : partOf(constraint, x);
@@ -133,11 +160,17 @@ function hiddenTypes(program: ts.Program): (type: ts.Type) => boolean {
       return "neutral";
     }
     const symbol = part.getSymbol();
-    if (isDom(symbol)) {
+    if (symbol !== undefined && isDom(symbol)) {
       // A DOM interface by its prototype chain: `x`'s own or a base of
       // it, or one that has `x` among its bases (`HTMLDocument`). An
       // `HTMLSpanElement` is no form, whatever its members.
       return x.chain.has(symbol) || chain(checker.getDeclaredTypeOfSymbol(symbol)).has(x.symbol) ? "may-be" : "is-not";
+    }
+    // A class or an interface of the plugin's that extends `x` is one
+    // (`class CustomForm extends HTMLFormElement`, a customized built-in
+    // form), whatever members it adds.
+    if (symbol !== undefined && symbol.flags & (ts.SymbolFlags.Class | ts.SymbolFlags.Interface)) {
+      if (chain(checker.getDeclaredTypeOfSymbol(symbol)).has(x.symbol)) return "may-be";
     }
     // Any other type by the members it has from lib.dom that `x` has too
     // (`Pick<Document, "body">`): one with none says nothing of `x` (a
@@ -168,7 +201,14 @@ function hiddenTypes(program: ts.Program): (type: ts.Type) => boolean {
   };
 }
 
-/** The calls that read a member of their first argument (`Reflect.get(node, "id")`). */
+/** The types of lib.es5 judged by the type they are made of (their first type argument). */
+const UTILITY_TYPES = new Set(["Readonly", "Partial", "Required", "Pick", "Omit"]);
+
+/**
+ * The calls that read a member of their first argument
+ * (`Reflect.get(node, "id")`), by the callee's name (`calleeName`); the
+ * prototype's methods called on it by `call` or `apply`.
+ */
 const REFLECTIVE_READS = new Set([
   "Reflect.get",
   "Reflect.has",
@@ -176,32 +216,36 @@ const REFLECTIVE_READS = new Set([
   "Object.hasOwn",
   "Object.getOwnPropertyDescriptor",
   "Object.getOwnPropertyDescriptors",
-  "Object.prototype.hasOwnProperty.call",
-  "Object.prototype.propertyIsEnumerable.call",
+  ...["Object.prototype.hasOwnProperty", "Object.hasOwnProperty", "Object.prototype.propertyIsEnumerable", "Object.propertyIsEnumerable"].flatMap(
+    (method) => [`${method}.call`, `${method}.apply`],
+  ),
 ]);
 
-/** Whether `node` is the target of a destructuring assignment (`({ id } = element)`, `for ({ id } of elements)`), also nested in one. */
-function assignedPattern(node: ts.ObjectLiteralExpression): boolean {
-  const parent = node.parent;
-  if (ts.isBinaryExpression(parent)) return parent.left === node && parent.operatorToken.kind === ts.SyntaxKind.EqualsToken;
-  if (ts.isForOfStatement(parent) || ts.isForInStatement(parent)) return parent.initializer === node;
-  if (ts.isPropertyAssignment(parent) && parent.initializer === node && ts.isObjectLiteralExpression(parent.parent)) {
-    return assignedPattern(parent.parent);
-  }
-  if (ts.isArrayLiteralExpression(parent)) return arrayPattern(parent);
-  if (ts.isSpreadElement(parent) && ts.isArrayLiteralExpression(parent.parent)) return arrayPattern(parent.parent);
-  return false;
+/**
+ * The dotted name of a callee (`Reflect.get`): parentheses, `!` and a
+ * static index (`Reflect["get"]`) read through, a leading `globalThis.`,
+ * `window.` or `self.` left out. `undefined` for any other expression.
+ */
+function calleeName(expression: ts.Expression): string | undefined {
+  const name = (node: ts.Expression): string | undefined => {
+    if (ts.isParenthesizedExpression(node) || ts.isNonNullExpression(node)) return name(node.expression);
+    if (ts.isIdentifier(node)) return node.text;
+    if (ts.isPropertyAccessExpression(node)) {
+      const left = name(node.expression);
+      return left === undefined ? undefined : `${left}.${node.name.text}`;
+    }
+    if (ts.isElementAccessExpression(node) && ts.isStringLiteralLike(node.argumentExpression)) {
+      const left = name(node.expression);
+      return left === undefined ? undefined : `${left}.${node.argumentExpression.text}`;
+    }
+    return undefined;
+  };
+  return name(expression)?.replace(/^(globalThis|window|self)\./, "");
 }
 
-function arrayPattern(node: ts.ArrayLiteralExpression): boolean {
-  const parent = node.parent;
-  if (ts.isBinaryExpression(parent)) return parent.left === node && parent.operatorToken.kind === ts.SyntaxKind.EqualsToken;
-  if (ts.isForOfStatement(parent) || ts.isForInStatement(parent)) return parent.initializer === node;
-  if (ts.isPropertyAssignment(parent) && parent.initializer === node && ts.isObjectLiteralExpression(parent.parent)) {
-    return assignedPattern(parent.parent);
-  }
-  if (ts.isArrayLiteralExpression(parent)) return arrayPattern(parent);
-  return false;
+/** The name a destructuring reads a member by (`{ id }`, `{ id: tag }`, `{ "id": tag }`); `undefined` for a computed one. */
+function memberName(name: ts.PropertyName | ts.BindingName): string | undefined {
+  return ts.isIdentifier(name) || ts.isStringLiteralLike(name) || ts.isNumericLiteral(name) ? name.text : undefined;
 }
 
 /**
@@ -218,11 +262,86 @@ function directReads(files: readonly string[] = sources(), extra: Readonly<Recor
   const path = (file: string) => file.replaceAll("\\", "/");
   host.readFile = (file) => virtual.get(path(file)) ?? read(file);
   host.fileExists = (file) => virtual.has(path(file)) || exists(file);
-  const names = [...files, ...Object.keys(extra)].map((file) => `${root}/${file}`);
+  const names = [...declarations(), ...files, ...Object.keys(extra)].map((file) => `${root}/${file}`);
   const program = ts.createProgram({ rootNames: names, options: config.options, host });
   const checker = program.getTypeChecker();
   const mayBeHidden = hiddenTypes(program);
   const hidden = (node: ts.Node) => mayBeHidden(checker.getTypeAtLocation(node));
+
+  /** What `type`, or each member of a union of it, holds under `read`: `undefined` where one does not tell. */
+  const each = (type: ts.Type, read: (member: ts.Type) => ts.Type | undefined): ts.Type[] | undefined => {
+    const members = (type.isUnion() ? type.types : [type]).filter((member) => !(member.flags & (ts.TypeFlags.Null | ts.TypeFlags.Undefined)));
+    const read_ = members.map(read);
+    return read_.every((member) => member !== undefined) ? (read_ as ts.Type[]) : undefined;
+  };
+  const property = (type: ts.Type, name: string | undefined) =>
+    name === undefined ? undefined : each(type, (member) => {
+      const symbol = checker.getPropertyOfType(checker.getApparentType(member), name);
+      return symbol === undefined ? undefined : checker.getTypeOfSymbol(symbol);
+    });
+  const element = (type: ts.Type) => each(type, (member) => checker.getIndexTypeOfType(checker.getApparentType(member), ts.IndexKind.Number));
+  /** The types an outer source gives a nested pattern: `undefined` where it does not tell. */
+  const nested = (outer: readonly ts.Type[] | undefined, take: (type: ts.Type) => ts.Type[] | undefined): ts.Type[] | undefined => {
+    if (outer === undefined) return undefined;
+    const types = outer.map(take);
+    return types.every((type) => type !== undefined) ? types.flat() : undefined;
+  };
+
+  /**
+   * The types a binding pattern destructures: a declaration's initializer
+   * (not its annotation: `const { id }: { id: string } = element` reads
+   * the element), a nested pattern's member of its outer source and its
+   * default, a parameter's or a `for…of`'s own type.
+   */
+  const bindingSources = (pattern: ts.BindingPattern): ts.Type[] => {
+    const parent = pattern.parent;
+    if (ts.isVariableDeclaration(parent) && parent.initializer !== undefined) return [checker.getTypeAtLocation(parent.initializer)];
+    if (ts.isBindingElement(parent)) {
+      const outer = parent.parent;
+      const sources = nested(bindingSources(outer), (type) =>
+        ts.isObjectBindingPattern(outer) ? property(type, memberName(parent.propertyName ?? parent.name)) : parent.dotDotDotToken ? [type] : element(type),
+      ) ?? [checker.getTypeAtLocation(pattern)];
+      return parent.initializer === undefined ? sources : [...sources, checker.getTypeAtLocation(parent.initializer)];
+    }
+    return [checker.getTypeAtLocation(pattern)];
+  };
+
+  /**
+   * The types the target of a destructuring assignment destructures
+   * (`({ id } = element)`, `for ({ id } of elements)`), nested too, with a
+   * nested target's default; `undefined` where `pattern` is no target.
+   */
+  const assignedSources = (pattern: ts.ObjectLiteralExpression | ts.ArrayLiteralExpression): ts.Type[] | undefined => {
+    const parent = pattern.parent;
+    if (ts.isBinaryExpression(parent) && parent.left === pattern && parent.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      const fallback = checker.getTypeAtLocation(parent.right);
+      // A nested target with a default (`[{ id } = fallback] = elements`).
+      const outer = parent.parent;
+      if (ts.isArrayLiteralExpression(outer)) {
+        const sources = assignedSources(outer);
+        if (sources !== undefined) return [...(nested(sources, element) ?? []), fallback];
+      }
+      if (ts.isPropertyAssignment(outer) && outer.initializer === parent && ts.isObjectLiteralExpression(outer.parent)) {
+        const sources = assignedSources(outer.parent);
+        if (sources !== undefined) return [...(nested(sources, (type) => property(type, memberName(outer.name))) ?? []), fallback];
+      }
+      return [fallback];
+    }
+    if ((ts.isForOfStatement(parent) || ts.isForInStatement(parent)) && parent.initializer === pattern) {
+      return ts.isForInStatement(parent) ? [] : [checker.getTypeOfAssignmentPattern(pattern)];
+    }
+    if (ts.isPropertyAssignment(parent) && parent.initializer === pattern && ts.isObjectLiteralExpression(parent.parent)) {
+      const sources = assignedSources(parent.parent);
+      return sources === undefined ? undefined : (nested(sources, (type) => property(type, memberName(parent.name))) ?? []);
+    }
+    if (ts.isArrayLiteralExpression(parent)) {
+      const sources = assignedSources(parent);
+      return sources === undefined ? undefined : (nested(sources, element) ?? []);
+    }
+    if (ts.isSpreadElement(parent) && ts.isArrayLiteralExpression(parent.parent)) return assignedSources(parent.parent);
+    return undefined;
+  };
+
   const found: string[] = [];
   for (const source of program.getSourceFiles()) {
     const file = relative(root, source.fileName).replaceAll("\\", "/");
@@ -235,16 +354,21 @@ function directReads(files: readonly string[] = sources(), extra: Readonly<Recor
         report(node, `${text(node.expression)}.${node.name.text}`);
       } else if (ts.isElementAccessExpression(node) && hidden(node.expression)) {
         report(node, `${text(node.expression)}[${text(node.argumentExpression)}]`);
-      } else if (ts.isObjectBindingPattern(node) && hidden(node)) {
+      } else if (ts.isObjectBindingPattern(node)) {
         // A declaration's, a parameter's, a `for…of`'s, nested in another.
-        report(node, `${text(node)}: ${checker.typeToString(checker.getTypeAtLocation(node))}`);
-      } else if (ts.isObjectLiteralExpression(node) && assignedPattern(node) && mayBeHidden(checker.getTypeOfAssignmentPattern(node))) {
-        report(node, `${text(node)} = ${checker.typeToString(checker.getTypeOfAssignmentPattern(node))}`);
+        const source = bindingSources(node).find(mayBeHidden);
+        if (source !== undefined) report(node, `${text(node)}: ${checker.typeToString(source)}`);
+      } else if (ts.isObjectLiteralExpression(node)) {
+        const source = assignedSources(node)?.find(mayBeHidden);
+        if (source !== undefined) report(node, `${text(node)} = ${checker.typeToString(source)}`);
       } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.InKeyword && hidden(node.right)) {
         report(node, text(node));
+      } else if (ts.isForInStatement(node) && hidden(node.expression)) {
+        // Its enumeration alone reads every name, a form's controls' too.
+        report(node, `for (… in ${text(node.expression)})`);
       } else if (
         ts.isCallExpression(node) &&
-        REFLECTIVE_READS.has(text(node.expression).replaceAll(/\s|\?/g, "")) &&
+        REFLECTIVE_READS.has(calleeName(node.expression) ?? "") &&
         node.arguments.length > 0 &&
         hidden(node.arguments[0]!)
       ) {
@@ -331,6 +455,52 @@ describe("the members the plugin reads on nodes and documents (#436, #433)", () 
       'src/dom-reads-fixture.ts:35 Object.prototype.hasOwnProperty.call(node, "id")',
       "src/dom-reads-fixture.ts:36 { textContent }: Node",
     ]);
+  }, 60_000); // TypeScript's checker over lib.dom: seconds.
+
+  it("reads a destructuring by its source, a type by what it is made of or extends, an enumeration, a reflective read however written", () => {
+    const fixture = [
+      "export function a(el: Element) { const { id }: { id: string } = el; return id; }",
+      "export function b() { const { body }: { body: HTMLElement } = document; return body; }",
+      "export class CustomForm extends HTMLFormElement { label() { return this.id; } }",
+      "export function c<T extends HTMLFormElement>(el: Readonly<T>) { return el.id; }",
+      "export function d<T extends Document>(doc: Readonly<T>) { return doc.body; }",
+      "export function e<T extends Element>(el: Partial<T>) { return el.id; }",
+      "export function f(el: Element) { const keys: string[] = []; for (const key in el) keys.push(key); return keys; }",
+      'export function g(items: Element[], fallback: HTMLInputElement) { let id = ""; [{ id } = fallback] = items; return id; }',
+      'export function h(options: { el: Element }, fallback: HTMLInputElement) { let id = ""; ({ el: { id } = fallback } = options); return id; }',
+      "export function i(pair: { el?: HTMLInputElement }, fallback: Element) { const { el: { id } = fallback } = pair; return id; }",
+      'export function j(el: Element) { return globalThis.Reflect.get(el, "id"); }',
+      'export function k(el: Element) { return Reflect["get"](el, "id"); }',
+      'export function l(el: Element) { return (Reflect.get)(el, "id"); }',
+      'export function m(el: Element) { return Object.hasOwnProperty.call(el, "id"); }',
+      'export function n(el: Element) { return Object.prototype.hasOwnProperty.apply(el, ["id"]); }',
+      // None of these may be a form or a document.
+      "export function o(input: HTMLInputElement) { const { id }: Element = input; return id; }",
+      "export function p(items: string[]) { let length = 0; [...{ length }] = items; return length; }",
+      "export function q(record: Record<string, string>) { const keys: string[] = []; for (const key in record) keys.push(key); return keys; }",
+      "export function r(field: Readonly<HTMLInputElement>, span: HTMLSpanElement, input: Partial<HTMLInputElement>) { return field.value + span.title + input.value; }",
+      "export class Plain extends HTMLElement { label() { return this.title; } }",
+    ].join("\n");
+    expect(directReads([], { "src/dom-reads-fixture.ts": fixture })).toEqual([
+      "src/dom-reads-fixture.ts:1 { id }: Element",
+      "src/dom-reads-fixture.ts:2 { body }: Document",
+      "src/dom-reads-fixture.ts:3 this.id",
+      "src/dom-reads-fixture.ts:4 el.id",
+      "src/dom-reads-fixture.ts:5 doc.body",
+      "src/dom-reads-fixture.ts:6 el.id",
+      "src/dom-reads-fixture.ts:7 for (… in el)",
+      "src/dom-reads-fixture.ts:8 { id } = Element",
+      "src/dom-reads-fixture.ts:9 { id } = Element",
+      "src/dom-reads-fixture.ts:10 { id }: Element",
+      'src/dom-reads-fixture.ts:11 globalThis.Reflect.get(el, "id")',
+      'src/dom-reads-fixture.ts:12 Reflect["get"](el, "id")',
+      'src/dom-reads-fixture.ts:13 (Reflect.get)(el, "id")',
+      'src/dom-reads-fixture.ts:14 Object.hasOwnProperty.call(el, "id")',
+      'src/dom-reads-fixture.ts:15 Object.prototype.hasOwnProperty.apply(el, ["id"])',
+    ]);
+    // A type a declaration of the project's gives (the project's `.d.ts` are in the program, not linted).
+    const ambient = { "src/dom-reads-ambient.d.ts": "declare const currentPage: Document;", "src/dom-reads-fixture.ts": "export const body = currentPage.body;" };
+    expect(directReads([], ambient)).toEqual(["src/dom-reads-fixture.ts:1 currentPage.body"]);
   }, 60_000); // TypeScript's checker over lib.dom: seconds.
 
   it("finds none in the plugin's modules: they read through src/dom.ts", () => {
