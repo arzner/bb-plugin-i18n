@@ -351,7 +351,7 @@
   { "en": "Read by {name}", "ja": "読み取るプロバイダー：{name}", "place": "skill" },
   { "en": "Bundled with {name}", "ja": "{name} に同梱", "place": "skill" },
   { "en": "{n} plugins listed. Adding a marketplace installs nothing.", "ja": "{n}件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。" },
-  { "en": "by {name}", "ja": "提供元：{name}", "place": "skill" },
+  { "en": "by {name}", "ja": "提供 {name}", "place": "skill" },
   { "en": "Failed to load {name}.", "ja": "{name} を読み込めませんでした。", "place": "skill" },
   { "en": "Loading {name}", "ja": "スキル「{name}」を読み込み中", "place": "skill" },
   { "en": "{name} is BB Official", "ja": "スキル「{name}」は BB Official です", "place": "skill" },

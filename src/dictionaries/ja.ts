@@ -6232,7 +6232,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open {name} in a new tab", text: "{name} を新しいタブで開く", place: "skill" },
   { en: "Read by {name}", text: "読み取るプロバイダー：{name}", place: "skill" },
   { en: "Bundled with {name}", text: "{name} に同梱", place: "skill" },
-  { en: "by {name}", text: "提供元：{name}", place: "skill" },
+  { en: "by {name}", text: "提供 {name}", place: "skill" },
   { en: "Failed to load {name}.", text: "{name} を読み込めませんでした。", place: "skill" },
   { en: "Loading {name}", text: "スキル「{name}」を読み込み中", place: "skill" },
   { en: "{name} is BB Official", text: "スキル「{name}」は BB Official です", place: "skill" },

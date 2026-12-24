@@ -1653,7 +1653,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb.": "Jeder läuft über dein eigenes Abo: den Tarif des Anbieters, den du schon bezahlst – abgerechnet vom Anbieter, nicht von bb.",
   "Each sidebar pane must reference one unique tab group": "Jeder Bereich der Seitenleiste muss auf genau eine eigene Tab-Gruppe verweisen",
   "Earlier messages stay in the thread for you to read. The agent doesn't see them.": "Frühere Nachrichten bleiben zum Lesen im Thread. Der Agent sieht sie nicht.",
-  "Early access": "Vorabzugang",
+  "Early access": "Beta",
   "Early adopter": "Early Adopter",
   "Early features that are off by default. Opt in to try them.": "Frühe Funktionen, die standardmäßig aus sind. Aktiviere sie, um sie auszuprobieren.",
   "Edit": "Bearbeiten",
