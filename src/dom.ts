@@ -23,7 +23,9 @@
  * `Document` and the like (one that may be a form or a document) goes
  * through this module: `src/dom-reads.test.ts` runs TypeScript's checker
  * over the sources and names the few exceptions. `maybe` holds the reads
- * of an optional chain (`node?.member`).
+ * of an optional chain (`node?.member`). A query by an HTML or an SVG tag
+ * (`querySelector(element, "svg")`) is typed as lib.dom types it; by a
+ * MathML tag, which the plugin does not query, it gives an `Element`.
  *
  * The module has no imports: the live check runs it in the page too
  * (tools/livecheck-engine.mjs), inlined in src/queued-status.ts and for
@@ -525,6 +527,10 @@ export function getElementsByTagName<K extends keyof HTMLElementTagNameMap>(
   document: Document,
   name: K,
 ): HTMLCollectionOf<HTMLElementTagNameMap[K]>;
+export function getElementsByTagName<K extends keyof SVGElementTagNameMap>(
+  document: Document,
+  name: K,
+): HTMLCollectionOf<SVGElementTagNameMap[K]>;
 export function getElementsByTagName(document: Document, name: string): HTMLCollectionOf<Element>;
 export function getElementsByTagName(document: Document, name: string): HTMLCollectionOf<Element> {
   return DOCUMENT_METHODS !== undefined
@@ -534,6 +540,7 @@ export function getElementsByTagName(document: Document, name: string): HTMLColl
 
 /** `document.querySelector(selector)`, typed as `Document.querySelector` is. */
 export function documentQuerySelector<K extends keyof HTMLElementTagNameMap>(document: Document, selector: K): HTMLElementTagNameMap[K] | null;
+export function documentQuerySelector<K extends keyof SVGElementTagNameMap>(document: Document, selector: K): SVGElementTagNameMap[K] | null;
 export function documentQuerySelector<E extends Element = Element>(document: Document, selector: string): E | null;
 export function documentQuerySelector(document: Document, selector: string): Element | null {
   return DOCUMENT_METHODS !== undefined
@@ -546,6 +553,10 @@ export function documentQuerySelectorAll<K extends keyof HTMLElementTagNameMap>(
   document: Document,
   selector: K,
 ): NodeListOf<HTMLElementTagNameMap[K]>;
+export function documentQuerySelectorAll<K extends keyof SVGElementTagNameMap>(
+  document: Document,
+  selector: K,
+): NodeListOf<SVGElementTagNameMap[K]>;
 export function documentQuerySelectorAll<E extends Element = Element>(document: Document, selector: string): NodeListOf<E>;
 export function documentQuerySelectorAll(document: Document, selector: string): NodeListOf<Element> {
   return DOCUMENT_METHODS !== undefined
