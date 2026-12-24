@@ -3,6 +3,22 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.126 (bb 0.52.0)
+
+- A page in bb with a form or an image named like a member of the
+  document (`<form name="createTreeWalker">`, `<img name="body">`, a
+  plugin's UI inside bb) no longer stops the translation or misleads it:
+  the translator, the window title, its stylesheets, the settings search
+  and the settings form read the document's members from its prototypes
+  (#433).
+- The plugin reads every member of a node through `src/dom.ts` now, also
+  of the elements a selector of bb's markup found (#436): a form whose
+  controls are named like one of its members is read as any other on
+  every path, not only on those #414 converted. A test runs TypeScript's
+  checker over the sources and fails on a new direct read. bb's own pages
+  read as before: the same page after every step of every test, the same
+  cost in Chrome.
+
 ## 0.12.125 (bb 0.52.0)
 
 - A changed file's tooltip in a thread's changed files (the Git plugin's
