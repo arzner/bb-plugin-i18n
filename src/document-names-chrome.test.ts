@@ -8,7 +8,9 @@
  * member of the document's prototypes reads, translates its window title
  * and puts its stylesheets in place as the same page whose images are
  * named otherwise; on start, as bb adds it, as bb writes it anew, and when
- * the translator stops. Without Chrome the tests are skipped, except in CI.
+ * the translator stops. The translator is made as the plugin makes it: its
+ * root the document's body, its editor placeholders bb's. Without Chrome
+ * the tests are skipped, except in CI.
  */
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +23,7 @@ import { chromeForFile } from "../vitest.chrome.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** The translator for a page: `window.__translator(locale)` makes one on the body. */
+/** The translator for a page: `window.__translator(locale)` makes one as src/runtime.ts does, on the document's body. */
 const ENTRY = `
 import { approvalLabelsFor, contextFor, dictionaryFor, nameHintsFor, patternsFor, rowsFor, titlesFor } from "./src/engine.ts";
 import { compilePluginNames } from "./src/plugin-names.ts";
@@ -38,8 +40,6 @@ window.__translator = (locale) => {
     rows: rowsFor(locale),
     pluginNames: names,
     userEntries: null,
-    root: Object.getOwnPropertyDescriptor(Document.prototype, "body").get.call(document),
-    editorPlaceholders: [],
   });
 };
 `;
@@ -63,24 +63,33 @@ beforeAll(async () => {
 const ADDRESS = "http://bb.test/settings/general";
 
 /**
- * A page of bb's labels: a paragraph, a button with a hint, a dialog named
- * by its title's id, a menu named by its label's id. `{name}` stands for
- * a form's name: the name of a document's member where the names hide
- * them, with a prefix where they do not.
+ * A page of bb's labels: a paragraph, a button with a hint, and the dialog
+ * that removes a plugin marketplace, whose title the plugin translates
+ * only with the description its `aria-describedby` names, found by its id
+ * (`getElementById`). `{name}` stands for a form's name: the name of a
+ * document's member where the names hide them, with a prefix where they
+ * do not.
  */
 const PAGE =
   `<p>Settings</p><button type="button" aria-label="Settings">Archive</button>` +
-  `<div role="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">Settings</h2><p id="dialog-text">Archive</p></div>` +
+  `<div role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text"><h2 id="dialog-title">Remove Acme?</h2>` +
+  `<p id="dialog-text">Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.</p></div>` +
   `<form name="{createTreeWalker}"><p>Archive</p></form><form name="{getElementById}"><span>Settings</span></form>` +
   `<form name="{querySelectorAll}"></form><form name="{defaultView}"></form><form name="{body}"></form><form name="{title}"></form>`;
+
+/** The plugin's stylesheets in the head: its layout's and its editor placeholders'. */
+interface Styles {
+  readonly layout: number;
+  readonly placeholders: number;
+}
 
 /** What a run gives back: the page's main part, the window title and the plugin's stylesheets, after the work and after the stop. */
 interface Run {
   readonly main: string;
   readonly title: string;
-  readonly styles: number;
+  readonly styles: Styles;
   readonly stoppedTitle: string;
-  readonly stoppedStyles: number;
+  readonly stoppedStyles: Styles;
   readonly errors: readonly string[];
 }
 
@@ -89,7 +98,8 @@ interface Run {
  * page is there first), "added" (bb adds it after the start), "rewritten"
  * (bb writes the main part anew with its English after the start). The
  * document holds an image named after each member of its prototypes
- * (`hiding`), or after each with a prefix.
+ * (`hiding`), or after each with a prefix. On "start" the translator is
+ * made on the page as it is, as the plugin makes it when it loads.
  */
 async function run(page: Page, locale: string, scenario: "start" | "added" | "rewritten", hiding: boolean): Promise<Run> {
   const errors: string[] = [];
@@ -127,18 +137,23 @@ async function run(page: Page, locale: string, scenario: "start" | "added" | "re
         };
         const main = query(body, "main");
         const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
-        const translator = (window as unknown as { __translator: (locale: string) => { start(): void; flush(): void; stop(): void } }).__translator(
-          locale,
-        );
+        type Made = { start(): void; flush(): void; stop(): void };
+        const make = () => (window as unknown as { __translator: (locale: string) => Made }).__translator(locale);
         const thrown: string[] = [];
-        const styles = () => queryAll(head, "style[data-bb-i18n-layout], style[data-bb-i18n-placeholders]").length;
-        let after = { main: "", title: "", styles: 0 };
+        const styles = () => ({
+          layout: queryAll(head, "style[data-bb-i18n-layout]").length,
+          placeholders: queryAll(head, "style[data-bb-i18n-placeholders]").length,
+        });
+        let translator: Made | null = null;
+        let after = { main: "", title: "", styles: { layout: 0, placeholders: 0 } };
         try {
           if (scenario === "start") {
             Node.prototype.appendChild.call(body, images);
             fill(main);
+            translator = make();
             translator.start();
           } else {
+            translator = make();
             translator.start();
             Node.prototype.appendChild.call(body, images);
             fill(main);
@@ -152,7 +167,7 @@ async function run(page: Page, locale: string, scenario: "start" | "added" | "re
               translator.flush();
             }
           }
-          // bb changes the dialog's text: its title, found by its id, is read again.
+          // bb changes the dialog's description, found by its id: it is read again.
           Node.prototype.appendChild.call(query(body, "#dialog-text"), Document.prototype.createTextNode.call(document, ""));
           await settle();
           translator.flush();
@@ -161,7 +176,7 @@ async function run(page: Page, locale: string, scenario: "start" | "added" | "re
           thrown.push(String(error));
         }
         try {
-          translator.stop();
+          translator?.stop();
         } catch (error) {
           thrown.push(String(error));
         }
@@ -188,13 +203,13 @@ async function withPage(use: (page: Page) => Promise<void>): Promise<void> {
   }
 }
 
-const WORDS: Record<string, { readonly settings: string; readonly archive: string }> = {
-  de: { settings: "Einstellungen", archive: "Archivieren" },
-  ru: { settings: "Настройки", archive: "В архив" },
+const WORDS: Record<string, { readonly settings: string; readonly archive: string; readonly remove: string }> = {
+  de: { settings: "Einstellungen", archive: "Archivieren", remove: "Marktplatz „Acme“ entfernen?" },
+  ru: { settings: "Настройки", archive: "В архив", remove: "Убрать маркетплейс «Acme»?" },
 };
 
 describe.each(["de", "ru"])("a page whose named elements hide the document's members, in Chrome, in %s (#433)", (locale) => {
-  const { settings, archive } = WORDS[locale]!;
+  const { settings, archive, remove } = WORDS[locale]!;
 
   it.for(["start", "added", "rewritten"] as const)(
     "is read, its title translated and its stylesheets put in place as where the names hide nothing: %s",
@@ -205,17 +220,18 @@ describe.each(["de", "ru"])("a page whose named elements hide the document's mem
         const plain = await run(page, locale, scenario, false);
         expect(plain.errors).toEqual([]);
         expect(plain.main).toContain(`<p>${settings}</p><button type="button" aria-label="${settings}">${archive}</button>`);
-        expect(plain.main).toContain(`<h2 id="dialog-title">${settings}</h2>`);
+        expect(plain.main).toContain(`<h2 id="dialog-title">${remove}</h2>`);
+        expect(plain.main).not.toContain("Its catalog");
         expect(plain.main).toContain(`<p>${archive}</p></form>`);
         expect(plain.title).toBe(settings);
-        expect(plain.styles).toBe(1);
-        expect([plain.stoppedTitle, plain.stoppedStyles]).toEqual(["Settings", 0]);
+        expect(plain.styles).toEqual({ layout: 1, placeholders: 1 });
+        expect([plain.stoppedTitle, plain.stoppedStyles]).toEqual(["Settings", { layout: 0, placeholders: 0 }]);
         const hiding = await run(page, locale, scenario, true);
         expect(hiding.errors).toEqual([]);
         expect(hiding.main.replaceAll('name="', 'name="field-')).toBe(plain.main);
         expect(hiding.title).toBe(plain.title);
-        expect(hiding.styles).toBe(plain.styles);
-        expect([hiding.stoppedTitle, hiding.stoppedStyles]).toEqual(["Settings", 0]);
+        expect(hiding.styles).toEqual(plain.styles);
+        expect([hiding.stoppedTitle, hiding.stoppedStyles]).toEqual(["Settings", { layout: 0, placeholders: 0 }]);
       });
     },
   );
