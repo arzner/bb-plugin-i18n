@@ -1865,7 +1865,7 @@ const INVISIBLE_NAMES = new Set(INVISIBLE.split(","));
 function rowTextsOf(element: Element): Text[] | null {
   const texts: Text[] = [];
   let elements = 0;
-  const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  const walker = dom.createTreeWalker(dom.ownerDocument(element)!, element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
   let current = walker.nextNode();
   while (current !== null) {
     if (dom.isText(current)) {
@@ -1892,9 +1892,9 @@ function rowTextsOf(element: Element): Text[] | null {
 function bbTextWalker(node: Node): TreeWalker {
   const doc = dom.ownerDocument(node)!;
   if (!dom.isElement(node) || dom.querySelector(node, PLUGIN_UI) === null) {
-    return doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    return dom.createTreeWalker(doc, node, NodeFilter.SHOW_TEXT);
   }
-  return doc.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+  return dom.createTreeWalker(doc, node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode: (current) =>
       dom.isText(current)
         ? NodeFilter.FILTER_ACCEPT
@@ -2283,7 +2283,7 @@ export class Translator {
     this.userEntries = userEntries !== null && Object.keys(userEntries).length > 0 ? userEntries : null;
     this.editorPlaceholders = options.editorPlaceholders ?? EDITOR_PLACEHOLDERS;
     this.placeholderRules = new Set(this.editorPlaceholders);
-    this.root = options.root ?? document.body;
+    this.root = options.root ?? dom.body(document);
     this.collectMissing = options.collectMissing ?? false;
     this.onMissing = options.onMissing;
     this.flushDelayMs = options.flushDelayMs ?? 2000;
@@ -2757,7 +2757,7 @@ export class Translator {
     // The dialog, and the title its id names: either may be a form (`dom`).
     const ids = (dialog === null ? null : dom.attribute(dialog, "aria-labelledby"))?.split(/\s+/) ?? [];
     for (const id of ids) {
-      const title = id.length === 0 ? null : dom.ownerDocument(dialog!)!.getElementById(id);
+      const title = id.length === 0 ? null : dom.getElementById(dom.ownerDocument(dialog!)!, id);
       if (title !== null && dom.contains(dialog!, title) && !dom.contains(title, element!)) this.requeueTexts(title);
     }
   }
@@ -2884,7 +2884,7 @@ export class Translator {
   private queueDialogTitle(dialog: Element, changed: Element | null, before: string | null = null): void {
     for (const id of `${dom.attribute(dialog, "aria-labelledby") ?? ""} ${before ?? ""}`.split(/\s+/)) {
       // The dialog, and the title its id names: either may be a form (`dom`).
-      const title = id.length === 0 ? null : dom.ownerDocument(dialog)!.getElementById(id);
+      const title = id.length === 0 ? null : dom.getElementById(dom.ownerDocument(dialog)!, id);
       if (title !== null && dom.contains(dialog, title) && (changed === null || !dom.contains(title, changed))) this.requeueTexts(title);
     }
   }
@@ -2981,10 +2981,10 @@ export class Translator {
     for (const element of places.texts) this.requeueTexts(element);
     const document = this.root.ownerDocument ?? globalThis.document;
     const sheets = new Set(places.sheets);
-    if (places.groups) for (const sheet of document.querySelectorAll(GROUP_SHEET)) sheets.add(sheet);
+    if (places.groups) for (const sheet of dom.documentQuerySelectorAll(document, GROUP_SHEET)) sheets.add(sheet);
     for (const sheet of sheets) {
       const title = sheet.getAttribute("aria-labelledby");
-      const heading = title === null || title.length === 0 ? null : document.getElementById(title);
+      const heading = title === null || title.length === 0 ? null : dom.getElementById(document, title);
       if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
       for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
     }
@@ -3045,7 +3045,7 @@ export class Translator {
     const ids = [...(dom.matches(element, MENU_LABEL) ? [element] : []), ...dom.querySelectorAll(element, MENU_LABEL)].map((label) => dom.id(label));
     if (ids.length === 0) return;
     const document = this.root.ownerDocument ?? globalThis.document;
-    for (const menu of document.querySelectorAll(LABELLED_MENU)) {
+    for (const menu of dom.documentQuerySelectorAll(document, LABELLED_MENU)) {
       // A labelled menu or dialog may be a form (`dom`).
       const labels = dom.attribute(menu, "aria-labelledby")?.split(/\s+/) ?? [];
       if (!dom.contains(element, menu) && labels.some((id) => ids.includes(id))) this.queue.add(menu);
@@ -3058,7 +3058,7 @@ export class Translator {
    */
   private requeueTexts(element: Element): void {
     this.queue.add(element);
-    const walker = (dom.ownerDocument(element) ?? document).createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const walker = dom.createTreeWalker(dom.ownerDocument(element) ?? document, element, NodeFilter.SHOW_TEXT);
     for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) this.placedTexts.add(text as Text);
   }
 
@@ -3296,7 +3296,8 @@ export class Translator {
       this.survive(error, element);
     }
 
-    const walker = dom.ownerDocument(element)!.createTreeWalker(
+    const walker = dom.createTreeWalker(
+      dom.ownerDocument(element)!,
       element,
       NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
       {
@@ -4161,7 +4162,8 @@ export class Translator {
     const content = parent === null ? null : dom.closest(parent, TOOLTIP_CONTENT);
     const id = content?.querySelector(TOOLTIP)?.id;
     if (id == null || id.length === 0) return undefined;
-    const trigger = (this.root.ownerDocument ?? document).querySelector(
+    const trigger = dom.documentQuerySelector(
+      this.root.ownerDocument ?? document,
       `[aria-describedby~="${id.replace(/["\\]/g, "\\$&")}"]`,
     );
     if (trigger === null || content!.contains(trigger)) return undefined;
@@ -4305,7 +4307,7 @@ export class Translator {
    */
   private openTriggerHint(title: string): string | null | undefined {
     const document = this.root.ownerDocument ?? globalThis.document;
-    const open = [...document.querySelectorAll(OPEN_MENU_TRIGGER)];
+    const open = [...dom.documentQuerySelectorAll(document, OPEN_MENU_TRIGGER)];
     if (open.length !== 1 || this.englishAttribute(open[0]!, "aria-label") !== title) return undefined;
     // The button may come after the drawer in the page: its hints are read first.
     this.translateAttributes(open[0]!);
@@ -4341,7 +4343,7 @@ export class Translator {
     const id = sheetProjectId(sheet);
     if (id === null) return title === undefined ? null : this.openMachineSheetName(title);
     if (id === PERSONAL_PROJECT) return null;
-    const label = [...(this.root.ownerDocument ?? document).querySelectorAll(PROJECT_GROUP_NAME)].find(
+    const label = [...dom.documentQuerySelectorAll(this.root.ownerDocument ?? document, PROJECT_GROUP_NAME)].find(
       (found) => found.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id") === id,
     );
     const group = label === undefined ? null : personNamedGroup(label);
@@ -4358,7 +4360,7 @@ export class Translator {
    */
   private openMachineSheetName(title: string): string | null {
     const document = this.root.ownerDocument ?? globalThis.document;
-    const open = [...document.querySelectorAll(`[data-sidebar="sidebar"] ${OPEN_MENU_TRIGGER}`)];
+    const open = [...dom.documentQuerySelectorAll(document, `[data-sidebar="sidebar"] ${OPEN_MENU_TRIGGER}`)];
     if (open.length !== 1 || open[0]!.closest(MACHINE_GROUP) === null) return null;
     if (this.englishAttribute(open[0]!, "aria-label") !== title) return null;
     const group = personNamedGroup(open[0]!);
@@ -5145,7 +5147,7 @@ export class Translator {
    */
   private tabActionsLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
     if (!english.endsWith(TAB_ACTIONS_SUFFIX) || !dom.matches(element, TAB_ACTIONS_MENU)) return null;
-    for (const tab of (this.root.ownerDocument ?? document).querySelectorAll(OPEN_TAB_TRIGGER)) {
+    for (const tab of dom.documentQuerySelectorAll(this.root.ownerDocument ?? document, OPEN_TAB_TRIGGER)) {
       const label = tab.querySelector(PANEL_TAB_LABEL);
       if (label === null) continue;
       const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
@@ -5179,7 +5181,7 @@ export class Translator {
       const body = dom.closest(element, WORKFLOW_BODY);
       const named =
         body !== null && body.id === dom.attribute(element, "aria-controls")
-          ? (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!)
+          ? dom.getElementById(this.root.ownerDocument ?? document, body.getAttribute("aria-labelledby")!)
           : null;
       toggle = named !== null && named.matches(WORKFLOW_TOGGLE_SELECTOR) && named.getAttribute("aria-controls") === body!.id ? named : null;
     }
@@ -5231,7 +5233,7 @@ export class Translator {
     if (!english.startsWith(COLLAPSE_LEAD) || !dom.matches(element, CARD_FOLD)) return null;
     const body = dom.closest(element, CARD_BODY);
     if (body === null || body.id !== dom.attribute(element, "aria-controls")) return null;
-    const toggle = (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!);
+    const toggle = dom.getElementById(this.root.ownerDocument ?? document, body.getAttribute("aria-labelledby")!);
     const label = toggle !== null && toggle.getAttribute("aria-controls") === body.id ? toggle.querySelector(CARD_TITLE) : null;
     if (label == null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
@@ -5522,7 +5524,7 @@ export class Translator {
     const menu = element.closest(LABELLED_MENU);
     const ids = menu?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
     return ids.some((id) => {
-      const label = id.length === 0 ? null : element.ownerDocument.getElementById(id);
+      const label = id.length === 0 ? null : dom.getElementById(element.ownerDocument, id);
       if (label === null || label.contains(element)) return false;
       const name = label.hasAttribute("aria-label") ? this.originalAttribute(label, "aria-label") : this.englishTextOf(label);
       return name !== null && test(name);
@@ -6036,7 +6038,7 @@ export class Translator {
     const dialog = element.closest('[role="dialog"],[role="alertdialog"]');
     if (dialog === null || !(dialog.getAttribute("aria-labelledby") ?? "").split(/\s+/).includes(element.id)) return null;
     const described = (dialog.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((id) => id.length > 0);
-    const description = described.length === 1 ? dialog.ownerDocument.getElementById(described[0]!) : null;
+    const description = described.length === 1 ? dom.getElementById(dialog.ownerDocument, described[0]!) : null;
     if (description === null || !dialog.contains(description)) return null;
     if (this.englishTextOf(description, true, MARKETPLACE_REMOVE_DESCRIPTION.length + 1).trim() !== MARKETPLACE_REMOVE_DESCRIPTION) return null;
     const name = english.slice(before.length, english.length - after.length);
@@ -6110,7 +6112,7 @@ export class Translator {
    * its path, exactly as bb wrote it; `null` anywhere else.
    */
   private folderRowPath(element: Element): string | null {
-    const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
+    const path = dom.defaultView(dom.ownerDocument(element)!)?.location.pathname ?? "";
     if (!PROJECT_SETTINGS_PATH.test(path) || dom.closest(element, SETTINGS_CONTROL) === null) return null;
     const row = dom.closest(element, LIST_ITEM);
     if (row === null || row.querySelector(CHECKOUT_BADGE) !== null) return null;
@@ -6131,7 +6133,7 @@ export class Translator {
    * folder's path, not the machine (`folderRowPath`).
    */
   private checkoutMachine(element: Element): string | null {
-    const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
+    const path = dom.defaultView(dom.ownerDocument(element)!)?.location.pathname ?? "";
     if (!PROJECT_SETTINGS_PATH.test(path) || !dom.matches(element, 'button[aria-haspopup="menu"]')) return null;
     if (!dom.parentMatches(element, SETTINGS_CONTROL)) return null;
     const row = dom.closest(element, LIST_ITEM);
@@ -6502,7 +6504,7 @@ export class Translator {
     if (!dom.matches(element, 'button[role="switch"]')) return null;
     const header = dom.parent(element);
     if (header === null || header.localName !== "header" || header.lastElementChild !== element) return null;
-    const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
+    const path = dom.defaultView(dom.ownerDocument(element)!)?.location.pathname ?? "";
     const id = pluginIdOfPath(path);
     if (id === null || !isPluginSettingsPath(path)) return null;
     const headings = header.querySelectorAll("h1");
@@ -7666,7 +7668,7 @@ export class Translator {
     const title = prompt.parentElement?.querySelector(THREAD_TITLE)?.getAttribute("title") ?? null;
     const controls = toggle?.getAttribute("aria-controls") ?? null;
     if (title === null || controls === null) return null;
-    const body = prompt.ownerDocument.getElementById(controls);
+    const body = dom.getElementById(prompt.ownerDocument, controls);
     if (body === null) return null;
     let found: string | null = null;
     for (const row of body.querySelectorAll(CHILD_QUESTION_ROW)) {
@@ -7690,7 +7692,7 @@ export class Translator {
     const element = dom.elementOf(node);
     const card = element === null ? null : dom.closest(element, `${CHILD_THREADS_TOGGLE}, #${CHILD_THREADS_BODY}`);
     if (card === null) return;
-    const toggle = card.matches(CHILD_THREADS_TOGGLE) ? card : card.ownerDocument.querySelector(CHILD_THREADS_TOGGLE);
+    const toggle = card.matches(CHILD_THREADS_TOGGLE) ? card : dom.documentQuerySelector(card.ownerDocument, CHILD_THREADS_TOGGLE);
     const prompt = toggle?.querySelector(CHILD_QUESTION) ?? null;
     if (prompt !== null && prompt !== element) this.queue.add(prompt);
   }
@@ -7845,7 +7847,7 @@ export class Translator {
     const toggle = shell.querySelector(QUESTION_SHELL_TOGGLE);
     if (toggle !== null) {
       for (const holder of [toggle, ...toggle.querySelectorAll("[title]")]) this.translateAttributes(holder);
-      const walker = toggle.ownerDocument.createTreeWalker(toggle, NodeFilter.SHOW_TEXT);
+      const walker = dom.createTreeWalker(toggle.ownerDocument, toggle, NodeFilter.SHOW_TEXT);
       for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) this.translateTextNode(text as Text);
     }
     if (shell.matches(INLINE_CARD)) this.rereadChildPrompt(shell);
@@ -8006,10 +8008,10 @@ export class Translator {
     // plays its animation with the new selection, after the button lost
     // its `aria-controls`.
     const menuId = control.getAttribute("aria-controls") || seen?.menuId || null;
-    let menu: Element | null = menuId === null ? null : control.ownerDocument.getElementById(menuId);
+    let menu: Element | null = menuId === null ? null : dom.getElementById(control.ownerDocument, menuId);
     // A phone's drawer, when it is the only one of a project button.
     if (menu === null) {
-      const drawers = control.ownerDocument.querySelectorAll(PROJECT_DRAWER);
+      const drawers = dom.documentQuerySelectorAll(control.ownerDocument, PROJECT_DRAWER);
       if (drawers.length === 1) menu = drawers[0]!;
     }
     if (menu !== null) {
@@ -9123,12 +9125,12 @@ export class Translator {
   private namesPlugin(element: Element, plugin: PluginIdentity): boolean {
     if (dom.localName(element) === "a") {
       const href = dom.attribute(element, "href");
-      const id = href === null ? null : pluginIdOfHref(href, dom.ownerDocument(element)!.baseURI);
+      const id = href === null ? null : pluginIdOfHref(href, dom.baseURI(dom.ownerDocument(element)!));
       if (id !== null && plugin.ids.has(id)) return true;
     }
     const testId = dom.attribute(element, "data-testid");
     if (testId?.startsWith(PLUGIN_ROW) === true && plugin.ids.has(testId.slice(PLUGIN_ROW.length))) return true;
-    const path = dom.ownerDocument(element)!.defaultView?.location.pathname;
+    const path = dom.defaultView(dom.ownerDocument(element)!)?.location.pathname;
     // The header of a plugin's settings (Settings → Plugins → <plugin>):
     // the address names the plugin, the switch at the header's end says
     // its id (#246).
@@ -9562,10 +9564,10 @@ export class Translator {
     if (!this.drawersDue) return;
     this.drawersDue = false;
     const document = this.root.ownerDocument ?? globalThis.document;
-    for (const sheet of document.querySelectorAll(GROUP_SHEET)) {
+    for (const sheet of dom.documentQuerySelectorAll(document, GROUP_SHEET)) {
       try {
         const id = sheet.getAttribute("aria-labelledby");
-        const heading = id === null || id.length === 0 ? null : document.getElementById(id);
+        const heading = id === null || id.length === 0 ? null : dom.getElementById(document, id);
         if (heading === null || !sheet.contains(heading)) continue;
         for (const child of [...heading.childNodes]) if (dom.isText(child)) this.translateTextNode(child);
       } catch (error) {
@@ -9576,7 +9578,7 @@ export class Translator {
 
   /** Whether a drawer is on the page (`GROUP_SHEET`), looked up once a batch of bb's changes (`drawerSeen`). */
   private drawerOpen(): boolean {
-    this.drawerSeen ??= (this.root.ownerDocument ?? globalThis.document).querySelector(GROUP_SHEET) !== null;
+    this.drawerSeen ??= dom.documentQuerySelector(this.root.ownerDocument ?? globalThis.document, GROUP_SHEET) !== null;
     return this.drawerSeen;
   }
 
@@ -9681,7 +9683,7 @@ export class Translator {
     // A message's action buttons keep what they read (#460), and a changed
     // file's `title` (#457): `own`, for `element`, when the caller knows it.
     this.restoreAttributes(element, own);
-    const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const walker = dom.createTreeWalker(dom.ownerDocument(element)!, element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       if (dom.isText(current)) {
         const text = current;
@@ -9910,7 +9912,7 @@ class NamedPlaces {
 
   constructor(root: Node) {
     this.document = root.ownerDocument ?? (root as Document);
-    this.path = this.document.defaultView?.location.pathname ?? "";
+    this.path = dom.defaultView(this.document)?.location.pathname ?? "";
   }
 
   /**
@@ -10086,7 +10088,7 @@ class NamedPlaces {
     const now = dom.attribute(trigger, "aria-describedby") ?? "";
     for (const id of `${now} ${before ?? ""}`.split(/\s+/)) {
       // The element named may be a form (`dom`).
-      const named = id.length === 0 ? null : this.document.getElementById(id);
+      const named = id.length === 0 ? null : dom.getElementById(this.document, id);
       const content = named === null ? null : dom.closest(named, TOOLTIP_CONTENT);
       if (content != null) this.tooltips.add(content);
     }
@@ -10342,7 +10344,7 @@ function isMarketplaceTitle(node: Node): boolean {
   if (dom.localName(row) !== "li" || dom.children(row).length !== 2 || dom.firstElementChild(row) !== details) return false;
   const next = node.nextSibling;
   if (next === null || !dom.isElement(next) || !dom.matches(next, MARKETPLACE_ID)) return false;
-  return MARKETPLACES_PATH.test(node.ownerDocument?.defaultView?.location.pathname ?? "");
+  return MARKETPLACES_PATH.test(dom.maybe.defaultView(node.ownerDocument)?.location.pathname ?? "");
 }
 
 /**
@@ -10383,7 +10385,7 @@ function skillCardOf(element: Element): Element | null {
  * `h1`, another layout, or off a plugin's page (`…/plugins/<id>`).
  */
 function pluginHeaderControls(heading: Element): Element | null {
-  const path = heading.ownerDocument.defaultView?.location.pathname;
+  const path = dom.defaultView(heading.ownerDocument)?.location.pathname;
   if (path === undefined || pluginIdOfPath(path) === null || !heading.matches("h1")) return null;
   let header = dom.parent(heading);
   for (let depth = 0; header !== null && depth < 4; depth += 1, header = dom.parent(header)) {
