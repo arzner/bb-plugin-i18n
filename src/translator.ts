@@ -74,7 +74,6 @@ import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
 import {
-  countdownNumber,
   QUEUED_ANY_WAIT,
   QUEUED_NOTICE,
   QUEUED_ROW,
@@ -84,7 +83,8 @@ import {
   queuedNotice,
   queuedReading,
   readRetryStatus,
-  RETRY_HOLD,
+  translateCountdown,
+  translateRetryStatus,
   type QueuedPlace,
   type QueuedReading,
   type RetryStatus,
@@ -1006,12 +1006,6 @@ const QUEUED_SENDER = "[data-queued-message-sender]";
 const QUEUED_SENDER_LEAD = "From ";
 /** bb's own sender of an agent's queued message without a thread (#389). */
 const QUEUED_AGENT = "Agent";
-/** What bb writes before its countdown after a scheduled send, a text of its own in bb's DOM (#390). */
-const COUNTDOWN_DOT = "· ";
-/** What bb joins the parts of a retry's status with (#390). */
-const RETRY_SEPARATOR = " · ";
-/** bb's day before a time tomorrow ("Tomorrow 5:30 PM", plugin-frontend `a_`). */
-const TOMORROW = "Tomorrow ";
 /** bb's own words before a plugin's name where a wait is a plugin's hold (`MZ`), no retry's ("held by "). */
 const PLUGIN_HOLD = "Held by ";
 /** bb's retry cell's sentence after bb restarted (`jZ`), and the start of one after a failed turn. */
@@ -4125,7 +4119,8 @@ export class Translator {
    * The place with a name that `element` (with its hint `attribute`) is
    * in, and the names the place shows, exactly as bb wrote them; `null`
    * elsewhere, and where the name is bb's own ("Unknown machine", the
-   * Personal project, bb's "Threads").
+   * Personal project, bb's "Threads"). A place that gives `shown` is one of
+   * name-hints.ts `SHOWN_NAME_PLACES` (the live check reads it so, #452).
    *
    * - `group`: the header of a sidebar group a person named
    *   (`personNamedGroup`), and the menu of the sheet a project's group
@@ -4967,14 +4962,9 @@ export class Translator {
       }
       case "sender-agent":
         return core === QUEUED_AGENT ? edge(resolveValue(this.dictionary, core, null).output) : null;
-      case "countdown": {
+      case "countdown":
         // bb's DOM holds "· " and "in 5m" as two texts of the span.
-        const dot = core.startsWith(COUNTDOWN_DOT) ? COUNTDOWN_DOT : "";
-        const time = core.slice(dot.length);
-        const number = countdownNumber(time);
-        const output = number === null ? null : (this.nameHints?.translate("queued-wait", time, number) ?? null);
-        return edge(output === null ? null : dot + output);
-      }
+        return edge(translateCountdown(core, this.waitWords));
       case "retry": {
         // In a row the retry's cell tells a retry, and its kind (after bb
         // restarted or a failed turn). Above the queue only bb's icon does,
@@ -5033,45 +5023,16 @@ export class Translator {
 
   /**
    * A retry's status `status` (`readRetryStatus`) with bb's words in the
-   * language's, by the entries of `queued-wait`: "held by <plugin> ·
-   * <reason>" (every split of the plugin's name and its reason at bb's
-   * separator reading the same, else as written), "retrying at <time>"
-   * ("Tomorrow <time>" by its own entry where the language has one),
-   * "attempt <n>"; the failed turn's reason as written. `null` where none
+   * language's (queued-status.ts `translateRetryStatus`); `null` where none
    * of bb's words has an entry.
    */
   private retryText(status: RetryStatus): string | null {
-    const hints = this.nameHints;
-    if (hints === null) return null;
-    let read = false;
-    const piece = (hint: string, output: string | null) => {
-      if (output !== null) read = true;
-      return output ?? hint;
-    };
-    const parts: string[] = [];
-    if (status.head !== null) parts.push(status.head);
-    if (status.hold !== null) {
-      const hint = `${RETRY_HOLD}${status.hold}`;
-      // The plugin's name and its reason may hold bb's separator too: the
-      // hold is read where every split gives one translation.
-      const pieces = status.hold.split(RETRY_SEPARATOR);
-      let output: string | null | undefined;
-      for (let at = 1; at < pieces.length && output !== null; at += 1) {
-        const names = [pieces.slice(0, at).join(RETRY_SEPARATOR), pieces.slice(at).join(RETRY_SEPARATOR)];
-        const split = hints.translate("queued-wait", hint, names);
-        output = output === undefined || output === split ? split : null;
-      }
-      parts.push(piece(hint, output ?? null));
-    }
-    if (status.time !== null) {
-      const hint = `${status.time.resuming ? "resuming" : "retrying"} at ${status.time.at}`;
-      const tomorrow = status.time.at.startsWith(TOMORROW) ? hints.translate("queued-wait", hint, status.time.at.slice(TOMORROW.length)) : null;
-      parts.push(piece(hint, tomorrow ?? hints.translate("queued-wait", hint, status.time.at)));
-    }
-    const attempt = `attempt ${status.attempt}`;
-    parts.push(piece(attempt, hints.translate("queued-wait", attempt, status.attempt)));
-    return read ? parts.join(RETRY_SEPARATOR) : null;
+    return this.nameHints === null ? null : translateRetryStatus(status, this.waitWords);
   }
+
+  /** bb's words of a wait by the entries of `queued-wait` (queued-status.ts `WaitWords`). */
+  private readonly waitWords = (hint: string, names: string | readonly string[]): string | null =>
+    this.nameHints?.translate("queued-wait", hint, names) ?? null;
 
   /**
    * The machine whose token the Rotate button `element` renews, in the

@@ -177,6 +177,71 @@ describe("scanPage measures bb's English of a cut label on a copy (#356)", () =>
   });
 });
 
+describe("scanPage counts a queued retry's status the plugin translates part by part (#452, review of #458)", () => {
+  /** A wait of the queue's folded header (src/queued-rows.test.ts `wait`, `header`), bb's retry icon, cut at `width`. */
+  const folded = (status, width) =>
+    `<header class="shrink-0"><div class="flex items-center gap-1"><span class="font-normal">Queue</span>` +
+    `<span data-queued-message-wait="" style="display: flex; width: ${width}px; font: 14px sans-serif">` +
+    `<svg data-icon="RotateCcw" data-icon-root="" class="size-3 shrink-0" aria-hidden="true"></svg>` +
+    `<span id="status" class="min-w-0 truncate" style="${TRUNCATE}; min-width: 0">${status}</span></span></div></header>`;
+
+  it.each([
+    ["resuming at 5:30 PM · attempt 1"],
+    ["held by Tasks · Waiting for a reviewer · resuming at 5:30 PM · attempt 1"],
+  ])("in de: %j counts as translated, and its English is measured", async (english) => {
+    if (chrome.browser === null) return;
+    const page = await chrome.browser.newPage();
+    try {
+      await translated(page, `<!doctype html><html><body><main>${folded(english, 400)}</main></body></html>`, "de");
+      const shown = await page.evaluate(() => document.getElementById("status").textContent);
+      expect(shown).not.toBe(english);
+      expect(await page.evaluate(() => window.__i18nOriginals.get(document.getElementById("status").firstChild)?.original)).toBe(english);
+      const { translated: count, left } = await page.evaluate(scanPage, SCAN);
+      expect(left).toEqual([]);
+      expect(count).toBeGreaterThanOrEqual(1);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+describe("scanPage puts back the row pieces the plugin empties or writes as a value alone (#383, review of #458)", () => {
+  it.each([
+    // The bulk thread menu's header: bb's count and " selected" as two texts, the second emptied in Russian.
+    ["ru", `<p id="label" style="${TRUNCATE}; width: 88px">2 threads<!-- --> selected</p>`, "2 threads selected"],
+    // A finished file listing: the folder alone in the second piece in Japanese, the space between emptied.
+    ["ja", `<p id="label" style="${TRUNCATE}; width: 82px"><span>Listed</span> <span>files in src</span></p>`, "Listed files in src"],
+  ])("in %s: the copy's line is bb's whole English, cut too here, so the translation is no clip", async (locale, markup, english) => {
+    // Without Chrome (outside CI) there is nothing to measure.
+    if (chrome.browser === null) return;
+    const page = await chrome.browser.newPage();
+    try {
+      await translated(page, `<!doctype html><html><body><main>${markup}</main></body></html>`, locale);
+      const shown = await page.evaluate(() => document.getElementById("label").textContent);
+      expect(shown).not.toBe(english);
+      // What the copy shows of the line, and that bb's English is cut in it too.
+      const seen = await page.evaluate(() => {
+        const label = document.getElementById("label");
+        const measured = window.__i18nInEnglish([label], {
+          textOriginal: (node) => {
+            const record = window.__i18nOriginals.get(node) ?? window.__i18nLayoutOriginals.get(node);
+            return record && record.written === node.data ? record.original : undefined;
+          },
+          placeholderOriginal: () => undefined,
+          measure: (twin) => ({ text: twin.textContent, cut: twin.scrollWidth > twin.clientWidth + 1 }),
+          fields: "input[placeholder]",
+        });
+        return measured.get(label);
+      });
+      expect(seen).toEqual({ text: english, cut: true });
+      const { clipped, nested } = await page.evaluate(scanPage, SCAN);
+      expect([...clipped, ...nested]).toEqual([]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
 describe("scanPage measures a cut piece of a line with its translated siblings in English (#383)", () => {
   /** English → German, as the plugin would write them: a verb wider and one narrower than bb's. */
   const PAIRS = [
@@ -194,9 +259,20 @@ describe("scanPage measures a cut piece of a line with its translated siblings i
     dom: domSource(root),
   });
   /** A timeline group's header: bb's verb and the rest in sibling elements of one flex line, the rest cut. */
-  const line = (id, width, verb, rest) =>
-    `<div style="display: flex; width: ${width}px; font: 14px sans-serif; white-space: nowrap">` +
-    `<span style="flex: none">${verb}</span>&nbsp;<span id="${id}" style="${TRUNCATE}; flex: 1 1 auto; min-width: 0">${rest}</span></div>`;
+  const line = (id, verb, rest) =>
+    `<div id="${id}-line" style="display: flex; font: 14px sans-serif; white-space: nowrap">` +
+    `<span id="${id}-verb" style="flex: none">${verb}</span><span id="${id}" style="${TRUNCATE}; flex: 1 1 auto; min-width: 0">${rest}</span></div>`;
+  /** The plugin's writes over bb's English, by `pairs`. */
+  const write = (page, pairs) =>
+    page.evaluate((pairs) => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+      for (const node of nodes) {
+        const pair = pairs.find(([english]) => english === node.data);
+        if (pair) node.data = pair[1];
+      }
+    }, pairs);
 
   it("reports the rest where bb's English line fits, not where its English is cut beside bb's own verb", async (context) => {
     if (chrome.browser === null) context.skip();
@@ -204,27 +280,83 @@ describe("scanPage measures a cut piece of a line with its translated siblings i
     try {
       await page.setContent(
         `<!doctype html><html><body><main>` +
-          line("wide", 240, "Exploring", "3 files, 1 search") +
-          line("narrow", 220, "Ran a long verb phrase here", "1 command") +
+          line("wide", "Exploring", "3 files, 1 search") +
+          line("narrow", "Ran a long verb phrase here", "1 command") +
           `</main></body></html>`,
       );
       await page.addScriptTag({ content: script });
-      // The plugin's writes over bb's English.
-      await page.evaluate((pairs) => {
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        const nodes = [];
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
-        for (const node of nodes) {
-          const pair = pairs.find(([english]) => english === node.data);
-          if (pair) node.data = pair[1];
-        }
+      // The lines' widths from the texts as this Chrome's font lays them out
+      // (a width in px would test another font's line): the wide verb
+      // leaves the rest 30 px, the narrow one gives it what bb's verb does
+      // not; bb's English line fits the first and cuts the second.
+      const widths = await page.evaluate((pairs) => {
+        const span = document.createElement("span");
+        span.style.cssText = "font: 14px sans-serif; white-space: nowrap; position: absolute";
+        document.body.append(span);
+        const width = (text) => {
+          span.textContent = text;
+          return span.getBoundingClientRect().width;
+        };
+        const sizes = Object.fromEntries(pairs.flatMap(([english, text]) => [[english, width(english)], [text, width(text)]]));
+        span.remove();
+        const wide = sizes["Wird gerade sehr gründlich erkundet:"] + 30;
+        const narrow = sizes["Ran a long verb phrase here"] + 20;
+        document.getElementById("wide-line").style.width = `${wide}px`;
+        document.getElementById("narrow-line").style.width = `${narrow}px`;
+        return { sizes, wide, narrow };
       }, PAIRS);
+      const { sizes, wide, narrow } = widths;
+      // What the test stands on: bb's English line fits the wide one, its rest does not fit the narrow one,
+      // the translated rest is cut in both, and the narrow one leaves bb's English rest room in the translation.
+      expect(sizes.Exploring + sizes["3 files, 1 search"] + 1).toBeLessThan(wide);
+      expect(sizes["3 Dateien, 1 Suche"]).toBeGreaterThan(30);
+      expect(sizes["1 command"]).toBeGreaterThan(20);
+      expect(sizes["1 command"] + 1).toBeLessThan(narrow - sizes["Lief:"]);
+      expect(sizes["1 Befehl und noch ziemlich viel mehr Text danach"]).toBeGreaterThan(narrow - sizes["Lief:"]);
+      await write(page, PAIRS);
       await page.waitForTimeout(50);
       const { clipped } = await page.evaluate(scanPage, SCAN);
       // The wider verb takes the rest's room: in bb's English line both fit.
       // The narrower verb gives the rest room bb's verb does not: in bb's
       // English line the rest is cut too, so its translation is no clip.
       expect(clipped.map(({ text }) => text)).toEqual(["3 Dateien, 1 Suche"]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("takes no agent's words for a label of bb's, though its siblings get bb's English back (review of #458)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      // An agent's words the plugin translated beside a label of bb's, in one line.
+      const pairs = [
+        ["Archive", "Archivieren"],
+        ["Settings", "Einstellungen"],
+      ];
+      await page.setContent(
+        `<!doctype html><html><body><main><div style="display: flex; width: 126px; font: 14px sans-serif; white-space: nowrap">` +
+          `<span id="agent" style="${TRUNCATE}; flex: 1 1 auto; min-width: 0">Archive</span><span style="flex: none">Settings</span>` +
+          `</div></main></body></html>`,
+      );
+      await page.addScriptTag({
+        content: pageScript({
+          list: pairs.map(([, text]) => text),
+          punctuation: TRAILING_PUNCTUATION.source,
+          sources: [],
+          entries: pairs,
+          protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+          dom: domSource(root),
+        }),
+      });
+      await write(page, pairs);
+      await page.evaluate(() => {
+        window.__livecheckAgentText = new Set([document.getElementById("agent").firstChild]);
+      });
+      await page.waitForTimeout(50);
+      const { clipped, nested, translated } = await page.evaluate(scanPage, SCAN);
+      expect(await page.evaluate(() => document.getElementById("agent").scrollWidth > document.getElementById("agent").clientWidth)).toBe(true);
+      expect({ clipped, nested, translated }).toEqual({ clipped: [], nested: [], translated: 1 });
     } finally {
       await page.close();
     }
@@ -291,7 +423,11 @@ describe("the copy loads nothing the page did not (#367)", () => {
         scroller.scrollTop = scroller.scrollHeight;
         // Older entries come in at the top, out of sight: the page does not
         // render them (bb's file diffs in a timeline).
-        scroller.insertAdjacentHTML("afterbegin", `<div style="content-visibility: auto; contain-intrinsic-size: auto 100px">${logo}</div>`);
+        // An image beside the logo: the copy's empty box of it must not read its size there (review of #458).
+        scroller.insertAdjacentHTML(
+          "afterbegin",
+          `<div style="content-visibility: auto; contain-intrinsic-size: auto 100px">${logo}<img width="15" height="20"></div>`,
+        );
         scroller.scrollTop = scroller.scrollHeight;
         document.getElementById("label").firstChild.data = "Archivieren";
       }, LOGO);

@@ -1303,16 +1303,20 @@ async function settle(page) {
  * it replaced fits: measured on the label's twin in a copy of the page's
  * part around it, with bb's English in every text the plugin translated
  * there (window.__i18nOriginals; the translated pieces beside it too,
- * whose width gives it its room, #383), laid out apart from the page's
- * body for one synchronous step (`inEnglishLayout` of
- * tools/livecheck-screens.mjs, #356): the page's own nodes are never
- * written, so the plugin forgets none of its translations; a label without
- * a twin (the top layer) counts.
+ * whose width gives it its room, #383, and the row pieces the plugin
+ * emptied or wrote as a value alone, window.__i18nLayoutOriginals), laid
+ * out apart from the page's body for one synchronous step
+ * (`inEnglishLayout` of tools/livecheck-screens.mjs, #356): the page's own
+ * nodes are never written, so the plugin forgets none of its translations.
+ * A label without a twin (in the top layer: a modal `<dialog>`, an open
+ * popover; inside an element with code of its own) has no English layout,
+ * and its cut translation counts; bb 0.52's dialogs and menus are none.
  * An element with a translation of its own is
  * checked by its own text; a label whose words sit in child elements (a
  * clamped `<p>` around a `<span>`, #72) by the element that cuts it, when
  * that holds at most three texts. Those are reported apart (`nested`,
- * `clippedNested` of report.json), and the CI gate does not count them yet.
+ * `clippedNested` of report.json); the CI gate fails on them like on the
+ * others (`--fail-on-nested`, #442).
  *
  * The placeholders the plugin translated are measured too, where a field
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when

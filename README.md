@@ -2782,15 +2782,18 @@ it is a translation of the dictionary or a template, or where the plugin
 wrote it over bb's English and the plugin's own engine, run in the page,
 writes it so: a work summary (#280), a text of a place, which the plugin
 translates by the place's name hints around a name the page shows ("Install
-«<plugin>»", "Open in <editor>", a queued message's notice, `nameHintMatcher`
-in `tools/livecheck-screens.mjs`, #452), also a title tooltip. It measures
+«<plugin>»", "Open in <editor>", a queued message's notice, a retry's status
+part by part, `nameHintMatcher` in `tools/livecheck-screens.mjs`, #452), also
+a title tooltip. It measures
 a label by the element whose own text it is, and a label whose words sit in
 a child element (a clamped `<p>` around a `<span>`) by the element that cuts
 it, listed apart (#72); bb's English of a cut label is laid out on the
 label's twin in a copy of the page's part around it, with bb's English in
 every text the plugin translated there (the translated pieces of a line
-beside it give it its room, #383), never in the page's own nodes, whose
-every change the plugin would take for bb's (#356).
+beside it give it its room, #383; also the row pieces it emptied), never in
+the page's own nodes, whose every change the plugin would take for bb's
+(#356); a label in the top layer has no copy, and its cut translation
+counts.
 Every description of the plugin catalog is measured that way on the
 Plugins page, in a hidden copy of a card's description at each card width
 the page shows, also those on cards no screen shows (#448, the screens

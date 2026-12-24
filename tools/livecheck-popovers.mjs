@@ -755,20 +755,25 @@ export function titleTexts([userContentSelector, translateNo, translateYes, hint
     rectsOf(element).length > 0 &&
     !dom.closest(element, '[inert], [aria-hidden="true"], [role="dialog"][data-state="closed"]') &&
     visible(element, { visibilityProperty: true, opacityProperty: true });
-  const seen = new Set();
-  const out = [];
+  // Each text once, in the page's order: translated where any element
+  // that shows it holds the plugin's translation there.
+  const seen = new Map();
   for (const element of member(Document.prototype, "querySelectorAll")(document, "[title]")) {
     if (!(element instanceof HTMLElement) || !shown(element)) continue;
     if (dom.closest(element, hintProtected) || dom.closest(element, userContentSelector) || translationOff(element)) continue;
     const title = dom.attribute(element, "title") ?? "";
     const text = title.replace(/\s+/g, " ").trim();
-    if (!text || seen.has(text)) continue;
-    seen.add(text);
+    if (!text) continue;
     // A translation, or what the plugin wrote over bb's English there as its
     // translation, by its own engine for a title of a place (#452).
     const record = window.__i18nTitleOriginals?.get(element);
     const written = Boolean(record) && record.written === title;
-    out.push({ text, translated: Boolean(window.__i18nTranslated(text)) || written, english: Boolean(window.__i18nEnglish(text)) });
+    const known = seen.get(text);
+    if (known) {
+      known.translated ||= written;
+      continue;
+    }
+    seen.set(text, { text, translated: Boolean(window.__i18nTranslated(text)) || written, english: Boolean(window.__i18nEnglish(text)) });
   }
-  return out;
+  return [...seen.values()];
 }

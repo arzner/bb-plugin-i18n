@@ -1,14 +1,15 @@
 /**
  * The plugin's own matching engine for the page of the live check (#280):
- * src/patterns.ts (templates, work summaries), src/rows.ts (rows) and
- * src/name-hints.ts (the texts of a place, #452), which have no imports,
- * transpiled from TypeScript as they are (comments left out). The page
- * runs them to tell what the plugin writes for a work summary of several
+ * src/patterns.ts (templates, work summaries), src/rows.ts (rows),
+ * src/name-hints.ts and src/queued-status.ts (the texts of a place, #452),
+ * transpiled from TypeScript as they are (comments left out); none imports
+ * a module but src/dom.ts, which is inlined in its place. The page runs
+ * them to tell what the plugin writes for a work summary of several
  * concepts (`summaryMatcher` of tools/livecheck-screens.mjs) and for a
  * text it translates by the place it stands in (`nameHintMatcher`), so the
  * check reads those as the plugin does instead of re-deriving them. So it
- * runs src/queued-status.ts, without imports too, to tell bb's status in a
- * queued message's protected row (#352).
+ * runs src/queued-status.ts to tell bb's status in a queued message's
+ * protected row (#352).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -45,15 +46,15 @@ function transpile(root, file) {
 
 /**
  * The source of a function expression that returns `{ patterns, rows,
- * names }`, the exports of src/patterns.ts, src/rows.ts and
- * src/name-hints.ts of the checkout at `root`, each module in a scope of
- * its own. It uses nothing outside itself, so `pageScript` can inline it
+ * names, queued }`, the exports of src/patterns.ts, src/rows.ts,
+ * src/name-hints.ts and src/queued-status.ts of the checkout at `root`,
+ * each module in a scope of its own. It uses nothing outside itself, so `pageScript` can inline it
  * in the page.
  */
 export function engineSource(root) {
   return (
     `function () {\nreturn { patterns: ${scoped(root, "patterns.ts")}, rows: ${scoped(root, "rows.ts")}, ` +
-    `names: ${scoped(root, "name-hints.ts")} };\n}`
+    `names: ${scoped(root, "name-hints.ts")}, queued: ${scoped(root, "queued-status.ts")} };\n}`
   );
 }
 

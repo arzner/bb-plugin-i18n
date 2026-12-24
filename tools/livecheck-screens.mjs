@@ -770,6 +770,96 @@ export function rowSlotEntries(rows) {
 }
 
 /**
+ * The slots of row entries that `rowSlotEntries` leaves out, as `{ en,
+ * text }` pairs: the ones the plugin empties (ru «Выбрано: 2 треда» over
+ * "2 threads" + " selected") and the ones it writes as a value alone (ja
+ * 「…：」 + "src" over "Listed " + "files in src"). No such text tells a
+ * translation, so they count for nothing; their English only goes back
+ * into the copy the clipped-label check lays out (`layoutMatcher`, #383):
+ * without it the copy's line lacks words bb shows there.
+ */
+export function rowLayoutEntries(rows) {
+  const pairs = new Map();
+  const counted = new Set(rowSlotEntries(rows).map(({ en, text }) => JSON.stringify([en, text])));
+  for (const { en, text } of rows) {
+    for (const english of en.split("|")) {
+      const source = slotsOf(english);
+      for (const form of text.split("|")) {
+        slotsOf(form).forEach((slot, index) => {
+          if (source[index]?.kind !== "NODE" || slot.kind !== "NODE" || !source[index].text) return;
+          const key = JSON.stringify([source[index].text, slot.text]);
+          if (!counted.has(key)) pairs.set(key, { en: source[index].text, text: slot.text });
+        });
+      }
+    }
+  }
+  return [...pairs.values()];
+}
+
+/**
+ * In the page: whether `after` is what the plugin writes over `before` in
+ * a row's piece it empties or writes as a value alone (`rowLayoutEntries`
+ * pairs as `pieces`): `before` reads as the slot's English, and `after` is
+ * the slot's translation with the same values in it ("" for an empty
+ * one). Uses nothing outside its arguments.
+ */
+export function layoutMatcher(pieces) {
+  const placeholder = /\{([a-z][a-z0-9]*)\}/g;
+  const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const compiled = pieces.map(({ en, text }) => {
+    const slots = [...en.matchAll(placeholder)].map((match) => match[1]);
+    const source = en
+      .split(/\{[a-z][a-z0-9]*\}/)
+      .map(escape)
+      .reduce((joined, part, index) =>
+        joined + (/^n\d*$/.test(slots[index - 1]) ? "([\\d.,]+)" : "(\\S(?:.*\\S)?)") + part,
+      );
+    return { pattern: new RegExp(`^${source}$`), slots, text };
+  });
+  return (before, after) =>
+    compiled.some(({ pattern, slots, text }) => {
+      const match = pattern.exec(before);
+      if (match === null) return false;
+      const values = new Map();
+      for (const [index, slot] of slots.entries()) {
+        if (values.has(slot) && values.get(slot) !== match[index + 1]) return false;
+        values.set(slot, match[index + 1]);
+      }
+      return text.replace(placeholder, (whole, slot) => values.get(slot) ?? whole) === after;
+    });
+}
+
+/**
+ * In the page: bb's English of the row pieces the plugin empties or
+ * writes as a value alone, and of the spaces between pieces it empties,
+ * per text node (`{ original, written }`, as `recordOriginals` has it),
+ * for the copy of the clipped-label check only (#383): none of these is
+ * counted as translated. `isPiece` is a `layoutMatcher`. A record holds
+ * only while the node shows what the plugin wrote.
+ */
+export function recordLayoutOriginals(isPiece) {
+  const originals = new WeakMap();
+  if (typeof MutationObserver === "undefined" || typeof document === "undefined") return originals;
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  new MutationObserver((records) => {
+    for (const record of records) {
+      if (record.type !== "characterData" || record.oldValue === null) continue;
+      const node = record.target;
+      const value = node.data;
+      if (value === record.oldValue) continue;
+      const before = squeeze(record.oldValue);
+      const emptied = value === "" && (before === "" || isPiece(before, ""));
+      if (emptied || (before && isPiece(before, squeeze(value)))) {
+        originals.set(node, { original: record.oldValue, written: value });
+      } else if (originals.get(node)?.written !== value) {
+        originals.delete(node);
+      }
+    }
+  }).observe(document, { subtree: true, characterData: true, characterDataOldValue: true });
+  return originals;
+}
+
+/**
  * The labels of the approval card's detail lines whose value the plugin
  * copies as bb wrote it, at any length: `DATA_LINE_LABELS` of
  * src/approval-card.ts (a test keeps the two equal).
@@ -984,65 +1074,87 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
  * In the page: what the plugin writes for a text it translates by the
  * place the text stands in (#452): a name hint's place (a plugin card's
  * tooltip "Install <plugin>", a skill's "Fork <skill>", a menu's "Open in
- * <editor>", a queued message's notice and wait) or a place of the table
- * of labels around one value (`LABEL_PLACES`), by the plugin's own engine.
- * `engine.names` is src/name-hints.ts (tools/livecheck-engine.mjs inlines
- * it in the page), `entries` the language's entries of every place
+ * <editor>", a queued message's notice and wait, a warning's row) or a
+ * place of the table of labels around one value (`LABEL_PLACES`), by the
+ * plugin's own engine. `engine.names` is src/name-hints.ts and
+ * `engine.queued` src/queued-status.ts (tools/livecheck-engine.mjs inlines
+ * them in the page), `entries` the language's entries of every place
  * (src/dictionaries/<lang>.ts `nameHints`), compiled as src/engine.ts
  * `nameHintsFor` compiles them; their `translate` says what the plugin
  * writes there.
  *
  * The page knows neither the place nor its names: it knows bb's English
  * (`before`) and what replaced it (`after`). So each entry whose English
- * reads `before` (`readingsIn`) is tried with the names read from it, and
- * with the names as the place shows them read from `after` where the
- * entry's translation stands around them: each one as bb wrote it, or bb's
- * own name in the language's words by an exact entry (`exact(name,
- * shown)`: a built-in plugin's name, translator.ts `bundledPluginName`).
- * An entry's `{label}`, bb's own label after a name, is read from `after`
- * too and takes each piece between bb's separators as written or
- * translated by an entry or a template (`pairs`), as the translator
- * translates it (translator.ts `labelValue`). `after` is the plugin's
+ * reads `before` (`readingsIn`) is tried with the names read from it. A
+ * name stays as bb wrote it, as the translator keeps it, but in the places
+ * that show a name in the language's words (`SHOWN_NAME_PLACES`, a row of
+ * `LABEL_PLACES` with `shown`: a built-in plugin's name), where the name
+ * as the translation holds it is read from `after` and may be its
+ * translation (`pairs`). An entry's `{label}`, bb's own label after a name,
+ * is read from `after` too and takes each piece between bb's separators as
+ * written or translated (`pairs`), as the translator translates it
+ * (translator.ts `labelValue`). A translation with two names side by side
+ * is not read back (no word tells where one ends). `after` is the plugin's
  * translation where `translate` writes exactly it for the place of the
- * entry.
+ * entry. The texts the plugin reads by code of its own are read so too: a
+ * warning's or an error's row (`readNotice`, `translateNotice`), a queued
+ * message's countdown and a retry's status, whose parts it translates one
+ * by one (`translateCountdown`, `readRetryStatus`, `translateRetryStatus`,
+ * with or without a retry cell that tells bb restarted).
  *
- * Returns `({ exact, pairs }) => (before, after)`: given what tells a
- * name's translation (`exact`, the dictionary's pairs) and a label
- * piece's (`pairs`, the dictionary's and the templates'), a function that
- * returns null where no entry's English reads `before`, else whether
- * `after` is what the plugin writes for it in the place of one of them.
- * Uses nothing outside its arguments.
+ * Returns `(pairs) => (before, after)`: given `pairs(english, text)`, what
+ * tells the translation of a shown name or a label's piece (the
+ * dictionary's and the templates' pairs), a function that returns null
+ * where nothing of the places reads `before`, else whether `after` is what
+ * the plugin writes for it there. Uses nothing outside its arguments.
  */
 export function nameHintMatcher(engine, { entries }) {
   const rules = entries.length === 0 ? null : engine.names.compileNameHints(entries);
+  const { names: hints, queued } = engine;
   const separator = engine.patterns.LABEL_SEPARATOR;
   const placeholders = /\{([a-z][a-z0-9]*)\}/g;
+  // Where a name may show in the language's words.
+  const shownPlaces = new Set([
+    ...hints.SHOWN_NAME_PLACES,
+    ...hints.LABEL_PLACES.filter((row) => row.shown !== undefined).map((row) => row.place),
+  ]);
   // Each entry, its translation read like a hint: its `{label}` one more
   // name after the place's names.
   const shapes = entries.map(({ en, text, place }) => {
     const names = new Set([...en.matchAll(placeholders)].map((match) => match[1]).filter((slot) => slot !== "label")).size;
     const label = en.includes("{label}");
-    return { en, place, names, label, text: label ? text.replace("{label}", `{name${names + 1}}`) : text };
+    return { en, place, names, label, shown: shownPlaces.has(place), text: label ? text.replace("{label}", `{name${names + 1}}`) : text };
   });
-  // Readings past these are the same names split otherwise (two names side by side).
-  const MOST = 32;
-  /** The names `text` holds where `pattern`'s placeholders stand: none of a pattern without one. */
-  const readings = (pattern, text) =>
-    /\{[a-z][a-z0-9]*\}/.test(pattern) ? engine.names.readingsIn(pattern, text, [], MOST) : pattern === text ? [[]] : [];
-  return ({ exact, pairs }) => {
+  // A hint holds at most 240 characters: each reading puts a name's end at
+  // another space, so this many cover a hint of two names side by side.
+  const MOST = 256;
+  /** The names `text` holds where `pattern`'s placeholders stand: none of a pattern without one, or with two side by side. */
+  const readings = (pattern, text) => {
+    const pieces = pattern.split(/\{[a-z][a-z0-9]*\}/);
+    if (pieces.length === 1) return pattern === text ? [[]] : [];
+    if (pieces.slice(1, -1).some((piece) => piece === "")) return [];
+    return hints.readingsIn(pattern, text, [], MOST);
+  };
+  // The kinds of row a warning's or an error's message reads in (name-hints.ts `NoticeRow`, `NoticeBody`).
+  const NOTICE_ROWS = [undefined, "warning", "error", "diagnostic", "warning-body", "operation-body", "setup-body"];
+  return (pairs) => {
+    const words = (hint, names) => rules.translate("queued-wait", hint, names);
     const verdictOf = (before, after) => {
       let verdict = null;
       for (const shape of shapes) {
         const read = readings(shape.en, before);
         if (read.length === 0) continue;
         verdict = false;
-        const shownReadings = readings(shape.text, after);
+        // The names and the label as the translation holds them, where they may differ from bb's.
+        const shownReads = shape.shown || shape.label ? readings(shape.text, after) : [];
         for (const names of read) {
-          for (const shownRead of shownReadings) {
-            // A name the translation leaves out is the plugin's to leave out.
-            const shown = names.map((name, index) => shownRead[index] ?? name);
-            if (!shown.every((value, index) => value === names[index] || exact(names[index], value))) continue;
-            const written = shape.label ? shownRead[shape.names] : undefined;
+          const tries = shownReads.map((shownRead) => ({
+            shown: shape.shown ? names.map((name, index) => shownRead[index] ?? name) : names,
+            written: shape.label ? shownRead[shape.names] : undefined,
+          }));
+          if (!shape.label) tries.push({ shown: names, written: undefined });
+          for (const { shown, written } of tries) {
+            if (!shown.every((value, index) => value === names[index] || pairs(names[index], value))) continue;
             const label = (value) => {
               if (written === undefined) return null;
               const pieces = value.split(separator);
@@ -1056,13 +1168,30 @@ export function nameHintMatcher(engine, { entries }) {
           }
         }
       }
+      // What the plugin reads by code of its own.
+      for (const row of NOTICE_ROWS) {
+        const reading = hints.readNotice(entries, before, row);
+        if (reading === null) continue;
+        verdict = false;
+        if (hints.translateNotice(rules, entries, reading) === after) return true;
+      }
+      if (queued.countdownNumber(before.replace(/^· /, "")) !== null) {
+        verdict = false;
+        if (queued.translateCountdown(before, words) === after) return true;
+      }
+      for (const restarted of [null, true, false]) {
+        const status = queued.readRetryStatus(before, restarted);
+        if (status === null) continue;
+        verdict = false;
+        if (queued.translateRetryStatus(status, words) === after) return true;
+      }
       return verdict;
     };
     // Every entry is tried: once per English and what replaced it.
     const known = new Map();
     return (before, after) => {
       if (rules === null) return null;
-      const key = `${before}\u0000${after}`;
+      const key = JSON.stringify([before, after]);
       if (!known.has(key)) {
         if (known.size >= 1024) known.clear();
         known.set(key, verdictOf(before, after));
@@ -1121,8 +1250,8 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * it. Without it such English goes to the template pairs like any other.
  * With `placed` (a `nameHintMatcher`), a text the plugin writes in a
  * place around the place's names (#452) pairs where the plugin's engine of
- * name hints writes it so; a name in the language's words pairs by an
- * entry, a label by an entry or a template.
+ * name hints writes it so; a name it shows in the language's words, and a
+ * label's piece, pair by an entry or a template.
  */
 export function translationMatcher({ entries, punctuation, templatePairs, summary = null, placed = null }) {
   // One English key may have several translations: the exact entry and its
@@ -1148,10 +1277,7 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
   const templateOf = (before, after) =>
     numbers(before) === numbers(after) && pairs.some(([en, text]) => en.test(before) && text.test(after));
   // A place's names and labels in the language's words: an entry or a template.
-  const place =
-    placed === null
-      ? null
-      : placed({ exact: entryOf, pairs: (before, after) => entryOf(before, after) || templateOf(before, after) });
+  const place = placed === null ? null : placed((before, after) => entryOf(before, after) || templateOf(before, after));
   return (before, after) => {
     if (entryOf(before, after)) return true;
     // A summary is read so or not at all: no other template reads it.
@@ -1444,11 +1570,12 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * a custom element, a prototype that is not its tag's: a built-in it
  * customizes) and an element with an open shadow root become empty boxes
  * of their size; nothing of these is read but their box. An element in one
- * of these, a root that is one, or a body that is one has no twin. The
- * copy loads nothing the page did not (#367, tested): Chrome reuses an
- * image the page loaded, even one not to be stored, and a block the page
- * skips out of sight (`content-visibility: auto`) the copy skips too in
- * that step. A closed shadow root of a plain element is not seen, and
+ * of these, a root that is one, or a body that is one has no twin. So
+ * does a block whose content the page may skip (`content-visibility: auto`
+ * or `hidden`) where nothing in it is measured: reading anything in it
+ * would make Chrome lay out what the page skipped. The copy loads nothing
+ * the page did not (#367, tested): Chrome reuses an image the page loaded,
+ * even one not to be stored, and nothing the page skipped is read. A closed shadow root of a plain element is not seen, and
  * `id`s are there twice for that step, in which nothing of the page runs
  * to look one up (a form of the copy has none: the page's fields with
  * `form="…"` keep theirs). The DOM
@@ -1481,6 +1608,12 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const html = member(view.Document.prototype, "documentElement")(document);
   const inert = member(view.Document.prototype, "implementation")(document).createHTMLDocument("");
   if (!body || !html) return results;
+  // Whether the page may skip the element's content (`content-visibility:
+  // auto` or `hidden`), by its own computed style, where the browser has a
+  // map of it (Chrome; jsdom has none and lays nothing out).
+  const styleMapOf = typeof Element.prototype.computedStyleMap === "function" ? member(Element.prototype, "computedStyleMap") : null;
+  const skips =
+    styleMapOf === null ? () => false : (node) => /^(auto|hidden)$/.test(String(styleMapOf(node).get("content-visibility") ?? ""));
   const nodeTypeOf = member(Node.prototype, "nodeType");
   const parentOf = member(Node.prototype, "parentElement");
   const firstChildOf = member(Node.prototype, "firstChild");
@@ -1499,6 +1632,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const prepend = member(Element.prototype, "prepend");
   const remove = member(Element.prototype, "remove");
   const matches = member(Element.prototype, "matches");
+  const contains = member(Node.prototype, "contains");
   const shadowOf = member(Element.prototype, "shadowRoot");
   const rectOf = member(Element.prototype, "getBoundingClientRect");
   const offsetWidthOf = member(HTMLElement.prototype, "offsetWidth");
@@ -1643,6 +1777,13 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       const namespace = namespaceOf(node);
       // Nothing of an element with code of its own is read but its box.
       if (coded(node) || (namespace === HTML && (LOADS.includes(name) || (name === "input" && typeOf(node) === "image")))) {
+        return [standFor(node), false, true];
+      }
+      // A block whose content the page may skip (`content-visibility`: bb's
+      // file diffs in a timeline, out of sight) is its box alone where
+      // nothing in it is measured: reading anything inside would make
+      // Chrome lay out what the page skipped, and load what it holds (#367).
+      if (namespace === HTML && skips(node) && ![...measured].some((element) => contains(node, element))) {
         return [standFor(node), false, true];
       }
       if (name === "script") return [inert.createElement("template"), false];
@@ -2055,8 +2196,10 @@ export function usageInputs(entries, kinds) {
  * (`names` for `nameHintMatcher`, with `engine` too, #452): a text it
  * writes in a place pairs with its English, so its English is recorded,
  * and it counts as translated where the page saw it written over bb's
- * English (`scanPage`). `usage`: the texts of the usage panel's window
- * buttons (`usageInputs`), translated only in their spans
+ * English (`scanPage`). `layoutPieces`: the row pieces the plugin empties
+ * or writes as a value alone (`rowLayoutEntries`), whose English only the
+ * clipped-label check's copy takes. `usage`: the texts of the usage panel's
+ * window buttons (`usageInputs`), translated only in their spans
  * (`window.__i18nUsage`).
  */
 export function pageInputs({
@@ -2104,6 +2247,7 @@ export function pageInputs({
         ? null
         : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {}, exact },
     names: engine === null ? null : { engine, entries: nameHints.map(({ en, text, place }) => ({ en, text, place })) },
+    layoutPieces: rowLayoutEntries(rows),
     protection,
     dom,
   };
@@ -2231,7 +2375,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     if (element === body || !shown(element) || clientWidthOf(element) < 4) continue;
     if (unscored(element)) continue;
     if (unclipped && dom.closest(element, unclipped)) continue;
-    const nodes = [...dom.childNodes(element)].filter((child) => dom.isText(child) && child.data.trim());
+    // An agent's words are no label of bb's, in either layout (`markAgentText`).
+    const nodes = [...dom.childNodes(element)].filter((child) => dom.isText(child) && child.data.trim() && !agent?.has(child));
     const own = nodes
       .map((child) => child.data.trim())
       .join(" ")
@@ -2336,6 +2481,12 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (measured) cut.push({ field, english, box, measured });
     }
   }
+  // bb's English of a row's piece the plugin emptied or wrote as a value
+  // alone, and of a space between pieces it emptied: for the copy only.
+  const layoutOriginalOf = (textNode) => {
+    const record = window.__i18nLayoutOriginals?.get(textNode);
+    return record && record.written === textNode.data ? record.original : undefined;
+  };
   // bb's English of each cut label and placeholder, measured on its twin
   // in a copy of the page's part around it in bb's English layout
   // (`inEnglishLayout`, in a second body), one copy for both: never in the
@@ -2343,7 +2494,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // change, and a restored translation is bb's text for it then, #356).
   // Every text the plugin translated is English there, also the translated
   // pieces beside a cut one, whose width gives it its room (a timeline
-  // group's verb beside the rest, #383); an agent's words stay as they show
+  // group's verb beside the rest, #383), with the pieces it emptied or
+  // wrote as a value alone (`rowLayoutEntries`); an agent's words stay as they show
   // in either layout. A cut label counts where bb's English fits its twin;
   // without a twin (the top layer, inside an element with code of its own)
   // its translation counts. A cut placeholder counts where bb's English
@@ -2352,7 +2504,7 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   const fitsInEnglish =
     cutLabels.length || cut.length
       ? window.__i18nInEnglish([...cutLabels.map(({ element }) => element), ...fieldsCut], {
-          textOriginal: (node) => (agent?.has(node) ? undefined : originalOf(node)),
+          textOriginal: (node) => (agent?.has(node) ? undefined : (originalOf(node) ?? layoutOriginalOf(node))),
           placeholderOriginal: recorded,
           measure: (twin, element) =>
             fieldsCut.has(element)
@@ -2386,6 +2538,7 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
  * #452), `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
  * `window.__i18nTitleOriginals` (the `title`s the plugin translated),
+ * `window.__i18nLayoutOriginals` (`recordLayoutOriginals`),
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
  * `window.__i18nClippedPlaceholder` from the functions above; and
  * `window.__i18nProtected` (null without `protection`), whether a text
@@ -2411,6 +2564,7 @@ export function pageScript({
   templatePairs = [],
   summary = null,
   names = null,
+  layoutPieces = [],
   protection = null,
   dom = null,
   usage = null,
@@ -2446,6 +2600,8 @@ export function pageScript({
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
     // A title tooltip the plugin translated (the popover pass reads them, #452).
     `window.__i18nTitleOriginals = (${recordOriginals})(window.__i18nTranslation, "title");`,
+    // The row pieces it empties or writes as a value alone, for the copy only (#383).
+    `window.__i18nLayoutOriginals = (${recordLayoutOriginals})((${layoutMatcher})(${JSON.stringify(layoutPieces)}));`,
     `window.__i18nPlaceholderBox = (${placeholderBox});`,
     `window.__i18nInEnglish = (${inEnglishLayout});`,
     `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,

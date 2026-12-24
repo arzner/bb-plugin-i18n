@@ -771,7 +771,15 @@ describe("the pass in the page", () => {
         ATTRIBUTE_PROTECTED_SELECTOR,
       ]);
       expect(titles).toEqual([{ text: "Plugin „Quill“ installieren", translated: true, english: true }]);
-      // Each text once: the first element that shows it tells, here the plugin's.
+      // Each text once, translated where any element shows the plugin's translation, whatever their order (review of #458).
+      await page.evaluate(() => document.body.append(document.getElementById("install")));
+      const reversed = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(reversed).toEqual(titles);
       await page.evaluate(() => document.getElementById("install").remove());
       const left = await page.evaluate(titleTexts, [
         USER_CONTENT_SELECTOR,

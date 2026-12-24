@@ -819,7 +819,9 @@ the same rules:
   measured on a copy of the page's part around it with bb's English in
   every text the plugin translated, the pieces of a line beside it too
   (#356, #383; the page itself is never written, the plugin keeps its
-  translations). The
+  translations). A label in the top layer (a modal `<dialog>`, an open
+  popover) has no copy and its cut translation counts; bb 0.52 has none
+  there. The
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
   of a plugin's details: its panel tab's title (whole in its tooltip) and
