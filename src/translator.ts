@@ -1475,7 +1475,7 @@ function shownPieces(row: Element, whole: { readonly piece: Element; readonly te
     }
     if (!dom.isElement(node)) continue;
     if (dom.matches(node, ROW_DECORATION)) break;
-    const text = node === whole?.piece ? whole.text : (node.textContent ?? "");
+    const text = node === whole?.piece ? whole.text : (dom.textContent(node) ?? "");
     if (text.length === 0) continue;
     shown += shown.length > 0 && space ? ` ${text}` : text;
     space = false;
@@ -1495,7 +1495,7 @@ function onlyPiece(row: Element, piece: Element): boolean {
 
 /** The id of the timeline row that `element` is in (`data-timeline-row-id`, the nearest), or `null`. */
 function timelineRowId(element: Element): string | null {
-  return element.closest("[data-timeline-row-id]")?.getAttribute("data-timeline-row-id") ?? null;
+  return dom.maybe.attribute(dom.closest(element, "[data-timeline-row-id]"), "data-timeline-row-id") ?? null;
 }
 
 /**
@@ -1547,7 +1547,7 @@ function onePieceRowOf(row: Element): OnePieceRow | null {
   if (NOTICE_ROW_ID.test(id)) return ERROR_ROW_ID.test(id) ? "error" : "warning";
   if (DIAGNOSTIC_ROW_ID.test(id)) return "diagnostic";
   if (OPERATION_ROW_ID.test(id)) return "operation";
-  return id.includes(WORK_SUMMARY_ROW_ID) && row.previousElementSibling === null && !piece.matches(SUMMARY_TONE_SELECTOR)
+  return id.includes(WORK_SUMMARY_ROW_ID) && dom.previousElementSibling(row) === null && !dom.matches(piece, SUMMARY_TONE_SELECTOR)
     ? "summary"
     : null;
 }
@@ -1567,7 +1567,7 @@ function headingPlace(row: Element, piece: Element): "row" | "ongoing" | null {
 
 function isRowLead(piece: Element): boolean {
   const row = dom.parent(piece);
-  return row !== null && dom.firstElementChild(row) === piece && dom.matches(row, TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
+  return row !== null && dom.firstElementChild(row) === piece && dom.matches(row, TIMELINE_TITLE_SELECTOR) && !dom.matches(piece, ROW_LINK);
 }
 
 /**
@@ -1577,8 +1577,8 @@ function isRowLead(piece: Element): boolean {
  * (`span[dir="rtl"]`).
  */
 function pluginSubtitle(label: Element): boolean {
-  const next = label.nextElementSibling;
-  return next !== null && !next.hasAttribute("dir");
+  const next = dom.nextElementSibling(label);
+  return next !== null && !dom.hasAttribute(next, "dir");
 }
 
 /**
@@ -1588,7 +1588,7 @@ function pluginSubtitle(label: Element): boolean {
  * beside the shape's. Only the shape an entry names is matched.
  */
 function inMarkup(self: Node, element: Element | null, markup: ContextMarkup): boolean {
-  if (element === null || self === element || self.nodeType !== Node.TEXT_NODE) return false;
+  if (element === null || self === element || dom.nodeType(self) !== Node.TEXT_NODE) return false;
   const selector = CONTEXT_MARKUP_SELECTORS[markup];
   // Any text's parent: it may be a form (`dom`).
   return selector !== undefined && dom.matches(element, selector);
@@ -1613,7 +1613,7 @@ function linksThread(row: Element): boolean {
  */
 function showsPath(element: Element): boolean {
   const path = dom.matches(element, "button") ? dom.firstElementChild(element) : element;
-  const text = path?.textContent ?? "";
+  const text = dom.maybe.textContent(path) ?? "";
   return text.length > 2 && text.startsWith(PATH_MARK) && text.endsWith(PATH_MARK);
 }
 
@@ -2040,9 +2040,9 @@ export function keptAsWritten(element: Element | null): boolean {
 
 /** The kind of the approval card `card`, read from its body (approval-card.ts). */
 function approvalKind(card: Element): ApprovalKind {
-  if (card.querySelector(APPROVAL_TOOL_SELECTOR) !== null) return "tool";
-  if (card.querySelector(APPROVAL_COMMAND_SELECTOR) !== null) return "command";
-  return card.querySelector("li") !== null ? "lines" : "empty";
+  if (dom.querySelector(card, APPROVAL_TOOL_SELECTOR) !== null) return "tool";
+  if (dom.querySelector(card, APPROVAL_COMMAND_SELECTOR) !== null) return "command";
+  return dom.querySelector(card, "li") !== null ? "lines" : "empty";
 }
 
 /**
@@ -2315,14 +2315,14 @@ export class Translator {
     this.enabled = true;
     this.installPlaceholderStyle();
     this.removeLayoutStyle?.();
-    this.removeLayoutStyle = installLayoutStyle(this.root.ownerDocument);
+    this.removeLayoutStyle = installLayoutStyle(dom.ownerDocument(this.root));
     if (this.titles !== null) {
       // The title follows the rules of the page's text: translate="no" and
       // the protected areas keep it as bb wrote it.
       this.titleTranslator = new TitleTranslator(
-        this.root.ownerDocument,
+        dom.ownerDocument(this.root),
         this.titles,
-        (title) => translationOff(title) || title.closest(PROTECTED_SELECTOR) !== null,
+        (title) => translationOff(title) || dom.closest(title, PROTECTED_SELECTOR) !== null,
       );
       this.titleTranslator.start();
     }
@@ -2650,11 +2650,11 @@ export class Translator {
    */
   private queueToolCard(node: Node): void {
     const element = dom.elementOf(node);
-    const card = (element === null ? null : dom.closest(element, APPROVAL_TOOL_SELECTOR))?.closest(APPROVAL_CARD_SELECTOR) ?? null;
+    const card = dom.maybe.closest(element === null ? null : dom.closest(element, APPROVAL_TOOL_SELECTOR), APPROVAL_CARD_SELECTOR) ?? null;
     if (card === null) return;
-    const title = card.querySelector("h3");
+    const title = dom.querySelector(card, "h3");
     if (title !== null) this.queue.add(title);
-    if (card.matches(INLINE_CARD)) this.rereadChildPrompt(card);
+    if (dom.matches(card, INLINE_CARD)) this.rereadChildPrompt(card);
   }
 
   /**
@@ -2667,7 +2667,7 @@ export class Translator {
   private queueMachineCheckbox(node: Node): void {
     const element = dom.elementOf(node);
     const checkbox = (element === null ? null : dom.closest(element, "label"))?.querySelector(':scope > button[role="checkbox"]');
-    if (checkbox != null && checkbox !== element && checkbox.matches(MACHINE_CHECKBOX_SELECTOR)) this.queue.add(checkbox);
+    if (checkbox != null && checkbox !== element && dom.matches(checkbox, MACHINE_CHECKBOX_SELECTOR)) this.queue.add(checkbox);
   }
 
   /**
@@ -2686,7 +2686,7 @@ export class Translator {
     if (header === null) return;
     // The picker's own hint too: bb may write its `aria-label` before the
     // name it shows (`usagePanelMachine` reads the two together).
-    const picker = header.querySelector('button[aria-haspopup="menu"]');
+    const picker = dom.querySelector(header, 'button[aria-haspopup="menu"]');
     if (picker !== null) this.queue.add(picker);
     // The header's parent may be a form (`dom`).
     const above = dom.parent(header);
@@ -2773,7 +2773,7 @@ export class Translator {
     if (element == null) return;
     const toast = dom.closest(element, "[data-sonner-toast]");
     if (toast !== null) {
-      for (const title of toast.querySelectorAll(TOAST_TITLE)) if (!title.contains(element)) this.requeueTexts(title);
+      for (const title of dom.querySelectorAll(toast, TOAST_TITLE)) if (!dom.contains(title, element)) this.requeueTexts(title);
       return;
     }
     const dialog = dom.closest(element, DIALOG);
@@ -2810,7 +2810,7 @@ export class Translator {
       for (const row of TOLD_TEXT_ROWS) {
         if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
         for (const label of dom.querySelectorAll(scope, row.reread ?? row.element)) {
-          if (!label.contains(changed)) this.requeueTexts(label);
+          if (!dom.contains(label, changed)) this.requeueTexts(label);
         }
       }
     }
@@ -2901,11 +2901,11 @@ export class Translator {
     if (!dom.isElement(record.target)) return;
     const target = record.target as Element;
     const label = dom.lastElementChild(target);
-    if (label === null || !dom.matches(target, PICKER_COMMIT) || !label.matches('span[class~="truncate"]')) return;
+    if (label === null || !dom.matches(target, PICKER_COMMIT) || !dom.matches(label, 'span[class~="truncate"]')) return;
     const shaGone = [...record.removedNodes].some(
-      (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PICKER_SHA),
+      (node) => dom.nodeType(node) === Node.ELEMENT_NODE && dom.matches(node as Element, PICKER_SHA),
     );
-    if (shaGone || label.matches(COMMIT_SELECTOR)) this.queue.add(target);
+    if (shaGone || dom.matches(label, COMMIT_SELECTOR)) this.queue.add(target);
   }
 
   /**
@@ -2938,29 +2938,29 @@ export class Translator {
     const element = node as Element;
     const title = dom.matches(element, THREAD_TITLE) ? element : dom.querySelector(element, THREAD_TITLE);
     // A phone's recent thread reads its link by the title in it (#375, part 3).
-    const recent = title?.closest(PHONE_RECENT_THREAD);
+    const recent = dom.maybe.closest(title, PHONE_RECENT_THREAD);
     if (recent != null) {
       this.queue.add(recent);
       return;
     }
-    const row = title?.closest(SIDEBAR_ROW);
+    const row = dom.maybe.closest(title, SIDEBAR_ROW);
     if (row == null) {
       if (this.nameHints !== null) this.queueGroupSplitMap(element);
       return;
     }
     const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}, ${THREAD_SPLIT_MAP}`;
-    for (const found of row.querySelectorAll(hints)) {
-      if (found.closest(SIDEBAR_ROW) === row && !dom.contains(element, found)) this.queue.add(found);
+    for (const found of dom.querySelectorAll(row, hints)) {
+      if (dom.closest(found, SIDEBAR_ROW) === row && !dom.contains(element, found)) this.queue.add(found);
     }
   }
 
   /** The split mini-maps of the group header whose name `element` is or holds (`queueThreadLink`). */
   private queueGroupSplitMap(element: Element): void {
     const name = dom.matches(element, GROUP_NAME) ? element : dom.querySelector(element, GROUP_NAME);
-    const row = name?.closest(SIDEBAR_ROW);
-    if (row == null || [...row.querySelectorAll(THREAD_LINK)].some((link) => link.closest(SIDEBAR_ROW) === row)) return;
-    for (const map of row.querySelectorAll(GROUP_SPLIT_MAP)) {
-      if (map.closest(SIDEBAR_ROW) === row && !dom.contains(element, map)) this.queue.add(map);
+    const row = dom.maybe.closest(name, SIDEBAR_ROW);
+    if (row == null || [...dom.querySelectorAll(row, THREAD_LINK)].some((link) => dom.closest(link, SIDEBAR_ROW) === row)) return;
+    for (const map of dom.querySelectorAll(row, GROUP_SPLIT_MAP)) {
+      if (dom.closest(map, SIDEBAR_ROW) === row && !dom.contains(element, map)) this.queue.add(map);
     }
   }
 
@@ -2979,14 +2979,14 @@ export class Translator {
     this.queueSortableHandles(places.changed);
     for (const content of places.tooltips) this.requeueTexts(content);
     for (const element of places.texts) this.requeueTexts(element);
-    const document = this.root.ownerDocument ?? globalThis.document;
+    const document = dom.ownerDocument(this.root) ?? globalThis.document;
     const sheets = new Set(places.sheets);
     if (places.groups) for (const sheet of dom.documentQuerySelectorAll(document, GROUP_SHEET)) sheets.add(sheet);
     for (const sheet of sheets) {
-      const title = sheet.getAttribute("aria-labelledby");
+      const title = dom.attribute(sheet, "aria-labelledby");
       const heading = title === null || title.length === 0 ? null : dom.getElementById(document, title);
-      if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
-      for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+      if (heading !== null && dom.contains(sheet, heading)) this.requeueTexts(heading);
+      for (const menu of dom.querySelectorAll(sheet, ":scope > [aria-label]")) this.queue.add(menu);
     }
   }
 
@@ -3000,8 +3000,8 @@ export class Translator {
   private queueSortableHandles(changed: ReadonlySet<Element>): void {
     if (changed.size === 0) return;
     const rows = new Map<Element, Element[]>();
-    for (const handle of this.root.querySelectorAll(SORT_HANDLE)) {
-      const row = handle.parentElement;
+    for (const handle of dom.querySelectorAll(this.root, SORT_HANDLE)) {
+      const row = dom.parent(handle);
       if (row !== null) rows.set(row, [...(rows.get(row) ?? []), handle]);
     }
     if (rows.size === 0) return;
@@ -3044,7 +3044,7 @@ export class Translator {
     const element = node as Element;
     const ids = [...(dom.matches(element, MENU_LABEL) ? [element] : []), ...dom.querySelectorAll(element, MENU_LABEL)].map((label) => dom.id(label));
     if (ids.length === 0) return;
-    const document = this.root.ownerDocument ?? globalThis.document;
+    const document = dom.ownerDocument(this.root) ?? globalThis.document;
     for (const menu of dom.documentQuerySelectorAll(document, LABELLED_MENU)) {
       // A labelled menu or dialog may be a form (`dom`).
       const labels = dom.attribute(menu, "aria-labelledby")?.split(/\s+/) ?? [];
@@ -3796,7 +3796,7 @@ export class Translator {
   private usageNote(element: Element | null): boolean {
     // Every note place is a paragraph: anything else is told without a selector.
     if (element === null || dom.localName(element) !== "p") return false;
-    return element.matches(USAGE_ACCOUNT_NOTE_SELECTOR) || element.matches(USAGE_NOTICE_043_SELECTOR);
+    return dom.matches(element, USAGE_ACCOUNT_NOTE_SELECTOR) || dom.matches(element, USAGE_NOTICE_043_SELECTOR);
   }
 
   /** Shows `next` in `node`, whose English is `english`, unless it shows it already. */
@@ -4072,7 +4072,7 @@ export class Translator {
     // title, the text bb shows in the link, then the row's status after
     // " — ", bb's own in the language's words, a plugin's as written.
     if (dom.matches(element, PHONE_RECENT_THREAD)) {
-      const title = dom.querySelector(element, THREAD_TITLE)?.textContent ?? "";
+      const title = dom.maybe.textContent(dom.querySelector(element, THREAD_TITLE)) ?? "";
       return title.trim().length === 0 ? null : (this.nameHints?.translate("thread", english, title, title, this.threadStatusLabel) ?? null);
     }
     // GitHub PR Status's labels that join a pull request's number, title or
@@ -4160,13 +4160,13 @@ export class Translator {
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
     const parent = node.parentElement;
     const content = parent === null ? null : dom.closest(parent, TOOLTIP_CONTENT);
-    const id = content?.querySelector(TOOLTIP)?.id;
+    const id = dom.maybe.id(dom.maybe.querySelector(content, TOOLTIP));
     if (id == null || id.length === 0) return undefined;
     const trigger = dom.documentQuerySelector(
-      this.root.ownerDocument ?? document,
+      dom.ownerDocument(this.root) ?? document,
       `[aria-describedby~="${id.replace(/["\\]/g, "\\$&")}"]`,
     );
-    if (trigger === null || content!.contains(trigger)) return undefined;
+    if (trigger === null || dom.contains(content!, trigger)) return undefined;
     // A label around one free value in a place of the table, read in the
     // place of the tooltip's trigger (#375, part 3: the composer's reason a
     // send is blocked over the wrapper of its button, a list's search
@@ -4200,7 +4200,7 @@ export class Translator {
     ) {
       return null;
     }
-    const shown = trigger.getAttribute("aria-label");
+    const shown = dom.attribute(trigger, "aria-label");
     if (shown !== hint) return shown;
     return this.nameHint(trigger, "aria-label", hint);
   }
@@ -4250,12 +4250,12 @@ export class Translator {
     const title = node.parentElement;
     // Any text's parent: it may be a form (`dom`).
     const sheet = title === null ? null : dom.closest(title, GROUP_SHEET);
-    if (title === null || sheet === null || dom.id(title).length === 0 || sheet.getAttribute("aria-labelledby") !== dom.id(title)) {
+    if (title === null || sheet === null || dom.id(title).length === 0 || dom.attribute(sheet, "aria-labelledby") !== dom.id(title)) {
       return null;
     }
     const texts: Text[] = [];
-    for (const child of title.childNodes) {
-      if (child.nodeType !== Node.TEXT_NODE) return null;
+    for (const child of dom.childNodes(title)) {
+      if (dom.nodeType(child) !== Node.TEXT_NODE) return null;
       texts.push(child as Text);
     }
     const english = texts.map((text) => this.englishOf(text));
@@ -4306,7 +4306,7 @@ export class Translator {
    * again when the open menu buttons or their hints change (`drawersDue`).
    */
   private openTriggerHint(title: string): string | null | undefined {
-    const document = this.root.ownerDocument ?? globalThis.document;
+    const document = dom.ownerDocument(this.root) ?? globalThis.document;
     const open = [...dom.documentQuerySelectorAll(document, OPEN_MENU_TRIGGER)];
     if (open.length !== 1 || this.englishAttribute(open[0]!, "aria-label") !== title) return undefined;
     // The button may come after the drawer in the page: its hints are read first.
@@ -4343,8 +4343,8 @@ export class Translator {
     const id = sheetProjectId(sheet);
     if (id === null) return title === undefined ? null : this.openMachineSheetName(title);
     if (id === PERSONAL_PROJECT) return null;
-    const label = [...dom.documentQuerySelectorAll(this.root.ownerDocument ?? document, PROJECT_GROUP_NAME)].find(
-      (found) => found.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id") === id,
+    const label = [...dom.documentQuerySelectorAll(dom.ownerDocument(this.root) ?? document, PROJECT_GROUP_NAME)].find(
+      (found) => dom.maybe.attribute(dom.closest(found, PROJECT_GROUP), "data-sidebar-project-id") === id,
     );
     const group = label === undefined ? null : personNamedGroup(label);
     return group === null || this.namedByBb(group.label) ? null : group.name;
@@ -4359,9 +4359,9 @@ export class Translator {
    * that is bb's own ("Unknown machine").
    */
   private openMachineSheetName(title: string): string | null {
-    const document = this.root.ownerDocument ?? globalThis.document;
+    const document = dom.ownerDocument(this.root) ?? globalThis.document;
     const open = [...dom.documentQuerySelectorAll(document, `[data-sidebar="sidebar"] ${OPEN_MENU_TRIGGER}`)];
-    if (open.length !== 1 || open[0]!.closest(MACHINE_GROUP) === null) return null;
+    if (open.length !== 1 || dom.closest(open[0]!, MACHINE_GROUP) === null) return null;
     if (this.englishAttribute(open[0]!, "aria-label") !== title) return null;
     const group = personNamedGroup(open[0]!);
     return group === null || this.namedByBb(group.label) ? null : group.name;
@@ -4729,7 +4729,7 @@ export class Translator {
     }
     const lead = MENU_ITEM_LEADS.find(([word]) => english.startsWith(word));
     if (lead === undefined) return null;
-    const item = parent.closest(lead[1]);
+    const item = dom.closest(parent, lead[1]);
     if (item === null || normalizeKey(this.englishTextOf(item, true, NAME_TEXT_LENGTH)) !== normalizeKey(english)) return null;
     const name = english.slice(lead[0].length);
     if (name.trim().length === 0) return null;
@@ -4754,14 +4754,14 @@ export class Translator {
    */
   private toolRowName(piece: Element, english: string): string | null {
     const lead = TOOL_NAME_LEADS.find((word) => english.startsWith(word));
-    const row = piece.parentElement;
+    const row = dom.parent(piece);
     if (lead === undefined || row === null || !isValueToolLead(english) || !isRowLead(piece)) return null;
     const name = english.slice(lead.length);
     if (name.trim().length === 0) return null;
-    if (resolveValue(this.dictionary, english, null, this.contextAt(piece.firstChild ?? piece, piece)).via !== undefined) return null;
+    if (resolveValue(this.dictionary, english, null, this.contextAt(dom.firstChild(piece) ?? piece, piece)).via !== undefined) return null;
     // A second piece, told from bb's decorations by its markup, is the
     // provider's title (also one that reads "3s").
-    return onlyPiece(row, piece) ? (row.matches(TOOL_ROW_TITLE_SELECTOR) ? name : null) : name;
+    return onlyPiece(row, piece) ? (dom.matches(row, TOOL_ROW_TITLE_SELECTOR) ? name : null) : name;
   }
 
   /**
@@ -4816,7 +4816,7 @@ export class Translator {
     for (const piece of pieces) {
       const text = this.englishTextOf(piece, true, ROW_TITLE_TEXT);
       if (text.length > 0) read.push({ piece, text });
-      else if ((piece.textContent ?? "").length > 0) return undefined;
+      else if ((dom.textContent(piece) ?? "").length > 0) return undefined;
     }
     if (read.length === 0) return undefined;
     let whole: { readonly piece: Element; readonly text: string } | null = null;
@@ -4837,7 +4837,7 @@ export class Translator {
     }
     if (rest.length > 0 || this.userLabel(element, element, english)) return undefined;
     const shown = shownPieces(element, whole);
-    const output = duration === null ? shown : joinSummaryStatus(shown, (duration.textContent ?? "").trim());
+    const output = duration === null ? shown : joinSummaryStatus(shown, (dom.textContent(duration) ?? "").trim());
     return output === english ? null : output;
   }
 
@@ -4890,7 +4890,7 @@ export class Translator {
         if (split === null || !split.single || split.summary !== STATUS_LEAD) return undefined;
         const word = this.rowStatusWord(decoration, split.status, split.duration);
         if (word === null) return undefined;
-        const status = resolveValue(this.dictionary, split.status, this.templates, this.contextAt(word.firstChild ?? word, word));
+        const status = resolveValue(this.dictionary, split.status, this.templates, this.contextAt(dom.firstChild(word) ?? word, word));
         if (status.hit === undefined || status.hit.length === 0) return null;
         after = joinRowStatus(split.duration, status.hit);
       }
@@ -4911,7 +4911,7 @@ export class Translator {
     const name = this.toolRowName(piece, english);
     const tool = name === null ? null : (this.nameHints?.translate("tool-row", english, name) ?? null);
     if (tool !== null) return tool;
-    const exact = resolveValue(this.dictionary, english, null, this.contextAt(piece.firstChild ?? piece, piece));
+    const exact = resolveValue(this.dictionary, english, null, this.contextAt(dom.firstChild(piece) ?? piece, piece));
     const notice = noticeRowOf(this.onePiece(piece));
     if (exact.via !== undefined || notice === null) return exact.output;
     return this.noticeText(english, notice);
@@ -4954,7 +4954,7 @@ export class Translator {
    * protected.
    */
   private rowDetail(element: Element): DetailRow | null {
-    if (!element.matches(ROW_DETAIL_SELECTOR) || element.matches(PROTECTED_BESIDES_PRE)) return null;
+    if (!dom.matches(element, ROW_DETAIL_SELECTOR) || dom.matches(element, PROTECTED_BESIDES_PRE)) return null;
     const id = timelineRowId(element);
     if (id === null) return null;
     const row: DetailRow | null = ERROR_ROW_ID.test(id)
@@ -4990,7 +4990,7 @@ export class Translator {
    */
   private rowDetailText(node: Text, english: string, row: DetailRow): string | null {
     const parent = node.parentElement!;
-    if (parent.childNodes.length !== 1) return null;
+    if (dom.childNodes(parent).length !== 1) return null;
     if (row === "setup") return this.setupBodyText(node, parent, english);
     const { exact: details, notices } = DETAILS[row];
     if (details.has(english)) return this.detailExact(english, this.contextAt(node, parent));
@@ -5110,13 +5110,13 @@ export class Translator {
     if (dom.matches(element, BACKGROUND_TASK_ROW) || dom.matches(element, BACKGROUND_TOGGLE)) {
       description = dom.querySelector(element, BACKGROUND_DESCRIPTION);
     } else if (dom.matches(element, BACKGROUND_DETAILS)) {
-      description = dom.previousElementSibling(element)?.querySelector(BACKGROUND_DESCRIPTION) ?? null;
+      description = dom.maybe.querySelector(dom.previousElementSibling(element), BACKGROUND_DESCRIPTION) ?? null;
     } else if (dom.matches(element, BACKGROUND_STOP)) {
       const row = dom.closest(element, `${BACKGROUND_TASK_ROW}, ${BACKGROUND_LIST_ROW}`);
       description =
         row !== null
-          ? row.querySelector(BACKGROUND_DESCRIPTION)
-          : (dom.closest(element, BACKGROUND_TOGGLE_ROW)?.querySelector(`${BACKGROUND_TOGGLE} ${BACKGROUND_DESCRIPTION}`) ?? null);
+          ? dom.querySelector(row, BACKGROUND_DESCRIPTION)
+          : (dom.maybe.querySelector(dom.closest(element, BACKGROUND_TOGGLE_ROW), `${BACKGROUND_TOGGLE} ${BACKGROUND_DESCRIPTION}`) ?? null);
     }
     if (description === null) return null;
     const name = this.englishTextOf(description, true, NAME_TEXT_LENGTH);
@@ -5131,7 +5131,7 @@ export class Translator {
    */
   private panelTabLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
     if (!english.startsWith(CLOSE_LEAD) || !dom.matches(element, PANEL_TAB_CLOSE)) return null;
-    const label = dom.parent(element)!.querySelector(PANEL_TAB_LABEL);
+    const label = dom.querySelector(dom.parent(element)!, PANEL_TAB_LABEL);
     if (label === null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 || english !== `${CLOSE_LEAD}${name}` ? null : { name, label };
@@ -5147,8 +5147,8 @@ export class Translator {
    */
   private tabActionsLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
     if (!english.endsWith(TAB_ACTIONS_SUFFIX) || !dom.matches(element, TAB_ACTIONS_MENU)) return null;
-    for (const tab of dom.documentQuerySelectorAll(this.root.ownerDocument ?? document, OPEN_TAB_TRIGGER)) {
-      const label = tab.querySelector(PANEL_TAB_LABEL);
+    for (const tab of dom.documentQuerySelectorAll(dom.ownerDocument(this.root) ?? document, OPEN_TAB_TRIGGER)) {
+      const label = dom.querySelector(tab, PANEL_TAB_LABEL);
       if (label === null) continue;
       const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
       if (name.trim().length > 0 && english === `${name}${TAB_ACTIONS_SUFFIX}`) return { name, label };
@@ -5176,16 +5176,16 @@ export class Translator {
       toggle = dom.hasAttribute(element, "aria-controls") ? element : null;
     } else if (dom.matches(element, WORKFLOW_GROUP) || (parent !== null && dom.matches(parent, WORKFLOW_GROUP))) {
       const group = dom.matches(element, WORKFLOW_GROUP) ? element : parent!;
-      toggle = [...group.children].find((child) => child.matches(WORKFLOW_TOGGLE_SELECTOR)) ?? null;
+      toggle = [...dom.children(group)].find((child) => dom.matches(child, WORKFLOW_TOGGLE_SELECTOR)) ?? null;
     } else if (dom.matches(element, "button[aria-controls]")) {
       const body = dom.closest(element, WORKFLOW_BODY);
       const named =
-        body !== null && body.id === dom.attribute(element, "aria-controls")
-          ? dom.getElementById(this.root.ownerDocument ?? document, body.getAttribute("aria-labelledby")!)
+        body !== null && dom.id(body) === dom.attribute(element, "aria-controls")
+          ? dom.getElementById(dom.ownerDocument(this.root) ?? document, dom.attribute(body, "aria-labelledby")!)
           : null;
-      toggle = named !== null && named.matches(WORKFLOW_TOGGLE_SELECTOR) && named.getAttribute("aria-controls") === body!.id ? named : null;
+      toggle = named !== null && dom.matches(named, WORKFLOW_TOGGLE_SELECTOR) && dom.attribute(named, "aria-controls") === dom.id(body!) ? named : null;
     }
-    const shown = toggle?.querySelector(WORKFLOW_NAME);
+    const shown = dom.maybe.querySelector(toggle, WORKFLOW_NAME);
     if (shown == null) return null;
     const name = this.englishTextOf(shown, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -5199,7 +5199,7 @@ export class Translator {
    */
   private workflowTabHint(element: Element, english: string): boolean {
     if (!dom.matches(element, PANEL_TAB_SELECT) || !dom.matches(element, WORKFLOW_TAB_BUTTON_SELECTOR)) return false;
-    const label = dom.parent(element)!.querySelector(PANEL_TAB_LABEL);
+    const label = dom.querySelector(dom.parent(element)!, PANEL_TAB_LABEL);
     return label !== null && english !== WORKFLOW_TAB_FALLBACK && this.englishTextOf(label, true) === english;
   }
 
@@ -5215,7 +5215,7 @@ export class Translator {
    * read so.
    */
   private questionShellByBb(shell: Element | null): boolean {
-    if (shell === null || dom.parent(shell)?.getAttribute("data-request-kind") === PI_EXTENSION_REQUEST) return false;
+    if (shell === null || dom.maybe.attribute(dom.parent(shell), "data-request-kind") === PI_EXTENSION_REQUEST) return false;
     const count = SEVERAL_QUESTIONS.exec(this.englishAttribute(shell, "aria-label") ?? "");
     if (count === null || Number(count[1]) < 2) return false;
     const form = dom.querySelector(shell, QUESTION_FORM);
@@ -5232,9 +5232,9 @@ export class Translator {
   private cardTitle(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
     if (!english.startsWith(COLLAPSE_LEAD) || !dom.matches(element, CARD_FOLD)) return null;
     const body = dom.closest(element, CARD_BODY);
-    if (body === null || body.id !== dom.attribute(element, "aria-controls")) return null;
-    const toggle = dom.getElementById(this.root.ownerDocument ?? document, body.getAttribute("aria-labelledby")!);
-    const label = toggle !== null && toggle.getAttribute("aria-controls") === body.id ? toggle.querySelector(CARD_TITLE) : null;
+    if (body === null || dom.id(body) !== dom.attribute(element, "aria-controls")) return null;
+    const toggle = dom.getElementById(dom.ownerDocument(this.root) ?? document, dom.attribute(body, "aria-labelledby")!);
+    const label = toggle !== null && dom.attribute(toggle, "aria-controls") === dom.id(body) ? dom.querySelector(toggle, CARD_TITLE) : null;
     if (label == null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 || english !== `${COLLAPSE_LEAD}${name}` ? null : { name, label };
@@ -5270,7 +5270,7 @@ export class Translator {
     const last = dom.lastElementChild(element);
     if (name.trim().length === 0 || last === null || last === dom.firstElementChild(element)) return null;
     if (normalizeKey(this.englishTextOf(last, true, NAME_TEXT_LENGTH)) !== normalizeKey(name)) return null;
-    if (last.querySelector(MENTION) !== null) return { name };
+    if (dom.querySelector(last, MENTION) !== null) return { name };
     return { name, shown: (value) => resolveValue(this.dictionary, value, null).output ?? value };
   }
 
@@ -5304,7 +5304,7 @@ export class Translator {
       output === null ? null : english.slice(0, english.indexOf(core)) + output + english.slice(english.indexOf(core) + core.length);
     switch (place) {
       case "notice":
-        return edge(this.queuedNoticeText(parent.parentElement!, core, node));
+        return edge(this.queuedNoticeText(dom.parent(parent)!, core, node));
       case "sender-lead": {
         const lead = resolveValue(this.dictionary, core, null, this.contextAt(node, parent));
         return lead.via === "context" ? edge(lead.output) : null;
@@ -5325,7 +5325,7 @@ export class Translator {
         // which a plugin's hold may show as its own: a status of another
         // shape is a label there, and a plugin's hold ("Held by …") of a
         // retry's shape does not tell (a failed turn's reason may read so).
-        const row = parent.closest(QUEUED_ROW);
+        const row = dom.closest(parent, QUEUED_ROW);
         const status = readRetryStatus(core, row === null ? null : this.retryRestarted(row));
         if (row === null && (status === null || core.startsWith(PLUGIN_HOLD))) return status === null ? undefined : null;
         return status === null ? null : edge(this.retryText(status));
@@ -5340,7 +5340,7 @@ export class Translator {
    * cell's `title`; `null` where the row tells neither.
    */
   private retryRestarted(row: Element): boolean | null {
-    const cell = row.querySelector(QUEUED_RETRY_CELL);
+    const cell = dom.querySelector(row, QUEUED_RETRY_CELL);
     const sentence = cell === null ? null : this.englishAttribute(cell, "title");
     if (sentence === RESUME_SENTENCE) return true;
     return sentence?.startsWith(RETRY_SENTENCE) === true ? false : null;
@@ -5368,7 +5368,7 @@ export class Translator {
    * templates and exact entries. `null` to keep it as written.
    */
   private queuedNoticeText(notice: Element, english: string, self: Node): string | null {
-    const icon = notice.querySelector(":scope > [data-icon]")?.getAttribute("data-icon") ?? null;
+    const icon = dom.maybe.attribute(dom.querySelector(notice, ":scope > [data-icon]"), "data-icon") ?? null;
     const reading = queuedNotice(icon, english);
     if (reading === null) return null;
     if (reading === "label") return resolveValue(this.dictionary, english, this.templates, this.contextAt(self, notice)).output;
@@ -5428,8 +5428,8 @@ export class Translator {
     const holder = dom.parent(element);
     if (dom.localName(element) !== "button" || holder === null || !dom.matches(holder, SETTINGS_CONTROL)) return null;
     const row = machineTokenRowOf(element);
-    if (row === null || dom.parent(holder) !== row.firstElementChild) return null;
-    const name = this.englishTextOf(row.querySelector(MACHINE_TOKEN_TITLE)!, true, NAME_TEXT_LENGTH);
+    if (row === null || dom.parent(holder) !== dom.firstElementChild(row)) return null;
+    const name = this.englishTextOf(dom.querySelector(row, MACHINE_TOKEN_TITLE)!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
 
@@ -5445,10 +5445,10 @@ export class Translator {
     if (attribute !== "title") return null;
     const name = dom.matches(element, "[data-option-display]")
       ? dom.querySelector(element, `:scope > span > [data-promptbox-full-label]`)
-      : dom.parentMatches(element, 'button[aria-haspopup="menu"]') && dom.parent(element)!.firstElementChild === element
+      : dom.parentMatches(element, 'button[aria-haspopup="menu"]') && dom.firstElementChild(dom.parent(element)!) === element
         ? dom.querySelector(element, ":scope > span:last-child")
         : null;
-    if (name == null || !name.matches(PICKER_NAME_SELECTOR) || !this.machineInPicker(name)) return null;
+    if (name == null || !dom.matches(name, PICKER_NAME_SELECTOR) || !this.machineInPicker(name)) return null;
     const text = this.englishTextOf(name, true, NAME_TEXT_LENGTH);
     return text.trim().length === 0 ? null : text;
   }
@@ -5465,16 +5465,16 @@ export class Translator {
   private warmWorktreeNames(element: Element, attribute: string): readonly string[] | null {
     if (attribute !== "aria-label") return null;
     const row = dom.closest(element, LIST_ITEM);
-    const grid = row?.firstElementChild;
+    const grid = dom.maybe.firstElementChild(row);
     const holder = dom.parent(element);
     if (row == null || grid == null || holder == null || dom.parent(holder) !== grid) return null;
     const control = dom.matches(holder, SETTINGS_CONTROL) && dom.matches(element, '[role="combobox"]');
-    const checkbox = holder === grid.firstElementChild && dom.matches(element, '[role="checkbox"]');
+    const checkbox = holder === dom.firstElementChild(grid) && dom.matches(element, '[role="checkbox"]');
     if (!control && !checkbox) return null;
     // The rows from the element's own up to the project's.
     const rows = [row];
     for (let current: Element = row; !dom.parentMatches(current, WARM_WORKTREE_PROJECTS); ) {
-      const outer = current.parentElement?.closest(LIST_ITEM);
+      const outer = dom.maybe.closest(dom.parent(current), LIST_ITEM);
       if (outer == null || rows.length === 3) return null;
       rows.push(outer);
       current = outer;
@@ -5482,7 +5482,7 @@ export class Translator {
     // A count menu is a project's or a machine's; a checkbox, a folder's.
     if (control ? rows.length > 2 : rows.length < 2) return null;
     const names = rows.reverse().map((found) => {
-      const title = found.querySelector(ROW_TITLE);
+      const title = dom.querySelector(found, ROW_TITLE);
       return title === null ? "" : this.englishTextOf(title, true, NAME_TEXT_LENGTH);
     });
     return names.some((name) => name.trim().length === 0) ? null : names;
@@ -5500,19 +5500,19 @@ export class Translator {
    * value are bb's labels (`TERMINAL_HOST_FALLBACKS`).
    */
   private machineInPicker(element: Element): boolean {
-    if (element.matches(PICKER_VALUE_SELECTOR)) {
-      const label = element.previousElementSibling;
+    if (dom.matches(element, PICKER_VALUE_SELECTOR)) {
+      const label = dom.previousElementSibling(element);
       return (
         label !== null &&
         this.englishTextOf(label) === `${MACHINE_PICKER_LABEL}:` &&
         !TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true))
       );
     }
-    if (element.matches(PICKER_BUTTON_NAME_SELECTOR)) {
-      const button = element.parentElement!.parentElement!;
+    if (dom.matches(element, PICKER_BUTTON_NAME_SELECTOR)) {
+      const button = dom.parent(dom.parent(element)!)!;
       return this.originalAttribute(button, "aria-label") === MACHINE_PICKER_LABEL;
     }
-    return element.matches(PICKER_ITEM_NAME_SELECTOR) && this.menuLabelled(element, (label) => label === MACHINE_PICKER_LABEL);
+    return dom.matches(element, PICKER_ITEM_NAME_SELECTOR) && this.menuLabelled(element, (label) => label === MACHINE_PICKER_LABEL);
   }
 
   /**
@@ -5521,12 +5521,12 @@ export class Translator {
    * by its button's `aria-label`, a phone's drawer by its heading.
    */
   private menuLabelled(element: Element, test: (label: string) => boolean): boolean {
-    const menu = element.closest(LABELLED_MENU);
-    const ids = menu?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
+    const menu = dom.closest(element, LABELLED_MENU);
+    const ids = dom.maybe.attribute(menu, "aria-labelledby")?.split(/\s+/) ?? [];
     return ids.some((id) => {
-      const label = id.length === 0 ? null : dom.getElementById(element.ownerDocument, id);
-      if (label === null || label.contains(element)) return false;
-      const name = label.hasAttribute("aria-label") ? this.originalAttribute(label, "aria-label") : this.englishTextOf(label);
+      const label = id.length === 0 ? null : dom.getElementById(dom.ownerDocument(element), id);
+      if (label === null || dom.contains(label, element)) return false;
+      const name = dom.hasAttribute(label, "aria-label") ? this.originalAttribute(label, "aria-label") : this.englishTextOf(label);
       return name !== null && test(name);
     });
   }
@@ -5557,32 +5557,32 @@ export class Translator {
    * A header named "Key" or a tool named "Default" stays so.
    */
   private mcpCardShowsName(element: Element): boolean {
-    const parent = element.parentElement;
-    const row = parent !== null && parent.localName === "dd" ? parent.parentElement : parent;
-    const label = row?.firstElementChild ?? null;
-    if (label === null || label.localName !== "dt") return false;
+    const parent = dom.parent(element);
+    const row = parent !== null && dom.localName(parent) === "dd" ? dom.parent(parent) : parent;
+    const label = dom.maybe.firstElementChild(row) ?? null;
+    if (label === null || dom.localName(label) !== "dt") return false;
     const english = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     // The audience picker's rows (`ei`: a radio group in the value's place)
     // are bb's in every card.
-    if (row!.querySelector(MCP_CARD_PICKER) !== null) return false;
+    if (dom.querySelector(row!, MCP_CARD_PICKER) !== null) return false;
     // The import card (titled "Import <server>?" or "Import 3 connections?")
     // has a row per server, labelled by its name, then bb's "Machine", the
     // last row before the picker's.
-    const card = label.closest("section");
+    const card = dom.closest(label, "section");
     const importing = card !== null && (this.originalAttribute(card, "aria-label") ?? "").startsWith(MCP_IMPORT_TITLE);
     const bbs = importing
       ? english === MCP_IMPORT_LABEL && this.lastMcpRow(row!)
       : MCP_CARD_LABELS.has(english) || MCP_CARD_LABEL_SHAPES.test(english);
     if (element === label) return !bbs;
     if (!bbs) return true;
-    if (element.previousElementSibling === null) return element.classList.contains("font-mono") || MCP_CARD_NAMED_VALUES.has(english);
+    if (dom.previousElementSibling(element) === null) return dom.classList(element).contains("font-mono") || MCP_CARD_NAMED_VALUES.has(english);
     return MCP_CARD_NAMED_DETAILS.has(english);
   }
 
   /** Whether `row`, a row of an MCP gateway card (`MCP_CARD_ROW`), is the last before the audience picker's rows, or the last of all. */
   private lastMcpRow(row: Element): boolean {
-    const next = row.nextElementSibling;
-    return next === null || next.querySelector(MCP_CARD_PICKER) !== null;
+    const next = dom.nextElementSibling(row);
+    return next === null || dom.querySelector(next, MCP_CARD_PICKER) !== null;
   }
 
   /**
@@ -5596,16 +5596,16 @@ export class Translator {
    * whose heading reads "Usage source".
    */
   private usageLocationShown(element: Element): boolean {
-    if (element.matches(USAGE_PICKER_BUTTON_NAME_SELECTOR)) {
-      const button = element.closest(USAGE_PANEL_PICKER);
+    if (dom.matches(element, USAGE_PICKER_BUTTON_NAME_SELECTOR)) {
+      const button = dom.closest(element, USAGE_PANEL_PICKER);
       const name = this.englishTextOf(element, true, NAME_TEXT_LENGTH);
       return button !== null && name === this.usagePanelMachine(button);
     }
-    const button = element.parentElement;
+    const button = dom.parent(element);
     if (button === null) return false;
-    if (element.matches(USAGE_SOURCE_BUTTON_NAME_SELECTOR)) return this.originalAttribute(button, "aria-label") === USAGE_SOURCE_LABEL;
+    if (dom.matches(element, USAGE_SOURCE_BUTTON_NAME_SELECTOR)) return this.originalAttribute(button, "aria-label") === USAGE_SOURCE_LABEL;
     return (
-      element.matches(USAGE_PICKER_ITEM_NAME_SELECTOR) &&
+      dom.matches(element, USAGE_PICKER_ITEM_NAME_SELECTOR) &&
       this.menuLabelled(
         element,
         (label) => label === USAGE_SOURCE_LABEL || label === USAGE_MACHINE_LABEL || label.startsWith(`${USAGE_MACHINE_LABEL}: `),
@@ -5642,8 +5642,8 @@ export class Translator {
       return machine === null ? null : [machine];
     }
     if (!dom.matches(element, USAGE_PANEL_SELECTOR)) return null;
-    const header = dom.parent(element)?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
-    const picker = header?.querySelector('button[aria-haspopup="menu"]');
+    const header = dom.maybe.querySelector(dom.parent(element), `:scope > ${USAGE_PANEL_HEADER}`);
+    const picker = dom.maybe.querySelector(header, 'button[aria-haspopup="menu"]');
     const machine = header == null || picker == null ? null : this.usagePanelMachine(picker);
     if (machine === null || english === PROVIDER_USAGE || !english.startsWith(`${machine} `)) return null;
     const provider = english.endsWith(USAGE_SUFFIX) ? english.slice(machine.length + 1, english.length - USAGE_SUFFIX.length) : null;
@@ -5658,11 +5658,11 @@ export class Translator {
   private accountDialogOf(title: Element): Element | null {
     // Asked of every element the walk takes in (`accountDetailsTitle`): it
     // may be a form (`dom`); an `h2` is none.
-    if (!dom.matches(title, "h2") || title.id.length === 0) return null;
+    if (!dom.matches(title, "h2") || dom.id(title).length === 0) return null;
     const above = dom.parent(title);
     const dialog = above === null ? null : dom.closest(above, ACCOUNT_DIALOG_SELECTOR);
-    const ids = dialog?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
-    return ids.includes(title.id) ? dialog : null;
+    const ids = dom.maybe.attribute(dialog, "aria-labelledby")?.split(/\s+/) ?? [];
+    return ids.includes(dom.id(title)) ? dialog : null;
   }
 
   /**
@@ -5680,7 +5680,7 @@ export class Translator {
   private accountDetailsTitle(element: Element, inside = true): boolean {
     const title = inside ? dom.closest(element, "h2") : element;
     const dialog = title === null ? null : this.accountDialogOf(title);
-    if (dialog === null || dialog.querySelector("dl") === null) return false;
+    if (dialog === null || dom.querySelector(dialog, "dl") === null) return false;
     return this.englishTextOf(title!, true, NAME_TEXT_LENGTH).trim().length > 0;
   }
 
@@ -5756,10 +5756,10 @@ export class Translator {
    */
   private lastUsedValue(element: Element | null): element is Element {
     // Any text's parent: it may be a form (`dom`); a `dd` is none.
-    if (element === null || dom.localName(element) !== "dd" || element.childNodes.length !== 1) return false;
-    const term = element.previousElementSibling;
-    if (term === null || term.localName !== "dt" || element.parentElement?.localName !== "dl") return false;
-    return element.closest(ACCOUNT_DIALOG_SELECTOR) !== null && this.englishTextOf(term) === ACCOUNT_LAST_USED;
+    if (element === null || dom.localName(element) !== "dd" || dom.childNodes(element).length !== 1) return false;
+    const term = dom.previousElementSibling(element);
+    if (term === null || dom.localName(term) !== "dt" || dom.maybe.localName(dom.parent(element)) !== "dl") return false;
+    return dom.closest(element, ACCOUNT_DIALOG_SELECTOR) !== null && this.englishTextOf(term) === ACCOUNT_LAST_USED;
   }
 
   /**
@@ -5808,10 +5808,10 @@ export class Translator {
   private providerNotice(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
     if (parent === null || (dom.localName(parent) !== "p" && dom.localName(parent) !== "button")) return undefined;
-    const title = parent.matches(PROVIDER_NOTICE_TITLE);
-    if (!title && !parent.matches(PROVIDER_NOTICE_BUTTON)) return undefined;
+    const title = dom.matches(parent, PROVIDER_NOTICE_TITLE);
+    if (!title && !dom.matches(parent, PROVIDER_NOTICE_BUTTON)) return undefined;
     if (!title && this.setupNoticeProvider(node, parent, english)) return null;
-    const notice = this.providerNoticeName(parent.closest('[role="alert"]')!);
+    const notice = this.providerNoticeName(dom.closest(parent, '[role="alert"]')!);
     if (notice === null) return undefined;
     if (english !== (title ? notice.title : `${notice.verb} ${notice.name}`)) return undefined;
     if (this.userLabel(node, parent, english)) return undefined;
@@ -5828,7 +5828,7 @@ export class Translator {
    */
   private setupNoticeProvider(node: Text, button: Element, english: string): boolean {
     const verb = node.previousSibling;
-    if (button.childNodes.length !== 2 || button.lastChild !== node || verb?.nodeType !== Node.TEXT_NODE) return false;
+    if (dom.childNodes(button).length !== 2 || dom.lastChild(button) !== node || dom.maybe.nodeType(verb) !== Node.TEXT_NODE) return false;
     if (this.englishOf(verb as Text) !== SETUP_NOTICE_VERB || english.trim().length === 0) return false;
     // The alert may be a form (`dom`).
     const alert = dom.closest(button, '[role="alert"]');
@@ -5847,11 +5847,11 @@ export class Translator {
    */
   private providerNoticeName(alert: Element): { name: string; title: string; verb: string } | null {
     const heading = dom.querySelector(alert, PROVIDER_NOTICE_OWN_TITLE);
-    const description = heading?.nextElementSibling;
-    if (heading == null || description == null || description.localName !== "p") return null;
+    const description = dom.maybe.nextElementSibling(heading);
+    if (heading == null || description == null || dom.localName(description) !== "p") return null;
     const title = dom.firstChild(heading);
     const first = dom.firstChild(description);
-    if (dom.childNodes(heading).length !== 1 || title?.nodeType !== Node.TEXT_NODE || first?.nodeType !== Node.TEXT_NODE) return null;
+    if (dom.childNodes(heading).length !== 1 || dom.maybe.nodeType(title) !== Node.TEXT_NODE || dom.maybe.nodeType(first) !== Node.TEXT_NODE) return null;
     const english = this.englishOf(title as Text);
     const shape = PROVIDER_NOTICE_TITLES.find(({ ending }) => english.length > ending.length && english.endsWith(ending));
     if (shape === undefined) return null;
@@ -5893,12 +5893,12 @@ export class Translator {
    * or the corner's fork button. `null` anywhere else.
    */
   private skillCardByline(element: Element, english: string): string | null {
-    if (!english.startsWith(SKILL_BYLINE) || english.length === SKILL_BYLINE.length || element.localName !== "span") return null;
-    const part = element.parentElement;
-    const card = part?.parentElement;
-    if (part == null || card == null || part.localName !== "span" || part.childNodes.length !== 1) return null;
+    if (!english.startsWith(SKILL_BYLINE) || english.length === SKILL_BYLINE.length || dom.localName(element) !== "span") return null;
+    const part = dom.parent(element);
+    const card = dom.maybe.parent(part);
+    if (part == null || card == null || dom.localName(part) !== "span" || dom.childNodes(part).length !== 1) return null;
     // Not the title's part, right after the card's button, nor the corner's.
-    if (part.matches(ROW_ACTION) || part.previousElementSibling === card.firstElementChild || skillCardOf(part) !== card) return null;
+    if (dom.matches(part, ROW_ACTION) || dom.previousElementSibling(part) === dom.firstElementChild(card) || skillCardOf(part) !== card) return null;
     const name = english.slice(SKILL_BYLINE.length);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
   }
@@ -5914,7 +5914,7 @@ export class Translator {
    */
   private skillTooltipName(element: Element, english: string): string | null {
     const name = skillTextName(english, SKILL_TEXT_FORMS.slice(2));
-    if (name === null || !element.matches(`[role="tooltip"]${SKILLS}`) || !dom.parentMatches(element, TOOLTIP_CONTENT)) return null;
+    if (name === null || !dom.matches(element, `[role="tooltip"]${SKILLS}`) || !dom.parentMatches(element, TOOLTIP_CONTENT)) return null;
     return name;
   }
 
@@ -5956,7 +5956,7 @@ export class Translator {
       return false;
     }
     if (tooltip === null || !dom.matches(tooltip, `[role="tooltip"]${SKILLS}`)) return false;
-    const lead = icon.previousElementSibling;
+    const lead = dom.previousElementSibling(icon);
     return lead !== null && this.englishTextOf(lead, true, 40).trim() === SKILL_DISCOVERED_FROM;
   }
 
@@ -5980,7 +5980,7 @@ export class Translator {
   private skillFileError(element: Element, english: string): string | null {
     const [before, after] = SKILL_FILE_ERROR;
     if (english.length <= before.length + after.length || !english.startsWith(before) || !english.endsWith(after)) return null;
-    if (element.localName !== "p" || !dom.parentMatches(element, '[role="alert"]') || element.closest(SKILLS) === null) {
+    if (dom.localName(element) !== "p" || !dom.parentMatches(element, '[role="alert"]') || dom.closest(element, SKILLS) === null) {
       return null;
     }
     const name = english.slice(before.length, english.length - after.length);
@@ -6013,11 +6013,11 @@ export class Translator {
    * anywhere else.
    */
   private marketplaceToastName(element: Element, english: string): string | null {
-    if (!english.startsWith(MARKETPLACE_ADDED) || english.length === MARKETPLACE_ADDED.length || !element.matches(TOAST_TITLE)) {
+    if (!english.startsWith(MARKETPLACE_ADDED) || english.length === MARKETPLACE_ADDED.length || !dom.matches(element, TOAST_TITLE)) {
       return null;
     }
-    const toast = element.closest("[data-sonner-toast]");
-    const description = toast?.querySelectorAll(TOAST_DESCRIPTION);
+    const toast = dom.closest(element, "[data-sonner-toast]");
+    const description = dom.maybe.querySelectorAll(toast, TOAST_DESCRIPTION);
     if (description?.length !== 1) return null;
     if (!MARKETPLACE_ADDED_DESCRIPTION.test(this.englishTextOf(description[0]!, true).trim())) return null;
     const name = english.slice(MARKETPLACE_ADDED.length);
@@ -6034,12 +6034,12 @@ export class Translator {
   private marketplaceDialogName(element: Element, english: string): string | null {
     const [before, after] = MARKETPLACE_REMOVE;
     if (english.length <= before.length + after.length || !english.startsWith(before) || !english.endsWith(after)) return null;
-    if (!element.matches("h2[id]")) return null;
-    const dialog = element.closest('[role="dialog"],[role="alertdialog"]');
-    if (dialog === null || !(dialog.getAttribute("aria-labelledby") ?? "").split(/\s+/).includes(element.id)) return null;
-    const described = (dialog.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((id) => id.length > 0);
-    const description = described.length === 1 ? dom.getElementById(dialog.ownerDocument, described[0]!) : null;
-    if (description === null || !dialog.contains(description)) return null;
+    if (!dom.matches(element, "h2[id]")) return null;
+    const dialog = dom.closest(element, '[role="dialog"],[role="alertdialog"]');
+    if (dialog === null || !(dom.attribute(dialog, "aria-labelledby") ?? "").split(/\s+/).includes(dom.id(element))) return null;
+    const described = (dom.attribute(dialog, "aria-describedby") ?? "").split(/\s+/).filter((id) => id.length > 0);
+    const description = described.length === 1 ? dom.getElementById(dom.ownerDocument(dialog), described[0]!) : null;
+    if (description === null || !dom.contains(dialog, description)) return null;
     if (this.englishTextOf(description, true, MARKETPLACE_REMOVE_DESCRIPTION.length + 1).trim() !== MARKETPLACE_REMOVE_DESCRIPTION) return null;
     const name = english.slice(before.length, english.length - after.length);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
@@ -6052,13 +6052,13 @@ export class Translator {
    * sentence in two texts under a provider's heading.
    */
   private usageNotice043(node: Text, notice: Element, english: string): string | null | undefined {
-    const panel = notice.closest('[role="tabpanel"]');
-    const header = panel?.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
-    const picker = header?.querySelector('button[aria-haspopup="menu"]');
+    const panel = dom.closest(notice, '[role="tabpanel"]');
+    const header = dom.maybe.querySelector(dom.maybe.parent(panel), `:scope > ${USAGE_PANEL_HEADER}`);
+    const picker = dom.maybe.querySelector(header, 'button[aria-haspopup="menu"]');
     const machine = picker == null ? null : this.usagePanelMachine(picker);
     if (machine === null) return undefined;
-    const texts = [...notice.childNodes];
-    if (texts.length !== (notice.parentElement === panel ? 1 : 2) || texts.some((text) => text.nodeType !== Node.TEXT_NODE)) return undefined;
+    const texts = [...dom.childNodes(notice)];
+    if (texts.length !== (dom.parent(notice) === panel ? 1 : 2) || texts.some((text) => dom.nodeType(text) !== Node.TEXT_NODE)) return undefined;
     if (this.englishTextOf(notice, true, NAME_TEXT_LENGTH * 2) !== `${machine}${USAGE_NOTICE_043_ENDING}`) return undefined;
     if (texts.length === 2) return this.englishOf(texts[0] as Text) === machine ? null : undefined;
     // The user's own entry for the whole notice, also one without its last
@@ -6078,9 +6078,9 @@ export class Translator {
    */
   private projectRowName(element: Element): string | null {
     const next = dom.nextElementSibling(element);
-    const row = dom.matches(element, SORT_HANDLE) && next?.matches(PROJECT_ROW) === true ? next : dom.closest(element, PROJECT_ROW);
-    const label = row?.querySelector(PROJECT_ROW_NAME);
-    if (label?.closest("a")?.getAttribute("href")?.endsWith(`/${PERSONAL_PROJECT}`) === true) return null;
+    const row = dom.matches(element, SORT_HANDLE) && dom.maybe.matches(next, PROJECT_ROW) === true ? next : dom.closest(element, PROJECT_ROW);
+    const label = dom.maybe.querySelector(row, PROJECT_ROW_NAME);
+    if (dom.maybe.closest(label, "a")?.getAttribute("href")?.endsWith(`/${PERSONAL_PROJECT}`) === true) return null;
     if (label == null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6094,10 +6094,10 @@ export class Translator {
    * anywhere else.
    */
   private settingsPageName(element: Element): { readonly place: "machine" | "project"; readonly name: string } | null {
-    const header = dom.closest(element, PAGE_HEADER_ACTIONS)?.closest(PAGE_HEADER);
+    const header = dom.maybe.closest(dom.closest(element, PAGE_HEADER_ACTIONS), PAGE_HEADER);
     if (header == null) return null;
     for (const [place, crumb] of PAGE_CRUMBS) {
-      const label = header.querySelector(crumb);
+      const label = dom.querySelector(header, crumb);
       if (label === null) continue;
       const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
       return name.trim().length === 0 ? null : { place, name };
@@ -6115,8 +6115,8 @@ export class Translator {
     const path = dom.defaultView(dom.ownerDocument(element)!)?.location.pathname ?? "";
     if (!PROJECT_SETTINGS_PATH.test(path) || dom.closest(element, SETTINGS_CONTROL) === null) return null;
     const row = dom.closest(element, LIST_ITEM);
-    if (row === null || row.querySelector(CHECKOUT_BADGE) !== null) return null;
-    const own = [...row.querySelectorAll(FOLDER_PATH)].filter((found) => found.closest(LIST_ITEM) === row);
+    if (row === null || dom.querySelector(row, CHECKOUT_BADGE) !== null) return null;
+    const own = [...dom.querySelectorAll(row, FOLDER_PATH)].filter((found) => dom.closest(found, LIST_ITEM) === row);
     if (own.length !== 1) return null;
     const name = this.englishTextOf(own[0]!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6137,10 +6137,10 @@ export class Translator {
     if (!PROJECT_SETTINGS_PATH.test(path) || !dom.matches(element, 'button[aria-haspopup="menu"]')) return null;
     if (!dom.parentMatches(element, SETTINGS_CONTROL)) return null;
     const row = dom.closest(element, LIST_ITEM);
-    if (row === null || row.querySelector(CHECKOUT_BADGE) === null) return null;
-    const machineRow = row.parentElement?.closest(LIST_ITEM);
+    if (row === null || dom.querySelector(row, CHECKOUT_BADGE) === null) return null;
+    const machineRow = dom.maybe.closest(dom.parent(row), LIST_ITEM);
     if (machineRow == null) return null;
-    const links = machineRow.querySelectorAll(CHECKOUT_MACHINE_NAME);
+    const links = dom.querySelectorAll(machineRow, CHECKOUT_MACHINE_NAME);
     if (links.length !== 1) return null;
     const name = this.englishTextOf(links[0]!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6215,7 +6215,7 @@ export class Translator {
     if (item === null || dom.localName(item) !== "li" || dom.lastElementChild(item) !== element || dom.children(item).length !== 2) return null;
     const name = dom.firstElementChild(dom.firstElementChild(item)!);
     if (name === null || dom.localName(name) !== "p") return null;
-    const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
+    const heading = dom.maybe.querySelector(dom.maybe.closest(dom.parent(item), "section"), ":scope > h2");
     return heading != null && isPluginCaption(this.englishTextOf(heading)) ? name : null;
   }
 
@@ -6225,7 +6225,7 @@ export class Translator {
    * section): the section's heading reads so in bb's English.
    */
   private inAuthorSection(row: Element): boolean {
-    const label = row.closest(AUTHOR_SECTION)?.querySelector(":scope > div:first-child > h2");
+    const label = dom.maybe.querySelector(dom.closest(row, AUTHOR_SECTION), ":scope > div:first-child > h2");
     return label != null && this.englishTextOf(label, true).trim() === "More from this author";
   }
 
@@ -6240,7 +6240,7 @@ export class Translator {
   private pluginNamesAt(heading: Element, hint: string): { readonly heading: Element; readonly names: readonly string[] } | null {
     const name = this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
     if (name.trim().length === 0) return null;
-    const next = heading.nextElementSibling;
+    const next = dom.nextElementSibling(heading);
     const tag = next === null ? "" : this.englishTextOf(next, true).trim();
     if (tag.length === 0) return { heading, names: [name] };
     return { heading, names: [name, ...taggedPluginNames(hint, name, tag)] };
@@ -6255,12 +6255,12 @@ export class Translator {
    */
   private accountRowName(element: Element): string | null {
     if (!dom.matches(element, "button") || dom.closest(element, ACCOUNT_POOL) === null) return null;
-    const handle = dom.matches(element, SORT_HANDLE) ? element : dom.parent(element)?.previousElementSibling;
-    const body = handle?.nextElementSibling;
-    if (handle == null || body == null || !handle.matches(SORT_HANDLE) || handle.parentElement?.childElementCount !== 2) return null;
+    const handle = dom.matches(element, SORT_HANDLE) ? element : dom.maybe.previousElementSibling(dom.parent(element));
+    const body = dom.maybe.nextElementSibling(handle);
+    if (handle == null || body == null || !dom.matches(handle, SORT_HANDLE) || dom.maybe.childElementCount(dom.parent(handle)) !== 2) return null;
     if (element !== handle && dom.parent(element) !== body) return null;
-    const open = body.firstElementChild;
-    const label = open !== null && open.matches("button[aria-label]") ? open.querySelector(ACCOUNT_LABEL) : null;
+    const open = dom.firstElementChild(body);
+    const label = open !== null && dom.matches(open, "button[aria-label]") ? dom.querySelector(open, ACCOUNT_LABEL) : null;
     if (label == null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6291,8 +6291,8 @@ export class Translator {
     if (page !== null) return page;
     if (!(dom.matches(element, "button") || lifecycleWrapper(element)) || automationRowAction(element) === null) return null;
     const row = dom.closest(element, RESOURCE_ROW);
-    if (row === null || row.closest(AUTOMATIONS) === null) return null;
-    const label = row.querySelector(AUTOMATION_ROW_NAME);
+    if (row === null || dom.closest(row, AUTOMATIONS) === null) return null;
+    const label = dom.querySelector(row, AUTOMATION_ROW_NAME);
     if (label === null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6329,12 +6329,12 @@ export class Translator {
   private resourcePageName(element: Element, root: string): string | null {
     if (!dom.matches(element, 'button[aria-haspopup="menu"]') || dom.closest(element, root) === null) return null;
     const controls = dom.parent(element);
-    const header = controls?.parentElement;
-    if (controls == null || header == null || header.lastElementChild !== controls || header.firstElementChild === controls) {
+    const header = dom.maybe.parent(controls);
+    if (controls == null || header == null || dom.lastElementChild(header) !== controls || dom.firstElementChild(header) === controls) {
       return null;
     }
-    const headings = header.querySelectorAll("h1");
-    if (headings.length !== 1 || !header.firstElementChild!.contains(headings[0]!)) return null;
+    const headings = dom.querySelectorAll(header, "h1");
+    if (headings.length !== 1 || !dom.contains(dom.firstElementChild(header)!, headings[0]!)) return null;
     const name = this.englishTextOf(headings[0]!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
@@ -6386,11 +6386,11 @@ export class Translator {
     if (hint === null || !hint.startsWith(REORDER_HINT)) return null;
     const name = hint.slice(REORDER_HINT.length);
     if (name.trim().length === 0) return null;
-    if (handle.matches(FOOTER_ICON)) return { name, label: null };
-    const row = handle.parentElement;
+    if (dom.matches(handle, FOOTER_ICON)) return { name, label: null };
+    const row = dom.parent(handle);
     if (row === null) return null;
-    for (const candidate of row.querySelectorAll("span,p")) {
-      if (candidate.childElementCount > 0 || handle.contains(candidate) || dom.contains(element, candidate)) continue;
+    for (const candidate of dom.querySelectorAll(row, "span,p")) {
+      if (dom.childElementCount(candidate) > 0 || dom.contains(handle, candidate) || dom.contains(element, candidate)) continue;
       if (this.englishTextOf(candidate, true, NAME_TEXT_LENGTH) === name) return { name, label: candidate };
     }
     return null;
@@ -6405,9 +6405,9 @@ export class Translator {
    */
   private shownLabel(name: string, label: Element | null): string {
     if (label === null) return resolveValue(this.dictionary, name, this.templates).output ?? name;
-    if (label.closest(PROTECTED_SELECTOR) !== null || this.keptAsWritten(label)) return name;
-    const text = label.firstChild;
-    if (text === null || text.nodeType !== Node.TEXT_NODE || label.childNodes.length !== 1) return name;
+    if (dom.closest(label, PROTECTED_SELECTOR) !== null || this.keptAsWritten(label)) return name;
+    const text = dom.firstChild(label);
+    if (text === null || dom.nodeType(text) !== Node.TEXT_NODE || dom.childNodes(label).length !== 1) return name;
     return this.labelText(text as Text, name).output ?? name;
   }
 
@@ -6424,7 +6424,7 @@ export class Translator {
     const holder = dom.parent(element);
     const card = holder !== null && dom.matches(holder, ROW_ACTION) ? dom.parent(holder) : holder;
     if (card == null || skillCardOf(element) !== card) return null;
-    const title = card.querySelector(SKILL_CARD_NAME);
+    const title = dom.querySelector(card, SKILL_CARD_NAME);
     if (title === null) return null;
     const name = this.englishTextOf(title, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -6437,18 +6437,18 @@ export class Translator {
    * it after bb's "Loading ", exactly as bb wrote it; `null` anywhere else.
    */
   private skillLoadingWords(words: Element): boolean {
-    const card = words.parentElement;
-    if (words.localName !== "span" || card === null || card.firstElementChild !== words || words.childNodes.length !== 2) return false;
-    if (!card.matches('[role="status"]') || card.closest(SKILLS) === null) return false;
-    const lead = words.firstChild!;
-    return lead.nodeType === Node.TEXT_NODE && words.lastChild!.nodeType === Node.TEXT_NODE && this.englishOf(lead as Text) === SKILL_LOADING;
+    const card = dom.parent(words);
+    if (dom.localName(words) !== "span" || card === null || dom.firstElementChild(card) !== words || dom.childNodes(words).length !== 2) return false;
+    if (!dom.matches(card, '[role="status"]') || dom.closest(card, SKILLS) === null) return false;
+    const lead = dom.firstChild(words)!;
+    return dom.nodeType(lead) === Node.TEXT_NODE && dom.nodeType(dom.lastChild(words)!) === Node.TEXT_NODE && this.englishOf(lead as Text) === SKILL_LOADING;
   }
 
   private skillLoadingName(element: Element): string | null {
     if (!dom.matches(element, "[aria-label]")) return null;
     const words = dom.firstElementChild(element);
     if (words === null || !this.skillLoadingWords(words)) return null;
-    const name = this.englishOf(words.lastChild as Text);
+    const name = this.englishOf(dom.lastChild(words) as Text);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
   }
 
@@ -6468,9 +6468,9 @@ export class Translator {
    */
   private skillBadgeNames(element: Element, hint: string): PlaceNames[] | null {
     const meta = dom.parent(element);
-    if (meta == null || !dom.matches(element, "span[aria-label]") || meta.childElementCount !== 1 || meta.localName !== "span") return null;
-    const name = meta.previousElementSibling;
-    if (name === null || !name.matches(SKILL_BADGE_NAME) || meta.parentElement?.childElementCount !== 2) {
+    if (meta == null || !dom.matches(element, "span[aria-label]") || dom.childElementCount(meta) !== 1 || dom.localName(meta) !== "span") return null;
+    const name = dom.previousElementSibling(meta);
+    if (name === null || !dom.matches(name, SKILL_BADGE_NAME) || dom.maybe.childElementCount(dom.parent(meta)) !== 2) {
       // A badge whose name went (bb took its heading off first) says no
       // name the place shows: English, never another template's reading.
       return dom.closest(element, SKILLS) !== null && SKILL_BADGE_WORDS.some((words) => hint.includes(words)) ? [] : null;
@@ -6503,13 +6503,13 @@ export class Translator {
   ): { readonly heading: Element; readonly names: readonly string[]; readonly id: string } | null {
     if (!dom.matches(element, 'button[role="switch"]')) return null;
     const header = dom.parent(element);
-    if (header === null || header.localName !== "header" || header.lastElementChild !== element) return null;
+    if (header === null || dom.localName(header) !== "header" || dom.lastElementChild(header) !== element) return null;
     const path = dom.defaultView(dom.ownerDocument(element)!)?.location.pathname ?? "";
     const id = pluginIdOfPath(path);
     if (id === null || !isPluginSettingsPath(path)) return null;
-    const headings = header.querySelectorAll("h1");
+    const headings = dom.querySelectorAll(header, "h1");
     if (headings.length !== 1) return null;
-    const heading = headings[0]!.firstElementChild?.localName === "span" ? headings[0]!.firstElementChild! : headings[0]!;
+    const heading = dom.maybe.localName(headings[0]!.firstElementChild) === "span" ? headings[0]!.firstElementChild! : headings[0]!;
     const name = this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : { heading, names: [], id };
   }
@@ -6544,7 +6544,7 @@ export class Translator {
   private shownPluginName(name: string, heading: Element): string {
     const resolution = resolveValue(this.dictionary, name);
     if (resolution.output === null) return name;
-    const text = heading.firstChild ?? heading;
+    const text = dom.firstChild(heading) ?? heading;
     const kept =
       this.pluginNames?.userEntry(resolution.entry) === false && this.showsPlugin(resolution.key, text, heading);
     return kept ? name : resolution.output;
@@ -6562,7 +6562,7 @@ export class Translator {
     const span = node.parentElement;
     const button = span === null ? null : dom.parent(span);
     if (span === null || button === null || dom.childNodes(span).length !== 1 || !dom.matches(span, PATH_LABEL_SELECTOR)) return null;
-    const label = pathComponentLabel(english, button.getAttribute("title") ?? "");
+    const label = pathComponentLabel(english, dom.attribute(button, "title") ?? "");
     if (label === null || resolveValue(this.dictionary, english, null, this.contextAt(node, span)).hit !== undefined) return null;
     return label;
   }
@@ -7466,10 +7466,10 @@ export class Translator {
     if (dom.matches(element, WORKFLOW_PROGRESS_WORDS_SELECTOR)) return this.workflowPhaseByBb(element);
     if (dom.matches(element, PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = dom.closest(element, PROJECT_CONTROL);
-      return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
+      return control !== null && dom.closest(control, NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
     }
     if (dom.matches(element, COMMIT_SELECTOR)) {
-      const sha = dom.parent(element)?.firstElementChild;
+      const sha = dom.maybe.firstElementChild(dom.parent(element));
       return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
     }
     if (dom.matches(element, MACHINE_GROUP_NAME_SELECTOR) || dom.matches(element, MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
@@ -7491,7 +7491,7 @@ export class Translator {
     const tab = dom.closest(element, "button") as HTMLButtonElement | null;
     const tabs = dom.closest(element, "[data-question-tabs]");
     if (tab === null || tabs === null) return false;
-    const position = [...tabs.querySelectorAll("button")].indexOf(tab) + 1;
+    const position = [...dom.querySelectorAll(tabs, "button")].indexOf(tab) + 1;
     return position > 0 && this.questionLabelByBb(element, this.englishTextOf(element, true), position);
   }
 
@@ -7510,10 +7510,10 @@ export class Translator {
    * phase of bb's.
    */
   private workflowPhaseByBb(element: Element): boolean {
-    if (!element.matches(PLUGIN_AGENTS_PHASE_TITLE_SELECTOR) || this.englishTextOf(element, true) !== WORKFLOW_UNPHASED_TITLE) {
+    if (!dom.matches(element, PLUGIN_AGENTS_PHASE_TITLE_SELECTOR) || this.englishTextOf(element, true) !== WORKFLOW_UNPHASED_TITLE) {
       return false;
     }
-    const group = element.closest(PLUGIN_WORKFLOW_GROUP);
+    const group = dom.closest(element, PLUGIN_WORKFLOW_GROUP);
     if (group === null) return false;
     for (let later = dom.nextElementSibling(group); later !== null; later = dom.nextElementSibling(later)) {
       if (dom.querySelector(later, PHASE_TITLE_IN_GROUP) !== null) return false;
@@ -7534,8 +7534,8 @@ export class Translator {
     for (let earlier = dom.previousElementSibling(element); earlier !== null; earlier = dom.previousElementSibling(earlier)) {
       const title = dom.querySelector(earlier, PHASE_TITLE_IN_GROUP);
       if (title === null) continue;
-      for (const child of title.childNodes) {
-        if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
+      for (const child of dom.childNodes(title)) {
+        if (dom.nodeType(child) === Node.TEXT_NODE) this.translateTextNode(child as Text);
       }
     }
   }
@@ -7595,7 +7595,7 @@ export class Translator {
     const tool =
       card === null
         ? this.childToolName(element, english)
-        : card.matches(APPROVAL_CARD_SELECTOR)
+        : dom.matches(card, APPROVAL_CARD_SELECTOR)
           ? this.askedToolLabel(card, english)
           : null;
     // An exact entry of the label reads it as a label like any other (bb's
@@ -7614,9 +7614,9 @@ export class Translator {
    * `/projects/<project>/threads/<id>`).
    */
   private noteChildToolPrompt(prompt: Element, english: string, label: boolean): void {
-    const link = prompt.previousElementSibling;
-    if (link === null || link.tagName !== "A") return;
-    const id = CHILD_THREAD_HREF.exec(link.getAttribute("href") ?? "")?.[1];
+    const link = dom.previousElementSibling(prompt);
+    if (link === null || dom.tagName(link) !== "A") return;
+    const id = CHILD_THREAD_HREF.exec(dom.attribute(link, "href") ?? "")?.[1];
     if (id === undefined) return;
     const noted = this.confirmedToolPrompts.get(id);
     if (!label) {
@@ -7651,7 +7651,7 @@ export class Translator {
     const tool = english.slice(RUNNING_TOOL.length);
     if (tool.trim().length === 0) return null;
     const row = dom.closest(element, CHILD_QUESTION_ROW);
-    const child = row !== null ? row.getAttribute("data-child-question-row") : this.toggleChild(element, english);
+    const child = row !== null ? dom.attribute(row, "data-child-question-row") : this.toggleChild(element, english);
     return child !== null && this.confirmedToolPrompts.get(child)?.has(english) === true ? tool : null;
   }
 
@@ -7664,19 +7664,19 @@ export class Translator {
    * prompt by its own time, not by the list's order.
    */
   private toggleChild(prompt: Element, english: string): string | null {
-    const toggle = prompt.closest(CHILD_THREADS_TOGGLE);
-    const title = prompt.parentElement?.querySelector(THREAD_TITLE)?.getAttribute("title") ?? null;
-    const controls = toggle?.getAttribute("aria-controls") ?? null;
+    const toggle = dom.closest(prompt, CHILD_THREADS_TOGGLE);
+    const title = dom.maybe.attribute(dom.maybe.querySelector(dom.parent(prompt), THREAD_TITLE), "title") ?? null;
+    const controls = dom.maybe.attribute(toggle, "aria-controls") ?? null;
     if (title === null || controls === null) return null;
-    const body = dom.getElementById(prompt.ownerDocument, controls);
+    const body = dom.getElementById(dom.ownerDocument(prompt), controls);
     if (body === null) return null;
     let found: string | null = null;
-    for (const row of body.querySelectorAll(CHILD_QUESTION_ROW)) {
-      const question = row.querySelector(CHILD_QUESTION);
-      if (question === null || question.parentElement?.querySelector(THREAD_TITLE)?.getAttribute("title") !== title) continue;
+    for (const row of dom.querySelectorAll(body, CHILD_QUESTION_ROW)) {
+      const question = dom.querySelector(row, CHILD_QUESTION);
+      if (question === null || dom.maybe.attribute(dom.maybe.querySelector(dom.parent(question), THREAD_TITLE), "title") !== title) continue;
       if (this.englishTextOf(question, true, NAME_TEXT_LENGTH) !== english) continue;
       if (found !== null) return null;
-      found = row.getAttribute("data-child-question-row");
+      found = dom.attribute(row, "data-child-question-row");
     }
     return found;
   }
@@ -7692,8 +7692,8 @@ export class Translator {
     const element = dom.elementOf(node);
     const card = element === null ? null : dom.closest(element, `${CHILD_THREADS_TOGGLE}, #${CHILD_THREADS_BODY}`);
     if (card === null) return;
-    const toggle = card.matches(CHILD_THREADS_TOGGLE) ? card : dom.documentQuerySelector(card.ownerDocument, CHILD_THREADS_TOGGLE);
-    const prompt = toggle?.querySelector(CHILD_QUESTION) ?? null;
+    const toggle = dom.matches(card, CHILD_THREADS_TOGGLE) ? card : dom.documentQuerySelector(dom.ownerDocument(card), CHILD_THREADS_TOGGLE);
+    const prompt = dom.maybe.querySelector(toggle, CHILD_QUESTION) ?? null;
     if (prompt !== null && prompt !== element) this.queue.add(prompt);
   }
 
@@ -7718,13 +7718,13 @@ export class Translator {
     let tool = this.askedTools.get(card);
     if (tool !== undefined) return tool;
     tool = null;
-    const ask = card.querySelector(APPROVAL_TOOL_SELECTOR);
-    const line = ask?.querySelector(ASK_TOOL_LINE) ?? null;
+    const ask = dom.querySelector(card, APPROVAL_TOOL_SELECTOR);
+    const line = dom.maybe.querySelector(ask, ASK_TOOL_LINE) ?? null;
     if (line !== null) {
       const text = this.englishTextOf(line, true, NAME_TEXT_LENGTH);
       tool = text.startsWith(ASK_TOOL_LEAD) ? text.slice(ASK_TOOL_LEAD.length) : null;
     } else {
-      const headline = ask?.querySelector(ASK_HEADLINE) ?? null;
+      const headline = dom.maybe.querySelector(ask, ASK_HEADLINE) ?? null;
       tool = headline === null ? null : this.englishTextOf(headline, true, NAME_TEXT_LENGTH);
     }
     if (tool !== null && tool.trim().length === 0) tool = null;
@@ -7758,12 +7758,12 @@ export class Translator {
       if (label) return false;
       // Beside a plugin's request for an agent's question bb writes the
       // request's title (`Fm`), as its shell does (#359).
-      if (card?.matches(QUESTION_SHELL_SELECTOR) === true) return !this.questionShellByBb(card);
+      if (dom.maybe.matches(card, QUESTION_SHELL_SELECTOR) === true) return !this.questionShellByBb(card);
       if (card === null || kind === null) return false;
       // A question that reads like bb's prompt ("User answer requested")
       // is the agent's where the card asks it: its `legend` holds each
       // question as written.
-      if (kind === "question" && [...card.querySelectorAll(QUESTION_LEGEND)].some((legend) => legend.textContent === english)) {
+      if (kind === "question" && [...dom.querySelectorAll(card, QUESTION_LEGEND)].some((legend) => dom.textContent(legend) === english)) {
         return true;
       }
       return !isBbChildPrompt(english, kind);
@@ -7778,12 +7778,12 @@ export class Translator {
     if (!dom.matches(row, TIMELINE_TITLE_SELECTOR)) return false;
     const pieces = rowPieces(row);
     const index = pieces.indexOf(element);
-    if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
-    if (element.matches(ROW_FILE_PIECE)) return true;
+    if (index < 1 || dom.matches(pieces[0]!, ROW_LINK)) return false;
+    if (dom.matches(element, ROW_FILE_PIECE)) return true;
     // After a lead built from a tool's name, the piece is the provider's
     // title, told from bb's decorations by its markup: also one that reads
     // like bb's duration ("3s", #358).
-    if (index === 1 && !element.matches(ROW_DECORATION) && isValueToolLead(this.pieceEnglish(pieces[0]!))) return true;
+    if (index === 1 && !dom.matches(element, ROW_DECORATION) && isValueToolLead(this.pieceEnglish(pieces[0]!))) return true;
     return isAgentRowPiece(
       pieces.map((piece) => (piece === element ? english : this.pieceEnglish(piece))),
       index,
@@ -7816,12 +7816,12 @@ export class Translator {
     const card = dom.matches(element, INLINE_CARD) ? element : dom.querySelector(element, CHILD_CARD_IN_BOX);
     // bb's card sits in a box of the panel; a plugin's request in bb's
     // wrapper inside the box (#359).
-    let box = card?.parentElement ?? null;
-    if (box !== null && box.matches(PLUGIN_REQUEST)) box = box.parentElement;
-    const prompt = box?.parentElement?.querySelector(CHILD_PROMPT_IN_PANEL);
-    if (prompt == null || !prompt.matches(CHILD_PROMPT_SELECTOR)) return;
-    for (const child of prompt.childNodes) {
-      if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
+    let box = dom.maybe.parent(card) ?? null;
+    if (box !== null && dom.matches(box, PLUGIN_REQUEST)) box = dom.parent(box);
+    const prompt = dom.maybe.querySelector(dom.maybe.parent(box), CHILD_PROMPT_IN_PANEL);
+    if (prompt == null || !dom.matches(prompt, CHILD_PROMPT_SELECTOR)) return;
+    for (const child of dom.childNodes(prompt)) {
+      if (dom.nodeType(child) === Node.TEXT_NODE) this.translateTextNode(child as Text);
     }
   }
 
@@ -7841,16 +7841,16 @@ export class Translator {
     // it: it may be a form (`dom`).
     const above = dom.parent(element);
     const shell = above === null ? null : dom.closest(above, INTERACTION_SHELL);
-    if (shell === null || !shell.matches(QUESTION_SHELL_SELECTOR)) return;
+    if (shell === null || !dom.matches(shell, QUESTION_SHELL_SELECTOR)) return;
     if (!dom.matches(element, QUESTION_FORM) && dom.querySelector(element, QUESTION_FORM) === null) return;
     this.translateAttributes(shell);
-    const toggle = shell.querySelector(QUESTION_SHELL_TOGGLE);
+    const toggle = dom.querySelector(shell, QUESTION_SHELL_TOGGLE);
     if (toggle !== null) {
-      for (const holder of [toggle, ...toggle.querySelectorAll("[title]")]) this.translateAttributes(holder);
-      const walker = dom.createTreeWalker(toggle.ownerDocument, toggle, NodeFilter.SHOW_TEXT);
+      for (const holder of [toggle, ...dom.querySelectorAll(toggle, "[title]")]) this.translateAttributes(holder);
+      const walker = dom.createTreeWalker(dom.ownerDocument(toggle), toggle, NodeFilter.SHOW_TEXT);
       for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) this.translateTextNode(text as Text);
     }
-    if (shell.matches(INLINE_CARD)) this.rereadChildPrompt(shell);
+    if (dom.matches(shell, INLINE_CARD)) this.rereadChildPrompt(shell);
   }
 
   /**
@@ -7906,7 +7906,7 @@ export class Translator {
    */
   private approvalLine(element: Element): boolean {
     // Any text's parent: it may be a form (`dom`).
-    return dom.matches(element, APPROVAL_DETAIL_SELECTOR) && element.closest(PROTECTED_SELECTOR) === null;
+    return dom.matches(element, APPROVAL_DETAIL_SELECTOR) && dom.closest(element, PROTECTED_SELECTOR) === null;
   }
 
   /**
@@ -7971,7 +7971,7 @@ export class Translator {
           : null;
     if (selector === null) return null;
     const value = dom.querySelector(element, PROJECT_VALUE);
-    if (value === null || !value.matches(selector) || this.namedByBb(value)) return null;
+    if (value === null || !dom.matches(value, selector) || this.namedByBb(value)) return null;
     const name = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
@@ -7998,36 +7998,36 @@ export class Translator {
    * project of that name gets only through the menu.
    */
   private projectFilterByBb(control: Element): boolean {
-    const value = control.querySelector(PROJECT_VALUE);
+    const value = dom.querySelector(control, PROJECT_VALUE);
     if (value === null) return false;
     const label = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
     const choiceByBb = (id: string) => id === PERSONAL_PROJECT || !id.startsWith("proj_");
     const seen = PROJECT_FILTERS.get(control);
-    const open = control.getAttribute("aria-expanded") === "true";
+    const open = dom.attribute(control, "aria-expanded") === "true";
     // Radix names the menu only while it is open; the menu that closes
     // plays its animation with the new selection, after the button lost
     // its `aria-controls`.
-    const menuId = control.getAttribute("aria-controls") || seen?.menuId || null;
-    let menu: Element | null = menuId === null ? null : dom.getElementById(control.ownerDocument, menuId);
+    const menuId = dom.attribute(control, "aria-controls") || seen?.menuId || null;
+    let menu: Element | null = menuId === null ? null : dom.getElementById(dom.ownerDocument(control), menuId);
     // A phone's drawer, when it is the only one of a project button.
     if (menu === null) {
-      const drawers = dom.documentQuerySelectorAll(control.ownerDocument, PROJECT_DRAWER);
+      const drawers = dom.documentQuerySelectorAll(dom.ownerDocument(control), PROJECT_DRAWER);
       if (drawers.length === 1) menu = drawers[0]!;
     }
     if (menu !== null) {
       const items = new Map<string, string[]>();
-      for (const item of menu.querySelectorAll(PROJECT_MENU_ITEM)) {
+      for (const item of dom.querySelectorAll(menu, PROJECT_MENU_ITEM)) {
         const name = this.englishTextOf(item, true, NAME_TEXT_LENGTH);
         const values = items.get(name);
-        if (values === undefined) items.set(name, [item.getAttribute("data-value")!]);
-        else values.push(item.getAttribute("data-value")!);
+        if (values === undefined) items.set(name, [dom.attribute(item, "data-value")!]);
+        else values.push(dom.attribute(item, "data-value")!);
       }
       // No item selected: searched away (the selection stays), or the
       // selected project is gone, and bb shows the list's first project.
-      let current = menu.querySelector(PROJECT_MENU_CURRENT)?.getAttribute("data-value") ?? null;
+      let current = dom.maybe.attribute(dom.querySelector(menu, PROJECT_MENU_CURRENT), "data-value") ?? null;
       if (current === null) {
-        const query = menu.querySelector<HTMLInputElement>(PROJECT_MENU_SEARCH)?.value ?? "";
-        current = query.length > 0 ? (seen?.selected ?? null) : (menu.querySelector(PROJECT_MENU_PROJECT)?.getAttribute("data-value") ?? null);
+        const query = dom.querySelector<HTMLInputElement>(menu, PROJECT_MENU_SEARCH)?.value ?? "";
+        current = query.length > 0 ? (seen?.selected ?? null) : (dom.maybe.attribute(dom.querySelector(menu, PROJECT_MENU_PROJECT), "data-value") ?? null);
       }
       PROJECT_FILTERS.set(control, { menuId, open, selected: current, items });
     } else if (seen !== undefined && seen.open && !open) {
@@ -8079,7 +8079,7 @@ export class Translator {
   private queueQueuedWait(element: Element | null): void {
     // bb 0.52.0's row (`Ut`) has one wait (`Pt`).
     // What bb changed, or its parent: either may be a form (`dom`).
-    const wait = element === null ? null : dom.closest(element, QUEUED_ROW)?.querySelector(QUEUED_WAIT);
+    const wait = element === null ? null : dom.maybe.querySelector(dom.closest(element, QUEUED_ROW), QUEUED_WAIT);
     if (wait != null) this.queue.add(wait);
   }
 
@@ -8119,12 +8119,12 @@ export class Translator {
   private mentionHintName(element: Element, attribute: string, english: string): string | null {
     if (attribute !== "title" || !dom.matches(element, MENTION_ROW)) return null;
     const label = dom.querySelector(element, MENTION_ROW_LABEL);
-    if (label === null || !label.matches(MENTION_NAME_LABEL_SELECTOR)) return null;
+    if (label === null || !dom.matches(label, MENTION_NAME_LABEL_SELECTOR)) return null;
     if (pluginSubtitle(label)) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     if (name.trim().length === 0) return null;
     let heading: string | null | undefined;
-    for (const [prefix, group] of MENTION_HINT_PREFIXES[label.previousElementSibling!.getAttribute("data-icon")!] ?? []) {
+    for (const [prefix, group] of MENTION_HINT_PREFIXES[dom.attribute(dom.previousElementSibling(label)!, "data-icon")!] ?? []) {
       if (!english.startsWith(prefix)) continue;
       // The group's heading tells bb's kind from a plugin's provider named
       // like it ("Section: Today" under "Section", not bb's "Sections"); a
@@ -8155,15 +8155,15 @@ export class Translator {
     const known = this.mentionKindGroups.get(group);
     if (known !== undefined) return known;
     let kind = true;
-    for (const row of group.querySelectorAll(MENTION_ROW)) {
-      const label = row.querySelector(MENTION_ROW_LABEL);
+    for (const row of dom.querySelectorAll(group, MENTION_ROW)) {
+      const label = dom.querySelector(row, MENTION_ROW_LABEL);
       const english = this.originalAttribute(row, "title");
-      if (label === null || english === null || !label.matches(MENTION_NAME_LABEL_SELECTOR) || pluginSubtitle(label)) {
+      if (label === null || english === null || !dom.matches(label, MENTION_NAME_LABEL_SELECTOR) || pluginSubtitle(label)) {
         kind = false;
         break;
       }
       const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
-      const prefixes = MENTION_HINT_PREFIXES[label.previousElementSibling!.getAttribute("data-icon")!] ?? [];
+      const prefixes = MENTION_HINT_PREFIXES[dom.attribute(dom.previousElementSibling(label)!, "data-icon")!] ?? [];
       const reads = prefixes.some(([prefix, of]) => {
         if (of !== heading || !english.startsWith(prefix)) return false;
         const value = english.slice(prefix.length);
@@ -8210,11 +8210,11 @@ export class Translator {
    */
   private mentionCommandHint(element: Element, english: string): string | null | undefined {
     const label = dom.querySelector(element, MENTION_ROW_LABEL);
-    if (label === null || !label.matches(MENTION_LABEL_SELECTOR)) return undefined;
+    if (label === null || !dom.matches(label, MENTION_LABEL_SELECTOR)) return undefined;
     const details = dom.querySelector(element, MENTION_COMMAND_DETAILS);
     // A row with a description has it as its hint, also one that reads
     // as the command's name; without one the hint is the name.
-    if (details !== null && details.querySelector(MENTION_COMMAND_DESCRIPTION) !== null) {
+    if (details !== null && dom.querySelector(details, MENTION_COMMAND_DESCRIPTION) !== null) {
       if (this.mentionGroupHeading(element) === BUILT_IN_COMMANDS_HEADING) return undefined;
       return this.userLabel(element, element, english) ? undefined : null;
     }
@@ -8253,9 +8253,9 @@ export class Translator {
    * shape and the command's name or description as its hint.
    */
   private mentionPluginRow(row: Element, english = this.originalAttribute(row, "title")): boolean {
-    const label = row.querySelector(MENTION_ROW_LABEL);
-    if (english === null || label === null || !label.matches(MENTION_PLUGIN_LABEL_SELECTOR)) return false;
-    if (label.nextElementSibling?.hasAttribute("dir") === true) return false;
+    const label = dom.querySelector(row, MENTION_ROW_LABEL);
+    if (english === null || label === null || !dom.matches(label, MENTION_PLUGIN_LABEL_SELECTOR)) return false;
+    if (dom.maybe.hasAttribute(dom.nextElementSibling(label), "dir") === true) return false;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length > 0 && english.length > name.length + 2 && english.endsWith(`: ${name}`);
   }
@@ -8276,7 +8276,7 @@ export class Translator {
    * reads as that provider's.
    */
   private mentionProvider(row: Element): string | null {
-    const group = row.closest(MENTION_GROUP);
+    const group = dom.closest(row, MENTION_GROUP);
     return group === null ? null : this.mentionGroupProvider(group);
   }
 
@@ -8296,22 +8296,22 @@ export class Translator {
   private mentionGroupProvider(group: Element): string | null {
     const known = this.mentionGroups.get(group);
     if (known !== undefined) return known;
-    const heading = group.querySelector(MENTION_GROUP_HEADING);
+    const heading = dom.querySelector(group, MENTION_GROUP_HEADING);
     const label = heading === null ? null : this.englishTextOf(heading, true);
     const icon = label === null ? undefined : BUILT_IN_MENTION_PROVIDERS.get(label);
     let provider: string | null = null;
     if (icon !== undefined) {
-      const rows = group.querySelectorAll(MENTION_ROW);
+      const rows = dom.querySelectorAll(group, MENTION_ROW);
       provider = label;
       for (const row of rows) {
         const english = this.originalAttribute(row, "title");
-        const lead = row.querySelector(MENTION_ROW_LABEL)?.previousElementSibling ?? null;
+        const lead = dom.maybe.previousElementSibling(dom.querySelector(row, MENTION_ROW_LABEL)) ?? null;
         if (
           english === null ||
           !english.startsWith(`${label}: `) ||
           lead === null ||
-          lead.getAttribute("data-icon") !== icon ||
-          lead.hasAttribute("data-plugin-icon-asset") ||
+          dom.attribute(lead, "data-icon") !== icon ||
+          dom.hasAttribute(lead, "data-plugin-icon-asset") ||
           !this.mentionProviderItem(row, english)
         ) {
           provider = null;
@@ -8335,11 +8335,11 @@ export class Translator {
    * row's label.
    */
   private mentionSlotByBb(element: Element): boolean {
-    if (element.matches(MENTION_GROUP_HEADING_SELECTOR)) return this.mentionHeadingByBb(element);
-    const row = element.closest(MENTION_ROW);
+    if (dom.matches(element, MENTION_GROUP_HEADING_SELECTOR)) return this.mentionHeadingByBb(element);
+    const row = dom.closest(element, MENTION_ROW);
     if (row === null) return false;
-    if (element.matches(MENTION_COMMAND_DETAIL_SELECTOR)) return this.mentionGroupHeading(row) === BUILT_IN_COMMANDS_HEADING;
-    if (element.matches(MENTION_PLUGIN_SUBTITLE_SELECTOR)) return this.mentionProvider(row) === TASKS_MENTION_PROVIDER;
+    if (dom.matches(element, MENTION_COMMAND_DETAIL_SELECTOR)) return this.mentionGroupHeading(row) === BUILT_IN_COMMANDS_HEADING;
+    if (dom.matches(element, MENTION_PLUGIN_SUBTITLE_SELECTOR)) return this.mentionProvider(row) === TASKS_MENTION_PROVIDER;
     return false;
   }
 
@@ -8352,8 +8352,8 @@ export class Translator {
    * label is its plugin's content.
    */
   private mentionHeadingByBb(heading: Element): boolean {
-    const group = heading.closest(MENTION_GROUP);
-    const first = group?.querySelector(MENTION_ROW) ?? null;
+    const group = dom.closest(heading, MENTION_GROUP);
+    const first = dom.maybe.querySelector(group, MENTION_ROW) ?? null;
     if (first === null || !this.mentionProviderItem(first)) return true;
     return this.mentionGroupProvider(group!) !== null;
   }
@@ -8370,8 +8370,8 @@ export class Translator {
    */
   private mentionTaskSubtitle(node: Text, english: string): string | null | undefined {
     const subtitle = node.parentElement;
-    if (subtitle === null || dom.localName(subtitle) !== "span" || !subtitle.matches(MENTION_PLUGIN_SUBTITLE_SELECTOR)) return undefined;
-    const row = subtitle.closest(MENTION_ROW);
+    if (subtitle === null || dom.localName(subtitle) !== "span" || !dom.matches(subtitle, MENTION_PLUGIN_SUBTITLE_SELECTOR)) return undefined;
+    const row = dom.closest(subtitle, MENTION_ROW);
     if (row === null || this.mentionProvider(row) !== TASKS_MENTION_PROVIDER) return undefined;
     if (this.userLabel(node, subtitle, english)) return undefined;
     const at = english.lastIndexOf(MENTION_HINT_SEPARATOR) + MENTION_HINT_SEPARATOR.length;
@@ -8386,7 +8386,7 @@ export class Translator {
    * rows' list), or `null` where the row has no such heading.
    */
   private mentionGroupHeading(row: Element): string | null {
-    const label = row.closest(MENTION_GROUP)?.querySelector(MENTION_GROUP_HEADING) ?? null;
+    const label = dom.maybe.querySelector(dom.closest(row, MENTION_GROUP), MENTION_GROUP_HEADING) ?? null;
     return label === null ? null : this.englishTextOf(label, true);
   }
 
@@ -8412,7 +8412,7 @@ export class Translator {
     // the thread's title alone is never a label.
     if ((badge !== null || project !== null) && this.userLabel(element, element, english)) return undefined;
     // The badge's full word: its only text, or its first span of two.
-    const word = badge === null ? null : (badge.firstElementChild ?? badge);
+    const word = badge === null ? null : (dom.firstElementChild(badge) ?? badge);
     const relation = word === null ? null : this.englishTextOf(word, true);
     if (relation !== null) {
       if (relation.length === 0 || !rest.endsWith(`${MENTION_HINT_SEPARATOR}${relation}`)) return null;
@@ -8424,7 +8424,7 @@ export class Translator {
     if (relation === null) return null;
     // Read as the badge's text is, a context entry of its markup included
     // ("parent", `mention-relation`, #302).
-    const output = resolveValue(this.dictionary, relation, this.templates, this.contextAt(word!.firstChild ?? word!, word!)).output;
+    const output = resolveValue(this.dictionary, relation, this.templates, this.contextAt(dom.firstChild(word!) ?? word!, word!)).output;
     return output === null ? null : `${rest}${MENTION_HINT_SEPARATOR}${output}`;
   }
 
@@ -8536,7 +8536,7 @@ export class Translator {
     if (!dom.matches(parent, USAGE_WINDOW_NAME_SELECTOR)) return null;
     // A short name is bb's only where bb shortened the window's name its
     // button's hints hold: a provider's own "1d usage" is a name.
-    const button = parent.closest(USAGE_PANEL_WINDOW_SELECTOR);
+    const button = dom.closest(parent, USAGE_PANEL_WINDOW_SELECTOR);
     const title = button === null ? null : this.englishAttribute(button, "title");
     const ariaLabel = button === null ? null : this.englishAttribute(button, "aria-label");
     const window = title === null || ariaLabel === null ? null : (splitUsageHints(title, ariaLabel)?.window ?? null);
@@ -8601,7 +8601,7 @@ export class Translator {
     const decoration = dom.lastElementChild(element);
     if (decoration === null || decoration === dom.firstElementChild(element)) return null;
     const word = split.single ? this.rowStatusWord(decoration, split.status, split.duration) : null;
-    if (split.single ? word === null : !decoration.matches(SUMMARY_STATUS_SELECTOR) || this.pieceEnglish(decoration) !== split.status) {
+    if (split.single ? word === null : !dom.matches(decoration, SUMMARY_STATUS_SELECTOR) || this.pieceEnglish(decoration) !== split.status) {
       return null;
     }
     // A single row's hint is bb's only around one of bb's labels: a
@@ -8610,7 +8610,7 @@ export class Translator {
     // even where it reads like a key ("Build (3s, error)") or a template
     // ("Ran {name}" of "Ran (3s, error)"): the whole hint stays as written,
     // and it is no missing string.
-    if (word !== null && (!SINGLE_ROW_LABELS.has(split.summary) || word.matches(SYSTEM_ROW_STATUS))) {
+    if (word !== null && (!SINGLE_ROW_LABELS.has(split.summary) || dom.matches(word, SYSTEM_ROW_STATUS))) {
       return { output: null, summary: split.summary, known: true };
     }
     const summary = resolveValue(this.dictionary, split.summary, this.templates, this.contextAt(element, element));
@@ -8619,7 +8619,7 @@ export class Translator {
       this.dictionary,
       split.status,
       this.templates,
-      word === null ? null : this.contextAt(word.firstChild ?? word, word),
+      word === null ? null : this.contextAt(dom.firstChild(word) ?? word, word),
     );
     const text = (resolution: Resolution) =>
       resolution.via === undefined || resolution.hit === undefined || resolution.hit.length === 0 ? null : resolution.hit;
@@ -8667,13 +8667,13 @@ export class Translator {
    * `null` where the decoration reads otherwise.
    */
   private rowStatusWord(decoration: Element, word: string, duration: string | null): Element | null {
-    const status = decoration.lastElementChild;
-    if (status === null || !status.matches(TIMELINE_ROW_STATUS_SELECTOR) || this.pieceEnglish(status) !== word) return null;
-    const before = status.previousElementSibling;
+    const status = dom.lastElementChild(decoration);
+    if (status === null || !dom.matches(status, TIMELINE_ROW_STATUS_SELECTOR) || this.pieceEnglish(status) !== word) return null;
+    const before = dom.previousElementSibling(status);
     if (duration === null) return before === null ? status : null;
     return before !== null &&
-      before.previousElementSibling === null &&
-      before.matches(ROW_DURATION) &&
+      dom.previousElementSibling(before) === null &&
+      dom.matches(before, ROW_DURATION) &&
       this.pieceEnglish(before) === duration
       ? status
       : null;
@@ -8780,7 +8780,7 @@ export class Translator {
    * name beside it in its `label`, kept as written (`MACHINE_NAME_SELECTOR`).
    */
   private machineCheckbox(element: Element, english: string): boolean {
-    const name = dom.matches(element, MACHINE_CHECKBOX_SELECTOR) ? dom.parent(element)?.querySelector(MACHINE_CHECKBOX_NAME) : null;
+    const name = dom.matches(element, MACHINE_CHECKBOX_SELECTOR) ? dom.maybe.querySelector(dom.parent(element), MACHINE_CHECKBOX_NAME) : null;
     return name != null && this.englishTextOf(name, true, NAME_TEXT_LENGTH) === english;
   }
 
@@ -8791,9 +8791,9 @@ export class Translator {
    */
   private agentRow(row: Element): boolean {
     // Its first child may be a form (`dom`).
-    const link = row.firstElementChild;
+    const link = dom.firstElementChild(row);
     if (link !== null && dom.matches(link, ROW_LINK)) return false;
-    if (row.matches(REASONING_TITLE_SELECTOR)) return this.headingRow(row, "row");
+    if (dom.matches(row, REASONING_TITLE_SELECTOR)) return this.headingRow(row, "row");
     // A lead built from a tool's name before a piece of the provider's, told
     // from bb's decorations by its markup (#358).
     const first = dom.firstElementChild(row);
@@ -8848,7 +8848,7 @@ export class Translator {
     for (let child = dom.firstChild(parent); child !== null; child = dom.nextSibling(child)) {
       read += 1;
       if (read > SENTENCE_NODES) return null;
-      if (child.nodeType !== Node.TEXT_NODE || this.englishOf(child as Text).trim().length === 0) continue;
+      if (dom.nodeType(child) !== Node.TEXT_NODE || this.englishOf(child as Text).trim().length === 0) continue;
       if (texts.length === NAME_SENTENCE_PIECES) return null;
       texts.push(child as Text);
     }
@@ -9136,7 +9136,7 @@ export class Translator {
     // its id (#246).
     if (dom.localName(element) === "header" && path !== undefined && isPluginSettingsPath(path)) {
       const id = pluginIdOfPath(path);
-      if (id !== null && plugin.ids.has(id) && dom.lastElementChild(element)?.matches('button[role="switch"]') === true) return true;
+      if (id !== null && plugin.ids.has(id) && dom.maybe.matches(dom.lastElementChild(element), 'button[role="switch"]') === true) return true;
     }
     if (!marksShown(element)) return false;
     const here = path === undefined ? null : pluginIdOfPath(path);
@@ -9196,14 +9196,14 @@ export class Translator {
     }
 
     const item = dom.parent(parent);
-    if (item === null || item.localName !== "li" || texts[0] !== element || dom.closest(element, "button") !== null) return false;
+    if (item === null || dom.localName(item) !== "li" || texts[0] !== element || dom.closest(element, "button") !== null) return false;
     const label = `${VIEW_DETAILS_FOR}${key}`;
-    const named = [...item.querySelectorAll("button")].some(
+    const named = [...dom.querySelectorAll(item, "button")].some(
       (button) =>
         !dom.contains(parent, button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
     );
     if (!named) return false;
-    const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
+    const heading = dom.maybe.querySelector(dom.maybe.closest(dom.parent(item), "section"), ":scope > h2");
     return heading != null && isPluginCaption(this.englishTextOf(heading));
   }
 
@@ -9290,13 +9290,13 @@ export class Translator {
       ancestorAriaLabels: () => this.ancestorAriaLabels(element === self && element !== null ? dom.parent(element) : element),
       siblingTexts: () => this.siblingTexts(self, element),
       settingsSection: () => {
-        const title = (element === null ? null : dom.closest(element, SETTINGS_SECTION))?.getAttribute("data-settings-anchor");
+        const title = dom.maybe.attribute(element === null ? null : dom.closest(element, SETTINGS_SECTION), "data-settings-anchor");
         return title === null || title === undefined ? null : normalizeKey(title);
       },
       timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
       siblingIcons: () => this.siblingIcons(self, element),
       inMarkup: (markup) => inMarkup(self, element, markup),
-      plugin: () => (element === null ? null : dom.closest(element, "[data-bb-plugin]"))?.getAttribute("data-bb-plugin") ?? null,
+      plugin: () => dom.maybe.attribute(element === null ? null : dom.closest(element, "[data-bb-plugin]"), "data-bb-plugin") ?? null,
     };
   }
 
@@ -9401,7 +9401,7 @@ export class Translator {
       (english) => translateValue(this.dictionary, english, this.templates),
       this.foundPlaceholders,
     );
-    this.removePlaceholderStyle = installPlaceholderStyle(this.root.ownerDocument, css);
+    this.removePlaceholderStyle = installPlaceholderStyle(dom.ownerDocument(this.root), css);
     this.pageEpoch += 1;
   }
 
@@ -9423,9 +9423,9 @@ export class Translator {
     const own = dom.matches(element, EDITOR_PLACEHOLDER_SELECTOR) ? [element] : [];
     let added = false;
     for (const candidate of [...own, ...dom.querySelectorAll(element, EDITOR_PLACEHOLDER_SELECTOR)]) {
-      const value = candidate.getAttribute("data-placeholder");
+      const value = dom.attribute(candidate, "data-placeholder");
       if (value === null || this.placeholderRules.has(value) || this.placeholderMisses.has(value)) continue;
-      if (editorKept(candidate.closest(EDITOR_SELECTOR)!)) continue;
+      if (editorKept(dom.closest(candidate, EDITOR_SELECTOR)!)) continue;
       if (translateValue(this.dictionary, value, this.templates) === null) {
         // Forgotten all at once when it grows: looked up again, never stuck.
         if (this.placeholderMisses.size >= MAX_FOUND_PLACEHOLDERS) this.placeholderMisses = new Set();
@@ -9563,13 +9563,13 @@ export class Translator {
   private rereadDrawerTitles(): void {
     if (!this.drawersDue) return;
     this.drawersDue = false;
-    const document = this.root.ownerDocument ?? globalThis.document;
+    const document = dom.ownerDocument(this.root) ?? globalThis.document;
     for (const sheet of dom.documentQuerySelectorAll(document, GROUP_SHEET)) {
       try {
-        const id = sheet.getAttribute("aria-labelledby");
+        const id = dom.attribute(sheet, "aria-labelledby");
         const heading = id === null || id.length === 0 ? null : dom.getElementById(document, id);
-        if (heading === null || !sheet.contains(heading)) continue;
-        for (const child of [...heading.childNodes]) if (dom.isText(child)) this.translateTextNode(child);
+        if (heading === null || !dom.contains(sheet, heading)) continue;
+        for (const child of [...dom.childNodes(heading)]) if (dom.isText(child)) this.translateTextNode(child);
       } catch (error) {
         this.survive(error, sheet);
       }
@@ -9578,7 +9578,7 @@ export class Translator {
 
   /** Whether a drawer is on the page (`GROUP_SHEET`), looked up once a batch of bb's changes (`drawerSeen`). */
   private drawerOpen(): boolean {
-    this.drawerSeen ??= dom.documentQuerySelector(this.root.ownerDocument ?? globalThis.document, GROUP_SHEET) !== null;
+    this.drawerSeen ??= dom.documentQuerySelector(dom.ownerDocument(this.root) ?? globalThis.document, GROUP_SHEET) !== null;
     return this.drawerSeen;
   }
 
@@ -9761,7 +9761,7 @@ export class Translator {
     // Any text's parent: it may be a form (`dom`).
     const row = dom.closest(place, "[data-sidebar-rename-row]");
     if (row === null) return false;
-    for (const element of row.querySelectorAll("[aria-label]")) {
+    for (const element of dom.querySelectorAll(row, "[aria-label]")) {
       const label = normalizeKey(this.originalAttribute(element, "aria-label") ?? "");
       if (label !== text && label.includes(text) && namesIn(label).includes(text)) return true;
     }
@@ -9863,9 +9863,9 @@ function sortRowHandle(element: Element): Element | null {
 function personNamedGroup(element: Element): { readonly name: string; readonly label: Element } | null {
   const row = dom.closest(element, SIDEBAR_ROW);
   if (row === null) return null;
-  const own = (found: Element) => found.closest(SIDEBAR_ROW) === row;
-  if ([...row.querySelectorAll(THREAD_LINK)].some(own)) return null;
-  const project = dom.closest(row, PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
+  const own = (found: Element) => dom.closest(found, SIDEBAR_ROW) === row;
+  if ([...dom.querySelectorAll(row, THREAD_LINK)].some(own)) return null;
+  const project = dom.maybe.attribute(dom.closest(row, PROJECT_GROUP), "data-sidebar-project-id");
   if (
     dom.closest(row, SECTION_GROUP) === null &&
     (project === undefined || project === PERSONAL_PROJECT) &&
@@ -9875,8 +9875,8 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
   }
   // The header's name, exactly as bb wrote it: with its `title` in a
   // top-level header, without one in a section nested in a project.
-  const label = [...row.querySelectorAll(GROUP_NAME)].find(own);
-  const name = label?.getAttribute("title") || label?.textContent || "";
+  const label = [...dom.querySelectorAll(row, GROUP_NAME)].find(own);
+  const name = dom.maybe.attribute(label, "title") || dom.maybe.textContent(label) || "";
   return label === undefined || name.trim().length === 0 ? null : { name, label };
 }
 
@@ -9911,7 +9911,7 @@ class NamedPlaces {
   private readonly document: Document;
 
   constructor(root: Node) {
-    this.document = root.ownerDocument ?? (root as Document);
+    this.document = dom.ownerDocument(root) ?? (root as Document);
     this.path = dom.defaultView(this.document)?.location.pathname ?? "";
   }
 
@@ -9985,13 +9985,13 @@ class NamedPlaces {
     if (pluginIdOfPath(this.path) !== null) {
       const heading =
         dom.closest(element, "h1") ??
-        dom.closest(element, "h1 + *")?.previousElementSibling ??
+        dom.maybe.previousElementSibling(dom.closest(element, "h1 + *")) ??
         (deep ? dom.querySelector(element, "h1") : null);
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
       // A plugin's settings: the switch beside the heading names the plugin
       // by its id and says its name as the heading shows it (#246).
-      const header = isPluginSettingsPath(this.path) ? heading?.closest("header") : null;
+      const header = isPluginSettingsPath(this.path) ? dom.maybe.closest(heading, "header") : null;
       if (header != null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
     // A plugin's settings: the switch at the header's end tells whose the
@@ -9999,7 +9999,7 @@ class NamedPlaces {
     // or removes it (#246).
     if (isPluginSettingsPath(this.path)) {
       const header = dom.closest(element, "header");
-      const heading = header?.querySelector("h1");
+      const heading = dom.maybe.querySelector(header, "h1");
       if (heading != null && !dom.contains(heading, element)) this.texts.add(heading);
       if (header != null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
@@ -10035,7 +10035,7 @@ class NamedPlaces {
     if (banner !== null) this.read(banner, ":scope > button[aria-label]");
     this.changed.add(element);
     const section = dom.closest(element, AUTHOR_SECTION);
-    if (section !== null && section.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
+    if (section !== null && dom.maybe.contains(dom.firstElementChild(section), element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
     const heading = dom.closest(element, "h1") ?? (deep ? dom.querySelector(element, "h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
@@ -10136,7 +10136,7 @@ const MACHINE_TOKEN_TITLE = ":scope > div:first-child > div:first-child > span:f
 function machineTokenRowOf(element: Element): Element | null {
   const row = dom.closest(element, LIST_ITEM);
   const title = row === null ? null : dom.querySelector(row, MACHINE_TOKEN_TITLE);
-  return row === null || title === null || !title.matches(MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
+  return row === null || title === null || !dom.matches(title, MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
 }
 
 /** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */
@@ -10170,9 +10170,9 @@ function pluginHeaderControlsBeside(element: Element): Element | null {
  * without exactly one.
  */
 function sheetProjectId(sheet: Element): string | null {
-  const links = sheet.querySelectorAll(SHEET_PROJECT_LINK);
+  const links = dom.querySelectorAll(sheet, SHEET_PROJECT_LINK);
   if (links.length !== 1) return null;
-  const href = links[0]!.getAttribute("href") ?? "";
+  const href = dom.attribute(links[0]!, "href") ?? "";
   return /\/settings\/projects\/([^/?#]+)\/?$/.exec(href)?.[1] ?? null;
 }
 
@@ -10229,8 +10229,8 @@ function splitPluginDisplayName(display: string): { readonly name: string; reado
 function lifecycleWrapper(element: Element): boolean {
   return (
     dom.matches(element, "span[tabindex]") &&
-    element.childElementCount === 1 &&
-    dom.firstElementChild(element)!.matches('button[role="switch"]')
+    dom.childElementCount(element) === 1 &&
+    dom.matches(dom.firstElementChild(element)!, 'button[role="switch"]')
   );
 }
 
@@ -10271,7 +10271,7 @@ function accountRowOf(element: Element): Element | null {
  * heading in its first. `null` for another `h1`.
  */
 function resourceHeaderControls(heading: Element): Element | null {
-  if (heading.closest(`${AUTOMATIONS},${SKILLS}`) === null) return null;
+  if (dom.closest(heading, `${AUTOMATIONS},${SKILLS}`) === null) return null;
   let header = dom.parent(heading);
   for (let depth = 0; header !== null && depth < 5; depth += 1, header = dom.parent(header)) {
     const first = dom.firstElementChild(header);
@@ -10335,16 +10335,16 @@ function catalogCardOf(element: Element): Element | null {
  * a badge beside it ("Official") is bb's.
  */
 function isMarketplaceTitle(node: Node): boolean {
-  if (node.nodeType !== Node.TEXT_NODE) return false;
+  if (dom.nodeType(node) !== Node.TEXT_NODE) return false;
   // Any text's parent and the two above it: any may be a form (`dom`).
-  const title = node.parentElement;
+  const title = dom.parent(node);
   const details = title === null ? null : dom.parent(title);
   const row = details === null ? null : dom.parent(details);
   if (title === null || details === null || row === null || dom.firstChild(title) !== node || dom.firstElementChild(details) !== title) return false;
   if (dom.localName(row) !== "li" || dom.children(row).length !== 2 || dom.firstElementChild(row) !== details) return false;
-  const next = node.nextSibling;
+  const next = dom.nextSibling(node);
   if (next === null || !dom.isElement(next) || !dom.matches(next, MARKETPLACE_ID)) return false;
-  return MARKETPLACES_PATH.test(dom.maybe.defaultView(node.ownerDocument)?.location.pathname ?? "");
+  return MARKETPLACES_PATH.test(dom.maybe.defaultView(dom.ownerDocument(node))?.location.pathname ?? "");
 }
 
 /**
@@ -10357,7 +10357,7 @@ function notRunningRowOf(element: Element): Element | null {
   // Anything bb changed: it may be a form (`dom`).
   const item = dom.closest(element, "section > ul > li");
   if (item === null || dom.children(item).length !== 2 || !dom.matches(dom.lastElementChild(item)!, "button")) return null;
-  return item.closest(CATALOG_RESULTS) === null ? null : item;
+  return dom.closest(item, CATALOG_RESULTS) === null ? null : item;
 }
 
 /**
@@ -10385,15 +10385,15 @@ function skillCardOf(element: Element): Element | null {
  * `h1`, another layout, or off a plugin's page (`…/plugins/<id>`).
  */
 function pluginHeaderControls(heading: Element): Element | null {
-  const path = dom.defaultView(heading.ownerDocument)?.location.pathname;
-  if (path === undefined || pluginIdOfPath(path) === null || !heading.matches("h1")) return null;
+  const path = dom.defaultView(dom.ownerDocument(heading))?.location.pathname;
+  if (path === undefined || pluginIdOfPath(path) === null || !dom.matches(heading, "h1")) return null;
   let header = dom.parent(heading);
   for (let depth = 0; header !== null && depth < 4; depth += 1, header = dom.parent(header)) {
     const first = dom.firstElementChild(header);
     const last = dom.lastElementChild(header);
     if (first === null || last === null || first === last || !dom.contains(first, heading)) continue;
-    if (last.contains(heading) || last.querySelector("button[aria-label]") === null) continue;
-    return header.querySelectorAll("h1").length === 1 ? last : null;
+    if (dom.contains(last, heading) || dom.querySelector(last, "button[aria-label]") === null) continue;
+    return dom.querySelectorAll(header, "h1").length === 1 ? last : null;
   }
   return null;
 }
@@ -10447,7 +10447,7 @@ function keepsToControls(found: RowPieces, match: RowMatch): boolean {
       if (!dom.matches(element, ROW_CONTROL)) continue;
       // A control's nodes lie together in document order: holding the
       // first piece and the last, it holds every piece between them.
-      if (!element.contains(first) || !element.contains(last)) return false;
+      if (!dom.contains(element, first) || !dom.contains(element, last)) return false;
       break;
     }
   }
@@ -10482,7 +10482,7 @@ function controlChanged(element: Element, name: "href" | "role", old: string | n
 function threadToggleTitle(element: Element): string | null {
   if (!dom.matches(element, THREAD_TOGGLE)) return null;
   // The selector holds the row's link right before the toggle's span.
-  const title = threadTitle(dom.parent(element)!.previousElementSibling!);
+  const title = threadTitle(dom.previousElementSibling(dom.parent(element)!)!);
   return title === null || title.trim().length === 0 ? null : title;
 }
 
@@ -10493,12 +10493,12 @@ function threadToggleTitle(element: Element): string | null {
  * as while the title is being edited, or several that differ.
  */
 function threadTitle(link: Element): string | null {
-  const row = link.closest(SIDEBAR_ROW);
+  const row = dom.closest(link, SIDEBAR_ROW);
   if (row === null) return null;
   let found: string | null = null;
-  for (const title of row.querySelectorAll(THREAD_TITLE)) {
-    if (title.closest(SIDEBAR_ROW) !== row) continue;
-    const value = title.getAttribute("title");
+  for (const title of dom.querySelectorAll(row, THREAD_TITLE)) {
+    if (dom.closest(title, SIDEBAR_ROW) !== row) continue;
+    const value = dom.attribute(title, "title");
     if (value === null) continue;
     if (found !== null && found !== value) return null;
     found = value;
@@ -10519,7 +10519,7 @@ function machineRowName(element: Element, attribute: string): { readonly name: s
     dom.closest(element, MACHINE_ROW) ?? (attribute === "aria-label" ? dom.closest(element, CONCURRENCY_HOST_ROW_SELECTOR) : null);
   // The row may be a form (`dom`).
   const label = row === null ? null : dom.querySelector(row, MACHINE_NAME_SELECTOR);
-  const name = label?.textContent ?? "";
+  const name = dom.maybe.textContent(label) ?? "";
   return label == null || name.trim().length === 0 ? null : { name, label };
 }
 
@@ -10529,9 +10529,9 @@ function machineRowName(element: Element, attribute: string): { readonly name: s
  * the first, the pressed tab's place with several.
  */
 function questionPosition(field: Element): number {
-  const tabs = field.closest(QUESTION_FORM_SELECTOR)?.querySelector("[data-question-tabs]");
+  const tabs = dom.maybe.querySelector(dom.closest(field, QUESTION_FORM_SELECTOR), "[data-question-tabs]");
   if (tabs == null) return 1;
-  const pressed = [...tabs.querySelectorAll("button")].findIndex((tab) => tab.getAttribute("aria-pressed") === "true");
+  const pressed = [...dom.querySelectorAll(tabs, "button")].findIndex((tab) => tab.getAttribute("aria-pressed") === "true");
   return pressed < 0 ? 1 : pressed + 1;
 }
 
@@ -10540,14 +10540,14 @@ function questionPosition(field: Element): number {
  * (`CHILD_PROMPT_SELECTOR`) that its panel shows; `null` for none.
  */
 function childCard(prompt: Element): Element | null {
-  return prompt.closest(CHILD_PANEL_SELECTOR)?.querySelector(CHILD_CARD_IN_PANEL) ?? null;
+  return dom.maybe.querySelector(dom.closest(prompt, CHILD_PANEL_SELECTOR), CHILD_CARD_IN_PANEL) ?? null;
 }
 
 /** The kind of a child thread's card shown in line; `null` for a plugin's card. */
 function childCardKind(card: Element): ChildCardKind | null {
-  if (card.matches(QUESTION_CARD_SELECTOR)) return "question";
-  if (card.matches(PLAN_REVIEW_CARD_SELECTOR)) return "plan";
-  return card.matches(APPROVAL_CARD_SELECTOR) ? approvalKind(card) : null;
+  if (dom.matches(card, QUESTION_CARD_SELECTOR)) return "question";
+  if (dom.matches(card, PLAN_REVIEW_CARD_SELECTOR)) return "plan";
+  return dom.matches(card, APPROVAL_CARD_SELECTOR) ? approvalKind(card) : null;
 }
 
 /**
@@ -10619,7 +10619,7 @@ function holdsWord(text: string, word: string): boolean {
 /** Whether `hint` repeats the text of a name shown inside `element`. */
 function repeatsName(element: Element, hint: string): boolean {
   for (const name of dom.querySelectorAll(element, UNCOLLECTED_SELECTOR)) {
-    const text = normalizeKey(name.textContent ?? "");
+    const text = normalizeKey(dom.textContent(name) ?? "");
     if (text.length > 0 && hint.includes(text)) return true;
   }
   return false;
