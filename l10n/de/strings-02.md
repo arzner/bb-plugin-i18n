@@ -794,7 +794,7 @@
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | Jeder läuft über dein eigenes Abo: den Tarif des Anbieters, den du schon bezahlst – abgerechnet vom Anbieter, nicht von bb. |  | `src/bb-0.50-08.json` |
 | Each sidebar pane must reference one unique tab group | Jeder Bereich der Seitenleiste muss auf genau eine eigene Tab-Gruppe verweisen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | Frühere Nachrichten bleiben zum Lesen im Thread. Der Agent sieht sie nicht. | SettingsView (description) | `src/bb-0.50-20.json` |
-| Early access | Vorabzugang |  | `src/bb-0.52-02.json` |
+| Early access | Beta |  | `src/bb-0.52-02.json` |
 | Early adopter | Early Adopter | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
 | Early features that are off by default. Opt in to try them. | Frühe Funktionen, die standardmäßig aus sind. Aktiviere sie, um sie auszuprobieren. |  | `src/bb-0.50-20.json` |
 | Edit | Bearbeiten | QueuedMessagesList, ToolsView, plugin automations +3 (text, label) | `src/bb-0.50-19.json` |

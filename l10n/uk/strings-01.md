@@ -32,7 +32,7 @@
 | 1 thread is running. Updating restarts bb and interrupts it. | Виконується 1 тред. Оновлення перезапустить bb і перерве його. |  | `src/bb-0.52-templates.json` |
 | 1 thread is running. Updating restarts bb, and it resumes after the update. | Виконується 1 тред. Оновлення перезапустить bb, а тред продовжиться після оновлення. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 неархівований тред на цій машині: | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
-| 1 update available | Доступне 1 оновлення | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
+| 1 update available | Є 1 оновлення | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 1 готове робоче дерево | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
 | 1 week | 1 тиждень | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | 1 year | 1 рік | plugin storage-retention (text) | `src/bb-0.51-07.json` |

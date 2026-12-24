@@ -89,7 +89,8 @@ across the whole interface.
 | switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | его переключатели (in a list: «его вход и переключатели») |
 | script (bb harness, background script) | скрипт; «Фоновый скрипт» |
 | gateway (MCP gateway) | шлюз |
-| Early access (tag after a plugin name) | Бета-доступ |
+| Early access (tag after a plugin name) | Бета (short: the tag shares the settings sidebar row with the plugin name, at 390 px «Бета-доступ» was cut there, #459; the full «Бета-доступ» stays in the plugin name «MCP-подключения [Бета-доступ]») |
+| 1 update available, {n} updates available (the title of the updates sheet: the sidebar's badge, a phone's drawer) | Есть 1 обновление, Есть {n} обновления (short: the title shares its line with «Подробности» and «Пропустить», at 390 px «Доступно 1 обновление» was cut there, 159 px for 165) |
 | account (a provider account: Account Pooler, bb harness) | аккаунт |
 | pool (Account Pooler) | пул |
 | quota (a provider's usage quota) | квота; «недельная квота»; the Account Pooler's option "Expiring quota first" is «По сроку сброса» (a select of 110 px) |

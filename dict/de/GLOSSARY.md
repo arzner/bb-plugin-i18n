@@ -95,7 +95,7 @@ interface.
 | switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | ihre Schalter (the connection's: „ihre Anmeldung und ihre Schalter“) | |
 | script (bb harness, background script) | Skript; „Hintergrundskript“ | |
 | gateway (MCP gateway) | Gateway | |
-| Early access (tag after a plugin name) | Vorabzugang | |
+| Early access (tag after a plugin name) | Beta | short: the tag shares the settings sidebar row with the plugin name, at 390 px „Vorabzugang“ was cut there (#459); the full „Vorabzugang“ stays in the plugin name „MCP-Verbindungen [Vorabzugang]“ |
 | account (a provider account: Account Pooler, bb harness) | Konto | |
 | pool (Account Pooler) | Pool | |
 | quota (a provider's usage quota) | Kontingent | „Wochenkontingent“; the Account Pooler's option "Expiring quota first" is „Frühester Ablauf“ (a select of 110 px) |

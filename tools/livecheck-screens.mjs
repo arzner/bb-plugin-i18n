@@ -770,6 +770,118 @@ export function rowSlotEntries(rows) {
 }
 
 /**
+ * The slots of row entries that `rowSlotEntries` leaves out, as `{ en,
+ * text }` pairs: the ones the plugin empties (ru «Выбрано: 2 треда» over
+ * "2 threads" + " selected") and the ones it writes as a value alone (ja
+ * 「…：」 + "src" over "Listed " + "files in src"). No such text tells a
+ * translation, so they count for nothing; their English only goes back
+ * into the copy the clipped-label check lays out (`layoutMatcher`, #383):
+ * without it the copy's line lacks words bb shows there.
+ */
+export function rowLayoutEntries(rows) {
+  const pairs = new Map();
+  const counted = new Set(rowSlotEntries(rows).map(({ en, text }) => JSON.stringify([en, text])));
+  for (const { en, text } of rows) {
+    for (const english of en.split("|")) {
+      const source = slotsOf(english);
+      for (const form of text.split("|")) {
+        slotsOf(form).forEach((slot, index) => {
+          if (source[index]?.kind !== "NODE" || slot.kind !== "NODE" || !source[index].text) return;
+          const key = JSON.stringify([source[index].text, slot.text]);
+          if (!counted.has(key)) pairs.set(key, { en: source[index].text, text: slot.text });
+        });
+      }
+    }
+  }
+  return [...pairs.values()];
+}
+
+/**
+ * In the page: whether `after` is what the plugin writes over `before` in
+ * a row's piece it empties or writes as a value alone (`rowLayoutEntries`
+ * pairs as `pieces`): `before` reads as the slot's English, and `after` is
+ * the slot's translation with the same values in it ("" for an empty
+ * one). Uses nothing outside its arguments.
+ */
+export function layoutMatcher(pieces) {
+  const placeholder = /\{([a-z][a-z0-9]*)\}/g;
+  const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const compiled = pieces.map(({ en, text }) => {
+    const slots = [...en.matchAll(placeholder)].map((match) => match[1]);
+    const source = en
+      .split(/\{[a-z][a-z0-9]*\}/)
+      .map(escape)
+      .reduce((joined, part, index) =>
+        // A count as bb writes it, grouped by the browser's format ("1 000", "1’000", "1.000"; rows.ts `groupedNumberSource`).
+        joined + (/^n\d*$/.test(slots[index - 1]) ? "(\\d(?:[\\d.,'\u2019 ]*\\d)?)" : "(\\S(?:.*\\S)?)") + part,
+      );
+    return { pattern: new RegExp(`^${source}$`), slots, text };
+  });
+  return (before, after) =>
+    compiled.some(({ pattern, slots, text }) => {
+      const match = pattern.exec(before);
+      if (match === null) return false;
+      const values = new Map();
+      for (const [index, slot] of slots.entries()) {
+        if (values.has(slot) && values.get(slot) !== match[index + 1]) return false;
+        values.set(slot, match[index + 1]);
+      }
+      return text.replace(placeholder, (whole, slot) => values.get(slot) ?? whole) === after;
+    });
+}
+
+/**
+ * In the page: bb's English of the row pieces the plugin empties or
+ * writes as a value alone, and of the spaces between pieces it empties,
+ * per text node (`{ original, written }`, as `recordOriginals` has it),
+ * for the copy of the clipped-label check only (#383): none of these is
+ * counted as translated. `isPiece` is a `layoutMatcher`, `isTranslation`
+ * a `translationMatcher`. The plugin writes a row's pieces at once, so
+ * such a write counts only beside a translation of the same write (one
+ * batch of changes) in the same line: a text the translation stands in
+ * shares an element with it at most `NEAR` levels up. bb emptying a text
+ * of its own afterwards does not count; one bb empties in the same batch
+ * as the plugin's first translation of the page (bb's write right before
+ * the plugin starts) would, which no row's entry tells apart here. A record holds only while the node shows
+ * what the plugin wrote.
+ */
+export function recordLayoutOriginals(isPiece, isTranslation = () => false) {
+  const originals = new WeakMap();
+  if (typeof MutationObserver === "undefined" || typeof document === "undefined") return originals;
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  const NEAR = 3;
+  /** The elements around `node`, `NEAR` levels up. */
+  const around = (node) => {
+    const found = [];
+    for (let element = node.parentElement; element && found.length < NEAR; element = element.parentElement) found.push(element);
+    return found;
+  };
+  new MutationObserver((records) => {
+    const pieces = [];
+    const translated = [];
+    for (const record of records) {
+      if (record.type !== "characterData" || record.oldValue === null) continue;
+      const node = record.target;
+      const value = node.data;
+      if (value === record.oldValue) continue;
+      const before = squeeze(record.oldValue);
+      const after = squeeze(value);
+      if (before && after && before !== after && isTranslation(before, after, node)) translated.push(node);
+      const emptied = value === "" && (before === "" || isPiece(before, ""));
+      if (emptied || (before && isPiece(before, after))) pieces.push([node, record.oldValue, value]);
+      else if (originals.get(node)?.written !== value) originals.delete(node);
+    }
+    if (pieces.length === 0) return;
+    const lines = new Set(translated.flatMap(around));
+    for (const [node, original, value] of pieces) {
+      if (around(node).some((element) => lines.has(element))) originals.set(node, { original, written: value });
+      else if (originals.get(node)?.written !== value) originals.delete(node);
+    }
+  }).observe(document, { subtree: true, characterData: true, characterDataOldValue: true });
+  return originals;
+}
+
+/**
  * The labels of the approval card's detail lines whose value the plugin
  * copies as bb wrote it, at any length: `DATA_LINE_LABELS` of
  * src/approval-card.ts (a test keeps the two equal).
@@ -981,6 +1093,164 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
 }
 
 /**
+ * In the page: what the plugin writes for a text it translates by the
+ * place the text stands in (#452): a name hint's place (a plugin card's
+ * tooltip "Install <plugin>", a skill's "Fork <skill>", a menu's "Open in
+ * <editor>", a queued message's notice and wait, a warning's row) or a
+ * place of the table of labels around one value (`LABEL_PLACES`), by the
+ * plugin's own engine. `engine.names` is src/name-hints.ts,
+ * `engine.queued` src/queued-status.ts and `engine.patterns`
+ * src/patterns.ts (tools/livecheck-engine.mjs inlines them in the page),
+ * `entries` the language's entries of every place (src/dictionaries/<lang>.ts
+ * `nameHints`), compiled as src/engine.ts `nameHintsFor` compiles them;
+ * `locale` and `templates` its templates, which translate a label's piece.
+ *
+ * The page knows neither the place nor its names: it knows bb's English
+ * (`before`) and what replaced it (`after`). So each entry whose English
+ * reads `before` (`readingsIn`) is tried with the names read from it, and
+ * the entry's `translate` writes the translation forward, as the
+ * translator does; `after` is the plugin's where that is exactly it. A
+ * name stays as bb wrote it, but in the places that show a name in the
+ * language's words (`SHOWN_NAME_PLACES`, a row of `LABEL_PLACES` with
+ * `shown` for its own shapes), where it may be the name's exact entry
+ * (translator.ts `bundledPluginName`), and in the places that show bb's
+ * label so also a template's (`SHOWN_LABEL_PLACES`, `shownLabel`). An entry's `{label}`, bb's own label
+ * after a name, is as bb wrote it in a place of the table and of a skill
+ * (a badge's providers), and in a place of the code as written or piece by
+ * piece by its exact entry or a template (translator.ts `labelValue`), in
+ * a thread's link also bb's status of the row by its exact entry
+ * (`threadStatusLabel`): the page cannot tell which hint it is, so any of
+ * those counts. The places whose texts the plugin reads by code of its own
+ * (name-hints.ts `TEXT_NAMES`) are read by that code only, where the page
+ * has it: a warning's or an error's row (`readNotice`, `translateNotice`),
+ * a queued message's countdown and a retry's status, translated part by
+ * part (`translateCountdown`, `readRetryStatus`, `translateRetryStatus`,
+ * with or without a retry cell that tells bb restarted); a queued
+ * message's notice by its entries' shapes (queued-status.ts reads its kind
+ * by its icon, which the page does not see). A pull request's labels and
+ * an update's hint, whose readers import other modules, are not read; nor
+ * a switch bb words with a plugin's id, whose name the plugin takes from
+ * the card's heading (translator.ts `namePlace`), nor a row's `title`
+ * with bb's status after it, which the plugin joins from two translations
+ * (translator.ts `onePieceRowHint`, #464). Two names side by side are
+ * read up to `MOST` ways of splitting them.
+ *
+ * Returns `(lookup) => (before, after)`: given `lookup(english)`, the
+ * dictionary's own translation of an English text or undefined (no
+ * context entry: those hold in their places only), a
+ * function that returns null where nothing of the places reads `before`,
+ * else whether `after` is what the plugin writes for it there. Uses
+ * nothing outside its arguments.
+ */
+export function nameHintMatcher(engine, { entries, locale = null, templates = [] }) {
+  const rules = entries.length === 0 ? null : engine.names.compileNameHints(entries);
+  const { names: hints, queued } = engine;
+  const separator = engine.patterns.LABEL_SEPARATOR;
+  // The places read by code of their own; a queued notice's reader is its entries' shapes.
+  const ownCode = new Set([...hints.TEXT_NAMES].filter((place) => place !== "queued-notice"));
+  // Where a name may show in the language's words: a place, or a row of the table for its own shapes.
+  const shownIn = (place, en) =>
+    hints.SHOWN_NAME_PLACES.has(place) ||
+    hints.LABEL_PLACES.some((row) => row.place === place && row.shown !== undefined && row.shapes.includes(en));
+  const tablePlace = (place) => hints.LABEL_PLACES.some((row) => row.place === place);
+  const shapes = entries
+    .filter(({ place }) => !ownCode.has(place))
+    .map(({ en, place }) => ({
+      en,
+      place,
+      shown: shownIn(place, en),
+      // bb's own label shown by an entry or a template (translator.ts `shownLabel`).
+      byTemplate: hints.SHOWN_LABEL_PLACES.has(place),
+      label: en.includes("{label}"),
+    }));
+  const pieceMatcher = locale === null ? null : engine.patterns.compilePatterns(locale, templates);
+  // Readings past these are the same names split otherwise (two names side by
+  // side, a longer second name has more): a hint of such names is read up to here.
+  const MOST = 256;
+  /** The names `text` holds where `pattern`'s placeholders stand: none of a pattern without one. */
+  const readings = (pattern, text) =>
+    /\{[a-z][a-z0-9]*\}/.test(pattern) ? hints.readingsIn(pattern, text, [], MOST) : pattern === text ? [[]] : [];
+  // The kinds of row a warning's or an error's message reads in (name-hints.ts `NoticeRow`, `NoticeBody`).
+  const NOTICE_ROWS = [undefined, "warning", "error", "diagnostic", "warning-body", "operation-body", "setup-body"];
+  /** Every way of taking one item of each list (`lists`), at most `most`. */
+  const each = (lists, most = 64) => {
+    let ways = [[]];
+    for (const list of lists) {
+      ways = ways.flatMap((way) => list.map((item) => [...way, item])).slice(0, most);
+    }
+    return ways;
+  };
+  return (lookup) => {
+    const words = (hint, names) => rules.translate("queued-wait", hint, names);
+    // A text by the templates, as the plugin's engine writes it (null where none reads it).
+    const templateText = (text) => pieceMatcher?.match(text, (label) => lookup(label) ?? null)?.text ?? null;
+    // translator.ts `labelValue`: each piece between bb's separators by its exact entry or a template, else as written.
+    const labelValue = (value) =>
+      value
+        .split(separator)
+        .map((piece) => lookup(piece) ?? templateText(piece) ?? piece)
+        .join(separator);
+    // translator.ts `threadStatusLabel`: bb's own status of a thread's row by its exact entry, any other as written.
+    const threadStatus = (value) => (hints.THREAD_INDICATOR_LABELS.has(value) ? (lookup(value) ?? value) : value);
+    const asWritten = (value) => value;
+    const labelsOf = (place) =>
+      tablePlace(place) || place === "skill"
+        ? [asWritten]
+        : place === "thread"
+          ? [asWritten, labelValue, threadStatus]
+          : [asWritten, labelValue];
+    const verdictOf = (before, after) => {
+      let verdict = null;
+      for (const shape of shapes) {
+        const read = readings(shape.en, before);
+        if (read.length === 0) continue;
+        verdict = false;
+        const labels = shape.label ? labelsOf(shape.place) : [asWritten];
+        for (const names of read) {
+          const shownOf = (name) =>
+            [...new Set([name, lookup(name) ?? name, ...(shape.byTemplate ? [templateText(name) ?? name] : [])])];
+          const shownWays = shape.shown ? each(names.map(shownOf)) : [names];
+          for (const shown of shownWays) {
+            for (const label of labels) {
+              if (rules.translate(shape.place, before, names, shown, label) === after) return true;
+            }
+          }
+        }
+      }
+      // What the plugin reads by code of its own.
+      for (const row of NOTICE_ROWS) {
+        const reading = hints.readNotice(entries, before, row);
+        if (reading === null) continue;
+        verdict = false;
+        if (hints.translateNotice(rules, entries, reading) === after) return true;
+      }
+      if (queued.countdownNumber(before.replace(/^· /, "")) !== null) {
+        verdict = false;
+        if (queued.translateCountdown(before, words) === after) return true;
+      }
+      for (const restarted of [null, true, false]) {
+        const status = queued.readRetryStatus(before, restarted);
+        if (status === null) continue;
+        verdict = false;
+        if (queued.translateRetryStatus(status, words) === after) return true;
+      }
+      return verdict;
+    };
+    // Every entry is tried: once per English and what replaced it.
+    const known = new Map();
+    return (before, after) => {
+      if (rules === null) return null;
+      const key = JSON.stringify([before, after]);
+      if (!known.has(key)) {
+        if (known.size >= 1024) known.clear();
+        known.set(key, verdictOf(before, after));
+      }
+      return known.get(key);
+    };
+  };
+}
+
+/**
  * In the page: whether a text is a translation. `list` holds the dictionary
  * values, `punctuation` the source of TRAILING_PUNCTUATION (src/translate.ts),
  * `sources` the template regexes, a work summary's (`summarySources`)
@@ -1027,8 +1297,12 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * as a work summary of several concepts pairs only by it: the plugin's own
  * engine says what it writes there, and no template's pair stands in for
  * it. Without it such English goes to the template pairs like any other.
+ * With `placed` (a `nameHintMatcher`), a text the plugin writes in a
+ * place around the place's names (#452) pairs where the plugin's engine of
+ * name hints writes it so, given the dictionary's own translations (the
+ * first `own` of `entries`, before the context entries).
  */
-export function translationMatcher({ entries, punctuation, templatePairs, summary = null }) {
+export function translationMatcher({ entries, punctuation, templatePairs, summary = null, placed = null, own = entries.length }) {
   // One English key may have several translations: the exact entry and its
   // context entries (dict/<lang>/context.json).
   const dictionary = new Map();
@@ -1043,18 +1317,26 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
   // The same numbers, in any order: a translation may put the folder
   // before the query ("src/v2 内の「TODO42」").
   const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
-  return (before, after) => {
+  const entryOf = (before, after) => {
     if (dictionary.get(before)?.includes(after)) return true;
     const match = rule.exec(before);
     const bases = (match && dictionary.get(match[1])) || [];
-    if (bases.some((base) => after === base + match[2] || after === base + wide[match[2]])) return true;
+    return bases.some((base) => after === base + match[2] || after === base + wide[match[2]]);
+  };
+  const templateOf = (before, after) =>
+    numbers(before) === numbers(after) && pairs.some(([en, text]) => en.test(before) && text.test(after));
+  // A place's names and labels in the language's words: an entry or a template.
+  // The dictionary's own translation of a text: the first `own` entries are the dictionary's, then come the context entries'.
+  const ownTexts = new Map(entries.slice(0, own).map(([english, text]) => [english, text]));
+  const place = placed === null ? null : placed((english) => ownTexts.get(english));
+  return (before, after) => {
+    if (entryOf(before, after)) return true;
     // A summary is read so or not at all: no other template reads it.
     const verdict = summary === null ? null : summary(before, after);
     if (verdict !== null) return verdict;
-    return (
-      numbers(before) === numbers(after) &&
-      pairs.some(([en, text]) => en.test(before) && text.test(after))
-    );
+    // Out of its place a text of a place reads like any other.
+    if (place !== null && place(before, after) === true) return true;
+    return templateOf(before, after);
   };
 }
 
@@ -1290,14 +1572,16 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
 }
 
 /**
- * In the page: `measure(twin)` of each of `fields` (`list`), on its twin in
- * a copy of the page around it in bb's English layout, as a Map; a field
- * without a twin is left out. A translated button beside a field takes the
- * room its English placeholder had, so the clipped-placeholder check
- * measures the English there (#336), with the twin's own font (a container
- * query may size it otherwise).
+ * In the page: `measure(twin, element)` of each element of `list`, on its
+ * twin in a copy of the page around it in bb's English layout, as a Map;
+ * an element without a twin is left out. A translated button beside a
+ * field takes the room its English placeholder had, so the
+ * clipped-placeholder check measures the English there (#336), with the
+ * twin's own font (a container query may size it otherwise); so does the
+ * clipped-label check measure a label's English (#356): never in the
+ * page's own nodes, whose every change the plugin's observer sees.
  *
- * The copy is of the field's root, its ancestor right in the body, built
+ * The copy is of the element's root, its ancestor right in the body, built
  * node by node in a document of its own (elements made by tag, not cloned:
  * nothing of a custom element's registry or `is` value comes along), with
  * bb's English in every text the plugin translated (`textOriginal(node)`,
@@ -1310,17 +1594,19 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * the plugin and bb watch, stays as it was: nothing in it changes, it stays
  * the last child of `<html>` and its only `<body>`, and the box takes no
  * room beside it and adds none to the page's (`overflow: clip`). A rule
- * that looks at the whole page can still see the copy for that step: one
+ * that looks at the whole page could still see the copy for that step: one
  * for the body's index among `<html>`'s children (`body:nth-child(2)`), or
  * one on `<html>` that looks into it (`:root:has(…)`), where the copy's
- * state (no focus) differs from the page's.
+ * state (no focus) differs from the page's. bb 0.52's CSS has none: each
+ * of its `:has()` rules is anchored on an element of bb's own, and no
+ * rule picks the body by its place (#367).
  *
  * It is built for bb's own pages, not for markup made to break it, and the
  * English layout is an approximation: translated attributes other than
  * placeholders (`aria-label`, `title`, shown by CSS `attr()`) stay
  * translated, rules that match the root by its place among its siblings
  * or the body as a child of `<html>` (`html > body`) do not match the
- * copy, and a field in an open modal dialog, a popover or a fullscreen
+ * copy, and an element in an open modal dialog, a popover or a fullscreen
  * element (the top layer, laid out apart) has no twin.
  *
  * The copy keeps the page's state and code out of the page: its radio
@@ -1334,12 +1620,16 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * `<selectedcontent>`, an element with code of its own (a name defined as
  * a custom element, a prototype that is not its tag's: a built-in it
  * customizes) and an element with an open shadow root become empty boxes
- * of their size; nothing of these is read but their box. A field in one of
- * these, a root that is one, or a body that is one has no twin. What still
- * can: a `url()` in a style of the copy (inline or a rule) loads again
- * where the resource is not cached, a closed shadow root of a plain
- * element is not seen, `id`s are there twice for the moment (a form of the
- * copy has none: the page's fields with `form="…"` keep theirs). The DOM
+ * of their size; nothing of these is read but their box. An element in one
+ * of these, a root that is one, or a body that is one has no twin. Of
+ * such an element in content the page skips now (`content-visibility`)
+ * nothing is read: reading its box would make Chrome lay out what the
+ * page skipped. The copy loads nothing
+ * the page did not (#367, tested): Chrome reuses an image the page loaded,
+ * even one not to be stored, and nothing the page skipped is read. A closed shadow root of a plain element is not seen, and
+ * `id`s are there twice for that step, in which nothing of the page runs
+ * to look one up (a form of the copy has none: the page's fields with
+ * `form="…"` keep theirs). The DOM
  * is read from the prototypes (a form's named fields
  * cover its members, `<input name="localName">`), only the HTML members of
  * HTML elements. Uses nothing outside its arguments.
@@ -1369,6 +1659,12 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const html = member(view.Document.prototype, "documentElement")(document);
   const inert = member(view.Document.prototype, "implementation")(document).createHTMLDocument("");
   if (!body || !html) return results;
+  // Whether the browser renders the element now: not where its content is
+  // skipped (`content-visibility: hidden`, or `auto` out of sight), as
+  // `checkVisibility` tells it without laying anything skipped out (Chrome;
+  // jsdom has none and lays nothing out).
+  const checks = typeof Element.prototype.checkVisibility === "function" ? member(Element.prototype, "checkVisibility") : null;
+  const rendered = (node) => checks === null || checks(node, { contentVisibilityAuto: true });
   const nodeTypeOf = member(Node.prototype, "nodeType");
   const parentOf = member(Node.prototype, "parentElement");
   const firstChildOf = member(Node.prototype, "firstChild");
@@ -1387,6 +1683,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const prepend = member(Element.prototype, "prepend");
   const remove = member(Element.prototype, "remove");
   const matches = member(Element.prototype, "matches");
+  const contains = member(Node.prototype, "contains");
   const shadowOf = member(Element.prototype, "shadowRoot");
   const rectOf = member(Element.prototype, "getBoundingClientRect");
   const offsetWidthOf = member(HTMLElement.prototype, "offsetWidth");
@@ -1466,8 +1763,17 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     namespaceOf(node) === HTML
       ? { width: offsetWidthOf(node), height: offsetHeightOf(node) }
       : { width: rectOf(node).width, height: rectOf(node).height };
-  // An empty box of the size of what loads or runs code.
+  // An empty box of the size of what loads or runs code. Of nothing the
+  // page does not render now (in content `content-visibility` skips: bb's
+  // file diffs in a timeline, out of sight) is anything read: its size or
+  // style would make Chrome lay out what the page skipped, and load what
+  // it holds (#367); it lays out nothing there either.
   const standFor = (node) => {
+    if (!rendered(node)) {
+      const stand = inert.createElement("span");
+      setAttribute(stand, "style", "display:inline-block;width:0;height:0");
+      return stand;
+    }
     const style = view.getComputedStyle(node);
     const { width, height } = sizeOf(node);
     const stand = inert.createElement("span");
@@ -1512,9 +1818,9 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   };
   if (coded(body) || coded(html)) return results;
   const roots = new Map();
-  for (const field of list) {
-    const root = rootOf(field);
-    if (root && !coded(root)) roots.set(root, [...(roots.get(root) ?? []), field]);
+  for (const element of list) {
+    const root = rootOf(element);
+    if (root && !coded(root)) roots.set(root, (roots.get(root) ?? new Set()).add(element));
   }
   const token = Math.random().toString(36).slice(2);
   const displayOf = (node) => view.getComputedStyle(node).display;
@@ -1541,10 +1847,11 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       // one would load its imports again and come later in the cascade.
       if (name === "style") return [twin, false];
       if (namespace !== HTML) return [twin, true];
+      // An HTML element only: nothing else's HTML members are read.
+      if (measured.has(node)) twins.set(node, twin);
       if (is(node, fields)) {
         const original = placeholderOriginal(node);
         if (original !== undefined) setAttribute(twin, "placeholder", original);
-        if (measured.includes(node)) twins.set(node, twin);
       }
       if (name === "input" || name === "textarea" || name === "select") controls.push([node, twin, name]);
       return [twin, true];
@@ -1628,7 +1935,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     appendChild(box, second);
     try {
       prepend(html, box);
-      for (const field of measured) if (twins.has(field)) results.set(field, measure(twins.get(field)));
+      for (const element of measured) if (twins.has(element)) results.set(element, measure(twins.get(element), element));
     } finally {
       remove(box);
     }
@@ -1936,20 +2243,24 @@ export function usageInputs(entries, kinds) {
  * `locale` among them). `punctuation` is the source of
  * TRAILING_PUNCTUATION (src/translate.ts). Without `engine`,
  * summary-specific pairing is disabled: a summary pairs with its English
- * only where a template's pair reads both ("Ran {name}"). `placed`: the
- * name hints of the places whose texts the plugin translates on a screen
- * (`{ en, text }`, src/dictionaries/<lang>.ts `nameHints`: a queued
- * message's notice and wait, #389, #390), read like templates, so such a
- * text counts as translated and its English can be put back. `usage`: the
- * texts of the usage panel's window buttons (`usageInputs`), translated
- * only in their spans (`window.__i18nUsage`).
+ * only where a template's pair reads both ("Ran {name}"). `nameHints`:
+ * the language's entries of every place (src/dictionaries/<lang>.ts
+ * `nameHints`), which the plugin's own engine reads in the page
+ * (`names` for `nameHintMatcher`, with `engine` too, #452): a text it
+ * writes in a place pairs with its English, so its English is recorded,
+ * and it counts as translated where the page saw it written over bb's
+ * English (`scanPage`). `layoutPieces`: the row pieces the plugin empties
+ * or writes as a value alone (`rowLayoutEntries`), whose English only the
+ * clipped-label check's copy takes. `usage`: the texts of the usage panel's
+ * window buttons (`usageInputs`), translated only in their spans
+ * (`window.__i18nUsage`).
  */
 export function pageInputs({
   dictionary,
   context = [],
   patterns = [],
   rows = [],
-  placed = [],
+  nameHints = [],
   punctuation,
   rules,
   locale,
@@ -1979,15 +2290,19 @@ export function pageInputs({
   return {
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
-    sources: [...templateSources([...patterns, ...slots, ...lines, ...placed], lists.text), ...summaries],
+    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries],
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
-    templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...placed], lists),
+    // How many of `entries` are the dictionary's own, before the context entries'.
+    own: Object.entries(dictionary).filter(([english, text]) => text && text !== english).length,
+    templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
     usage,
     usageNames,
     summary:
       engine === null
         ? null
         : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {}, exact },
+    names: engine === null ? null : { engine, entries: nameHints.map(({ en, text, place }) => ({ en, text, place })), locale, templates: patterns },
+    layoutPieces: rowLayoutEntries(rows),
     protection,
     dom,
   };
@@ -2059,6 +2374,12 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // A text of a usage window's button, translated in its span (#206).
   const usageText = (parent, text) =>
     Boolean(window.__i18nUsage?.some(({ selector, translated }) => dom.matches(parent, selector) && translated(text)));
+  // bb's English of a text the plugin translated, while the text shows
+  // what the plugin wrote over it (`recordOriginals`).
+  const originalOf = (textNode) => {
+    const record = window.__i18nOriginals.get(textNode);
+    return record && record.written === textNode.data ? record.original : undefined;
+  };
   const left = [];
   let translated = 0;
   for (const root of roots) {
@@ -2069,7 +2390,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (!parent || agent?.has(node) || unscored(parent)) continue;
       if (!shown(parent)) continue;
       const text = node.data.replace(/\s+/g, " ").trim();
-      if (window.__i18nTranslated(text) || usageText(parent, text)) {
+      // A translation, or what the plugin wrote over bb's English as its
+      // translation there: the plugin's own engine says so for a text of a
+      // place, which no list holds ("Install «<plugin>»", #452).
+      if (window.__i18nTranslated(text) || usageText(parent, text) || originalOf(node) !== undefined) {
         translated += 1;
         continue;
       }
@@ -2090,29 +2414,9 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     overflowY: style.overflowY,
   });
   const clippedBox = (element, style) => window.__i18nClipped(clipBox(element, style));
-  const originalOf = (textNode) => {
-    const record = window.__i18nOriginals.get(textNode);
-    return record && record.written === textNode.data ? record.original : undefined;
-  };
-  // `only`: the texts to put bb's English back into, else every one inside.
-  const englishFits = (element, style, only = null) => {
-    const swaps = [];
-    const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    let textNode;
-    while ((textNode = inner.nextNode())) {
-      if (only && !only.includes(textNode)) continue;
-      const original = originalOf(textNode);
-      if (original !== undefined) swaps.push([textNode, textNode.data, original]);
-    }
-    if (!swaps.length) return false;
-    try {
-      for (const [textNode, , original] of swaps) textNode.data = original;
-      return !clippedBox(element, style);
-    } finally {
-      for (const [textNode, saved] of swaps) if (textNode.data !== saved) textNode.data = saved;
-    }
-  };
-  const clipped = [];
+  // The labels cut with the translation, measured with bb's English below:
+  // `{ element, text, size, nested }`, `size` with the translation.
+  const cutLabels = [];
   const elements = scope
     ? roots.flatMap((root) => [root, ...dom.querySelectorAll(root, "*")])
     : [...dom.querySelectorAll(body, "*")];
@@ -2126,7 +2430,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     if (element === body || !shown(element) || clientWidthOf(element) < 4) continue;
     if (unscored(element)) continue;
     if (unclipped && dom.closest(element, unclipped)) continue;
-    const nodes = [...dom.childNodes(element)].filter((child) => dom.isText(child) && child.data.trim());
+    // An agent's words are no label of bb's, in either layout (`markAgentText`).
+    const nodes = [...dom.childNodes(element)].filter((child) => dom.isText(child) && child.data.trim() && !agent?.has(child));
     const own = nodes
       .map((child) => child.data.trim())
       .join(" ")
@@ -2139,8 +2444,7 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box)) continue;
     cutOwn.push(element);
-    // Its size with the translation, before the English is swapped in.
-    if (englishFits(element, style)) clipped.push({ text: own, ...window.__i18nClipSize(box) });
+    cutLabels.push({ element, text: own, size: window.__i18nClipSize(box), nested: false });
   }
   // Labels whose words sit in child elements (#72): the element that cuts
   // them has no translation of its own, and the child that holds it does
@@ -2153,12 +2457,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // cuts by design (`unclipped`). Deepest first; an element whose
   // translations of ours all lie in elements inside it that were measured
   // already (a clipped label of its own, or one found here) is not measured
-  // again. The same rule: counted where bb's English fits (`englishFits`
-  // puts it back into the label's own texts). Reported apart from the
-  // clipped labels (`nested`).
+  // again. The same rule: counted where bb's English fits. Reported apart
+  // from the clipped labels (`nested`).
   const NESTED_TEXTS = 3;
   const NESTED_WALK = 40;
-  const nested = [];
   const measured = [...cutOwn];
   // In an element measured before that lies inside `element`: an ancestor
   // measured by its own box is no measure of what holds a narrower box.
@@ -2188,10 +2490,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box) || ours.every((node) => measuredIn(element, node))) continue;
     measured.push(element);
-    // bb's English in the label's own texts, not in an agent's words beside them.
-    if (englishFits(element, style, texts)) {
-      nested.push({ text: texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" "), ...window.__i18nClipSize(box) });
-    }
+    const text = texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" ");
+    cutLabels.push({ element, text, size: window.__i18nClipSize(box), nested: true });
   }
   // The placeholders the plugin translated, of the fields that show them
   // (empty and rendered), cut where the English was not (#336).
@@ -2236,20 +2536,43 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (measured) cut.push({ field, english, box, measured });
     }
   }
-  // A cut one counts where bb's English placeholder fits its twin in a
-  // copy of the page in bb's English layout (`inEnglishLayout`, in a
-  // second body), else, without a twin, where it fits the field.
-  const fitsInEnglish = cut.length
-    ? window.__i18nInEnglish(
-        cut.map(({ field }) => field),
-        {
-          textOriginal: originalOf,
+  // bb's English of a row's piece the plugin emptied or wrote as a value
+  // alone, and of a space between pieces it emptied: for the copy only.
+  const layoutOriginalOf = (textNode) => {
+    const record = window.__i18nLayoutOriginals?.get(textNode);
+    return record && record.written === textNode.data ? record.original : undefined;
+  };
+  // bb's English of each cut label and placeholder, measured on its twin
+  // in a copy of the page's part around it in bb's English layout
+  // (`inEnglishLayout`, in a second body), one copy for both: never in the
+  // page's own nodes, which the plugin would forget (its observer sees every
+  // change, and a restored translation is bb's text for it then, #356).
+  // Every text the plugin translated is English there, also the translated
+  // pieces beside a cut one, whose width gives it its room (a timeline
+  // group's verb beside the rest, #383), with the pieces it emptied or
+  // wrote as a value alone (`rowLayoutEntries`); an agent's words stay as they show
+  // in either layout. A cut label counts where bb's English fits its twin;
+  // without a twin (the top layer, inside an element with code of its own)
+  // its translation counts. A cut placeholder counts where bb's English
+  // fits its twin, else, without one, where it fits the field.
+  const fieldsCut = new Set(cut.map(({ field }) => field));
+  const fitsInEnglish =
+    cutLabels.length || cut.length
+      ? window.__i18nInEnglish([...cutLabels.map(({ element }) => element), ...fieldsCut], {
+          textOriginal: (node) => (agent?.has(node) ? undefined : (originalOf(node) ?? layoutOriginalOf(node))),
           placeholderOriginal: recorded,
-          measure: (twin) => window.__i18nClippedPlaceholder(twin, window.__i18nPlaceholderBox(twin)) === null,
+          measure: (twin, element) =>
+            fieldsCut.has(element)
+              ? window.__i18nClippedPlaceholder(twin, window.__i18nPlaceholderBox(twin)) === null
+              : !clippedBox(twin, getComputedStyle(twin)),
           fields,
-        },
-      )
-    : new Map();
+        })
+      : new Map();
+  const clipped = [];
+  const nested = [];
+  for (const { element, text, size, nested: inChild } of cutLabels) {
+    if (fitsInEnglish.get(element) ?? true) (inChild ? nested : clipped).push({ text, ...size });
+  }
   for (const { field, english, box, measured } of cut) {
     const fits = fitsInEnglish.has(field)
       ? fitsInEnglish.get(field)
@@ -2264,9 +2587,13 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
  * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nClipSize`,
- * `window.__i18nSummary`
- * (null without `summary`), `window.__i18nTranslation`,
+ * `window.__i18nEngine` (the plugin's engine, tools/livecheck-engine.mjs;
+ * null without `summary` and `names`), `window.__i18nSummary`
+ * (null without `summary`), `window.__i18nNames` (null without `names`,
+ * #452), `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
+ * `window.__i18nTitleOriginals` (the `title`s the plugin translated),
+ * `window.__i18nLayoutOriginals` (`recordLayoutOriginals`),
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
  * `window.__i18nClippedPlaceholder` from the functions above; and
  * `window.__i18nProtected` (null without `protection`), whether a text
@@ -2289,13 +2616,18 @@ export function pageScript({
   punctuation,
   sources,
   entries = [],
+  own = null,
   templatePairs = [],
   summary = null,
+  names = null,
+  layoutPieces = [],
   protection = null,
   dom = null,
   usage = null,
   usageNames = null,
 }) {
+  // The plugin's engine, run once for the summaries and the places alike.
+  const engine = summary?.engine ?? names?.engine ?? null;
   const reads = summary && {
     locale: summary.locale,
     templates: summary.templates,
@@ -2308,15 +2640,24 @@ export function pageScript({
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
     `window.__i18nClipSize = (box) => (${clipSize})(box, window.__i18nClipped);`,
+    `window.__i18nEngine = ${engine === null ? "null" : `(${engine})()`};`,
     summary === null
       ? "window.__i18nSummary = null;"
-      : `window.__i18nSummary = (${summaryMatcher})((${summary.engine})(), ${JSON.stringify(reads)});`,
-    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs })}, { summary: window.__i18nSummary }));`,
+      : `window.__i18nSummary = (${summaryMatcher})(window.__i18nEngine, ${JSON.stringify(reads)});`,
+    // The texts of a place (#452), by the plugin's engine of name hints.
+    names === null
+      ? "window.__i18nNames = null;"
+      : `window.__i18nNames = (${nameHintMatcher})(window.__i18nEngine, ${JSON.stringify({ entries: names.entries, locale: names.locale ?? null, templates: names.templates ?? [] })});`,
+    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs, own: own ?? entries.length })}, { summary: window.__i18nSummary, placed: window.__i18nNames }));`,
     // A text of a usage window's button is a translation of its English only in its span (#206).
     usage === null
       ? `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`
       : `window.__i18nOriginals = (${recordOriginals})(((spans, translation) => (before, after, node) => translation(before, after) || spans.some(({ selector, translated }) => { const parent = node?.parentElement; return Boolean(parent) && Element.prototype.matches.call(parent, selector) && translated(before, after); }))(${JSON.stringify(usage)}.map(({ selector, exact, pairs }) => ({ selector, translated: (${translationMatcher})({ entries: exact, punctuation: ${JSON.stringify(punctuation)}, templatePairs: pairs }) })), window.__i18nTranslation));`,
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
+    // A title tooltip the plugin translated (the popover pass reads them, #452).
+    `window.__i18nTitleOriginals = (${recordOriginals})(window.__i18nTranslation, "title");`,
+    // The row pieces it empties or writes as a value alone, for the copy only (#383).
+    `window.__i18nLayoutOriginals = (${recordLayoutOriginals})((${layoutMatcher})(${JSON.stringify(layoutPieces)}), window.__i18nTranslation);`,
     `window.__i18nPlaceholderBox = (${placeholderBox});`,
     `window.__i18nInEnglish = (${inEnglishLayout});`,
     `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,
