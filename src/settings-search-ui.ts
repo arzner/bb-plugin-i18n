@@ -43,6 +43,7 @@
  * session: bb's search keeps working as if the plugin were not there.
  */
 
+import * as dom from "./dom.js";
 import type { SettingsSearchHit, SettingsSearchIndex } from "./settings-search.js";
 import { PLUGIN_UI_ATTRIBUTE } from "./translate.js";
 
@@ -151,22 +152,22 @@ export class SettingsSearch {
   start(): void {
     if (this.started) return;
     this.started = true;
-    this.doc.addEventListener("input", this.onInput, true);
-    this.doc.addEventListener("keydown", this.onKeyDown, true);
-    this.doc.addEventListener("focusin", this.onFocusIn, true);
+    dom.addEventListener(this.doc, "input", this.onInput, true);
+    dom.addEventListener(this.doc, "keydown", this.onKeyDown, true);
+    dom.addEventListener(this.doc, "focusin", this.onFocusIn, true);
     // A field that already holds a query (a language switch while searching)
     // or already has the focus (the user's entries changed).
     this.schedule();
-    this.guard(() => this.prepare(this.doc.activeElement));
+    this.guard(() => this.prepare(dom.activeElement(this.doc)));
   }
 
   /** Removes the list, the stylesheet and every listener. */
   stop(): void {
     if (!this.started) return;
     this.started = false;
-    this.doc.removeEventListener("input", this.onInput, true);
-    this.doc.removeEventListener("keydown", this.onKeyDown, true);
-    this.doc.removeEventListener("focusin", this.onFocusIn, true);
+    dom.removeEventListener(this.doc, "input", this.onInput, true);
+    dom.removeEventListener(this.doc, "keydown", this.onKeyDown, true);
+    dom.removeEventListener(this.doc, "focusin", this.onFocusIn, true);
     this.cancel();
     this.cancelIdle();
     this.hide();
@@ -187,7 +188,7 @@ export class SettingsSearch {
 
   /** The English labels listed now. */
   listed(): readonly SettingsSearchHit[] {
-    return this.list !== null && this.list.isConnected ? this.visibleHits() : [];
+    return this.list !== null && dom.isConnected(this.list) ? this.visibleHits() : [];
   }
 
   private readonly onInput = (event: Event): void => {
@@ -210,7 +211,7 @@ export class SettingsSearch {
     if (!this.isField(target)) return;
     this.ensureStatus(target);
     if (this.index !== null || this.idle !== null) return;
-    const view = this.doc.defaultView;
+    const view = dom.defaultView(this.doc);
     const run = () => {
       this.idle = null;
       this.guard(() => {
@@ -227,7 +228,7 @@ export class SettingsSearch {
     const idle = this.idle;
     if (idle === null) return;
     this.idle = null;
-    if (idle.kind === "frame") this.doc.defaultView?.cancelIdleCallback(idle.id);
+    if (idle.kind === "frame") dom.defaultView(this.doc)?.cancelIdleCallback(idle.id);
     else clearTimeout(idle.id);
   }
 
@@ -243,7 +244,7 @@ export class SettingsSearch {
       // a key, so it never answers for an older query.
       this.update();
       const list = this.list;
-      if (list === null || !list.isConnected || this.hits.length === 0) return;
+      if (list === null || !dom.isConnected(list) || this.hits.length === 0) return;
       // bb found something: its own list owns the keys.
       if (this.nativeResults(event.target) !== null) return;
       // bb's handler has nothing to do now; it must not see the Enter that
@@ -269,18 +270,18 @@ export class SettingsSearch {
       else return;
       event.preventDefault();
       event.stopPropagation();
-      next?.focus();
+      dom.maybe.focus(next);
     });
   };
 
   private readonly onListClick = (event: MouseEvent): void => {
     this.guard(() => {
-      const button = (event.target as Element | null)?.closest("button");
-      if (button === null || button === undefined || !this.list?.contains(button)) return;
+      const button = dom.maybe.closest(event.target as Element | null, "button");
+      if (button === null || button === undefined || !dom.maybe.contains(this.list, button)) return;
       if (button.hasAttribute("data-more")) {
         const first = this.limit;
         this.limit += MORE_HITS;
-        const keyboard = this.doc.activeElement === button;
+        const keyboard = dom.activeElement(this.doc) === button;
         this.update();
         if (keyboard) this.buttons()[first]?.focus();
         return;
@@ -310,7 +311,7 @@ export class SettingsSearch {
 
   private schedule(): void {
     if (this.frame !== null) return;
-    const view = this.doc.defaultView;
+    const view = dom.defaultView(this.doc);
     const run = () => {
       this.frame = null;
       this.guard(() => this.update());
@@ -326,12 +327,12 @@ export class SettingsSearch {
     const frame = this.frame;
     if (frame === null) return;
     this.frame = null;
-    if (frame.kind === "frame") this.doc.defaultView?.cancelAnimationFrame(frame.id);
+    if (frame.kind === "frame") dom.defaultView(this.doc)?.cancelAnimationFrame(frame.id);
     else clearTimeout(frame.id);
   }
 
   private isField(target: EventTarget | null): target is HTMLInputElement {
-    const view = this.doc.defaultView;
+    const view = dom.defaultView(this.doc);
     return (
       view !== null &&
       target instanceof view.HTMLInputElement &&
@@ -343,7 +344,7 @@ export class SettingsSearch {
 
   private findField(): HTMLInputElement | null {
     if (this.field !== null && this.field.isConnected && this.isField(this.field)) return this.field;
-    for (const input of this.doc.querySelectorAll(`${SIDEBAR_SELECTOR} input[role="combobox"]`)) {
+    for (const input of dom.documentQuerySelectorAll(this.doc, `${SIDEBAR_SELECTOR} input[role="combobox"]`)) {
       if (this.isField(input)) return input;
     }
     return null;
@@ -353,7 +354,7 @@ export class SettingsSearch {
   private nativeResults(field: HTMLInputElement): Element | null {
     const id = field.getAttribute("aria-controls");
     if (id === null || id.length === 0) return null;
-    const list = this.doc.getElementById(id);
+    const list = dom.getElementById(this.doc, id);
     return list !== null && list !== this.list ? list : null;
   }
 
@@ -361,7 +362,7 @@ export class SettingsSearch {
   private resultsAnchor(field: HTMLInputElement): Element | null {
     const list = this.nativeResults(field);
     if (list !== null) return list;
-    return field.closest(SIDEBAR_SELECTOR)?.querySelector('p[role="status"]') ?? null;
+    return dom.maybe.querySelector(field.closest(SIDEBAR_SELECTOR), 'p[role="status"]') ?? null;
   }
 
   private visibleHits(): readonly SettingsSearchHit[] {
@@ -369,7 +370,7 @@ export class SettingsSearch {
   }
 
   private buttons(): HTMLButtonElement[] {
-    return this.list === null ? [] : [...this.list.querySelectorAll("button")];
+    return this.list === null ? [] : [...dom.querySelectorAll(this.list, "button")];
   }
 
   private update(): void {
@@ -418,24 +419,24 @@ export class SettingsSearch {
     this.installStyle();
     let list = this.list;
     if (list === null) {
-      list = this.doc.createElement("div");
-      list.setAttribute(SETTINGS_SEARCH_ATTRIBUTE, "");
-      list.setAttribute("data-bb-i18n-skip", "");
-      list.setAttribute(PLUGIN_UI_ATTRIBUTE, "");
-      list.setAttribute("role", "group");
-      list.setAttribute("aria-label", this.listLabel);
+      list = dom.createElement(this.doc, "div");
+      dom.setAttribute(list, SETTINGS_SEARCH_ATTRIBUTE, "");
+      dom.setAttribute(list, "data-bb-i18n-skip", "");
+      dom.setAttribute(list, PLUGIN_UI_ATTRIBUTE, "");
+      dom.setAttribute(list, "role", "group");
+      dom.setAttribute(list, "aria-label", this.listLabel);
       // A click keeps the focus in bb's field, like bb's own rows do.
-      list.addEventListener("mousedown", (event) => event.preventDefault());
-      list.addEventListener("click", this.onListClick);
-      list.addEventListener("keydown", this.onListKeyDown);
+      dom.addEventListener(list, "mousedown", (event) => event.preventDefault());
+      dom.addEventListener(list, "click", this.onListClick);
+      dom.addEventListener(list, "keydown", this.onListKeyDown);
       this.list = list;
     }
     const visible = this.visibleHits();
     const more = this.hits.length - visible.length;
     // Rebuilding the rows or moving the list drops the focus of a row:
     // remember it, and give it back once the list is in place.
-    const focused = this.doc.activeElement;
-    const focusAt = focused !== null && list.contains(focused) ? this.buttons().indexOf(focused as HTMLButtonElement) : -1;
+    const focused = dom.activeElement(this.doc);
+    const focusAt = focused !== null && dom.contains(list, focused) ? this.buttons().indexOf(focused as HTMLButtonElement) : -1;
     const rendered = this.rendered;
     if (rendered !== null && rendered.hits === this.hits && rendered.count <= visible.length) {
       // The same hits: the rows listed so far stay as they are, with the
@@ -443,22 +444,22 @@ export class SettingsSearch {
       // its button; bb finding something now (or nothing again) only moves
       // the mark of the row Enter picks.
       if (rendered.count < visible.length) {
-        const button = list.querySelector<HTMLElement>(":scope > [data-more]");
+        const button = dom.querySelector<HTMLElement>(list, ":scope > [data-more]");
         const rows = visible.slice(rendered.count).map((hit, at) => this.row(hit, rendered.count + at, false));
-        if (button === null) list.append(...rows);
-        else button.before(...rows);
-        if (more > 0) this.setMore(button ?? list.appendChild(this.moreButton(more)), more);
-        else button?.remove();
+        if (button === null) dom.append(list, ...rows);
+        else dom.before(button, ...rows);
+        if (more > 0) this.setMore(button ?? dom.appendChild(list, this.moreButton(more)), more);
+        else dom.maybe.remove(button);
       }
-      if (rendered.alone !== alone) list.querySelector('[data-index="0"]')?.toggleAttribute("data-default", alone);
+      if (rendered.alone !== alone) dom.maybe.toggleAttribute(dom.querySelector(list, '[data-index="0"]'), "data-default", alone);
     } else {
       const rows = visible.map((hit, index) => this.row(hit, index, alone && index === 0));
       if (more > 0) rows.push(this.moreButton(more));
-      list.replaceChildren(...rows);
+      dom.replaceChildren(list, ...rows);
     }
     this.rendered = { hits: this.hits, count: visible.length, alone };
-    if (anchor.nextElementSibling !== list) anchor.after(list);
-    if (focusAt !== -1 && !list.contains(this.doc.activeElement)) {
+    if (dom.nextElementSibling(anchor) !== list) dom.after(anchor, list);
+    if (focusAt !== -1 && !dom.contains(list, dom.activeElement(this.doc))) {
       // Back where it was, without scrolling the sidebar to it.
       const buttons = this.buttons();
       buttons[Math.min(focusAt, buttons.length - 1)]?.focus({ preventScroll: true });
@@ -480,17 +481,17 @@ export class SettingsSearch {
     const sidebar = field.closest(SIDEBAR_SELECTOR);
     if (sidebar === null) return null;
     const status = this.status;
-    if (status !== null && status.isConnected && sidebar.contains(status)) return status;
+    if (status !== null && dom.isConnected(status) && dom.contains(sidebar, status)) return status;
     this.removeStatus();
     this.installStyle();
-    const created = this.doc.createElement("div");
+    const created = dom.createElement(this.doc, "div");
     created.setAttribute(SETTINGS_SEARCH_STATUS_ATTRIBUTE, "");
     created.setAttribute("data-bb-i18n-skip", "");
     created.setAttribute(PLUGIN_UI_ATTRIBUTE, "");
     created.setAttribute("role", "status");
     created.setAttribute("aria-live", "polite");
     created.setAttribute("aria-atomic", "true");
-    sidebar.append(created);
+    dom.append(sidebar, created);
     this.status = created;
     this.statusSpoke = false;
     return created;
@@ -500,14 +501,14 @@ export class SettingsSearch {
     const field = this.field;
     if (text.length === 0) {
       this.pendingText = "";
-      if (this.status !== null && this.status.textContent !== "") this.status.textContent = "";
+      if (this.status !== null && dom.textContent(this.status) !== "") dom.setTextContent(this.status, "");
       return;
     }
     if (field === null) return;
     const status = this.ensureStatus(field);
     if (status === null) return;
     if (this.statusSpoke && this.statusTimer === null) {
-      if (status.textContent !== text) status.textContent = text;
+      if (dom.textContent(status) !== text) dom.setTextContent(status, text);
       return;
     }
     // Its first count waits a moment after it is ready, outside the task
@@ -519,7 +520,7 @@ export class SettingsSearch {
       this.guard(() => {
         const current = this.status;
         if (current === null || this.pendingText.length === 0) return;
-        if (current.textContent !== this.pendingText) current.textContent = this.pendingText;
+        if (dom.textContent(current) !== this.pendingText) dom.setTextContent(current, this.pendingText);
         this.statusSpoke = true;
       });
     }, STATUS_DELAY);
@@ -529,28 +530,28 @@ export class SettingsSearch {
     if (this.statusTimer !== null) clearTimeout(this.statusTimer);
     this.statusTimer = null;
     this.pendingText = "";
-    this.status?.remove();
+    dom.maybe.remove(this.status);
     this.status = null;
   }
 
   private row(hit: SettingsSearchHit, index: number, isDefault: boolean): HTMLElement {
-    const button = this.doc.createElement("button");
+    const button = dom.createElement(this.doc, "button");
     button.type = "button";
     button.setAttribute("data-index", String(index));
     if (isDefault) button.setAttribute("data-default", "");
     const icon = this.searchIcon();
     if (icon !== null) {
-      const holder = this.doc.createElement("span");
+      const holder = dom.createElement(this.doc, "span");
       holder.setAttribute("data-icon", "");
       holder.setAttribute("aria-hidden", "true");
       holder.append(icon);
       button.append(holder);
     }
-    const text = this.doc.createElement("span");
+    const text = dom.createElement(this.doc, "span");
     text.setAttribute("data-text", "");
-    const value = this.doc.createElement("span");
+    const value = dom.createElement(this.doc, "span");
     value.textContent = hit.value;
-    const english = this.doc.createElement("span");
+    const english = dom.createElement(this.doc, "span");
     english.setAttribute("data-english", "");
     english.setAttribute("lang", "en");
     english.textContent = hit.query;
@@ -560,12 +561,12 @@ export class SettingsSearch {
   }
 
   private moreButton(count: number): HTMLElement {
-    const button = this.doc.createElement("button");
+    const button = dom.createElement(this.doc, "button");
     button.type = "button";
     button.setAttribute("data-more", "");
-    const label = this.doc.createElement("span");
+    const label = dom.createElement(this.doc, "span");
     label.textContent = this.moreLabel;
-    const number = this.doc.createElement("span");
+    const number = dom.createElement(this.doc, "span");
     number.setAttribute("data-count", "");
     button.append(label, number);
     this.setMore(button, count);
@@ -573,13 +574,13 @@ export class SettingsSearch {
   }
 
   private setMore(button: HTMLElement, count: number): void {
-    const number = button.querySelector("[data-count]");
-    if (number !== null) number.textContent = `+${count}`;
+    const number = dom.querySelector(button, "[data-count]");
+    if (number !== null) dom.setTextContent(number, `+${count}`);
   }
 
   /** bb's magnifier from the field's label, so the rows read as searches. */
   private searchIcon(): Node | null {
-    const svg = this.field?.parentElement?.querySelector("svg");
+    const svg = dom.maybe.querySelector(this.field?.parentElement, "svg");
     return svg === null || svg === undefined ? null : svg.cloneNode(true);
   }
 
@@ -592,7 +593,7 @@ export class SettingsSearch {
   private choose(hit: SettingsSearchHit): void {
     const field = this.findField();
     if (field === null) return;
-    const view = this.doc.defaultView;
+    const view = dom.defaultView(this.doc);
     const setter =
       view === null ? undefined : Object.getOwnPropertyDescriptor(view.HTMLInputElement.prototype, "value")?.set;
     if (setter === undefined) return;
@@ -604,10 +605,10 @@ export class SettingsSearch {
 
   private installStyle(): void {
     if (this.style !== null && this.style.isConnected) return;
-    const style = this.doc.createElement("style");
+    const style = dom.createElement(this.doc, "style");
     style.setAttribute(SETTINGS_SEARCH_STYLE_ATTRIBUTE, "");
     style.textContent = CSS;
-    (this.doc.head ?? this.doc.documentElement).append(style);
+    (dom.head(this.doc) ?? dom.documentElement(this.doc)).append(style);
     this.style = style;
   }
 
@@ -617,10 +618,10 @@ export class SettingsSearch {
    * or clears the field on Escape without an `input` event.
    */
   private observe(field: HTMLInputElement): void {
-    const scope = field.closest(SIDEBAR_SELECTOR) ?? field.parentElement ?? this.doc.body;
+    const scope = field.closest(SIDEBAR_SELECTOR) ?? field.parentElement ?? dom.body(this.doc);
     if (this.observer !== null && this.observed === scope) return;
     this.observer?.disconnect();
-    const view = this.doc.defaultView;
+    const view = dom.defaultView(this.doc);
     if (view === null || typeof view.MutationObserver !== "function") return;
     this.observer = new view.MutationObserver(() => this.schedule());
     this.observer.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-controls"] });
@@ -628,7 +629,7 @@ export class SettingsSearch {
   }
 
   private removeList(): void {
-    this.list?.remove();
+    dom.maybe.remove(this.list);
     this.rendered = null;
     this.announce("");
   }
