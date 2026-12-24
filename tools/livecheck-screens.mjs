@@ -9,6 +9,8 @@
  * source.
  */
 
+import { GITHUB_ROUTES } from "./livecheck-github.mjs";
+
 /** bb's own routes plus catalogs; catalog text comes from the server. */
 export const DEFAULT_ROUTES = Object.freeze([
   "/",
@@ -161,6 +163,13 @@ export const ROUTE_STEPS = Object.freeze({
   // the screen shows (#448, `catalogDescriptionClips`).
   "/extensions/plugins": Object.freeze({ descriptions: true }),
   "/extensions/plugins?view=installed": Object.freeze({ descriptions: true }),
+  // The GitHub plugin's screens (#255, GITHUB_ROUTES of
+  // livecheck-github.mjs), from the check's stand-in for gh: the list's
+  // rows (their "Start" and "Review", in every layout) and the aside of
+  // the issue's page, so a list that stayed empty is a problem.
+  [GITHUB_ROUTES[0]]: Object.freeze({ shows: Object.freeze(["Start"]) }),
+  [GITHUB_ROUTES[1]]: Object.freeze({ shows: Object.freeze(["Review"]) }),
+  [GITHUB_ROUTES[2]]: Object.freeze({ shows: Object.freeze(["Assignees", "Labels"]) }),
 });
 
 /**
@@ -421,10 +430,20 @@ export function coveringOverlay(overlays, root = document) {
  */
 export const QUEUE_SCREENS = "queue";
 
+/**
+ * The GitHub plugin's screens (#255) on the command line: the word that
+ * asks for them beside the routes (`checksGithub`). A run without routes
+ * checks them too.
+ */
+export const GITHUB_SCREENS = "github";
+
 /** The routes to check: the ones given on the command line, or every default one. */
 export function screenRoutes(positionals) {
-  return positionals.length ? positionals.filter((route) => route !== QUEUE_SCREENS) : [...DEFAULT_ROUTES];
+  return positionals.length ? positionals.filter((route) => route !== QUEUE_SCREENS && route !== GITHUB_SCREENS) : [...DEFAULT_ROUTES];
 }
+
+/** Whether the run checks the GitHub plugin's screens (#255): with the default routes, or asked for by `GITHUB_SCREENS`. */
+export const checksGithub = (positionals) => positionals.length === 0 || positionals.includes(GITHUB_SCREENS);
 
 /** Whether the run checks the queue's screens (#393): with the default routes, or asked for by `QUEUE_SCREENS`. */
 export const checksQueue = (positionals) => positionals.length === 0 || positionals.includes(QUEUE_SCREENS);

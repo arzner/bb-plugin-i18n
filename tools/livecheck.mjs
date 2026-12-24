@@ -80,6 +80,16 @@
  * status cut where bb's English fits counts as a clipped label). Without
  * routes on the command line, or with the word `queue` among them.
  *
+ * The GitHub plugin's screens (#255, tools/livecheck-github.mjs): on its
+ * throwaway bb the check installs the plugin and serves it a fixture
+ * through a stand-in for `gh` (first on the bb's PATH, and on its login
+ * shell's, `makeStandIns`), which never reaches GitHub and refuses every
+ * call that would change it; the Issues and Pull requests tabs and an
+ * issue's page are routes then (GITHUB_ROUTES), where the browser's
+ * requests to GitHub (avatars) are answered by the check. Without routes
+ * on the command line, or with the word `github` or one of those routes
+ * among them; never on a bb given with --base.
+ *
  * The one action the check takes (#453, TOAST_STEP of
  * tools/livecheck-popovers.mjs), on its throwaway bb with the popover
  * pass: "Copy link" of a thread's menu, once at desktop width and once on
@@ -87,7 +97,7 @@
  * after it is scored like a popover.
  *
  * Usage:
- *   node tools/livecheck.mjs [options] [route…] [queue]
+ *   node tools/livecheck.mjs [options] [route…] [queue] [github]
  *
  *   --locale <l,l>       languages to check (default: every dictionary in
  *                        src/dictionaries/); CI runs one language per job
@@ -225,6 +235,7 @@ import {
   OPEN_MENUS,
   QUEUE_SCREEN_STEPS,
   QUEUE_STATUSES,
+  checksGithub,
   checksQueue,
   queuedStatusClips,
   catalogDescriptionClips,
@@ -291,6 +302,17 @@ import {
   titleTexts,
 } from "./livecheck-popovers.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
+import {
+  GITHUB_ITEMS,
+  GITHUB_REPO,
+  GITHUB_ROUTES,
+  callsVerdict,
+  githubRequest,
+  githubUrl,
+  makeStandIns,
+  readCalls,
+  standInEnv,
+} from "./livecheck-github.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
@@ -467,7 +489,16 @@ const bbVersion =
   values["bb-version"] ??
   JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8")).bbApp;
 
-const ROUTES = screenRoutes(positionals);
+/**
+ * Whether the run sets up the GitHub plugin for its screens (#255): on
+ * the check's own throwaway bb only, where its stand-in for gh serves them
+ * (tools/livecheck-github.mjs), with every route, when asked for (all of
+ * GITHUB_ROUTES), or for one of them on the command line. A bb given with
+ * --base gets no stand-in: a route of the plugin given there is opened as
+ * any other.
+ */
+const GITHUB = !external && (checksGithub(positionals) || positionals.some((route) => GITHUB_ROUTES.includes(route)));
+const ROUTES = [...new Set([...screenRoutes(positionals), ...(!external && checksGithub(positionals) ? GITHUB_ROUTES : [])])];
 // A route of the command line must stay on the bb it is opened on (#346).
 for (const route of ROUTES) pageUrl(base ?? `http://127.0.0.1:${port}`, route);
 
@@ -550,6 +581,11 @@ function findBbApp(version) {
 }
 
 let bb = null;
+/**
+ * The throwaway bb's stand-ins for gh and the user's shell (#255,
+ * tools/livecheck-github.mjs `makeStandIns`): `{ bin, shell, config, log }`.
+ */
+let standIns = null;
 /**
  * The throwaway bb's plugin build toolchain (#425): `{ seeded, name, from }`
  * or `{ seeded: false, reason }` (tools/livecheck-toolchain.mjs `seed`), and
@@ -687,6 +723,9 @@ async function startBb() {
   if (preparing.signal.aborted) throw new Error("the run is ending: no bb started");
   const logPath = join(work, "bb.log");
   const logFile = openSync(logPath, "a");
+  // The stand-ins for gh and the user's shell (#255): the GitHub plugin
+  // reads its fixture, and no gh of this machine is found, nor its account.
+  standIns = makeStandIns(join(work, "github"));
   const child = spawn(
     process.execPath,
     [
@@ -702,7 +741,7 @@ async function startBb() {
     {
       stdio: ["ignore", logFile, logFile],
       detached: true,
-      env: { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work },
+      env: standInEnv({ ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work }, standIns),
     },
   );
   // Its start time tells the launcher from a later process with its pid.
@@ -1093,6 +1132,46 @@ function turnOnExperiments() {
 }
 
 /**
+ * The GitHub plugin for its screens (#255), on the check's throwaway bb
+ * only: installed (bb ships it, not installed), its setting `extraRepos`
+ * the fixture's repository (no project gets a GitHub remote, so no other
+ * plugin asks GitHub about the demo), and its lists synced now. They must
+ * have come from the check's stand-in for gh (its log, `callsVerdict`) with
+ * every item of the fixture; otherwise the plugin is disabled again and its
+ * screens are not checked. What fails is a problem.
+ */
+function turnOnGithub() {
+  try {
+    bbCli(["plugin", "install", "builtin:github", "--yes"]);
+    bbCli(["plugin", "config", "github", "set", "extraRepos", GITHUB_REPO]);
+    const synced = bbJson(["github", "sync"]);
+    if (!callsVerdict(readCalls(standIns.log)).synced) throw new Error("its lists did not come from the check's stand-in for gh");
+    if (synced.repos !== 1 || synced.items !== GITHUB_ITEMS) {
+      throw new Error(`its sync found ${synced.items} item(s) in ${synced.repos} repositories, not the fixture's ${GITHUB_ITEMS} in 1`);
+    }
+    log(`GitHub plugin: ${synced.items} issues and pull requests of ${GITHUB_REPO} from the check's stand-in for gh`);
+    return true;
+  } catch (error) {
+    problem(`GitHub plugin not set up, its screens not checked: ${failureOf(error)}`);
+    try {
+      bbCli(["plugin", "disable", "github"]);
+    } catch {}
+    return false;
+  }
+}
+
+/**
+ * What the GitHub plugin asked the check's stand-in for gh during the run
+ * (#255): a call that would have changed GitHub is a problem (the stand-in
+ * refused it), the rest goes into the log.
+ */
+function githubCalls() {
+  const { served, refused, writes } = callsVerdict(readCalls(standIns.log));
+  log(`the stand-in for gh served ${served} call(s)${refused.length ? `, refused ${refused.length}: ${[...new Set(refused)].join(", ")}` : ""}`);
+  for (const call of new Set(writes)) problem(`the GitHub plugin tried to change GitHub (the stand-in refused it): ${call}`);
+}
+
+/**
  * The plugin's own collection of untranslated strings (#133), on the
  * check's throwaway bb only: turned on before the first screen (`bb plugin
  * config i18n set collectMissing true`), so that every window of the run
@@ -1448,6 +1527,21 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       return scanned.clipped.length;
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
+    /**
+     * On the GitHub plugin's screens (#255) the check answers the
+     * browser's requests to GitHub itself (`githubRequest`: an avatar gets
+     * a pixel, anything else fails), in every page of the layout's
+     * context; on the other screens they go as before (bb's catalog shows
+     * a publisher's GitHub avatar, else initials). A route turns it on or
+     * off (Playwright reads no HTTP cache while a route is on).
+     */
+    let githubGuarded = false;
+    const guardGithub = async (on) => {
+      if (on === githubGuarded) return;
+      githubGuarded = on;
+      if (on) await context.route(githubUrl, githubRequest);
+      else await context.unroute(githubUrl, githubRequest);
+    };
     // The usage panel shows this machine's providers' windows: with the agent threads' logins (#206).
     const windows = !values["no-threads"];
     /**
@@ -1529,6 +1623,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
           }
         : null;
     for (const route of ROUTES) {
+      // Not set up: one problem says so (`turnOnGithub`).
+      if (GITHUB && GITHUB_ROUTES.includes(route) && !githubReady) continue;
+      // On the GitHub plugin's screens nothing reaches GitHub (#255), and only there (`githubUrl`).
+      await guardGithub(GITHUB_ROUTES.includes(route));
       const name = slug(route);
       const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], descriptions = false } = routeSteps(route) ?? {};
       const where = `${code} ${name}@${width}`;
@@ -1587,6 +1685,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       // Last on the route: what it opens is gone with the next route.
       if (popovers && !lost) await checkPopovers(popovers, name, route, screen);
     }
+    await guardGithub(false);
     if (shots) {
       for (const { id, title } of threads) {
         const agent = agentWords.get(id) ?? [];
@@ -2834,6 +2933,8 @@ const results = {};
 let threads = [];
 let fixtures = null;
 let dialogsMeta = null;
+/** Whether the GitHub plugin's screens can be checked (#255, `turnOnGithub`). */
+let githubReady = false;
 /** Whether the plugin collects untranslated strings in this run (#133), and what it collected. */
 let collecting = false;
 let collected = null;
@@ -2851,6 +2952,7 @@ try {
       log(`bb downloaded its plugin build toolchain itself${toolchain.seeded ? ": it did not take the seed" : ""}`);
     }
     turnOnExperiments();
+    if (GITHUB) githubReady = turnOnGithub();
     collecting = turnOnCollector();
   }
   // Playwright's own signal handlers would exit before finish() is done
@@ -2898,6 +3000,7 @@ try {
   }
   // On the check's own bb: what it collected, or why it collected nothing.
   if (bb) collected = collecting ? readCollection() : { problems: collectProblems, locales: {} };
+  if (standIns) githubCalls();
 } catch (error) {
   failed = true;
   problem(`aborted: ${String(error?.stack ?? error).split("\n").slice(0, 3).join(" ")}`);

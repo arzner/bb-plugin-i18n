@@ -17,6 +17,28 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the kind `toast`); no toast, one that says the copy failed or one
   without a label is a problem of the pass. `livecheck:smoke` requires the
   toast in both layouts.
+- The live check covers the GitHub plugin (#255): its Issues and Pull
+  requests tabs and an issue's page, from a fixture on its own throwaway
+  bb, with no account, token or request to GitHub
+  (`tools/livecheck-github.mjs`). The check installs the plugin, sets its
+  `extraRepos` to the fixture's repository `livecheck/demo` and syncs; the
+  plugin reads GitHub only through `gh`, and the throwaway bb's is the
+  check's stand-in: first on its PATH and on the login PATH bb reads from
+  `$SHELL -ilc` (the throwaway bb's SHELL runs the user's shell, with the
+  stand-in put first in that read), with an empty `GH_CONFIG_DIR` and no
+  GitHub token variables. The stand-in answers the plugin's reads of that
+  repository from the fixture (open and closed issues, open, draft, merged
+  and closed pull requests, labels, assignees, comments, a pull request's
+  checks, reviews and files; its times dated back from now), refuses
+  everything else and logs every call. A sync that did not come from it,
+  or without every item of the fixture, leaves the screens out and fails
+  the run; a call that would change GitHub is a problem. The stand-in
+  refuses `gh auth token` too, so the throwaway bb no longer hands the
+  host's GitHub token to its agents' environments. On those screens only,
+  the browser's requests to GitHub are answered by the check (an avatar
+  gets a blank pixel); bb's plugin catalog keeps its publishers' avatars.
+  The popover pass opens the plugin's menus there and picks nothing.
+  `github` on the command line asks for them beside other routes.
 
 ## 0.12.123 (bb 0.52.0)
 

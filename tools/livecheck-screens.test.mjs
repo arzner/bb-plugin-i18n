@@ -13,6 +13,7 @@ import { dictionaryFor, nameHintsFor, patternsFor, rowsFor } from "../src/engine
 import * as patternsModule from "../src/patterns.ts";
 import * as rowsModule from "../src/rows.ts";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { GITHUB_ROUTES } from "./livecheck-github.mjs";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
@@ -1443,8 +1444,8 @@ describe("ROUTE_STEPS (#328)", () => {
     [...selects, ...panels].map(({ name }) => `${slug(route)}-${name}`),
   );
 
-  it("are steps of default routes, and a route without any has none", () => {
-    for (const [route] of steps) expect(DEFAULT_ROUTES).toContain(route);
+  it("are steps of default routes or the GitHub plugin's (#255), and a route without any has none", () => {
+    for (const [route] of steps) expect([...DEFAULT_ROUTES, ...GITHUB_ROUTES]).toContain(route);
     expect(routeSteps("/settings/plugins/account-pool")).toBe(ROUTE_STEPS["/settings/plugins/account-pool"]);
     expect(routeSteps("/settings/appearance")).toBeNull();
   });

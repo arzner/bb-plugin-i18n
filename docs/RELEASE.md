@@ -893,6 +893,19 @@ The same holds for the plugin pages (`plugins_workflows`,
 plugin's details are scored, also in the phone layout where they open as a
 shelf; a moved panel shows as "no label in …", a plugin that did not turn
 on as `"Capabilities" is not shown`.
+The GitHub plugin's issue list, pull request list and issue page
+(`plugins_github_github`, `…_pulls`, `…_issues_livecheck_demo_12`, #255)
+are screens too: the check installs the plugin in the throwaway bb and
+serves it a fixture repository, `livecheck/demo`, from its own stand-in
+for `gh` (`tools/livecheck-github.mjs`). No account, token or request
+reaches GitHub: the stand-in answers only the reads of that repository,
+refuses everything else (also `gh auth token`) and records every call;
+a write is a problem of the run. When a release changes what the plugin
+asks `gh` (another GraphQL query, new `--json` fields, another endpoint),
+the run fails with "GitHub plugin not set up, its screens not checked"
+and leaves the three screens out (the log names the calls refused):
+compare the calls the plugin makes in `github/dist/server.js` with
+`ghAnswer` and the fixture and update them.
 When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
 its route and steps.
 
