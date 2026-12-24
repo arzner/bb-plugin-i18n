@@ -2777,9 +2777,16 @@ throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
 threads, and reports per language the coverage of visible labels, the English
 strings left and the translated labels that get clipped where the English
-text would have fitted, with screenshots: a label by the element whose own
-text it is, and a label whose words sit in a child element (a clamped
-`<p>` around a `<span>`) by the element that cuts it, listed apart (#72).
+text would have fitted, with screenshots. A label counts as translated where
+it is a translation of the dictionary or a template, or where the plugin
+wrote it over bb's English and the plugin's own engine, run in the page,
+writes it so: a work summary (#280), a text of a place, which the plugin
+translates by the place's name hints around a name the page shows ("Install
+«<plugin>»", "Open in <editor>", a queued message's notice, `nameHintMatcher`
+in `tools/livecheck-screens.mjs`, #452), also a title tooltip. It measures
+a label by the element whose own text it is, and a label whose words sit in
+a child element (a clamped `<p>` around a `<span>`) by the element that cuts
+it, listed apart (#72).
 Every description of the plugin catalog is measured that way on the
 Plugins page, in a hidden copy of a card's description at each card width
 the page shows, also those on cards no screen shows (#448, the screens

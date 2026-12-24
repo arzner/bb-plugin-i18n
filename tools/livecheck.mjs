@@ -354,12 +354,6 @@ const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionarie
 const engine = engineSource(root);
 /** bb's English strings: a popover is named by its trigger's label only when it is one (`publicLabel`). */
 const BB_LABELS = new Set(BB_STRINGS);
-/**
- * The places of the name hints whose texts the plugin translates on a
- * checked screen, read by the page like templates (`pageInputs`
- * `placed`): a queued message's notice and the words of its wait.
- */
-const SCREEN_PLACES = ["queued-notice", "queued-wait"];
 // Where the plugin leaves a text as written, as it reads it: bb's status in
 // a queued message's protected row is translated (#352).
 const protection = { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } };
@@ -412,9 +406,10 @@ for (const code of locales) {
     context,
     patterns,
     rows,
-    // A queued message's notice and the words of its wait, which the
-    // plugin reads by their place (#389, #390).
-    placed: nameHints.filter(({ place }) => SCREEN_PLACES.includes(place)),
+    // What the plugin writes in a place, which its own engine of name hints
+    // reads in the page (#452): a queued message's notice and wait (#389,
+    // #390), a plugin card's tooltip, a menu's "Open in <editor>", …
+    nameHints,
     punctuation: TRAILING_PUNCTUATION.source,
     rules: workSummaryRules(code),
     locale: code,

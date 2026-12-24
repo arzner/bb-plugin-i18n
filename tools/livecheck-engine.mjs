@@ -1,11 +1,13 @@
 /**
  * The plugin's own matching engine for the page of the live check (#280):
- * src/patterns.ts (templates, work summaries) and src/rows.ts (rows), which
- * have no imports, transpiled from TypeScript as they are. The page runs
- * them to tell what the plugin writes for a work summary of several
- * concepts (`summaryMatcher` of tools/livecheck-screens.mjs), so the check
- * reads a summary as the plugin does instead of re-deriving it. So it runs
- * src/queued-status.ts, without imports too, to tell bb's status in a
+ * src/patterns.ts (templates, work summaries), src/rows.ts (rows) and
+ * src/name-hints.ts (the texts of a place, #452), which have no imports,
+ * transpiled from TypeScript as they are (comments left out). The page
+ * runs them to tell what the plugin writes for a work summary of several
+ * concepts (`summaryMatcher` of tools/livecheck-screens.mjs) and for a
+ * text it translates by the place it stands in (`nameHintMatcher`), so the
+ * check reads those as the plugin does instead of re-deriving them. So it
+ * runs src/queued-status.ts, without imports too, to tell bb's status in a
  * queued message's protected row (#352).
  */
 import { readFileSync } from "node:fs";
@@ -27,7 +29,8 @@ const PAGE_IMPORTS = new Map([["./dom.js", "dom.ts"]]);
 function transpile(root, file) {
   const source = readFileSync(join(root, "src", file), "utf8");
   const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    // The page script is sent to every page: without the comments it is a third smaller.
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, removeComments: true },
     fileName: file,
   });
   const output = outputText.replace(/\brequire\("([^"]+)"\)/g, (call, id) => {
@@ -41,13 +44,17 @@ function transpile(root, file) {
 }
 
 /**
- * The source of a function expression that returns `{ patterns, rows }`,
- * the exports of src/patterns.ts and src/rows.ts of the checkout at
- * `root`, each module in a scope of its own. It uses nothing outside
- * itself, so `pageScript` can inline it in the page.
+ * The source of a function expression that returns `{ patterns, rows,
+ * names }`, the exports of src/patterns.ts, src/rows.ts and
+ * src/name-hints.ts of the checkout at `root`, each module in a scope of
+ * its own. It uses nothing outside itself, so `pageScript` can inline it
+ * in the page.
  */
 export function engineSource(root) {
-  return `function () {\nreturn { patterns: ${scoped(root, "patterns.ts")}, rows: ${scoped(root, "rows.ts")} };\n}`;
+  return (
+    `function () {\nreturn { patterns: ${scoped(root, "patterns.ts")}, rows: ${scoped(root, "rows.ts")}, ` +
+    `names: ${scoped(root, "name-hints.ts")} };\n}`
+  );
 }
 
 /**

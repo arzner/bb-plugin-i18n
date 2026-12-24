@@ -870,7 +870,9 @@ the same rules:
   them yet (#336), but fix them like clipped labels; where no shorter
   wording fits, say so in the pull request.
 - **English strings left**: translate what is a whole interface string in the
-  snapshot. A label with a number or a name ("2 files") gets a template
+  snapshot. A text the plugin translates in its place by a name hint counts
+  as translated wherever it shows, by the plugin's own engine (#452): one
+  listed here has no entry of its place, or its place was not found. A label with a number or a name ("2 files") gets a template
   (`patterns.json`), a sentence bb splits into several text nodes a row
   (`rows.json`), as in step 2. What neither can express (a piece of a
   sentence that no row holds) cannot be fixed in a dictionary: list it in

@@ -981,6 +981,98 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
 }
 
 /**
+ * In the page: what the plugin writes for a text it translates by the
+ * place the text stands in (#452): a name hint's place (a plugin card's
+ * tooltip "Install <plugin>", a skill's "Fork <skill>", a menu's "Open in
+ * <editor>", a queued message's notice and wait) or a place of the table
+ * of labels around one value (`LABEL_PLACES`), by the plugin's own engine.
+ * `engine.names` is src/name-hints.ts (tools/livecheck-engine.mjs inlines
+ * it in the page), `entries` the language's entries of every place
+ * (src/dictionaries/<lang>.ts `nameHints`), compiled as src/engine.ts
+ * `nameHintsFor` compiles them; their `translate` says what the plugin
+ * writes there.
+ *
+ * The page knows neither the place nor its names: it knows bb's English
+ * (`before`) and what replaced it (`after`). So each entry whose English
+ * reads `before` (`readingsIn`) is tried with the names read from it, and
+ * with the names as the place shows them read from `after` where the
+ * entry's translation stands around them: each one as bb wrote it, or bb's
+ * own name in the language's words by an exact entry (`exact(name,
+ * shown)`: a built-in plugin's name, translator.ts `bundledPluginName`).
+ * An entry's `{label}`, bb's own label after a name, is read from `after`
+ * too and takes each piece between bb's separators as written or
+ * translated by an entry or a template (`pairs`), as the translator
+ * translates it (translator.ts `labelValue`). `after` is the plugin's
+ * translation where `translate` writes exactly it for the place of the
+ * entry.
+ *
+ * Returns `({ exact, pairs }) => (before, after)`: given what tells a
+ * name's translation (`exact`, the dictionary's pairs) and a label
+ * piece's (`pairs`, the dictionary's and the templates'), a function that
+ * returns null where no entry's English reads `before`, else whether
+ * `after` is what the plugin writes for it in the place of one of them.
+ * Uses nothing outside its arguments.
+ */
+export function nameHintMatcher(engine, { entries }) {
+  const rules = entries.length === 0 ? null : engine.names.compileNameHints(entries);
+  const separator = engine.patterns.LABEL_SEPARATOR;
+  const placeholders = /\{([a-z][a-z0-9]*)\}/g;
+  // Each entry, its translation read like a hint: its `{label}` one more
+  // name after the place's names.
+  const shapes = entries.map(({ en, text, place }) => {
+    const names = new Set([...en.matchAll(placeholders)].map((match) => match[1]).filter((slot) => slot !== "label")).size;
+    const label = en.includes("{label}");
+    return { en, place, names, label, text: label ? text.replace("{label}", `{name${names + 1}}`) : text };
+  });
+  // Readings past these are the same names split otherwise (two names side by side).
+  const MOST = 32;
+  /** The names `text` holds where `pattern`'s placeholders stand: none of a pattern without one. */
+  const readings = (pattern, text) =>
+    /\{[a-z][a-z0-9]*\}/.test(pattern) ? engine.names.readingsIn(pattern, text, [], MOST) : pattern === text ? [[]] : [];
+  return ({ exact, pairs }) => {
+    const verdictOf = (before, after) => {
+      let verdict = null;
+      for (const shape of shapes) {
+        const read = readings(shape.en, before);
+        if (read.length === 0) continue;
+        verdict = false;
+        const shownReadings = readings(shape.text, after);
+        for (const names of read) {
+          for (const shownRead of shownReadings) {
+            // A name the translation leaves out is the plugin's to leave out.
+            const shown = names.map((name, index) => shownRead[index] ?? name);
+            if (!shown.every((value, index) => value === names[index] || exact(names[index], value))) continue;
+            const written = shape.label ? shownRead[shape.names] : undefined;
+            const label = (value) => {
+              if (written === undefined) return null;
+              const pieces = value.split(separator);
+              const shownPieces = written.split(separator);
+              return pieces.length === shownPieces.length &&
+                pieces.every((piece, index) => piece === shownPieces[index] || pairs(piece, shownPieces[index]))
+                ? written
+                : null;
+            };
+            if (rules.translate(shape.place, before, names, shown, label) === after) return true;
+          }
+        }
+      }
+      return verdict;
+    };
+    // Every entry is tried: once per English and what replaced it.
+    const known = new Map();
+    return (before, after) => {
+      if (rules === null) return null;
+      const key = `${before}\u0000${after}`;
+      if (!known.has(key)) {
+        if (known.size >= 1024) known.clear();
+        known.set(key, verdictOf(before, after));
+      }
+      return known.get(key);
+    };
+  };
+}
+
+/**
  * In the page: whether a text is a translation. `list` holds the dictionary
  * values, `punctuation` the source of TRAILING_PUNCTUATION (src/translate.ts),
  * `sources` the template regexes, a work summary's (`summarySources`)
@@ -1027,8 +1119,12 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * as a work summary of several concepts pairs only by it: the plugin's own
  * engine says what it writes there, and no template's pair stands in for
  * it. Without it such English goes to the template pairs like any other.
+ * With `placed` (a `nameHintMatcher`), a text the plugin writes in a
+ * place around the place's names (#452) pairs where the plugin's engine of
+ * name hints writes it so; a name in the language's words pairs by an
+ * entry, a label by an entry or a template.
  */
-export function translationMatcher({ entries, punctuation, templatePairs, summary = null }) {
+export function translationMatcher({ entries, punctuation, templatePairs, summary = null, placed = null }) {
   // One English key may have several translations: the exact entry and its
   // context entries (dict/<lang>/context.json).
   const dictionary = new Map();
@@ -1043,18 +1139,27 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
   // The same numbers, in any order: a translation may put the folder
   // before the query ("src/v2 内の「TODO42」").
   const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
-  return (before, after) => {
+  const entryOf = (before, after) => {
     if (dictionary.get(before)?.includes(after)) return true;
     const match = rule.exec(before);
     const bases = (match && dictionary.get(match[1])) || [];
-    if (bases.some((base) => after === base + match[2] || after === base + wide[match[2]])) return true;
+    return bases.some((base) => after === base + match[2] || after === base + wide[match[2]]);
+  };
+  const templateOf = (before, after) =>
+    numbers(before) === numbers(after) && pairs.some(([en, text]) => en.test(before) && text.test(after));
+  // A place's names and labels in the language's words: an entry or a template.
+  const place =
+    placed === null
+      ? null
+      : placed({ exact: entryOf, pairs: (before, after) => entryOf(before, after) || templateOf(before, after) });
+  return (before, after) => {
+    if (entryOf(before, after)) return true;
     // A summary is read so or not at all: no other template reads it.
     const verdict = summary === null ? null : summary(before, after);
     if (verdict !== null) return verdict;
-    return (
-      numbers(before) === numbers(after) &&
-      pairs.some(([en, text]) => en.test(before) && text.test(after))
-    );
+    // Out of its place a text of a place reads like any other.
+    if (place !== null && place(before, after) === true) return true;
+    return templateOf(before, after);
   };
 }
 
@@ -1936,20 +2041,22 @@ export function usageInputs(entries, kinds) {
  * `locale` among them). `punctuation` is the source of
  * TRAILING_PUNCTUATION (src/translate.ts). Without `engine`,
  * summary-specific pairing is disabled: a summary pairs with its English
- * only where a template's pair reads both ("Ran {name}"). `placed`: the
- * name hints of the places whose texts the plugin translates on a screen
- * (`{ en, text }`, src/dictionaries/<lang>.ts `nameHints`: a queued
- * message's notice and wait, #389, #390), read like templates, so such a
- * text counts as translated and its English can be put back. `usage`: the
- * texts of the usage panel's window buttons (`usageInputs`), translated
- * only in their spans (`window.__i18nUsage`).
+ * only where a template's pair reads both ("Ran {name}"). `nameHints`:
+ * the language's entries of every place (src/dictionaries/<lang>.ts
+ * `nameHints`), which the plugin's own engine reads in the page
+ * (`names` for `nameHintMatcher`, with `engine` too, #452): a text it
+ * writes in a place pairs with its English, so its English is recorded,
+ * and it counts as translated where the page saw it written over bb's
+ * English (`scanPage`). `usage`: the texts of the usage panel's window
+ * buttons (`usageInputs`), translated only in their spans
+ * (`window.__i18nUsage`).
  */
 export function pageInputs({
   dictionary,
   context = [],
   patterns = [],
   rows = [],
-  placed = [],
+  nameHints = [],
   punctuation,
   rules,
   locale,
@@ -1979,15 +2086,16 @@ export function pageInputs({
   return {
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
-    sources: [...templateSources([...patterns, ...slots, ...lines, ...placed], lists.text), ...summaries],
+    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries],
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
-    templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...placed], lists),
+    templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
     usage,
     usageNames,
     summary:
       engine === null
         ? null
         : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {}, exact },
+    names: engine === null ? null : { engine, entries: nameHints.map(({ en, text, place }) => ({ en, text, place })) },
     protection,
     dom,
   };
@@ -2059,6 +2167,12 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // A text of a usage window's button, translated in its span (#206).
   const usageText = (parent, text) =>
     Boolean(window.__i18nUsage?.some(({ selector, translated }) => dom.matches(parent, selector) && translated(text)));
+  // bb's English of a text the plugin translated, while the text shows
+  // what the plugin wrote over it (`recordOriginals`).
+  const originalOf = (textNode) => {
+    const record = window.__i18nOriginals.get(textNode);
+    return record && record.written === textNode.data ? record.original : undefined;
+  };
   const left = [];
   let translated = 0;
   for (const root of roots) {
@@ -2069,7 +2183,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (!parent || agent?.has(node) || unscored(parent)) continue;
       if (!shown(parent)) continue;
       const text = node.data.replace(/\s+/g, " ").trim();
-      if (window.__i18nTranslated(text) || usageText(parent, text)) {
+      // A translation, or what the plugin wrote over bb's English as its
+      // translation there: the plugin's own engine says so for a text of a
+      // place, which no list holds ("Install «<plugin>»", #452).
+      if (window.__i18nTranslated(text) || usageText(parent, text) || originalOf(node) !== undefined) {
         translated += 1;
         continue;
       }
@@ -2090,10 +2207,6 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     overflowY: style.overflowY,
   });
   const clippedBox = (element, style) => window.__i18nClipped(clipBox(element, style));
-  const originalOf = (textNode) => {
-    const record = window.__i18nOriginals.get(textNode);
-    return record && record.written === textNode.data ? record.original : undefined;
-  };
   // `only`: the texts to put bb's English back into, else every one inside.
   const englishFits = (element, style, only = null) => {
     const swaps = [];
@@ -2264,9 +2377,12 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
  * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nClipSize`,
- * `window.__i18nSummary`
- * (null without `summary`), `window.__i18nTranslation`,
+ * `window.__i18nEngine` (the plugin's engine, tools/livecheck-engine.mjs;
+ * null without `summary` and `names`), `window.__i18nSummary`
+ * (null without `summary`), `window.__i18nNames` (null without `names`,
+ * #452), `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
+ * `window.__i18nTitleOriginals` (the `title`s the plugin translated),
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
  * `window.__i18nClippedPlaceholder` from the functions above; and
  * `window.__i18nProtected` (null without `protection`), whether a text
@@ -2291,11 +2407,14 @@ export function pageScript({
   entries = [],
   templatePairs = [],
   summary = null,
+  names = null,
   protection = null,
   dom = null,
   usage = null,
   usageNames = null,
 }) {
+  // The plugin's engine, run once for the summaries and the places alike.
+  const engine = summary?.engine ?? names?.engine ?? null;
   const reads = summary && {
     locale: summary.locale,
     templates: summary.templates,
@@ -2308,15 +2427,22 @@ export function pageScript({
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
     `window.__i18nClipSize = (box) => (${clipSize})(box, window.__i18nClipped);`,
+    `window.__i18nEngine = ${engine === null ? "null" : `(${engine})()`};`,
     summary === null
       ? "window.__i18nSummary = null;"
-      : `window.__i18nSummary = (${summaryMatcher})((${summary.engine})(), ${JSON.stringify(reads)});`,
-    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs })}, { summary: window.__i18nSummary }));`,
+      : `window.__i18nSummary = (${summaryMatcher})(window.__i18nEngine, ${JSON.stringify(reads)});`,
+    // The texts of a place (#452), by the plugin's engine of name hints.
+    names === null
+      ? "window.__i18nNames = null;"
+      : `window.__i18nNames = (${nameHintMatcher})(window.__i18nEngine, ${JSON.stringify({ entries: names.entries })});`,
+    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs })}, { summary: window.__i18nSummary, placed: window.__i18nNames }));`,
     // A text of a usage window's button is a translation of its English only in its span (#206).
     usage === null
       ? `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`
       : `window.__i18nOriginals = (${recordOriginals})(((spans, translation) => (before, after, node) => translation(before, after) || spans.some(({ selector, translated }) => { const parent = node?.parentElement; return Boolean(parent) && Element.prototype.matches.call(parent, selector) && translated(before, after); }))(${JSON.stringify(usage)}.map(({ selector, exact, pairs }) => ({ selector, translated: (${translationMatcher})({ entries: exact, punctuation: ${JSON.stringify(punctuation)}, templatePairs: pairs }) })), window.__i18nTranslation));`,
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
+    // A title tooltip the plugin translated (the popover pass reads them, #452).
+    `window.__i18nTitleOriginals = (${recordOriginals})(window.__i18nTranslation, "title");`,
     `window.__i18nPlaceholderBox = (${placeholderBox});`,
     `window.__i18nInEnglish = (${inEnglishLayout});`,
     `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,

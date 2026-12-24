@@ -12,6 +12,7 @@ import { CONTEXT, DICTIONARIES, NAME_HINTS, PATTERNS, ROWS } from "../src/dictio
 import { dictionaryFor, nameHintsFor, patternsFor, rowsFor } from "../src/engine.ts";
 import * as patternsModule from "../src/patterns.ts";
 import * as rowsModule from "../src/rows.ts";
+import * as namesModule from "../src/name-hints.ts";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
 import {
   APPROVAL_DATA_LABELS,
@@ -48,6 +49,7 @@ import {
   recordOriginals,
   listSources,
   rowSlotEntries,
+  nameHintMatcher,
   summaryMatcher,
   summarySources,
   templatePairSources,
@@ -519,8 +521,8 @@ describe("list slots of the shipped dictionaries (#122)", () => {
 });
 
 const { compilePatterns, workSummaryRules } = patternsModule;
-/** The engine as the page has it: src/patterns.ts and src/rows.ts (tools/livecheck-engine.mjs). */
-const ENGINE = { patterns: patternsModule, rows: rowsModule };
+/** The engine as the page has it: src/patterns.ts, src/rows.ts and src/name-hints.ts (tools/livecheck-engine.mjs). */
+const ENGINE = { patterns: patternsModule, rows: rowsModule, names: namesModule };
 const ENGINE_SOURCE = engineSource(fileURLToPath(new URL("..", import.meta.url)));
 
 describe("engineSource (#280)", () => {
@@ -1643,19 +1645,20 @@ describe("spellingsOf and exactText", () => {
 
 describe("a queued message's row on the page of the shipped dictionaries (#389, #390)", () => {
   describe.each(Object.keys(PATTERNS))("in %s", (locale) => {
-    // What tools/livecheck.mjs gives the page: the places it reads on a screen.
+    // What tools/livecheck.mjs gives the page: every place's entries, read by the plugin's engine.
     const inputs = pageInputs({
       dictionary: DICTIONARIES[locale],
       context: CONTEXT[locale],
       patterns: PATTERNS[locale],
       rows: ROWS[locale],
-      placed: NAME_HINTS[locale].filter(({ place }) => place === "queued-notice" || place === "queued-wait"),
+      nameHints: NAME_HINTS[locale],
       punctuation: TRAILING_PUNCTUATION.source,
       rules: workSummaryRules(locale),
       locale,
+      engine: ENGINE_SOURCE,
     });
     const isTranslated = translatedMatcher(inputs);
-    const isTranslation = translationMatcher(inputs);
+    const isTranslation = translationMatcher({ ...inputs, summary: summaryMatcher(ENGINE, inputs.summary), placed: nameHintMatcher(ENGINE, inputs.names) });
     const hints = nameHintsFor(locale);
 
     it.each([
@@ -1667,7 +1670,6 @@ describe("a queued message's row on the page of the shipped dictionaries (#389, 
     ])("counts what the plugin writes for %s %j as its translation", (place, english, names) => {
       const written = hints.translate(place, english, names);
       expect(written, english).not.toBeNull();
-      expect(isTranslated(written), written).toBe(true);
       expect(isTranslation(english, written), written).toBe(true);
       // Not another countdown's.
       expect(isTranslation("in 7m", written)).toBe(false);
@@ -1678,6 +1680,112 @@ describe("a queued message's row on the page of the shipped dictionaries (#389, 
       expect(isTranslated(lead), lead).toBe(true);
       expect(isTranslation("From", lead), lead).toBe(true);
     });
+  });
+});
+
+describe("nameHintMatcher: the texts of a place on the page of the shipped dictionaries (#452)", () => {
+  /** Names a place's hint may hold, none of them a word of an entry, and others for a hint of another name. */
+  const NAMES = ["Quill Ledger", "Orbit", "Tamarind 7"];
+  const OTHER = ["Velvet Anchor", "Nimbus", "Juniper 9"];
+  /** bb's own label after a name, which the plugin keeps as written where nothing translates it. */
+  const LABEL = "Zephyr note";
+  const slots = (en) => new Set([...en.matchAll(/\{(name\d*)\}/g)].map((match) => match[1])).size;
+  /** `en` with `names` in its slots and `label` in its `{label}`. */
+  const fill = (en, names, label = LABEL) =>
+    en.replace(/\{(name\d*|label)\}/g, (_, slot) => (slot === "label" ? label : names[slot === "name" ? 0 : Number(slot.slice(4)) - 1]));
+
+  describe.each(Object.keys(PATTERNS))("in %s", (locale) => {
+    const inputs = pageInputs({
+      dictionary: DICTIONARIES[locale],
+      context: CONTEXT[locale],
+      patterns: PATTERNS[locale],
+      rows: ROWS[locale],
+      nameHints: NAME_HINTS[locale],
+      punctuation: TRAILING_PUNCTUATION.source,
+      rules: workSummaryRules(locale),
+      locale,
+      engine: ENGINE_SOURCE,
+    });
+    const names = nameHintMatcher(ENGINE, inputs.names);
+    const isTranslation = translationMatcher({ ...inputs, summary: summaryMatcher(ENGINE, inputs.summary), placed: names });
+    // The pairs a place's names take (the dictionary's) and its labels (the templates' too).
+    const placed = names({
+      exact: translationMatcher({ ...inputs, summary: null, templatePairs: [] }),
+      pairs: translationMatcher({ ...inputs, summary: null }),
+    });
+    const hints = nameHintsFor(locale);
+    const places = [...new Set(NAME_HINTS[locale].map(({ place }) => place))];
+
+    it("has every place of the language", () => {
+      expect(places.length).toBeGreaterThan(60);
+      expect(places).toEqual(expect.arrayContaining(["plugin", "skill", "queued-notice", "queued-wait", "menu-item"]));
+    });
+
+    it.each(places)("pairs what the plugin writes in the place %s with bb's English, and only with it", (place) => {
+      let written = 0;
+      let kept = 0;
+      for (const { en, text } of NAME_HINTS[locale].filter((entry) => entry.place === place)) {
+        // An entry that keeps bb's words: the plugin writes nothing over them.
+        if (text === en) {
+          kept += 1;
+          continue;
+        }
+        const own = NAMES.slice(0, slots(en));
+        const english = fill(en, own);
+        // As the translator writes it there: the names as the place shows them, the label as written.
+        const output = hints.translate(place, english, own, own, (value) => value);
+        // Another entry of the place reads the same hint first ("Install {name}" before "Install {name} — {label}").
+        if (output === null || output === english) continue;
+        written += 1;
+        expect(placed(english, output), `${english} → ${output}`).toBe(true);
+        expect(isTranslation(english, output), `${english} → ${output}`).toBe(true);
+        // The same words around another name are another hint's translation.
+        expect(placed(fill(en, OTHER.slice(0, own.length), "Other note"), output), `${en} → ${output}`).toBe(en.includes("{") ? false : true);
+      }
+      expect(written + kept).toBeGreaterThan(0);
+    });
+
+    it("leaves a text no entry's English reads to the other pairs", () => {
+      expect(placed("Settings", DICTIONARIES[locale].Settings)).toBeNull();
+    });
+
+    it("is what the page script installs", () => {
+      const window = {};
+      runInNewContext(pageScript(inputs), { window, WeakMap });
+      const english = "Install Modal Sandbox [Experimental]";
+      const output = hints.translate("plugin", english, "Modal Sandbox [Experimental]", DICTIONARIES[locale]["Modal Sandbox [Experimental]"]);
+      expect(output).not.toBeNull();
+      expect(window.__i18nTranslation(english, output)).toBe(true);
+      expect(window.__i18nTranslation("Install Modal Sandbox [Beta]", output)).toBe(false);
+    });
+  });
+
+  // The texts of #452, as the popover pass found them.
+  it.each([
+    ["ru", "Install Modal Sandbox [Experimental]", "Установить плагин «Modal Sandbox [Эксперимент]»"],
+    ["de", "Install Modal Sandbox [Experimental]", "Plugin „Modal Sandbox [Experimentell]“ installieren"],
+    ["ja", "Install Modal Sandbox [Experimental]", "プラグイン「Modal Sandbox [試験運用]」をインストール"],
+    ["ru", "Fork find-skills", "Форкнуть «find-skills»"],
+    ["de", "Fork find-skills", "„find-skills“ forken"],
+    ["ja", "Fork find-skills", "「find-skills」をフォーク"],
+    ["de", "Open in Vim", "In Vim öffnen"],
+    ["ja", "Open in Vim", "Vim で開く"],
+  ])("pairs %s %j with %j", (locale, english, text) => {
+    const inputs = pageInputs({
+      dictionary: DICTIONARIES[locale],
+      context: CONTEXT[locale],
+      patterns: PATTERNS[locale],
+      rows: ROWS[locale],
+      nameHints: NAME_HINTS[locale],
+      punctuation: TRAILING_PUNCTUATION.source,
+      rules: workSummaryRules(locale),
+      locale,
+      engine: ENGINE_SOURCE,
+    });
+    const isTranslation = translationMatcher({ ...inputs, summary: summaryMatcher(ENGINE, inputs.summary), placed: nameHintMatcher(ENGINE, inputs.names) });
+    expect(isTranslation(english, text)).toBe(true);
+    // Without the plugin's engine of name hints, as before #452: neither a template's pair nor an entry.
+    expect(translationMatcher({ ...inputs, summary: summaryMatcher(ENGINE, inputs.summary) })(english, text)).toBe(false);
   });
 });
 
