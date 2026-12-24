@@ -49,6 +49,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   ru «Бета», as uk has it; the plugin's full name keeps „Vorabzugang“ and
   «Бета-доступ»), and the skills registry card's byline 「提供 {name}」
   (ja, was 「提供元：{name}」).
+- Shorter title of the updates sheet ("1 update available", the phone's
+  drawer at 390 px, found by the run with agent threads, where the host
+  has a CLI update): ru «Есть 1 обновление», uk «Є 1 оновлення» and their
+  plural templates.
 - CI's gate fails on a clipped label in the popover pass too (`--fail-on-popovers`
   of tools/livecheck-gate.mjs in the job `livecheck`): 0 in all nine languages
   and both layouts since #456, #461 and this change.

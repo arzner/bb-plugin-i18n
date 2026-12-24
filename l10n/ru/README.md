@@ -684,7 +684,7 @@ examples of the numbers it is used for.
 | Enter a value of at least `{n}`. | Введи значение не меньше `{n}`. |
 | Enter a value of at most `{n}`. | Введи значение не больше `{n}`. |
 | Source: `{n}` selected | Источник: выбрано `{n}` |
-| `{n}` updates available | **1, 21, 31:** Доступно `{n}` обновление<br>**2, 3, 4:** Доступно `{n}` обновления<br>**0, 5, 6, 0.5:** Доступно `{n}` обновлений |
+| `{n}` updates available | **1, 21, 31:** Есть `{n}` обновление<br>**2, 3, 4:** Есть `{n}` обновления<br>**0, 5, 6, 0.5:** Есть `{n}` обновлений |
 | Enter a value of at least -`{n}`. | Введи значение не меньше -`{n}`. |
 | Enter a value of at most -`{n}`. | Введи значение не больше -`{n}`. |
 | Last used `{n}`m ago | Последнее использование: `{n}` мин назад |

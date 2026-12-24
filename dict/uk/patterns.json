@@ -719,7 +719,7 @@
   { "en": "Enter a value of at least {n}.", "uk": "Введи значення не менше ніж {n}." },
   { "en": "Enter a value of at most {n}.", "uk": "Введи значення не більше ніж {n}." },
   { "en": "Source: {n} selected", "uk": "Джерело: вибрано {n}" },
-  { "en": "{n} updates available", "uk": "Доступне {n} оновлення|Доступні {n} оновлення|Доступно {n} оновлень" },
+  { "en": "{n} updates available", "uk": "Є {n} оновлення|Є {n} оновлення|Є {n} оновлень" },
   { "en": "Enter a value of at least -{n}.", "uk": "Введи значення не менше ніж -{n}." },
   { "en": "Enter a value of at most -{n}.", "uk": "Введи значення не більше ніж -{n}." },
   { "en": "Last used {n}m ago", "uk": "Востаннє використано {n} хв тому" },
