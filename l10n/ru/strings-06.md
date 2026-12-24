@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Saving the filesystem before terminating compute. | Сохранение файловой системы перед остановкой вычислительного ресурса. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Saving… | Сохранение… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `core.json` |
+| Sawyer Hood | *kept in English on purpose* |  | `src/wave2-01.json` |
+| Sawyer’s Hermes | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Sawyer’s MacBook Air | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Sawyer’s MacBook Pro | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Scan | Сканировать | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Scan again | Сканировать снова | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| Scan all | Сканировать все | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| scan failed | сканирование не удалось |  | `src/bb-0.52-templates.json` |
+| Scan failed: | Сканирование не удалось: | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Scan machine | Сканировать машину | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Scan or enter a code. | Отсканируй или введи код. | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan. | Просканируй эту машину, чтобы оценить файлы тредов и найти то, что можно очистить. При сканировании ничего не удаляется. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan this on the other device, or enter the code on its sign-in screen. | Отсканируй это на другом устройстве или введи код на его экране входа. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Scan this with the bb mobile app, or enter the code by hand. | Отсканируй его мобильным приложением bb или введи код вручную. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | scan to open on another device | отсканируй, чтобы открыть на другом устройстве |  | `src/wave2-07.json` |
@@ -227,6 +241,7 @@
 | Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
 | Session Mode: Plan | Режим сессии: План |  | `core.json` |
 | Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
+| Set a server URL reachable by machines | Укажи URL сервера, доступный машинам | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
 | Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Set how many warm worktrees a project keeps | Задать, сколько готовых рабочих деревьев держит проект | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
@@ -992,20 +1007,5 @@
 | This composer is no longer available. | Это поле ввода больше недоступно. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This composer is not ready to submit yet. | Это поле ввода ещё не готово к отправке. | root-compose (text) | `src/bb-0.50.json` |
 | This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
-| This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
-| This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
-| This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
-| This device | Это устройство | SettingsSidebar, SettingsView (text, label) | `src/wave5.json` |
-| This diff was truncated for display. | Этот дифф сокращён для отображения. | plugin git (text) | `core.json` |
-| This document changed elsewhere while you were editing. | Этот документ изменили в другом месте, пока ты его редактировал. | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| This document changed elsewhere. | Этот документ изменили в другом месте. | plugin docs (message, text) | `src/bb-0.50-plugins.json` |
-| This document changed. Ask for an updated proposal before accepting. | Этот документ изменился. Запроси обновлённое предложение, прежде чем принимать. | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| This document was moved or deleted elsewhere. | Этот документ переместили или удалили в другом месте. | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| This document was moved or deleted. | Этот документ переместили или удалили. | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| This environment has been archived. | Это окружение перемещено в архив. |  | `src/wave2-07.json` |
-| This environment is being archived. | Это окружение перемещается в архив. |  | `src/wave2-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

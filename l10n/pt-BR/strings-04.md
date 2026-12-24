@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in sidebar | Abrir na barra lateral | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Open in split | Abrir em divisão | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| Open in tab | Abrir em aba | plugin docs (label) | `src/bb-0.51-09.json` |
+| Open Link | Abrir link | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open link again | Abrir o link de novo | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Open links in the in-app browser | Abrir links no navegador do app | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Open local desktop, server, and host daemon logs. | Abrir os logs locais do desktop, do servidor e do daemon do host. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open local logs | Abrir logs locais | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open machine | Abrir máquina | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Open machines | Abrir máquinas | plugin tailscale (text) | `src/bb-0.51-09.json` |
+| Open Mermaid diagram | Abrir diagrama Mermaid | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Open new tab | Abrir nova aba | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
+| Open new tab in this pane | Abrir nova aba neste painel | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | Abrir no GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | Abrir no GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Abrir no skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
@@ -825,6 +838,7 @@
 | Running workflow | Executando fluxo de trabalho | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running workflow: | Executando fluxo de trabalho: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Runs | Execuções | plugin automations (label) | `src/bb-0.52-04.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | roda toda manhã em dias úteis, verifica a CI com falha na branch principal e abre conversas de correção só para falhas novas | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Roda o git na máquina do ambiente. Marque arquivos como Vistos do mesmo jeito que a aba Diff. | plugin git (description) | `src/bb-0.51-11.json` |
 | Runs unavailable. | Execuções indisponíveis. | plugin automations (text) | `src/bb-0.52-04.json` |
 | Said | Mensagem | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -994,19 +1008,5 @@
 | Select the next visible right-panel tab, wrapping across panel splits. | Selecionar a próxima aba visível do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Selecionar o modelo anterior do provedor da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | Selecionar o provedor anterior da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | Selecionar a aba visível anterior do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Selecione conversas na barra lateral e escolha Responder a N conversas para enviar uma mesma continuação a todas em uma só caixa de mensagem. Conversas em andamento colocam na fila ou recebem na hora, conforme seu ajuste de continuação. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Selected microphone was not found | O microfone selecionado não foi encontrado | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Selection actions | Ações da seleção | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Selection copied | Seleção copiada | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
-| Select… | Selecionar… | ToolsView (text) | `src/bb-0.51-06.json` |
-| semver range | faixa semver | ToolsView (label) | `src/bb-0.51-07.json` |
-| Send | Enviar | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
-| Send a follow-up | Enviar uma continuação | thread-detail (text) | `src/bb-0.51-06.json` |
-| Send a follow-up message | Enviar continuação | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | Enviar uma continuação a cada --thread, em ordem | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | Enviar agente | plugin github (text) | `src/bb-0.51-10.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Enviar dados de uso anônimos, como inícios do app, progresso da configuração e uso de recursos, para ajudar a melhorar o bb. Desativar isto vale na hora para este servidor. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Send BB introduction | Enviar introdução ao BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

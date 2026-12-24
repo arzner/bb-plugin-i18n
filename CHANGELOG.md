@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.124 (bb 0.52.0)
+## 0.12.126 (bb 0.52.0)
 
 - The live check takes one action, on its own throwaway bb only (#453):
   "Copy link" of a thread's menu, once per language at desktop width (the
@@ -39,6 +39,40 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   gets a blank pixel); bb's plugin catalog keeps its publishers' avatars.
   The popover pass opens the plugin's menus there and picks nothing.
   `github` on the command line asks for them beside other routes.
+
+## 0.12.124 (bb 0.52.0)
+
+- What the live check's popover pass found English (#451), in all nine
+  languages:
+  - The example briefs of the "New plugin" and "New automation" menus
+    are translated (bb builds the prompt from its own English apart, so
+    what the agent is sent does not change). They were in
+    `dict/source/not-ui.json`; the extractor now files a list's `brief`
+    that a menu shows as its items' `description` as `description` too,
+    and a test fails when `not-ui.json` holds a description only an app
+    shows. "New plugin options" reads «Параметры нового плагина» in
+    Russian.
+  - bb's own server access providers in Settings → Machines → "Add a
+    route" ("Local network", "Use your own domain or network address.",
+    the local network's description), the availabilities a route's row
+    shows ("Set a server URL reachable by machines", bb connect's "Turn on
+    remote access with bb connect on") and an environment's in the
+    composer's picker ("This project checkout has no usable git
+    branch."): the extractor reads them from bb's server now, and a test
+    requires each in every language.
+  - A timeline row's `title` says what the row shows ("Ran git status",
+    "Searched for Hello in README.md", "Waiting for permission to use
+    <tool>", "Waiting for answer <question>", bb's duration after them in
+    the language's parentheses), an agent's command, tool, question or
+    path as written; a path bb shows by its file's name stays whole there.
+    Before, a row with an agent's words kept its `title` English whole.
+    A `title` with a status or a badge after the pieces keeps its own
+    reading.
+  - The tooltip of a thread header's open-in button ("Open in TextMate",
+    the place `open-in`), the title of the drawer a menu opens in on a
+    phone ("Workflows actions", "<machine> actions": as the menu's
+    button says it) and the time at the end of a phone's recent thread
+    line ("<project> · <branch> · 11m ago"; the names as written).
 
 ## 0.12.123 (bb 0.52.0)
 

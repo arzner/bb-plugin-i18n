@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cloud (detected) | 云端（自动检测） |  | `src/bb-0.52-02.json` |
+| Code \& Reviews | 代码与审阅 | marketplace (displayName) | `src/bb-0.51-07.json` |
+| Code block | 代码块 | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Code expired | 代码已过期 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
+| Code expired, start again. | 代码已过期，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
+| Code expires in | 代码过期时间 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
+| Code mode and direct tools | 代码模式和直接调用 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | 仅代码模式 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 仅代码模式：智能体编写调用工具的脚本。两者：它也可以直接调用每个工具。仅直接：不使用脚本。更改从对话的下一条消息开始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 代码主题 JSON 必须包含非空名称 | index (message) | `src/bb-0.51-06.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 代码主题名称可使用字母、数字、“.”、“\_”、“:”和“-”，且不能以“.”开头 | index (text) | `src/bb-0.51-06.json` |
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/bb-0.51-08.json` |
@@ -174,6 +183,7 @@
 | Connection not secure | 连接不安全 | BrowserTabDeck (aria-label) | `src/bb-0.51-05.json` |
 | Connections | 连接 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
 | Connections recover: | 连接可自动恢复： |  | `src/bb-0.51-01.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | 把 Linear Issue 以可搜索的 @ 提及接入输入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Consulted advisor | 已咨询 Advisor |  | `src/bb-0.51-01.json` |
 | Consulting advisor | 正在咨询 Advisor |  | `src/bb-0.51-01.json` |
 | Contact | 联系方式 |  | `src/bb-0.51-01.json` |
@@ -260,6 +270,7 @@
 | Could not change provider availability. | 无法更改提供商的可用状态。 | SettingsView (errorMessage) | `src/bb-0.51-12.json` |
 | Could not change whether bb requires sign-in. | 无法更改 bb 是否要求登录。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | 无法检查已安装的浏览器。 | SettingsView (message) | `src/bb-0.51-12.json` |
+| Could not check machine access. Try again or check the provider's configuration. | 无法检查机器访问。请重试，或检查提供商的配置。 | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | 无法检查工作副本是否存在 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Could not check which keys to re-enter. | 无法检查需要重新输入哪些密钥。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not claim that address. Try another. | 无法认领该地址，请换一个。 |  | `src/bb-0.51-01.json` |
@@ -613,6 +624,7 @@
 | Device authorization was denied. | 设备授权被拒绝。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | 设备码登录（无界面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | 设备 | OnboardingFirstRun, index (label) | `src/bb-0.51-06.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | 此网络中的设备可以直接访问 bb。网络中的任何人都能使用 bb，因此只为你信任的网络开启此项。 | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | 此网络中的设备可以登录，但流量未加密。请仅在你信任的网络中添加。 | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | 设备会从上到下依次尝试。拖动以重新排序。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Devin: Loading models... | Devin：正在加载模型… |  | `src/bb-0.51-02.json` |
@@ -1000,17 +1012,5 @@
 | Failed to copy path. | 无法复制路径。 | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.51-14.json` |
 | Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
 | Failed to copy thread link | 无法复制对话链接 | index (text) | `src/bb-0.51-06.json` |
-| Failed to copy value | 无法复制值 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-09.json` |
-| Failed to create | 创建失败 |  | `core.json` |
-| Failed to create project. | 无法创建项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to create section. | 创建分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Failed to create thread | 无法创建对话 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to create thread. | 无法创建对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to delete | 删除失败 |  | `core.json` |
-| Failed to delete plugin | 无法删除插件 |  | `src/bb-0.51-02.json` |
-| Failed to delete queued message | 无法删除排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to delete queued message. | 无法删除排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to delete skill. | 无法删除技能。 | plugin skills (text) | `src/bb-0.51-14.json` |
-| Failed to delete thread. | 无法删除对话。 | index (errorMessage, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select all projects | Alle Projekte auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Select all unidentified sources | Alle nicht erkannten Quellen auswählen |  | `src/bb-0.52-templates.json` |
+| Select an environment. | Wähle eine Umgebung. | root-compose (text) | `src/bb-0.50-17.json` |
+| Select Anthropic login method: | Anmeldemethode für Anthropic wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select branch | Branch auswählen | PluginBranchPicker, plugin git (text) | `src/bb-0.50-17.json` |
+| Select elements in a Browser tab, comment on them, and add them to the prompt. | Wähle Elemente in einem Browser-Tab aus, kommentiere sie und füge sie dem Prompt hinzu. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.50-26.json` |
+| Select Existing worktree to load worktrees. | Wähle „Bestehender Worktree“, um Worktrees zu laden. | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
+| Select model | Modell auswählen | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Select multiple sidebar threads | Mehrere Threads in der Seitenleiste auswählen |  | `src/bb-0.50-13.json` |
+| Select multiple sidebar threads: | Mehrere Threads in der Seitenleiste auswählen: |  | `src/bb-0.50-13.json` |
+| Select OpenAI Codex login method: | Anmeldemethode für OpenAI Codex wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select the next higher supported reasoning effort, wrapping after the highest. | Die nächsthöhere unterstützte Stufe des Denkaufwands wählen, nach der höchsten wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Select the next lower supported reasoning effort, wrapping before the lowest. | Die nächstniedrigere unterstützte Stufe des Denkaufwands wählen, vor der niedrigsten wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Select the next model of the composer's provider, wrapping at the end. | Das nächste Modell des Anbieters im Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next provider for the composer, wrapping at the end. | Den nächsten Anbieter für das Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Den nächsten sichtbaren Tab im rechten Bereich wählen, über geteilte Bereiche hinweg. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Das vorherige Modell des Anbieters im Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
@@ -76,6 +90,7 @@
 | Session Mode: Code | Sitzungsmodus: Code |  | `src/bb-0.50-13.json` |
 | Session Mode: Plan | Sitzungsmodus: Plan |  | `core.json` |
 | Set a goal — keep working until the condition is met | Ziel setzen – weiterarbeiten, bis die Bedingung erfüllt ist |  | `src/bb-0.50-13.json` |
+| Set a server URL reachable by machines | Lege eine Server-URL fest, die die Rechner erreichen | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Gib ein Unterverzeichnis an, wenn das Repository marketplace.json nicht im Stammverzeichnis hat. | SettingsView (text) | `src/bb-0.50-21.json` |
 | Set due date | Fälligkeitsdatum festlegen | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Set how many warm worktrees a project keeps | Festlegen, wie viele vorbereitete Worktrees ein Projekt bereithält | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
@@ -822,6 +837,7 @@
 | This composer is not ready yet. | Dieses Eingabefeld ist noch nicht bereit. | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | This composer isn't on screen. | Dieses Eingabefeld ist nicht auf dem Bildschirm. | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | This computer | Dieser Computer | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| This computer has no private local network address | Dieser Computer hat keine private Adresse im lokalen Netzwerk | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Dieser Computer ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen \> Rechner. |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Diese Verbindungsart ist nicht installiert. Wähle oben eine andere. |  | `src/bb-0.50-01.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Dadurch wird die Secret-Datei des Kontos gelöscht. Threads greifen auf die Anmeldung ihres Rechners zurück, wenn kein anderes Konto im Pool verfügbar ist. | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -854,6 +870,7 @@
 | this machine | dieser Rechner | SettingsView, root-compose (text) | `src/bb-0.50-21.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | Dieser Rechner ist offline. Scannen und Bereinigen sind verfügbar, sobald er sich wieder verbindet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | This machine is waiting for approval in your tailnet. | Dieser Rechner wartet in deinem Tailnet auf Freigabe. | plugin tailscale (body) | `src/bb-0.51.json` |
+| This machine no longer exists. | Diesen Rechner gibt es nicht mehr. | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | Das dauert nur einen Moment. | SettingsView (text) | `src/bb-0.50-21.json` |
 | This pane has no right panel. | Dieser Bereich hat keinen rechten Bereich. | workspace-route (text) | `src/bb-0.50-26.json` |
 | This panel view is unavailable. | Diese Bereichsansicht ist nicht verfügbar. | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
@@ -870,6 +887,8 @@
 | This plugin version isn't compatible with your version of bb. | Diese Plugin-Version ist nicht mit deiner bb-Version kompatibel. |  | `src/bb-0.50-14.json` |
 | This policy covers three separate things. You can use the first one alone. | Diese Richtlinie umfasst drei getrennte Dinge. Das erste kannst du allein nutzen. |  | `src/bb-0.50-14.json` |
 | This prefix cannot start a valid git branch name. | Mit diesem Präfix kann kein gültiger Git-Branch-Name beginnen. | SettingsView (text) | `src/bb-0.50-21.json` |
+| This project checkout could not be inspected. | Dieser Projekt-Checkout konnte nicht geprüft werden. | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | Dieser Projekt-Checkout hat keinen nutzbaren Git-Branch. | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | Dieses Projekt wird gelöscht. | index (body) | `src/bb-0.50-04.json` |
 | This project no longer exists. | Dieses Projekt existiert nicht mehr. | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | This project only | Nur dieses Projekt | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -988,24 +1007,5 @@
 | Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
 | throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
 | Tick at least one model | Hake mindestens ein Modell an |  | `src/bb-0.50-14.json` |
-| Tier | Stufe | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Tightening the type so | Der Typ wird verschärft, damit |  | `src/bb-0.50-14.json` |
-| Time | Uhrzeit | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
-| Timed out | Zeitüberschreitung | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Timeline image preview | Bildvorschau im Verlauf | thread-detail (title) | `src/bb-0.50-23.json` |
-| Timeline windowing | Fensterung des Verlaufs |  | `src/bb-0.50-14.json` |
-| Tint browser tabs to tell instances apart. | Browser-Tabs einfärben, um Instanzen zu unterscheiden. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.50-22.json` |
-| Title | Titel | plugin github (text, placeholder) | `src/bb-0.50-31.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Zeilen mit Bash-Befehlen mit Claudes Kurzbeschreibung des Befehls statt mit dem Befehl selbst betiteln. Freigabeabfragen zeigen weiterhin den Befehl. Gilt ab der nächsten Nachricht des jeweiligen Threads; bestehende Zeilen behalten ihre Titel. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
-| Titles use the start of the prompt. | Titel verwenden den Anfang des Prompts. | SettingsView (offDescription) | `src/bb-0.50-21.json` |
-| To | An | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Um den Rechner zu ändern, auf dem der Server läuft, öffne das Menü ⋯ eines anderen Rechners unten und wähle | SettingsView (text) | `src/bb-0.50-21.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Drücke die Leertaste, um ein ziehbares Element aufzunehmen. Verschiebe es beim Ziehen mit den Pfeiltasten. Drücke erneut die Leertaste, um es an der neuen Position abzulegen, oder Escape zum Abbrechen. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.50-27.json` |
-| To-do list | To-do-Liste | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
-| Today | Heute | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.50-05.json` |
-| Todo | Zu erledigen | ToolsView, plugin tasks (label, todo) | `src/bb-0.50-26.json` |
-| Toggle diff | Diff ein-/ausblenden | plugin git (title) | `src/bb-0.50-30.json` |
-| Toggle focused chat pane size | Größe des fokussierten Chatbereichs umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Toggle model picker | Modellauswahl umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

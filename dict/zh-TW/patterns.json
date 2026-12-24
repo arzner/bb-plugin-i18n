@@ -511,6 +511,7 @@
   { "en": "held by {name} · {name2}", "zh-TW": "由 {name} 暫留 · {name2}", "place": "queued-wait" },
   { "en": "{name} answer", "zh-TW": "問題「{name}」的回答", "place": "answer-field" },
   { "en": "Open in {name}", "zh-TW": "在 {name} 中開啟", "place": "menu-item" },
+  { "en": "Open in {name}", "zh-TW": "在 {name} 中開啟", "place": "open-in" },
   { "en": "Open with {name}", "zh-TW": "用 {name} 開啟", "place": "menu-item" },
   { "en": "Switch to {name}", "zh-TW": "切換到 {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "zh-TW": "{name} 已中斷連線", "place": "host-notice" },

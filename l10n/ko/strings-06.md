@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update this app to reconnect | 다시 연결하려면 이 앱을 업데이트하세요 | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update to | 업데이트 버전: | ToolsView (text) | `src/bb-0.51-07.json` |
+| Updated | 업데이트됨 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| Updated at | 업데이트 시각 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
+| Updated plan | 계획 업데이트함 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
+| Updated task | 작업 업데이트함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Updated todos | 할 일 업데이트함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Updates | 업데이트 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 사이드바 업데이트 버튼의 카드에서 건너뛴 업데이트입니다. 버튼에 표시될 모든 업데이트가 이 목록에 있는 동안 버튼이 숨겨지고, 새 업데이트가 오면 다시 나타납니다. \[\]로 설정하면 다시 표시됩니다. 설정 → 업데이트와 bb updates에는 건너뛴 업데이트도 계속 표시됩니다. | index (text) | `src/bb-0.51-07.json` |
+| Updates with bb | bb와 함께 업데이트 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
+| Updating | 업데이트 중 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |
+| Updating bb | bb 업데이트 중 | SettingsView (text) | `src/bb-0.51-07.json` |
+| Updating bb to | bb 업데이트 대상 버전: | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| Updating document… | 문서 업데이트하는 중… | plugin docs (text) | `src/bb-0.51-10.json` |
+| Updating plan | 계획 업데이트 중 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-07.json` |
+| Updating plugin… | 플러그인 업데이트 중… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
+| Updating results | 결과 업데이트 중 | plugin composer (aria-label) | `src/bb-0.51-10.json` |
+| Updating task | 작업 업데이트 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Updating todos | 할 일 업데이트 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Updating… | 업데이트하는 중… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
+| Upgrade command copied | 업그레이드 명령 복사됨 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | 업로드 중 | plugin composer (text) | `src/bb-0.51-10.json` |
 | Uploading attachments... | 첨부 파일 업로드하는 중… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | 긴급 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
@@ -64,6 +85,7 @@
 | Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 에이전트는 사용자가 정말로 내려야 하는 결정에서 막혔을 때만 이 도구를 사용합니다. 즉 요청, 코드, 합리적인 기본값으로는 해결할 수 없는 결정입니다. 사용 참고 사항: - 사용자는 언제든 "기타"를 선택해 직접 답을 입력할 수 있습니다 - multiSelect: true를 사용하면 한 질문에 여러 답을 선택할 수 있습니다 - 에이전트가 특정 옵션을 추천하면 그 옵션을 목록 맨 앞에 두고 레이블 끝에 "(Recommended)"를 붙입니다. 사용자의 답에 따라 에이전트의 다음 행동이 달라지는 결정에 쓰며, 일반적인 기본값이 있는 선택이나 에이전트가 코드베이스에서 직접 확인할 수 있는 사실에는 쓰지 않습니다. 그런 경우 에이전트는 명백한 옵션을 골라 응답에서 언급하고 진행합니다. 미리 보기 기능: 사용자가 시각적으로 비교해야 하는 구체적인 결과물을 보여 줄 때는 옵션의 선택적 \`preview\` 필드를 사용합니다. - UI 레이아웃이나 컴포넌트의 ASCII 목업 - 서로 다른 구현을 보여 주는 코드 스니펫 - 다이어그램 변형 - 구성 예시. 미리 보기 내용은 고정폭 상자 안에 Markdown으로 렌더링됩니다. 줄바꿈이 있는 여러 줄 텍스트를 지원합니다. 미리 보기는 옵션을 선택하면 그 아래에 나타납니다. 레이블과 설명으로 충분한 단순한 선호 질문에는 미리 보기를 사용하지 않습니다. 참고: 미리 보기는 단일 선택 질문에서만 지원됩니다(multiSelect 제외). | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 요청된 구조화 형식으로 에이전트의 최종 응답을 반환합니다. 에이전트는 구조화된 출력을 제공하기 위해 응답 끝에 {"value": ...}로 이 도구를 반드시 정확히 한 번 호출해야 합니다. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 대문자, 숫자, 밑줄을 사용하고 문자나 밑줄로 시작하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
+| Use your own domain or network address. | 자체 도메인이나 네트워크 주소를 사용합니다. | server (description) | `src/bb-0.52-popovers.json` |
 | Use your own OAuth app in Settings | 설정에서 자체 OAuth 앱을 사용하세요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by | 사용 대상 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | 프롬프트 음성 입력에 사용됩니다. | SettingsView (text) | `src/bb-0.51-07.json` |

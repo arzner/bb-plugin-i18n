@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy file name | 파일 이름 복사 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
+| Copy file path | 파일 경로 복사 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
+| Copy filename | 파일 이름 복사 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy HTML source | HTML 소스 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy install link | 설치 링크 복사 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Copy Link | 링크 복사 | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
+| Copy link | 링크 복사 | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
+| Copy Markdown | Markdown 복사 | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Copy markdown | Markdown 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy marketplace link | 마켓플레이스 링크 복사 | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Mermaid 소스 복사 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
@@ -24,6 +34,7 @@
 | Could not change provider availability. | 공급자 사용 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | bb의 로그인 필수 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | 설치된 브라우저를 확인할 수 없습니다. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check machine access. Try again or check the provider's configuration. | 머신 액세스를 확인할 수 없습니다. 다시 시도하거나 공급자 구성을 확인하세요. | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | 작업 사본이 있는지 확인할 수 없습니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 다시 입력할 키를 확인할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | 개발 데이터 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
@@ -318,6 +329,7 @@
 | Device authorization was denied. | 기기 인증이 거부되었습니다. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | 기기 코드 로그인(헤드리스) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | 기기 | OnboardingFirstRun, index (label) | `src/bb-0.51-02.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | 이 네트워크의 기기가 bb에 직접 접속합니다. 네트워크의 누구나 bb를 사용할 수 있으므로 신뢰하는 네트워크에서만 켜세요. | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | 이 네트워크의 기기는 로그인할 수 있지만 트래픽은 암호화되지 않습니다. 신뢰하는 네트워크에서만 추가하세요. | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | 기기는 위에서부터 차례로 시도합니다. 끌어서 순서를 바꾸세요. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51-02.json` |
@@ -1002,17 +1014,5 @@
 | Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 제목 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | 헤드리스 브라우저 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
-| Held | 보류됨 |  | `core.json` |
-| Help | 도움말 | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | 도움말 및 커뮤니티 | index (label) | `src/bb-0.52-01.json` |
-| Hibernate after idle (minutes) | 유휴 후 최대 절전(분) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
-| Hidden machines | 숨긴 머신 |  | `src/bb-0.52-templates.json` |
-| Hidden projects | 숨긴 프로젝트 |  | `src/bb-0.52-templates.json` |
-| Hidden sections | 숨긴 섹션 |  | `src/bb-0.52-templates.json` |
-| Hide | 숨기기 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
-| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 에이전트가 bb로 위임하도록 Claude Code 자체 하위 에이전트 도구를 숨깁니다. 변경하면 다음 턴 전에 대화를 유지한 채 Claude를 다시 시작합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide Claude Code's native Workflow tool for bb threads. | bb 스레드에서 Claude Code 자체 Workflow 도구를 숨깁니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide details | 세부 정보 숨기기 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
-| Hide files | 파일 숨기기 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

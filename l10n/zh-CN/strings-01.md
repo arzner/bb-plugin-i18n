@@ -171,6 +171,7 @@
 | Add folder (machine offline) | 添加文件夹（机器离线） | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | Add image | 添加镜像 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Add integration tests | 添加集成测试 |  | `src/bb-0.51-01.json` |
+| Add it to let devices on this network reach bb | 添加此路由，让此网络中的设备可以访问 bb | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | 添加标签 | plugin tasks (submitLabel) | `src/bb-0.51-11.json` |
 | Add label filters | 添加标签筛选 |  | `src/bb-0.51-01.json` |
 | Add labels… | 添加标签… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
@@ -213,6 +214,11 @@
 | Address and search bar | 地址和搜索栏 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Address copied | 地址已复制 | AddMachineDialog (successMessage) | `src/bb-0.51-05.json` |
 | Address withheld | 地址已隐藏 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | 添加一个后台服务，把对话失败发送到 Slack Webhook | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | 添加一个 bb CLI 命令，把当前分支部署到预发布环境并报告状态 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | 添加一种文件打开方式，把 CSV 文件显示为可排序、可筛选的表格 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | 添加一个主页分区，显示昨天已合并的 PR 和我的审查队列 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | 添加一个导航面板，列出我保存的提示词，点击即可插入输入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | 添加一个由插件自行打开的页面，不在导航中。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Adds a page to the app sidebar. | 在应用侧边栏中添加一个页面。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Adds a row to the thread context card. | 在对话上下文卡片中添加一行。 | ToolsView (text) | `src/bb-0.51-14.json` |
@@ -786,6 +792,7 @@
 | Checkouts | 工作副本 |  | `src/bb-0.51-01.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB 尚未删除的已归档对话的工作副本。BB 会持续重试；对于中断的工作副本，当其中没有程序运行且没有未提交的更改时就会删除。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Checks | 检查 | plugin github (text) | `src/bb-0.51-09.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | 每天检查过时的工作树，只在它们超出团队的保留期限后才打开清理对话 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | 每小时检查一次，并在 15 分钟内没有对话运行后重启 bb 进入新版本。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Checks failing | 检查失败 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | checks failing | 检查失败 | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
@@ -795,7 +802,9 @@
 | Checks pending | 检查待完成 |  | `src/bb-0.51-01.json` |
 | Checks running | 检查运行中 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | checks running | 检查运行中 | plugin github-pr-status (pending) | `src/bb-0.51-09.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | 每小时检查发布分支，汇总阻塞性检查，只在状态变化时发出提醒 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | 检查状态未知 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | 每周检查过时的依赖，在风险较低时打开一个更新对话 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief | 主管 |  | `src/bb-0.51-01.json` |
 | Chief of staff | 幕僚长 | thread-detail (title) | `src/bb-0.51-14.json` |
 | child thread | 子对话 | plugin composer (child) | `src/bb-0.51-08.json` |
@@ -1004,14 +1013,5 @@
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
-| Cloud (detected) | 云端（自动检测） |  | `src/bb-0.52-02.json` |
-| Code \& Reviews | 代码与审阅 | marketplace (displayName) | `src/bb-0.51-07.json` |
-| Code block | 代码块 | plugin tasks (label) | `src/bb-0.51-11.json` |
-| Code expired | 代码已过期 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
-| Code expired, start again. | 代码已过期，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Code expires in | 代码过期时间 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
-| Code mode and direct tools | 代码模式和直接调用 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
-| Code mode only | 仅代码模式 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
-| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 仅代码模式：智能体编写调用工具的脚本。两者：它也可以直接调用每个工具。仅直接：不使用脚本。更改从对话的下一条消息开始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

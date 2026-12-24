@@ -134,6 +134,7 @@
 | Add folder | 新增資料夾 | ProjectDetailSettingsView, ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add folder (machine offline) | 新增資料夾（機器離線） | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
 | Add image | 新增映像 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Add it to let devices on this network reach bb | 新增此路由，讓此網路中的裝置可以連到 bb | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | 新增標籤 | plugin tasks (submitLabel) | `src/bb-0.51-08.json` |
 | Add labels… | 新增標籤… | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Add local path | 新增本機路徑 | index (text) | `src/bb-0.51-01.json` |
@@ -166,6 +167,11 @@
 | Address and search bar | 網址列和搜尋列 | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | 位址已複製 | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | 位址已隱藏 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | 新增一個背景服務，把對話失敗傳送到 Slack Webhook | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | 新增一個 bb CLI 命令，把目前的分支部署到預備環境並回報狀態 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | 新增一種檔案開啟方式，把 CSV 檔案顯示為可排序、可篩選的表格 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | 新增一個首頁區段，顯示昨天已合併的 PR 和我的審查佇列 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | 新增一個導覽面板，列出我儲存的提示詞，點一下即可插入輸入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | 新增一個由外掛自行開啟的頁面，不在導覽中。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a page to the app sidebar. | 在應用程式側邊欄中新增一個頁面。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a row to the thread context card. | 在對話上下文卡片中新增一列。 | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -650,6 +656,7 @@
 | Checkout: | 簽出： | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB 尚未移除的已封存對話的工作副本。BB 會持續重試；對於中斷的工作副本，當其中沒有程式執行且沒有未提交的變更時就會移除。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | 檢查 | plugin github (text) | `src/bb-0.51-08.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | 每天檢查過時的工作樹，只在超出團隊的保留期限後才開啟清理對話 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | 每小時檢查一次，並在 15 分鐘內沒有對話執行後重新啟動 bb 以切換到新版本。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Checks failing | 檢查失敗 | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks failing | 檢查失敗 | plugin github-pr-status (failure) | `src/bb-0.51-11.json` |
@@ -658,7 +665,9 @@
 | checks passing | 檢查通過 | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
 | Checks running | 檢查執行中 | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks running | 檢查執行中 | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | 每小時檢查發行分支，彙整阻擋性檢查，只在狀態變更時發出提醒 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | 檢查狀態未知 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | 每週檢查過時的相依性，在風險較低時開啟一個更新對話 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief of staff | 幕僚長 | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | 子對話 | plugin composer (child) | `src/bb-0.51-11.json` |
 | Child thread notifications | 子對話通知 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
@@ -960,6 +969,7 @@
 | Connection lost during update | 更新期間連線中斷 | root-compose (interrupted) | `src/bb-0.51-02.json` |
 | Connection not secure | 連線不安全 | BrowserTabDeck (aria-label) | `src/bb-0.51-02.json` |
 | Connections | 連線 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | 把 Linear Issue 以可搜尋的 @ 提及接入輸入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | 上下文 | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
 | Context clear interrupted | 清除上下文被中斷 |  | `src/bb-0.52-05.json` |
 | Context cleared | 已清除上下文 |  | `src/bb-0.52-05.json` |
@@ -1004,15 +1014,5 @@
 | Copy directory | 複製目錄 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | 複製所有可匯入的定義 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | 複製檔案內容 | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy file name | 複製檔名 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
-| Copy file path | 複製檔案路徑 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
-| Copy filename | 複製檔名 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy HTML source | 複製 HTML 原始碼 | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy install link | 複製安裝連結 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Copy Link | 複製連結 | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
-| Copy link | 複製連結 | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
-| Copy Markdown | 複製 Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Copy markdown | 複製 Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy marketplace link | 複製外掛市集連結 | ToolsView (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

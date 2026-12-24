@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "de": "Füge die Route hinzu, damit Geräte in diesem Netzwerk bb erreichen"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "de": "Der Rechnerzugriff konnte nicht geprüft werden. Versuche es erneut oder prüfe die Konfiguration des Anbieters."
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "de": "Geräte in diesem Netzwerk erreichen bb direkt. Jeder im Netzwerk kann bb nutzen, schalte das also nur für ein Netzwerk ein, dem du vertraust."
+ },
+ {
+  "en": "Local network",
+  "de": "Lokales Netzwerk"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "de": "Lege eine Server-URL fest, die die Rechner erreichen"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "de": "Dieser Computer hat keine private Adresse im lokalen Netzwerk"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "de": "Diesen Rechner gibt es nicht mehr."
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "de": "Dieser Projekt-Checkout konnte nicht geprüft werden."
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "de": "Dieser Projekt-Checkout hat keinen nutzbaren Git-Branch."
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "de": "Schalte „Anmeldung verlangen“ unter Einstellungen → Geräte ein (oder führe `bb access require-sign-in on` aus), damit sich bb diesem Netzwerk nur für angemeldete Geräte öffnet"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "de": "Schalte den Fernzugriff mit bb connect on ein"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "de": "Deine eigene Domain oder Netzwerkadresse verwenden."
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "de": "fügt einen Hintergrunddienst hinzu, der fehlgeschlagene Threads an einen Slack-Webhook meldet"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "de": "fügt einen bb-CLI-Befehl hinzu, der den aktuellen Branch auf Staging deployt und den Status meldet"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "de": "fügt einen Dateiöffner hinzu, der CSV-Dateien als sortier- und filterbare Tabellen darstellt"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "de": "fügt der Startseite einen Abschnitt mit den gestern gemergten PRs und meiner Review-Warteschlange hinzu"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "de": "fügt einen Navigationsbereich hinzu, der meine gespeicherten Prompts auflistet und per Klick einen davon ins Eingabefeld einfügt"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "de": "sucht täglich nach veralteten Worktrees und öffnet Aufräum-Threads erst, wenn sie die Aufbewahrungsfrist des Teams überschreiten"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "de": "prüft stündlich den Release-Branch, fasst blockierende Checks zusammen und meldet sich nur, wenn sich der Status ändert"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "de": "sucht wöchentlich nach veralteten Abhängigkeiten und öffnet einen Update-Thread, wenn das Risiko gering ist"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "de": "verbindet Linear-Issues als durchsuchbare @-Erwähnungen mit dem Eingabefeld"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "de": "läuft an jedem Werktag morgens, prüft fehlgeschlagene CI auf dem Haupt-Branch und öffnet Threads zur Behebung nur für neue Fehler"
+ }
+]

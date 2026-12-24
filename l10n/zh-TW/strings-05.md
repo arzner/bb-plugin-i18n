@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous visible right-panel tab, wrapping across panel splits. | 選擇右側面板中上一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | 在側邊欄中選取對話，然後選擇「回覆 N 個對話」，即可在一個輸入框中向所有對話傳送同一則追問。正在工作的對話會依你的追問設定將其排入佇列或立即接收。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| Selected microphone was not found | 找不到所選麥克風 | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Selection actions | 選取範圍操作 | thread-detail (aria-label) | `src/bb-0.51-06.json` |
+| Selection copied | 已複製所選內容 | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
+| Select… | 選擇… | ToolsView (text) | `src/bb-0.51-06.json` |
+| semver range | semver 範圍 | ToolsView (label) | `src/bb-0.51-07.json` |
+| Send | 傳送 | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
+| Send a follow-up | 傳送追問 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Send a follow-up message | 傳送追問 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Send a follow-up to every --thread, in order | 依序向每個 --thread 傳送追問 | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send agent | 派出代理程式 | plugin github (text) | `src/bb-0.51-10.json` |
+| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | 傳送匿名使用資料（例如應用程式啟動、設定進度和功能使用情況），協助改進 bb。關閉後對此伺服器立即生效。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| Send BB introduction | 傳送 BB 介紹 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | 稍後傳送 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | 稍後傳送… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | 立即傳送 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
@@ -49,6 +63,7 @@
 | Session Mode: Bypass Permissions | 工作階段模式：略過權限 |  | `core.json` |
 | Session Mode: Code | 工作階段模式：程式碼 |  | `core.json` |
 | Session Mode: Plan | 工作階段模式：計畫 |  | `core.json` |
+| Set a server URL reachable by machines | 設定機器可以連到的伺服器 URL | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果存放庫的 marketplace.json 不在根目錄，請設定子目錄。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 設定截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 設定專案保留多少個預熱工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -661,6 +676,7 @@
 | This composer is not ready yet. | 此輸入框尚未就緒。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | 此輸入框不在螢幕上。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | 此電腦 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer has no private local network address | 這台電腦沒有私有的本機網路位址 | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 這台電腦是你的 bb 伺服器。新增連線到它並執行代理程式的筆電或雲端機器。可隨時在「設定 \> 機器」中管理機器。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 這會刪除該帳號的機密檔案。池中沒有其他可用帳號時，對話會改用其機器的登入。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | 此桌面應用程式 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -688,6 +704,7 @@
 | this machine | 這台機器 | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | 這台機器已離線。重新連線後即可掃描和清理。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | This machine is waiting for approval in your tailnet. | 這台機器正在等待你的 tailnet 核准。 | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| This machine no longer exists. | 這台機器已不存在。 | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | 只需片刻。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | 此窗格沒有右側面板。 | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | 此面板檢視無法使用。 | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
@@ -700,6 +717,8 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | 此外掛會在提供者之間共用記憶。建議在「設定 → 外掛 → Claude Code 提供者」和「Codex 提供者」中停用提供者內建的記憶，以免出現重複或衝突的儲存。 | plugin memory (text) | `src/bb-0.51-10.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | 此外掛分頁無法使用。外掛可能仍在載入，或已被停用或移除。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This prefix cannot start a valid git branch name. | 此前綴無法作為有效 git 分支名稱的開頭。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| This project checkout could not be inspected. | 無法檢查這個專案工作副本。 | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | 這個專案工作副本沒有可用的 git 分支。 | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | 此專案正在刪除。 | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | 此專案已不存在。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
 | This project only | 僅此專案 | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -880,7 +899,9 @@
 | Turn on HTTPS certificates | 開啟 HTTPS 憑證 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on MagicDNS | 開啟 MagicDNS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | 開啟外掛安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | 使用 bb connect on 開啟遠端存取 | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在透過本機網路路由、Tailscale 或 Proxy 向其他裝置開放 bb 之前，請先開啟「要求登入」。這台電腦永遠不需要登入。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | 在「設定 → 裝置」中開啟「要求登入」（或執行 \`bb access require-sign-in on\`），讓 bb 只向此網路中已登入的裝置開放 | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | 開啟工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的代理程式 CLI 在 bb 之外更新，請關閉此項。此頁面仍會列出它們的更新。 | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 關閉後，所有新回合（包括來自已排入佇列的訊息和自動化的回合）都使用預設服務等級。 | SettingsView (description) | `src/bb-0.51-07.json` |
@@ -987,26 +1008,5 @@
 | Update the bb app | 更新 bb 應用程式 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | 請更新 BB 桌面應用程式以開啟應用程式連結。 | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | 請更新 BB 行動應用程式以開啟應用程式連結。 | index (text) | `src/bb-0.51-07.json` |
-| Update this app to reconnect | 請更新此應用程式以重新連線 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update to | 更新到 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Updated | 已更新 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Updated at | 更新時間 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
-| Updated plan | 已更新計畫 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
-| Updated task | 已更新任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updated todos | 已更新待辦事項 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updates | 更新 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 從側邊欄更新按鈕的卡片中略過的更新。只要按鈕會顯示的每個更新都在此清單中，按鈕就保持隱藏，有新更新時重新出現；設為 \[\] 會再次顯示。「設定 → 更新」和 bb updates 仍會列出已略過的更新。 | index (text) | `src/bb-0.51-07.json` |
-| Updates with bb | 隨 bb 更新 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
-| Updating | 正在更新 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |
-| Updating bb | 正在更新 bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| Updating bb to | 正在將 bb 更新到 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| Updating document… | 正在更新文件… | plugin docs (text) | `src/bb-0.51-10.json` |
-| Updating plan | 正在更新計畫 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-07.json` |
-| Updating plugin… | 正在更新外掛… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
-| Updating results | 正在更新結果 | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Updating task | 正在更新任務 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating todos | 正在更新待辦事項 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
-| Upgrade command copied | 已複製升級命令 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

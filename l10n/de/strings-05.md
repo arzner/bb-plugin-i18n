@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Please retry the thread to continue. | Wiederhole den Thread, um fortzufahren. |  | `src/bb-0.52-notices.json` |
+| Please try again | Bitte versuche es erneut | index (description) | `src/bb-0.50-03.json` |
+| Please try again. | Bitte versuche es erneut. | thread-and-compose (description) | `src/bb-0.50-22.json` |
+| Please try opening the link again. | Versuche bitte, den Link erneut zu öffnen. | thread-detail (description) | `src/bb-0.50-23.json` |
+| Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.50-26.json` |
+| Plugin action failed | Plugin-Aktion fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-17.json` |
+| Plugin API Tester | Plugin-API-Tester | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/plugin-names.json` |
+| Plugin authoring skill | Skill zum Erstellen von Plugins | plugin bb-guide (label) | `src/bb-0.50-35.json` |
+| Plugin cache is already clean | Der Plugin-Cache ist bereits sauber | index (text) | `src/bb-0.50-03.json` |
+| Plugin categories | Plugin-Kategorien | ToolsView (aria-label) | `src/bb-0.50-25.json` |
+| Plugin commands | Plugin-Befehle | SettingsView (label) | `src/bb-0.50-20.json` |
+| Plugin details | Plugin-Details | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.50-26.json` |
+| Plugin Development | Plugin-Entwicklung | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Plugin dispatch hook failed | Dispatch-Hook des Plugins fehlgeschlagen | index (title) | `src/bb-0.50-03.json` |
 | Plugin examples | Plugin-Beispiele | ToolsView (tablistLabel) | `src/bb-0.50-25.json` |
 | Plugin files are missing. | Plugin-Dateien fehlen. | ToolsView (text) | `src/bb-0.50-03.json` |
@@ -818,6 +831,7 @@
 | Running workflow | Führt Workflow aus | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Running workflow: | Workflow läuft: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Runs | Läufe | plugin automations (label) | `src/bb-0.50-28.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | läuft an jedem Werktag morgens, prüft fehlgeschlagene CI auf dem Haupt-Branch und öffnet Threads zur Behebung nur für neue Fehler | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Führt git auf dem Rechner der Umgebung aus. Markiere Dateien als angesehen, so wie im Tab „Diff“. | plugin git (description) | `src/bb-0.50-35.json` |
 | Runs unavailable. | Läufe nicht verfügbar. | plugin automations (text) | `src/bb-0.50-28.json` |
 | Safer files and updates: | Sicherere Dateien und Updates: |  | `src/bb-0.50-13.json` |
@@ -993,19 +1007,5 @@
 | Select all linked threads | Alle verknüpften Threads auswählen |  | `src/bb-0.52-templates.json` |
 | Select all listed | Alle aufgeführten auswählen |  | `src/bb-0.50-13.json` |
 | Select all other instances | Alle anderen Instanzen auswählen |  | `src/bb-0.52-templates.json` |
-| Select all projects | Alle Projekte auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Select all unidentified sources | Alle nicht erkannten Quellen auswählen |  | `src/bb-0.52-templates.json` |
-| Select an environment. | Wähle eine Umgebung. | root-compose (text) | `src/bb-0.50-17.json` |
-| Select Anthropic login method: | Anmeldemethode für Anthropic wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select branch | Branch auswählen | PluginBranchPicker, plugin git (text) | `src/bb-0.50-17.json` |
-| Select elements in a Browser tab, comment on them, and add them to the prompt. | Wähle Elemente in einem Browser-Tab aus, kommentiere sie und füge sie dem Prompt hinzu. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.50-26.json` |
-| Select Existing worktree to load worktrees. | Wähle „Bestehender Worktree“, um Worktrees zu laden. | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
-| Select model | Modell auswählen | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Select multiple sidebar threads | Mehrere Threads in der Seitenleiste auswählen |  | `src/bb-0.50-13.json` |
-| Select multiple sidebar threads: | Mehrere Threads in der Seitenleiste auswählen: |  | `src/bb-0.50-13.json` |
-| Select OpenAI Codex login method: | Anmeldemethode für OpenAI Codex wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select the next higher supported reasoning effort, wrapping after the highest. | Die nächsthöhere unterstützte Stufe des Denkaufwands wählen, nach der höchsten wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Select the next lower supported reasoning effort, wrapping before the lowest. | Die nächstniedrigere unterstützte Stufe des Denkaufwands wählen, vor der niedrigsten wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Select the next model of the composer's provider, wrapping at the end. | Das nächste Modell des Anbieters im Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy file name | Copiar nome do arquivo | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
+| Copy file path | Copiar caminho do arquivo | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
+| Copy filename | Copiar nome do arquivo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy HTML source | Copiar código HTML | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy install link | Copiar link de instalação | plugin connect (text) | `src/bb-0.52-04.json` |
+| Copy Link | Copiar link | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
+| Copy link | Copiar link | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
+| Copy Markdown | Copiar Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Copy markdown | Copiar Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy marketplace link | Copiar link do marketplace | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Copiar código Mermaid | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | Copiar mensagem | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Copiar notificação | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
@@ -24,6 +34,7 @@
 | Could not change provider availability. | Não foi possível alterar a disponibilidade do provedor. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | Não foi possível alterar se o bb exige login. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check machine access. Try again or check the provider's configuration. | Não foi possível verificar o acesso das máquinas. Tente de novo ou confira a configuração do provedor. | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
@@ -318,6 +329,7 @@
 | Device authorization was denied. | A autorização do dispositivo foi negada. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | Login por código do dispositivo (sem interface) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | Dispositivos | OnboardingFirstRun, index (label) | `src/bb-0.51-02.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | Dispositivos nesta rede acessam o bb diretamente. Qualquer pessoa na rede pode usar o bb, então ative isso só em uma rede confiável. | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | Dispositivos nesta rede entram, mas o tráfego não é criptografado. Adicione-a só em uma rede confiável. | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | Os dispositivos tentam estes de cima para baixo. Arraste para reordenar. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51-02.json` |
@@ -1001,17 +1013,5 @@
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | Em pausa |  | `core.json` |
-| Help | Ajuda | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | Ajuda e comunidade | index (label) | `src/bb-0.52-01.json` |
-| Hibernate after idle (minutes) | Hibernar após inatividade (minutos) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
-| Hidden machines | Máquinas ocultas |  | `src/bb-0.52-templates.json` |
-| Hidden projects | Projetos ocultos |  | `src/bb-0.52-templates.json` |
-| Hidden sections | Seções ocultas |  | `src/bb-0.52-templates.json` |
-| Hide | Ocultar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
-| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Ocultar as ferramentas de subagentes nativas do Claude Code para que os agentes usem o bb para delegar. Mudanças reiniciam o Claude antes do próximo turno, preservando a conversa. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide Claude Code's native Workflow tool for bb threads. | Ocultar a ferramenta Workflow nativa do Claude Code nas conversas do bb. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide details | Ocultar detalhes | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
-| Hide files | Ocultar arquivos | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
-| Hide footer | Ocultar rodapé | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -668,6 +668,39 @@ export function isBuiltInCommandDescription(node) {
   );
 }
 
+/** The states of a server access provider's availability that carry a message (bb's plugin SDK). */
+const ACCESS_STATES_WITH_MESSAGE = new Set(["setup-required", "unavailable"]);
+
+/**
+ * Whether a literal is the text of a server access provider of bb's own
+ * server, or the availability of one of its providers (#451): the routes Settings → Machines lists and its menu "Add a
+ * route" offers, the same shape a plugin's server registers with
+ * `serverAccess.register` (bb connect, Tailscale). Read as the property it
+ * is (`displayName`, `description`, `message`):
+ *
+ * - the `displayName` and `description` of an object with a `routeKind`
+ *   (`LOCAL_NETWORK_PROVIDER`: "Local network", "Devices on this network
+ *   reach bb directly. …"; `MANUAL_PROVIDER`: "Use your own domain or
+ *   network address.");
+ * - the `message` of an availability, an object whose `status` is
+ *   "setup-required" or "unavailable" written as a literal: a route's
+ *   ("Add it to let devices on this network reach bb", "Set a server URL
+ *   reachable by machines"), which its row shows beside it, and an
+ *   environment provider's on a machine ("This project checkout has no
+ *   usable git branch."), which the composer's environment picker shows as
+ *   the reason it cannot be chosen.
+ *
+ * The literal or a branch of it (`heldBy`), not its condition; a
+ * provider's own text passed on (`description: record.provider.description`)
+ * is no literal.
+ */
+export function isServerAccessText(node) {
+  const held = heldBy(node);
+  if (held === null) return false;
+  if (held.name === "displayName" || held.name === "description") return hasProperty(held.object, "routeKind");
+  return held.name === "message" && ACCESS_STATES_WITH_MESSAGE.has(stringPropertyOf(held.object, "status") ?? "");
+}
+
 /**
  * Whether a literal is a model provider's display name in a plugin's server
  * or host (#338). `name` is mostly an identifier and a model's name, so only
@@ -859,6 +892,136 @@ export function cardRowBuilders(file) {
     if (holds("label", label) && holds("value", value)) builders.add(statement.name.text);
   }
   return builders;
+}
+
+/** The properties of an item bb shows, which a list's entry may be mapped into under another name. */
+const SHOWN_AS = new Set(["description", "label", "title"]);
+
+/**
+ * The lists of objects whose property bb shows under another name (#451):
+ * a list mapped into the items of a menu, `pu.map((e) => ({ label: e.label,
+ * description: e.brief, prompt: fu(e) }))` (bb 0.52 thread-detail, the "New
+ * plugin" menu's capabilities): its entries' `brief` is shown as the item's
+ * `description`, while the prompt is built from the data apart. The list is
+ * the receiver of `map` itself or a name the bundle declares once with a
+ * list; the callback's first parameter, a name; its result an object
+ * literal, also behind parentheses or a `return`. Each list with what its
+ * entries' properties are shown as: `brief` → {`description`}. A name the
+ * bundle binds again anywhere (a parameter, a function, a destructured
+ * name, an import) or assigns (also by destructuring, a loop or `++`) is
+ * no such list: the `map` may be of another value. A property
+ * mapped to itself is no news, and one only passed on into the prompt
+ * (`fu(e)`) is not shown.
+ */
+export function shownAsProperties(file) {
+  // A name bound once in the bundle (a variable, a parameter, a function, a
+  // class, a destructured name, an import) and never assigned again: its list.
+  const bindings = new Map();
+  const initializers = new Map();
+  const bind = (name) => bindings.set(name, (bindings.get(name) ?? 0) + 1);
+  // The targets of an assignment, also inside a destructuring target, of a
+  // loop that declares nothing and of `++` or `--` (as `stringConstants`).
+  const assigned = (target) => {
+    if (ts.isIdentifier(target)) bind(target.text);
+    else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
+    else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
+    else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
+    else if (ts.isObjectLiteralExpression(target))
+      for (const property of target.properties) {
+        if (ts.isPropertyAssignment(property)) assigned(property.initializer);
+        else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
+        else if (ts.isSpreadAssignment(property)) assigned(property.expression);
+      }
+    else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken) assigned(target.left);
+  };
+  const STEPS = [ts.SyntaxKind.PlusPlusToken, ts.SyntaxKind.MinusMinusToken];
+  const visitDeclarations = (node) => {
+    if (
+      (ts.isVariableDeclaration(node) ||
+        ts.isParameter(node) ||
+        ts.isFunctionDeclaration(node) ||
+        ts.isFunctionExpression(node) ||
+        ts.isClassLike(node) ||
+        ts.isBindingElement(node) ||
+        ts.isImportSpecifier(node) ||
+        ts.isImportClause(node) ||
+        ts.isNamespaceImport(node) ||
+        ts.isImportEqualsDeclaration(node)) &&
+      node.name
+    ) {
+      for (const name of bindingNames(node.name)) bind(name);
+      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) initializers.set(node.name.text, node.initializer ?? null);
+    } else if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
+    ) {
+      assigned(node.left);
+    } else if ((ts.isForOfStatement(node) || ts.isForInStatement(node)) && !ts.isVariableDeclarationList(node.initializer)) {
+      assigned(node.initializer);
+    } else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) && STEPS.includes(node.operator)) {
+      assigned(node.operand);
+    }
+    ts.forEachChild(node, visitDeclarations);
+  };
+  visitDeclarations(file);
+  const declared = (name) => (bindings.get(name) === 1 ? (initializers.get(name) ?? null) : null);
+  const lists = new Map();
+  const visit = (node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      node.expression.name.text === "map" &&
+      node.arguments.length >= 1
+    ) {
+      let list = node.expression.expression;
+      while (ts.isParenthesizedExpression(list)) list = list.expression;
+      if (ts.isIdentifier(list)) list = declared(list.text);
+      const callback = node.arguments[0];
+      const parameter = callback && (ts.isArrowFunction(callback) || ts.isFunctionExpression(callback)) ? callback.parameters[0] : undefined;
+      if (list !== null && ts.isArrayLiteralExpression(list) && parameter !== undefined && ts.isIdentifier(parameter.name)) {
+        let result = callback.body;
+        if (ts.isBlock(result)) result = result.statements.find((statement) => ts.isReturnStatement(statement))?.expression;
+        while (result !== undefined && ts.isParenthesizedExpression(result)) result = result.expression;
+        if (result !== undefined && ts.isObjectLiteralExpression(result)) {
+          for (const property of result.properties) {
+            if (!ts.isPropertyAssignment(property)) continue;
+            const shown = keyOf(property);
+            const value = property.initializer;
+            if (
+              SHOWN_AS.has(shown) &&
+              ts.isPropertyAccessExpression(value) &&
+              ts.isIdentifier(value.expression) &&
+              value.expression.text === parameter.name.text &&
+              value.name.text !== shown
+            ) {
+              const names = lists.get(list) ?? new Map();
+              const roles = names.get(value.name.text) ?? new Set();
+              roles.add(shown);
+              names.set(value.name.text, roles);
+              lists.set(list, names);
+            }
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return lists;
+}
+
+/**
+ * What bb shows a literal as besides its own property (`shownAsProperties`):
+ * the names of the items' properties where the literal is the value of a
+ * property of an entry of such a list, the literal or a branch of it
+ * (`heldBy`), every one a `map` gives it; none otherwise.
+ */
+export function shownAs(node, lists) {
+  const held = heldBy(node);
+  const list = held?.object.parent;
+  if (held === null || list === undefined || !ts.isArrayLiteralExpression(list)) return [];
+  return [...(lists.get(list)?.get(held.name) ?? [])];
 }
 
 /**
@@ -1301,6 +1464,8 @@ function extractFrom(bundle, found, templates) {
   const constants = pluginServer ? stringConstants(file) : null;
   // The rows of a plugin server's cards (#419): their builders, once a bundle.
   const builders = pluginServer ? cardRowBuilders(file) : null;
+  // The lists whose entries' property an app shows under another name (#451).
+  const mapped = kind === "app" ? shownAsProperties(file) : null;
   const visit = (node) => {
     // An agent tool's description, filed as `registerTool.description`
     // (#342), not under the property's name: a test requires it in every
@@ -1326,6 +1491,9 @@ function extractFrom(bundle, found, templates) {
           record(into, key, bundle.where, "statusMessage");
         } else if (looksLikeText(raw) && isBuiltInCommandDescription(node)) {
           record(into, key, bundle.where, "description");
+        } else if (looksLikeText(raw) && isServerAccessText(node)) {
+          // A server access provider's name, description or availability (#451).
+          record(into, key, bundle.where, heldBy(node).name);
         } else if (isPlaceLineText(raw) && isCapabilityDetail(node)) {
           // Filed as `capabilitySummary.detail` (#363): a test requires it in every language.
           record(into, key, bundle.where, CAPABILITY_DETAIL);
@@ -1342,7 +1510,11 @@ function extractFrom(bundle, found, templates) {
         if (looksLikeText(raw)) record(into, key, bundle.where, "name");
       } else {
         const position = positionOf(node);
-        if (accepts(kind, position, raw, besideElement(node))) record(into, key, bundle.where, position);
+        if (accepts(kind, position, raw, besideElement(node))) {
+          record(into, key, bundle.where, position);
+          // Shown under another name too (`shownAs`): "brief" as a menu item's "description".
+          if (mapped !== null && mapped.size > 0) for (const shown of shownAs(node, mapped)) record(into, key, bundle.where, shown);
+        }
       }
     }
     ts.forEachChild(node, visit);

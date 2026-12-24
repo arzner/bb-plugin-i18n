@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6444 |
+| translated | 6466 |
 | kept in English on purpose | 31 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 856 |
-| hints with the name their place shows | 353 |
+| hints with the name their place shows | 354 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close voice preferences |
-| [2](strings-02.md) | CLOSED | Failed to change the bb CLI install. |
-| [3](strings-03.md) | Failed to change when the queued message… | Machine is resuming… |
-| [4](strings-04.md) | Machine maintenance | Plugin Development |
-| [5](strings-05.md) | Plugin dispatch hook failed | Select the next model of the composer's… |
-| [6](strings-06.md) | Select the next provider for the compose… | Toggle model picker |
-| [7](strings-07.md) | Toggle panel | 🧠 Extended |
+| [1](strings-01.md) | % left | Close search |
+| [2](strings-02.md) | Close suggestions | Failed to archive some threads |
+| [3](strings-03.md) | Failed to archive thread | Lower numbers come first in the failover… |
+| [4](strings-04.md) | Lowercase letters, numbers, and dashes o… | Please continue. |
+| [5](strings-05.md) | Please retry the thread to continue. | Select all other instances |
+| [6](strings-06.md) | Select all projects | Tick at least one model |
+| [7](strings-07.md) | Tier | 🧠 Extended |
 
 ## Templates
 
@@ -1071,6 +1071,7 @@ in its place, never for another label of the same shape.
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | `{name}` hält zurück · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Antwort auf Frage „`{name}`“ |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | In `{name}` öffnen |
+| Open in `{name}` | a thread's header, the tooltip of the button that opens its folder in an app (the app's name) | In `{name}` öffnen |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Mit `{name}` öffnen |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Zu `{name}` wechseln |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` getrennt |

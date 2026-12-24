@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "uk": "Додай цей маршрут, щоб пристрої в цій мережі могли звертатися до bb"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "uk": "Не вдалося перевірити доступ машин. Спробуй ще раз або перевір налаштування провайдера."
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "uk": "Пристрої в цій мережі звертаються до bb напряму. Користуватися bb може будь-хто в мережі, тож вмикай це лише для мережі, якій довіряєш."
+ },
+ {
+  "en": "Local network",
+  "uk": "Локальна мережа"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "uk": "Вкажи URL сервера, доступний машинам"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "uk": "У цього комп’ютера немає приватної адреси в локальній мережі"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "uk": "Цієї машини більше немає."
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "uk": "Не вдалося перевірити цю робочу копію проєкту."
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "uk": "У цій робочій копії проєкту немає придатної git-гілки."
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "uk": "Увімкни «Вимагати вхід» у Налаштування → Пристрої (або виконай `bb access require-sign-in on`), щоб bb відкривався цій мережі лише для пристроїв, що виконали вхід"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "uk": "Увімкни віддалений доступ командою bb connect on"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "uk": "Використовувати власний домен або мережеву адресу."
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "uk": "додає фонову службу, яка надсилає збої тредів у вебхук Slack"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "uk": "додає команду bb CLI, яка розгортає поточну гілку на стейджинг і повідомляє статус"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "uk": "додає спосіб відкриття файлів, що показує CSV-файли як таблиці із сортуванням і фільтрами"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "uk": "додає на головну сторінку розділ з учорашніми злитими PR і моєю чергою на рев’ю"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "uk": "додає панель навігації зі списком моїх збережених промптів і за кліком вставляє промпт у поле введення"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "uk": "щодня шукає застарілі робочі дерева й відкриває треди з очищенням, лише коли вони перевищують строк зберігання команди"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "uk": "щогодини перевіряє релізну гілку, підсумовує блокувальні перевірки й сповіщає, лише коли змінюється статус"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "uk": "щотижня шукає застарілі залежності й відкриває тред з оновленням, коли ризик невеликий"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "uk": "під’єднує задачі Linear до поля введення як @-згадки з пошуком"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "uk": "запускається щоранку в будні, перевіряє збої CI основної гілки й відкриває треди з виправленнями лише для нових збоїв"
+ }
+]

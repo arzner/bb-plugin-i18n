@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Selection actions | Acciones de la selección | thread-detail (aria-label) | `src/bb-0.51-06.json` |
+| Selection copied | Selección copiada | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
+| Select… | Elegir… | ToolsView (text) | `src/bb-0.51-06.json` |
+| semver range | rango semver | ToolsView (label) | `src/bb-0.51-07.json` |
+| Send | Enviar | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
+| Send a follow-up | Enviar un seguimiento | thread-detail (text) | `src/bb-0.51-06.json` |
+| Send a follow-up message | Enviar un seguimiento | thread-detail (text) | `src/bb-0.52-01.json` |
+| Send a follow-up to every --thread, in order | Enviar un seguimiento a cada --thread, en orden | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send agent | Enviar agente | plugin github (text) | `src/bb-0.51-10.json` |
+| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Envía datos de uso anónimos, como inicios de la app, progreso de la configuración y uso de funciones, para ayudar a mejorar bb. Desactivarlo tiene efecto inmediato en este servidor. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Send BB introduction | Enviar introducción a BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Send later | Enviar más tarde | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
+| Send later… | Enviar más tarde… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
+| Send now | Enviar ahora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Enviar un mensaje a varios hilos | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Opciones de envío | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Envía mensajes push a tus teléfonos y tabletas registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -46,6 +60,7 @@
 | Session Mode: Bypass Permissions | Modo de sesión: Omitir permisos |  | `core.json` |
 | Session Mode: Code | Modo de sesión: Code |  | `core.json` |
 | Session Mode: Plan | Modo de sesión: Plan |  | `core.json` |
+| Set a server URL reachable by machines | Configura una URL del servidor a la que lleguen las máquinas | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Indica un subdirectorio si el repositorio guarda marketplace.json fuera de su raíz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Fijar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Fija cuántos worktrees listos mantiene un proyecto | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -654,6 +669,7 @@
 | This composer is not ready yet. | Este cuadro de mensaje aún no está listo. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Este cuadro de mensaje no está en pantalla. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Este equipo | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer has no private local network address | Este equipo no tiene una dirección privada de red local | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Este equipo es tu servidor de bb. Añade portátiles o máquinas en la nube que se conecten a él y ejecuten agentes. Gestiona las máquinas cuando quieras en Ajustes \> Máquinas. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Esto elimina el archivo secreto de la cuenta. Los hilos vuelven al inicio de sesión de su máquina cuando no hay otra cuenta del pool disponible. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Esta app de escritorio | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -681,6 +697,7 @@
 | this machine | esta máquina | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | Esta máquina está sin conexión. El análisis y la limpieza estarán disponibles cuando se reconecte. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | This machine is waiting for approval in your tailnet. | Esta máquina está esperando aprobación en tu tailnet. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| This machine no longer exists. | Esta máquina ya no existe. | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | Solo tardará un momento. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | Este panel no tiene panel derecho. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | Esta vista del panel no está disponible. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
@@ -693,6 +710,8 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | Este plugin comparte la memoria entre proveedores. Recomendamos desactivar la memoria propia del proveedor en Ajustes → Plugins → Proveedor Claude Code y Proveedor Codex para evitar almacenes duplicados o contradictorios. | plugin memory (text) | `src/bb-0.51-10.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | Esta pestaña del plugin no está disponible. Puede que el plugin aún se esté cargando o que se haya desactivado o quitado. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This prefix cannot start a valid git branch name. | Este prefijo no puede iniciar un nombre de rama de git válido. | SettingsView (text) | `src/bb-0.51-06.json` |
+| This project checkout could not be inspected. | No se pudo inspeccionar esta copia del proyecto. | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | Esta copia del proyecto no tiene una rama de git utilizable. | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | Este proyecto se está eliminando. | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | Este proyecto ya no existe. | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
 | This project only | Solo este proyecto | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -873,7 +892,9 @@
 | Turn on HTTPS certificates | Activa los certificados HTTPS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on MagicDNS | Activa MagicDNS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | Activar el modo seguro de plugins | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | Activa el acceso remoto con bb connect on | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Activa Exigir inicio de sesión antes de abrir bb a otros dispositivos mediante la ruta de red local, Tailscale o un proxy. Este equipo nunca tiene que iniciar sesión. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | Activa Exigir inicio de sesión en Ajustes → Dispositivos (o ejecuta \`bb access require-sign-in on\`) para que bb se abra a esta red solo para dispositivos con sesión iniciada | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | Activar herramientas | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Desactívalo si las CLI de tus agentes se actualizan fuera de bb. Esta página sigue mostrando sus actualizaciones. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Desactívalo para usar el nivel de servicio por defecto en todos los turnos nuevos, incluidos los de mensajes en cola y automatizaciones. | SettingsView (description) | `src/bb-0.51-07.json` |
@@ -988,26 +1009,5 @@
 | Updated task | Tarea actualizada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Updated todos | Pendientes actualizados | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Updates | Actualizaciones | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Actualizaciones omitidas desde la tarjeta del botón de actualización de la barra lateral. El botón queda oculto mientras todas las actualizaciones que mostraría estén en esta lista y reaparece cuando llega una nueva; \[\] lo vuelve a mostrar. Ajustes → Actualizaciones y bb updates siguen mostrando las actualizaciones omitidas. | index (text) | `src/bb-0.51-07.json` |
-| Updates with bb | Se actualiza con bb | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
-| Updating | Actualizando | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |
-| Updating bb | Actualizando bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| Updating bb to | Actualizando bb a | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| Updating document… | Actualizando documento… | plugin docs (text) | `src/bb-0.51-10.json` |
-| Updating plan | Actualizando plan | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-07.json` |
-| Updating plugin… | Actualizando plugin… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
-| Updating results | Actualizando resultados | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Updating task | Actualizando tarea | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating todos | Actualizando pendientes | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating… | Actualizando… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
-| Upgrade command copied | Comando de actualización copiado | SettingsView (successMessage) | `src/bb-0.51-07.json` |
-| Uploading | Subiendo | plugin composer (text) | `src/bb-0.51-10.json` |
-| Uploading attachments... | Subiendo adjuntos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage could not be collected for this account. Try refreshing usage. | No se pudo recoger el uso de esta cuenta. Prueba a actualizar el uso. |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | No se pudo recoger el uso de esta cuenta. Prueba a actualizar el uso. Se muestra la última actualización. |  | `core.json` |
-| Usage could not be collected. | No se pudo recoger el uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
-| Usage could not be collected. Showing last update. | No se pudo recoger el uso. Se muestra la última actualización. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

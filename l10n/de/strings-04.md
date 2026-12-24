@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Lowercase letters, numbers, and dashes only. | Nur Kleinbuchstaben, Ziffern und Bindestriche. |  | `src/bb-0.50-09.json` |
+| Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.50-18.json` |
+| Machine access | Rechnerzugriff |  | `src/bb-0.50-01.json` |
+| Machine cleanup failed | Aufräumen des Rechners fehlgeschlagen | plugin-frontend (cleanup-failed, text) | `src/bb-0.50-16.json` |
+| Machine connected | Rechner verbunden | server (report.step) | `src/bb-0.52-03.json` |
+| Machine creation cancelled | Erstellen des Rechners abgebrochen | index (text) | `src/bb-0.50-03.json` |
+| Machine environment variable names must be unique | Namen von Umgebungsvariablen des Rechners müssen eindeutig sein | index (message) | `src/bb-0.50-03.json` |
+| Machine ids whose rows are collapsed. | IDs der Rechner, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Machine information | Rechnerinformationen | MachineSettingsView (title) | `src/bb-0.50-15.json` |
+| Machine is no longer paired. | Der Rechner ist nicht mehr gekoppelt. | MachineSettingsView (text) | `src/bb-0.50-15.json` |
+| Machine is paused | Rechner ist pausiert |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | Rechner wird pausiert… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | Rechner wird fortgesetzt… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Wartung des Rechners | MachineSettingsView (aria-label) | `src/bb-0.50-15.json` |
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 | Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -50,7 +63,7 @@
 | Manage pending automatic provider retries | Ausstehende automatische Anbieter-Wiederholungen verwalten | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus. | plugin automations (description) | `src/bb-0.50-28.json` |
 | Managed in | Verwaltet in | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Manual | Manuell | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-34.json` |
+| Manual | Manuell | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.50-34.json` |
 | Manual compact buffer | Puffer für manuelles Komprimieren |  | `src/claude-code-context.json` |
 | Manual install | Manuelle Installation | plugin provider-acp (manual-install) | `src/bb-0.50-32.json` |
 | Manually | Manuell |  | `src/bb-0.50-09.json` |
@@ -1004,18 +1017,5 @@
 | Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
 | Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
-| Please retry the thread to continue. | Wiederhole den Thread, um fortzufahren. |  | `src/bb-0.52-notices.json` |
-| Please try again | Bitte versuche es erneut | index (description) | `src/bb-0.50-03.json` |
-| Please try again. | Bitte versuche es erneut. | thread-and-compose (description) | `src/bb-0.50-22.json` |
-| Please try opening the link again. | Versuche bitte, den Link erneut zu öffnen. | thread-detail (description) | `src/bb-0.50-23.json` |
-| Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.50-26.json` |
-| Plugin action failed | Plugin-Aktion fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-17.json` |
-| Plugin API Tester | Plugin-API-Tester | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/plugin-names.json` |
-| Plugin authoring skill | Skill zum Erstellen von Plugins | plugin bb-guide (label) | `src/bb-0.50-35.json` |
-| Plugin cache is already clean | Der Plugin-Cache ist bereits sauber | index (text) | `src/bb-0.50-03.json` |
-| Plugin categories | Plugin-Kategorien | ToolsView (aria-label) | `src/bb-0.50-25.json` |
-| Plugin commands | Plugin-Befehle | SettingsView (label) | `src/bb-0.50-20.json` |
-| Plugin details | Plugin-Details | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.50-26.json` |
-| Plugin Development | Plugin-Entwicklung | marketplace (displayName) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

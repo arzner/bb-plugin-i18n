@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Continued in | 続行先： | thread-detail (text) | `src/bb-0.51-01.json` |
+| Control bb from ChatGPT, Claude and other MCP clients. | ChatGPT、Claude などの MCP クライアントから bb を操作します。 | marketplace, plugin mcp (description, manifest.description) | `src/bb-0.51-07.json` |
+| Control durable knowledge or standing context available to agents. | エージェントが使える永続的な知識や常設のコンテキストを管理します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
+| Control for next key | 次のキーに Ctrl を付ける | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| Control the BB introduction and bundled agent skills. | BB の紹介と同梱のエージェントスキルを管理します。 | marketplace, plugin bb-guide (description, manifest.description) | `src/bb-0.51-07.json` |
+| Control the number of concurrent threads that are running in bb | bb で同時に実行するスレッドの数を制御します | marketplace, plugin concurrency-limit (description, manifest.description) | `src/bb-0.51-07.json` |
+| Convert the environment's open pull request back to a draft. | 環境の開いているプルリクエストを下書きに戻します。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-01.json` |
+| Convert to draft | 下書きに変換 | plugin github-pr-status (text, textValue) | `src/bb-0.51-07.json` |
+| Converting pull request to draft | プルリクエストを下書きに変換しています | plugin github-pr-status (loading) | `src/bb-0.51-07.json` |
+| Cool, muted arctic blues | 落ち着いた寒色系のアークティックブルー | index (description) | `src/bb-0.51-01.json` |
 | Copied | コピーしました | AddMachineDialog, ToolsView, index +8 (text, label, title) | `src/bb-0.51-01.json` |
 | Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
 | Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
@@ -57,6 +67,7 @@
 | Could not change provider availability. | プロバイダーの利用可否を変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | bb でサインインを必須にするかどうかを変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | インストール済みのブラウザーを確認できませんでした。 | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check machine access. Try again or check the provider's configuration. | マシンのアクセスを確認できませんでした。もう一度試すか、プロバイダーの設定を確認してください。 | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | 作業コピーが存在するか確認できませんでした | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | 開発データのパスをコピーできませんでした |  | `src/bb-0.52-templates.json` |
@@ -351,6 +362,7 @@
 | Device authorization was denied. | デバイスの認可が拒否されました。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | デバイスコードでログイン（ヘッドレス） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | デバイス | OnboardingFirstRun, index (label) | `src/bb-0.51-02.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | このネットワーク上のデバイスは bb に直接アクセスできます。ネットワーク上の誰でも bb を使えるため、信頼できるネットワークでのみオンにしてください。 | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | このネットワーク上のデバイスはサインインできますが、通信は暗号化されません。信頼できるネットワークでのみ追加してください。 | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | デバイスは上から順に試します。ドラッグして並べ替えます。 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51-02.json` |
@@ -1001,17 +1013,5 @@
 | Give the server's full address, for example https://mcp.example.com/mcp. | サーバーの完全なアドレスを指定してください（例：https://mcp.example.com/mcp）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Gives bb a private HTTPS address on your tailnet. | tailnet 上のプライベートな HTTPS アドレスを bb に割り当てます。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 | Global | グローバル | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project. | グローバル変数は、接続されているすべてのマシンで BB が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。 |  | `src/bb-0.51-03.json` |
-| Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project. | グローバル変数は、接続されているすべてのマシンで bb が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。 | ProjectsSettingsSection (text) | `src/bb-0.52-01.json` |
-| Go back | 戻る | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.51-03.json` |
-| Go back in this window's history. | このウィンドウの履歴で前に戻ります。 | app-command-metadata (text) | `src/bb-0.51-03.json` |
-| Go forward | 進む | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.51-03.json` |
-| Go forward in this window's history. | このウィンドウの履歴で次に進みます。 | app-command-metadata (text) | `src/bb-0.51-03.json` |
-| Go to parent folder | 親フォルダーに移動 | RemotePathBrowser (aria-label) | `src/bb-0.51-03.json` |
-| Go to path | パスに移動 | RemotePathBrowser (aria-label) | `src/bb-0.51-03.json` |
-| Goal | 目標 | plugin composer, plugin provider-codex (active, label) | `src/bb-0.51-08.json` |
-| Goal blocked | 目標がブロックされています | plugin provider-codex (blocked) | `src/bb-0.51-08.json` |
-| Goal controls | 「目標」のコントロール |  | `src/bb-0.52-04.json` |
-| Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

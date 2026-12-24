@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading image | Загрузка изображения | plugin-sdk-thread-members (aria-label) | `src/bb-0.50.json` |
+| Loading image… | Загрузка изображения… | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
+| Loading implement | Загрузка implement |  | `src/wave2-06.json` |
+| Loading latest messages… | Загрузка последних сообщений… | thread-detail (text) | `src/wave5.json` |
+| Loading launch options… | Загрузка параметров запуска… | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
+| Loading limits… | Загрузка лимитов… | plugin concurrency-limit (text) | `src/bb-0.50-plugins.json` |
+| Loading machine models… | Загрузка моделей машин… |  | `core.json` |
+| Loading memories… | Загрузка воспоминаний… | plugin memory (text) | `src/bb-0.50-plugins.json` |
+| Loading microphones | Загрузка микрофонов | SettingsView, plugin-frontend (label, text) | `src/wave2-03.json` |
+| Loading microphones. | Загрузка микрофонов. | SettingsView (text) | `src/wave2-03.json` |
+| Loading model picker | Загрузка выбора модели | thread-and-compose (label) | `src/bb-0.50.json` |
+| Loading models | Загрузка моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/batch1.json` |
 | Loading models from the selected machine... | Загрузка моделей с выбранной машины... | root-compose (text) | `src/wave2-03.json` |
 | Loading models... | Загрузка моделей... | root-compose, thread-and-compose, thread-detail (text) | `core.json` |
 | Loading more… | Загрузка ещё… | ToolsView, plugin skills (text) | `core.json` |
@@ -71,6 +83,7 @@
 | Local commits pending merge. | Локальные коммиты ожидают слияния. | plugin git (text) | `src/wave2-06.json` |
 | Local editor integration | Интеграция с локальным редактором | SettingsView (label) | `src/batch3.json` |
 | Local host daemon is unavailable. | Демон локального хоста недоступен. | plugin-frontend (text) | `src/wave2-09.json` |
+| Local network | Локальная сеть | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Локальный файл UTF-8 с полным предлагаемым Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | Сессия входа не найдена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Looked for MCP servers to import | Выполнен поиск MCP-серверов для импорта | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -139,7 +152,7 @@
 | Manage pending automatic provider retries | Управлять ожидающими автоматическими повторами у провайдера | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов. | plugin automations (description) | `src/wave3.json` |
 | Managed in | Управляется в | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
-| Manual | Вручную | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-plugins.json` |
+| Manual | Вручную | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.50-plugins.json` |
 | Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
 | Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
 | Manually | Вручную |  | `src/batch1.json` |
@@ -414,7 +427,7 @@
 | New onboarding | Новый онбординг |  | `src/wave3.json` |
 | New panel tab | Новая вкладка панели | app-command-metadata (text) | `src/wave2-03.json` |
 | New plugin | Новый плагин | ToolsView (label) | `src/batch3.json` |
-| New plugin options | Новые опции плагинов |  | `src/wave2-06.json` |
+| New plugin options | Параметры нового плагина |  | `src/wave2-06.json` |
 | New preset | Новый пресет | plugin tasks (text, title) | `src/wave5.json` |
 | New project | Новый проект | plugin tasks, root-compose (text, title) | `src/batch2.json` |
 | New prompts won’t include messages above. Thread history and files are unchanged. | Новые промпты не будут включать сообщения выше. История треда и файлы не изменились. |  | `src/bb-0.52-notices.json` |
@@ -1004,19 +1017,5 @@
 | Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палитры меняют цвета bb, включая цвета подсветки синтаксиса в диффах и предпросмотрах файлов. Выбери встроенную палитру или создай свою по промпту. | SettingsView, plugin theme-preview (text) | `src/wave3.json` |
 | Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
 | Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
-| Panel | Панель | thread-detail, workspace-route (label, text) | `src/wave2-06.json` |
-| panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
-| Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
-| Parent | Родитель | ThreadInfoEntries, thread-detail (label, verb) | `src/batch3.json` |
-| parent | родительский тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | Доступен родительский Account Pooler | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
-| Parent change operation message requires a status | Сообщению об операции смены родителя нужен статус |  | `src/wave2-10.json` |
-| Parent thread | Родительский тред | ThreadInfoEntries, thread-detail (text, title) | `src/wave2-01.json` |
-| Parent thread unavailable | Родительский тред недоступен | index (text) | `src/wave2-01.json` |
-| Parent … | Родитель… |  | `src/wave2-06.json` |
-| parsePersistedPluginPanelParams(tab.paramsJson), \[tab.paramsJson\], ); if (action === null) return | *kept in English on purpose* |  | `src/wave2-07.json` |
-| part !== null); return ( | *same as English* |  | `src/wave2-12.json` |
-| Pass --origin with the address you open bb at. | Передай --origin с адресом, по которому ты открываешь bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | Проверки прошли | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

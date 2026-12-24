@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous visible right-panel tab, wrapping across panel splits. | 오른쪽 패널에 보이는 이전 탭을 선택하며, 패널 분할을 넘어 순환합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | 사이드바에서 스레드를 선택하고 스레드 N개에 답장을 선택하면, 하나의 입력창에서 모든 스레드에 같은 후속 메시지를 보냅니다. 작업 중인 스레드는 후속 메시지 설정에 따라 대기열에 넣거나 바로 받습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
+| Selected microphone was not found | 선택한 마이크를 찾을 수 없습니다 | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Selection actions | 선택 영역 작업 | thread-detail (aria-label) | `src/bb-0.51-06.json` |
+| Selection copied | 선택 영역 복사됨 | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
+| Select… | 선택… | ToolsView (text) | `src/bb-0.51-06.json` |
+| semver range | semver 범위 | ToolsView (label) | `src/bb-0.51-07.json` |
+| Send | 보내기 | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
+| Send a follow-up | 후속 메시지 보내기 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Send a follow-up message | 후속 메시지 보내기 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Send a follow-up to every --thread, in order | 모든 --thread에 순서대로 후속 메시지 보내기 | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send agent | 에이전트 보내기 | plugin github (text) | `src/bb-0.51-10.json` |
+| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | bb 개선에 도움이 되도록 앱 시작, 설정 진행 상황, 기능 사용 같은 익명 사용 데이터를 보냅니다. 끄면 이 서버에 즉시 적용됩니다. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Send BB introduction | BB 소개 보내기 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | 나중에 보내기 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | 나중에 보내기… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | 지금 보내기 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
@@ -49,6 +63,7 @@
 | Session Mode: Bypass Permissions | 세션 모드: 권한 우회 |  | `core.json` |
 | Session Mode: Code | 세션 모드: Code |  | `core.json` |
 | Session Mode: Plan | 세션 모드: 계획 |  | `core.json` |
+| Set a server URL reachable by machines | 머신이 접속할 수 있는 서버 URL을 설정하세요 | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 마감일 설정 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -661,6 +676,7 @@
 | This composer is not ready yet. | 이 입력창은 아직 준비되지 않았습니다. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | 이 입력창이 화면에 없습니다. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | 이 컴퓨터 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer has no private local network address | 이 컴퓨터에는 비공개 로컬 네트워크 주소가 없습니다 | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 이 컴퓨터가 bb 서버입니다. 노트북이나 클라우드 머신을 추가하면 이 서버에 연결해 에이전트를 실행합니다. 머신은 언제든지 설정 \> 머신에서 관리할 수 있습니다. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 계정의 시크릿 파일을 삭제합니다. 풀에 사용할 수 있는 다른 계정이 없으면 스레드는 머신 로그인으로 돌아갑니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | 이 데스크톱 앱 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -688,6 +704,7 @@
 | this machine | 이 머신 | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | 이 머신은 오프라인입니다. 다시 연결되면 검사와 정리를 할 수 있습니다. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | This machine is waiting for approval in your tailnet. | 이 머신이 tailnet에서 승인을 기다리고 있습니다. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| This machine no longer exists. | 이 머신은 더 이상 존재하지 않습니다. | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | 잠시면 끝납니다. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | 이 창에는 오른쪽 패널이 없습니다. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | 이 패널 보기를 사용할 수 없습니다. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
@@ -700,6 +717,8 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | 이 플러그인은 공급자 간에 메모리를 공유합니다. 중복되거나 충돌하는 저장을 피하려면 설정 → 플러그인 → Claude Code 공급자 및 Codex 공급자에서 공급자 자체 메모리를 끄는 것이 좋습니다. | plugin memory (text) | `src/bb-0.51-10.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | 이 플러그인 탭을 사용할 수 없습니다. 플러그인을 아직 불러오는 중이거나 사용 안 함으로 설정되었거나 제거되었을 수 있습니다. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This prefix cannot start a valid git branch name. | 이 접두사로는 올바른 Git 브랜치 이름을 시작할 수 없습니다. | SettingsView (text) | `src/bb-0.51-06.json` |
+| This project checkout could not be inspected. | 이 프로젝트 작업 사본을 검사할 수 없습니다. | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | 이 프로젝트 작업 사본에는 사용할 수 있는 git 브랜치가 없습니다. | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | 이 프로젝트를 삭제하는 중입니다. | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | 이 프로젝트는 더 이상 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
 | This project only | 이 프로젝트만 | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -880,7 +899,9 @@
 | Turn on HTTPS certificates | HTTPS 인증서 켜기 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on MagicDNS | MagicDNS 켜기 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | 플러그인 안전 모드 켜기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | bb connect on으로 원격 액세스를 켜세요 | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 로컬 네트워크 경로, Tailscale 또는 프록시를 통해 다른 기기에 bb를 열기 전에 로그인 필수를 켜세요. 이 컴퓨터는 로그인할 필요가 없습니다. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | 설정 → 기기에서 로그인 필수를 켜세요(또는 \`bb access require-sign-in on\` 실행). 그러면 bb가 이 네트워크에서 로그인한 기기에만 열립니다 | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | 도구 켜기 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 에이전트 CLI를 bb 밖에서 업데이트한다면 이 옵션을 끄세요. 이 페이지에는 계속 업데이트가 표시됩니다. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 끄면 대기 중인 메시지와 자동화에서 온 턴을 포함한 모든 새 턴에 기본 서비스 등급을 사용합니다. | SettingsView (description) | `src/bb-0.51-07.json` |
@@ -987,26 +1008,5 @@
 | Update the bb app | bb 앱 업데이트 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | 애플리케이션 링크를 열려면 BB 데스크톱 앱을 업데이트하세요. | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | 애플리케이션 링크를 열려면 BB 모바일 앱을 업데이트하세요. | index (text) | `src/bb-0.51-07.json` |
-| Update this app to reconnect | 다시 연결하려면 이 앱을 업데이트하세요 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update to | 업데이트 버전: | ToolsView (text) | `src/bb-0.51-07.json` |
-| Updated | 업데이트됨 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Updated at | 업데이트 시각 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
-| Updated plan | 계획 업데이트함 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
-| Updated task | 작업 업데이트함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updated todos | 할 일 업데이트함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updates | 업데이트 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 사이드바 업데이트 버튼의 카드에서 건너뛴 업데이트입니다. 버튼에 표시될 모든 업데이트가 이 목록에 있는 동안 버튼이 숨겨지고, 새 업데이트가 오면 다시 나타납니다. \[\]로 설정하면 다시 표시됩니다. 설정 → 업데이트와 bb updates에는 건너뛴 업데이트도 계속 표시됩니다. | index (text) | `src/bb-0.51-07.json` |
-| Updates with bb | bb와 함께 업데이트 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
-| Updating | 업데이트 중 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |
-| Updating bb | bb 업데이트 중 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Updating bb to | bb 업데이트 대상 버전: | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| Updating document… | 문서 업데이트하는 중… | plugin docs (text) | `src/bb-0.51-10.json` |
-| Updating plan | 계획 업데이트 중 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-07.json` |
-| Updating plugin… | 플러그인 업데이트 중… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
-| Updating results | 결과 업데이트 중 | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Updating task | 작업 업데이트 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating todos | 할 일 업데이트 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating… | 업데이트하는 중… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
-| Upgrade command copied | 업그레이드 명령 복사됨 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

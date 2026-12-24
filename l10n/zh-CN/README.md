@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6484 |
+| translated | 6506 |
 | kept in English on purpose | 7 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 353 |
+| hints with the name their place shows | 354 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code mode only: the agent writes scripts… |
-| [2](strings-02.md) | Code theme JSON must include a non-empty… | Failed to delete thread. |
-| [3](strings-03.md) | Failed to delete threads. | Managed in |
-| [4](strings-04.md) | Manual | Preparing a command… |
-| [5](strings-05.md) | Preparing a reconnect command… | Session Mode: Code |
-| [6](strings-06.md) | Session Mode: Plan | Type: BB Official, User |
-| [7](strings-07.md) | Type: Included in plugin | 🧠 Extended |
+| [1](strings-01.md) | % left | Cloud |
+| [2](strings-02.md) | Cloud (detected) | Failed to copy thread link |
+| [3](strings-03.md) | Failed to copy value | Make prompt box larger |
+| [4](strings-04.md) | Make prompt box smaller | Post must start with --- front matter |
+| [5](strings-05.md) | Posting… | Server not reachable |
+| [6](strings-06.md) | Server performance diagnostics | Turn on remote access with bb connect on |
+| [7](strings-07.md) | Turn on Require sign-in before you open… | 🧠 Extended |
 
 ## Templates
 
@@ -1071,6 +1071,7 @@ in its place, never for another label of the same shape.
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | 被 `{name}` 暂留 · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 问题“`{name}`”的回答 |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 在 `{name}` 中打开 |
+| Open in `{name}` | a thread's header, the tooltip of the button that opens its folder in an app (the app's name) | 在 `{name}` 中打开 |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 用 `{name}` 打开 |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 切换到 `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已断开连接 |

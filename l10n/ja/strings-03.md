@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project. | グローバル変数は、接続されているすべてのマシンで BB が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。 |  | `src/bb-0.51-03.json` |
+| Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project. | グローバル変数は、接続されているすべてのマシンで bb が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。 | ProjectsSettingsSection (text) | `src/bb-0.52-01.json` |
+| Go back | 戻る | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.51-03.json` |
+| Go back in this window's history. | このウィンドウの履歴で前に戻ります。 | app-command-metadata (text) | `src/bb-0.51-03.json` |
+| Go forward | 進む | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.51-03.json` |
+| Go forward in this window's history. | このウィンドウの履歴で次に進みます。 | app-command-metadata (text) | `src/bb-0.51-03.json` |
+| Go to parent folder | 親フォルダーに移動 | RemotePathBrowser (aria-label) | `src/bb-0.51-03.json` |
+| Go to path | パスに移動 | RemotePathBrowser (aria-label) | `src/bb-0.51-03.json` |
+| Goal | 目標 | plugin composer, plugin provider-codex (active, label) | `src/bb-0.51-08.json` |
+| Goal blocked | 目標がブロックされています | plugin provider-codex (blocked) | `src/bb-0.51-08.json` |
+| Goal controls | 「目標」のコントロール |  | `src/bb-0.52-04.json` |
+| Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
 | Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
 | Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
@@ -436,6 +448,7 @@
 | Local commits pending merge. | ローカルのコミットがマージ待ちです。 | plugin git (text) | `src/bb-0.52-03.json` |
 | Local editor integration | ローカルエディターとの連携 | SettingsView (label) | `src/bb-0.51-03.json` |
 | Local host daemon is unavailable. | ローカルホストデーモンを利用できません。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| Local network | ローカルネットワーク | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | 提案する Markdown 全体を含むローカルの UTF-8 ファイル | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | ログインセッションが見つかりません。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-10.json` |
 | Looked for MCP servers to import | インポートできる MCP サーバーを検索しました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -493,7 +506,7 @@
 | Manage pending automatic provider retries | 保留中のプロバイダーの自動再試行を管理 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | プロジェクトやフォルダーをまたいで、スケジュールされた bb の作業を管理します。オートメーションは、手動でプロンプトを送らなくても定期または1回限りのタスクを実行します。 | plugin automations (description) | `src/bb-0.51-11.json` |
 | Managed in | 管理場所： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Manual | 手動 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-03.json` |
+| Manual | 手動 | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-03.json` |
 | Manual compact buffer | 手動圧縮バッファ |  | `src/claude-code-context.json` |
 | Manual install | 手動インストール | plugin provider-acp (manual-install) | `src/bb-0.51-08.json` |
 | Mark a file Viewed at a revision returned by files. | files が返したリビジョンの時点でファイルを「確認済み」にします。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-03.json` |
@@ -1000,24 +1013,5 @@
 | only the connect plugin can read the server credential | *kept in English on purpose* | plugin bb-account (message) | `src/bb-0.51-10.json` |
 | Only the definitions are copied: no keys, and nothing runs. | コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only this computer can reach bb right now. Add a route so other machines and your phone can connect. | 現在 bb に接続できるのはこのコンピューターだけです。ほかのマシンやスマートフォンから接続できるよう、ルートを追加してください。 | AddMachineDialog (emptyMessage) | `src/bb-0.51-04.json` |
-| Only this connection's tools | この接続のツールのみ | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Only this project ID | このプロジェクト ID のみ | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Only threads in this project. | このプロジェクトのスレッドのみ。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
-| Only threads whose title contains this text | タイトルにこのテキストを含むスレッドのみ | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Only whitespace changes. | 空白のみの変更です。 | plugin git (text) | `src/bb-0.52-03.json` |
-| OPEN | オープン | plugin github (open) | `src/bb-0.51-08.json` |
-| Open | 開く | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
-| Open | オープン<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
-| Open | オープン<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
-| open | 開く<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
-| open | オープン<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
-| open | オープン<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
-| open | オープン<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
-| Open a GitHub issue to report a bug or request a feature. | GitHub で issue を作成して、バグの報告や機能のリクエストを行えます。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Open a notes folder from this machine or a connected host. | このマシンまたは接続されたホストのメモフォルダーを開きます。 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Open a tab in the secondary panel. | サブパネルでタブを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open a task card from a message to view it here. | ここに表示するには、メッセージからタスクカードを開いてください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Open a terminal in the secondary panel. | サブパネルでターミナルを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open another bb desktop window. | bb のデスクトップウィンドウをもう1つ開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
