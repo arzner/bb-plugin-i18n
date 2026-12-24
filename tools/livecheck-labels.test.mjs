@@ -370,7 +370,9 @@ describe("a block the page renders keeps its English in the copy, though its con
     try {
       await page.setContent(
         `<!doctype html><html><body><main>` +
-          `<div id="cut" style="${TRUNCATE}; width: 60px"><span style="display: inline-block; content-visibility: auto">Archive</span></div>` +
+          `<div id="cut" style="${TRUNCATE}; width: 60px"><span style="display: inline-block; content-visibility: auto">` +
+          // A hidden element and one of `display: contents` first tell nothing (review of #458).
+          `<b hidden>x</b><i style="display: contents"></i>Archive</span></div>` +
           `</main></body></html>`,
       );
       const pairs = [["Archive", "Archivieren"]];
@@ -385,7 +387,7 @@ describe("a block the page renders keeps its English in the copy, though its con
         }),
       });
       await page.evaluate(() => {
-        document.querySelector("#cut span").firstChild.data = "Archivieren";
+        document.querySelector("#cut span").lastChild.data = "Archivieren";
       });
       await page.waitForTimeout(100);
       const { nested } = await page.evaluate(scanPage, SCAN);

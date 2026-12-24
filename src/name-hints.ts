@@ -341,6 +341,15 @@ export type NamePlace = (typeof NAME_PLACES)[number] | LabelPlaceId;
  */
 export const SHOWN_NAME_PLACES: ReadonlySet<NamePlace> = new Set<NamePlace>(["plugin", "panel-tab", "card", "sortable", "queued-sender"]);
 
+/**
+ * The places of `SHOWN_NAME_PLACES` that show bb's own label as the place
+ * shows it, by an exact entry or a template (translator.ts `shownLabel`: a
+ * panel tab, a card, a sortable row); in the others a shown name is an
+ * exact entry's (a built-in plugin's name, the sender of a queued
+ * message).
+ */
+export const SHOWN_LABEL_PLACES: ReadonlySet<NamePlace> = new Set<NamePlace>(["panel-tab", "card", "sortable"]);
+
 /** How many names a hint of each place holds at most: `{name}` … `{nameN}`. */
 const PLACE_NAMES: Readonly<Record<CodePlace, number>> = {
   thread: 1,

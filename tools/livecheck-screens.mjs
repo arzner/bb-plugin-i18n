@@ -840,7 +840,9 @@ export function layoutMatcher(pieces) {
  * such a write counts only beside a translation of the same write (one
  * batch of changes) in the same line: a text the translation stands in
  * shares an element with it at most `NEAR` levels up. bb emptying a text
- * of its own does not count. A record holds only while the node shows
+ * of its own afterwards does not count; one bb empties in the same batch
+ * as the plugin's first translation of the page (bb's write right before
+ * the plugin starts) would, which no row's entry tells apart here. A record holds only while the node shows
  * what the plugin wrote.
  */
 export function recordLayoutOriginals(isPiece, isTranslation = () => false) {
@@ -1111,7 +1113,8 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
  * name stays as bb wrote it, but in the places that show a name in the
  * language's words (`SHOWN_NAME_PLACES`, a row of `LABEL_PLACES` with
  * `shown` for its own shapes), where it may be the name's exact entry
- * (translator.ts `bundledPluginName`). An entry's `{label}`, bb's own label
+ * (translator.ts `bundledPluginName`), and in the places that show bb's
+ * label so also a template's (`SHOWN_LABEL_PLACES`, `shownLabel`). An entry's `{label}`, bb's own label
  * after a name, is as bb wrote it in a place of the table and of a skill
  * (a badge's providers), and in a place of the code as written or piece by
  * piece by its exact entry or a template (translator.ts `labelValue`), in
@@ -1133,7 +1136,8 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
  * read up to `MOST` ways of splitting them.
  *
  * Returns `(lookup) => (before, after)`: given `lookup(english)`, the
- * dictionary's own translation of an English text or undefined, a
+ * dictionary's own translation of an English text or undefined (no
+ * context entry: those hold in their places only), a
  * function that returns null where nothing of the places reads `before`,
  * else whether `after` is what the plugin writes for it there. Uses
  * nothing outside its arguments.
@@ -1151,7 +1155,14 @@ export function nameHintMatcher(engine, { entries, locale = null, templates = []
   const tablePlace = (place) => hints.LABEL_PLACES.some((row) => row.place === place);
   const shapes = entries
     .filter(({ place }) => !ownCode.has(place))
-    .map(({ en, place }) => ({ en, place, shown: shownIn(place, en), label: en.includes("{label}") }));
+    .map(({ en, place }) => ({
+      en,
+      place,
+      shown: shownIn(place, en),
+      // bb's own label shown by an entry or a template (translator.ts `shownLabel`).
+      byTemplate: hints.SHOWN_LABEL_PLACES.has(place),
+      label: en.includes("{label}"),
+    }));
   const pieceMatcher = locale === null ? null : engine.patterns.compilePatterns(locale, templates);
   // Readings past these are the same names split otherwise (two names side by
   // side, a longer second name has more): a hint of such names is read up to here.
@@ -1171,11 +1182,13 @@ export function nameHintMatcher(engine, { entries, locale = null, templates = []
   };
   return (lookup) => {
     const words = (hint, names) => rules.translate("queued-wait", hint, names);
+    // A text by the templates, as the plugin's engine writes it (null where none reads it).
+    const templateText = (text) => pieceMatcher?.match(text, (label) => lookup(label) ?? null)?.text ?? null;
     // translator.ts `labelValue`: each piece between bb's separators by its exact entry or a template, else as written.
     const labelValue = (value) =>
       value
         .split(separator)
-        .map((piece) => lookup(piece) ?? pieceMatcher?.match(piece, (label) => lookup(label) ?? null)?.text ?? piece)
+        .map((piece) => lookup(piece) ?? templateText(piece) ?? piece)
         .join(separator);
     // translator.ts `threadStatusLabel`: bb's own status of a thread's row by its exact entry, any other as written.
     const threadStatus = (value) => (hints.THREAD_INDICATOR_LABELS.has(value) ? (lookup(value) ?? value) : value);
@@ -1194,7 +1207,9 @@ export function nameHintMatcher(engine, { entries, locale = null, templates = []
         verdict = false;
         const labels = shape.label ? labelsOf(shape.place) : [asWritten];
         for (const names of read) {
-          const shownWays = shape.shown ? each(names.map((name) => [...new Set([name, lookup(name) ?? name])])) : [names];
+          const shownOf = (name) =>
+            [...new Set([name, lookup(name) ?? name, ...(shape.byTemplate ? [templateText(name) ?? name] : [])])];
+          const shownWays = shape.shown ? each(names.map(shownOf)) : [names];
           for (const shown of shownWays) {
             for (const label of labels) {
               if (rules.translate(shape.place, before, names, shown, label) === after) return true;
@@ -1284,9 +1299,10 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * it. Without it such English goes to the template pairs like any other.
  * With `placed` (a `nameHintMatcher`), a text the plugin writes in a
  * place around the place's names (#452) pairs where the plugin's engine of
- * name hints writes it so, given the dictionary's own translations.
+ * name hints writes it so, given the dictionary's own translations (the
+ * first `own` of `entries`, before the context entries).
  */
-export function translationMatcher({ entries, punctuation, templatePairs, summary = null, placed = null }) {
+export function translationMatcher({ entries, punctuation, templatePairs, summary = null, placed = null, own = entries.length }) {
   // One English key may have several translations: the exact entry and its
   // context entries (dict/<lang>/context.json).
   const dictionary = new Map();
@@ -1310,8 +1326,9 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
   const templateOf = (before, after) =>
     numbers(before) === numbers(after) && pairs.some(([en, text]) => en.test(before) && text.test(after));
   // A place's names and labels in the language's words: an entry or a template.
-  // The dictionary's own translation of a text (its first value; a context entry's come after it).
-  const place = placed === null ? null : placed((english) => dictionary.get(english)?.[0]);
+  // The dictionary's own translation of a text: the first `own` entries are the dictionary's, then come the context entries'.
+  const ownTexts = new Map(entries.slice(0, own).map(([english, text]) => [english, text]));
+  const place = placed === null ? null : placed((english) => ownTexts.get(english));
   return (before, after) => {
     if (entryOf(before, after)) return true;
     // A summary is read so or not at all: no other template reads it.
@@ -1604,10 +1621,10 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * a custom element, a prototype that is not its tag's: a built-in it
  * customizes) and an element with an open shadow root become empty boxes
  * of their size; nothing of these is read but their box. An element in one
- * of these, a root that is one, or a body that is one has no twin. So
- * does a block whose content the page skips (`content-visibility: hidden`,
- * or `auto` out of sight) where nothing in it is measured: reading
- * anything in it would make Chrome lay out what the page skipped. The copy loads nothing
+ * of these, a root that is one, or a body that is one has no twin. Of
+ * such an element in content the page skips now (`content-visibility`)
+ * nothing is read: reading its box would make Chrome lay out what the
+ * page skipped. The copy loads nothing
  * the page did not (#367, tested): Chrome reuses an image the page loaded,
  * even one not to be stored, and nothing the page skipped is read. A closed shadow root of a plain element is not seen, and
  * `id`s are there twice for that step, in which nothing of the page runs
@@ -1642,23 +1659,12 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const html = member(view.Document.prototype, "documentElement")(document);
   const inert = member(view.Document.prototype, "implementation")(document).createHTMLDocument("");
   if (!body || !html) return results;
-  // Whether the page skips the element's content now (`content-visibility:
-  // hidden`, or `auto` out of sight), by its own computed style and, for
-  // `auto`, whether its first child is rendered (`checkVisibility`, which
-  // lays out nothing skipped), where the browser has them (Chrome; jsdom
-  // has neither and lays nothing out). A block without an element inside
-  // holds nothing whose box is read.
-  const styleMapOf = typeof Element.prototype.computedStyleMap === "function" ? member(Element.prototype, "computedStyleMap") : null;
+  // Whether the browser renders the element now: not where its content is
+  // skipped (`content-visibility: hidden`, or `auto` out of sight), as
+  // `checkVisibility` tells it without laying anything skipped out (Chrome;
+  // jsdom has none and lays nothing out).
   const checks = typeof Element.prototype.checkVisibility === "function" ? member(Element.prototype, "checkVisibility") : null;
-  const firstElementOf = member(Element.prototype, "firstElementChild");
-  const skips = (node) => {
-    if (styleMapOf === null) return false;
-    const value = String(styleMapOf(node).get("content-visibility") ?? "");
-    if (value === "hidden") return true;
-    if (value !== "auto" || checks === null) return false;
-    const child = firstElementOf(node);
-    return child !== null && !checks(child, { contentVisibilityAuto: true });
-  };
+  const rendered = (node) => checks === null || checks(node, { contentVisibilityAuto: true });
   const nodeTypeOf = member(Node.prototype, "nodeType");
   const parentOf = member(Node.prototype, "parentElement");
   const firstChildOf = member(Node.prototype, "firstChild");
@@ -1757,8 +1763,17 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     namespaceOf(node) === HTML
       ? { width: offsetWidthOf(node), height: offsetHeightOf(node) }
       : { width: rectOf(node).width, height: rectOf(node).height };
-  // An empty box of the size of what loads or runs code.
+  // An empty box of the size of what loads or runs code. Of nothing the
+  // page does not render now (in content `content-visibility` skips: bb's
+  // file diffs in a timeline, out of sight) is anything read: its size or
+  // style would make Chrome lay out what the page skipped, and load what
+  // it holds (#367); it lays out nothing there either.
   const standFor = (node) => {
+    if (!rendered(node)) {
+      const stand = inert.createElement("span");
+      setAttribute(stand, "style", "display:inline-block;width:0;height:0");
+      return stand;
+    }
     const style = view.getComputedStyle(node);
     const { width, height } = sizeOf(node);
     const stand = inert.createElement("span");
@@ -1822,13 +1837,6 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       const namespace = namespaceOf(node);
       // Nothing of an element with code of its own is read but its box.
       if (coded(node) || (namespace === HTML && (LOADS.includes(name) || (name === "input" && typeOf(node) === "image")))) {
-        return [standFor(node), false, true];
-      }
-      // A block whose content the page skips (`content-visibility`: bb's
-      // file diffs in a timeline, out of sight) is its box alone where
-      // nothing in it is measured: reading anything inside would make
-      // Chrome lay out what the page skipped, and load what it holds (#367).
-      if (namespace === HTML && skips(node) && ![...measured].some((element) => contains(node, element))) {
         return [standFor(node), false, true];
       }
       if (name === "script") return [inert.createElement("template"), false];
@@ -2284,6 +2292,8 @@ export function pageInputs({
     punctuation,
     sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries],
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
+    // How many of `entries` are the dictionary's own, before the context entries'.
+    own: Object.entries(dictionary).filter(([english, text]) => text && text !== english).length,
     templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
     usage,
     usageNames,
@@ -2606,6 +2616,7 @@ export function pageScript({
   punctuation,
   sources,
   entries = [],
+  own = null,
   templatePairs = [],
   summary = null,
   names = null,
@@ -2637,7 +2648,7 @@ export function pageScript({
     names === null
       ? "window.__i18nNames = null;"
       : `window.__i18nNames = (${nameHintMatcher})(window.__i18nEngine, ${JSON.stringify({ entries: names.entries, locale: names.locale ?? null, templates: names.templates ?? [] })});`,
-    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs })}, { summary: window.__i18nSummary, placed: window.__i18nNames }));`,
+    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs, own: own ?? entries.length })}, { summary: window.__i18nSummary, placed: window.__i18nNames }));`,
     // A text of a usage window's button is a translation of its English only in its span (#206).
     usage === null
       ? `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`

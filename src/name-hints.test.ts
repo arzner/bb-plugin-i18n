@@ -20,6 +20,7 @@ import {
   LABEL_PLACES,
   MAX_NAME_HINT_LENGTH,
   NAME_PLACES,
+  SHOWN_LABEL_PLACES,
   SHOWN_NAME_PLACES,
   namesIn,
   readingsIn,
@@ -750,6 +751,7 @@ describe.each(REGISTRY)("Claude Code's context categories in %s (#146)", (locale
 
 describe("SHOWN_NAME_PLACES (#452)", () => {
   it("are places of the code, each with entries in every language", () => {
+    for (const place of SHOWN_LABEL_PLACES) expect(SHOWN_NAME_PLACES.has(place), place).toBe(true);
     for (const place of SHOWN_NAME_PLACES) {
       expect(NAME_PLACES as readonly string[]).toContain(place);
       for (const locale of REGISTRY) expect(NAME_HINTS[locale].some((entry) => entry.place === place), `${locale}: ${place}`).toBe(true);

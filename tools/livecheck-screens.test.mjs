@@ -1771,9 +1771,8 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
       engine: ENGINE_SOURCE,
     });
     const names = nameHintMatcher(ENGINE, inputs.names);
-    // The dictionary's own translation of a text, as translationMatcher gives it.
-    const own = new Map();
-    for (const [english, text] of inputs.entries) if (!own.has(english)) own.set(english, text);
+    // The dictionary's own translation of a text, as translationMatcher gives it: no context entry's.
+    const own = new Map(inputs.entries.slice(0, inputs.own));
     return {
       inputs,
       isTranslation: translationMatcher({ ...inputs, summary: summaryMatcher(ENGINE, inputs.summary), placed: names }),
@@ -1905,6 +1904,12 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
     expect(placed("Install Ran Bash?", "Plugin „Ran Bash“ installieren?")).toBe(true);
     expect(placed("Install Ran Bash?", "Plugin „Zsh ausgeführt“ installieren?")).toBe(false);
     expect(placed("Install 2 projects?", "Plugin „2 Projekte“ installieren?")).toBe(false);
+    // A context entry holds in its place only ("open" beside bb's arrow): no name takes it (review of #458).
+    expect(placed("Install open?", "Plugin „open“ installieren?")).toBe(true);
+    expect(placed("Install open?", "Plugin „öffnen“ installieren?")).toBe(false);
+    // A card shows bb's label by an entry or a template, as the plugin's engine writes it.
+    expect(placed("Collapse 2 projects", "„2 Projekte“ einklappen")).toBe(true);
+    expect(placed("Collapse 2 projects", "„3 Projekte“ einklappen")).toBe(false);
     // A skill's badge keeps its providers as bb wrote them.
     expect(placed("Quill is shared by Settings", "Skill „Quill“ wird von Settings geteilt")).toBe(true);
     expect(placed("Quill is shared by Settings", "Skill „Quill“ wird von Einstellungen geteilt")).toBe(false);
