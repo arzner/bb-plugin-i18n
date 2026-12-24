@@ -9,6 +9,7 @@
 import { createCollector } from "./collection.js";
 import { COLLECTION_FORMAT } from "./collector.js";
 import { DICTIONARY_SIZES } from "./dictionaries/index.js";
+import * as dom from "./dom.js";
 import {
   approvalLabelsFor,
   contextFor,
@@ -427,7 +428,7 @@ export async function refreshPluginNames(): Promise<void> {
 
 /** Another window or tab may have saved meanwhile. */
 function onFocus(): void {
-  if (document.visibilityState === "hidden") return;
+  if (dom.visibilityState(document) === "hidden") return;
   void refreshStatus();
   void refreshPluginNames();
   reportLocale();
@@ -449,16 +450,16 @@ export function mount(): () => void {
   void refreshStatus();
   void refreshPluginNames();
   window.addEventListener("focus", onFocus);
-  document.addEventListener("visibilitychange", onFocus);
+  dom.addEventListener(document, "visibilitychange", onFocus);
 
   apply(getPreference());
-  if (document.hasFocus()) reportLocale();
+  if (dom.hasFocus(document)) reportLocale();
   notify();
 
   return () => {
     mounted = false;
     window.removeEventListener("focus", onFocus);
-    document.removeEventListener("visibilitychange", onFocus);
+    dom.removeEventListener(document, "visibilitychange", onFocus);
     translator?.stop();
     translator = null;
     stopSettingsSearch();
