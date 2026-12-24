@@ -151,7 +151,7 @@ describe("runtime", () => {
         .mocked(fetch)
         .mock.calls.filter(([url]) => String(url).endsWith("/reportLocale"))
         .map(([, init]) => JSON.parse(String((init as RequestInit).body)) as unknown);
-    const focus = vi.spyOn(document, "hasFocus").mockReturnValue(true);
+    const focus = vi.spyOn(Document.prototype, "hasFocus").mockReturnValue(true);
     window.localStorage.setItem(PREFERENCE_KEY, "de");
     const runtime = await loadRuntime();
     unmount = runtime.mount();
@@ -167,7 +167,7 @@ describe("runtime", () => {
   });
 
   it("does not report from a window that loads in the background", async () => {
-    const focus = vi.spyOn(document, "hasFocus").mockReturnValue(false);
+    const focus = vi.spyOn(Document.prototype, "hasFocus").mockReturnValue(false);
     window.localStorage.setItem(PREFERENCE_KEY, "de");
     const runtime = await loadRuntime();
     unmount = runtime.mount();

@@ -56,6 +56,15 @@ describe("bb's form of the declared settings next to the settings section", () =
     expect(card.querySelector(`[${RELEASED_ANCHOR}]`)).toBeNull();
   });
 
+  it("puts its stylesheet into the root of a document without a head", () => {
+    const page = document.implementation.createHTMLDocument("");
+    page.head.remove();
+    page.body.innerHTML = `<div data-testid="plugin-detail-i18n"><div id="card">${FORM}</div><div><div id="section"></div></div></div>`;
+    const restore = hideBbSettingsForm(page.getElementById("section")!);
+    expect(page.getElementById("bb-i18n-settings-form")?.parentElement).toBe(page.documentElement);
+    restore();
+  });
+
   it("takes over the anchors of rows bb renders later", async () => {
     const { card, section } = detailsPage("");
     hideBbSettingsForm(section);

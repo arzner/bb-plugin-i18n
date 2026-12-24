@@ -39,6 +39,8 @@
  * translates, the exact value as its selector (#140).
  */
 
+import * as dom from "./dom.js";
+
 /**
  * Values bb passes to its Tiptap editors as placeholders (bb-app 0.50.1 and
  * 0.52.0). Collected from dict/source/bb-app.jsonl and the bundles: the
@@ -201,13 +203,13 @@ export function buildPlaceholderCss(
  * returns a function that removes it. An empty stylesheet adds nothing.
  */
 export function installPlaceholderStyle(doc: Document, css: string): () => void {
-  for (const stale of doc.querySelectorAll(`style[${PLACEHOLDER_STYLE_ATTRIBUTE}]`)) {
-    stale.remove();
+  for (const stale of dom.documentQuerySelectorAll(doc, `style[${PLACEHOLDER_STYLE_ATTRIBUTE}]`)) {
+    dom.remove(stale);
   }
   if (css.length === 0) return () => {};
-  const style = doc.createElement("style");
+  const style = dom.createElement(doc, "style");
   style.setAttribute(PLACEHOLDER_STYLE_ATTRIBUTE, "");
   style.textContent = css;
-  (doc.head ?? doc.documentElement).append(style);
+  dom.append(dom.head(doc) ?? dom.documentElement(doc), style);
   return () => style.remove();
 }

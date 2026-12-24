@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.127 (bb 0.52.0)
+
+- A page in bb with a form or an image named like a member of the
+  document (`<form name="createTreeWalker">`, `<img name="body">`, a
+  plugin's UI inside bb) no longer stops the translation or misleads it:
+  the translator, the window title, its stylesheets, the settings search,
+  the settings form and the copy of the untranslated strings' panel
+  without the Clipboard API read the document's members from its
+  prototypes (#433).
+- The plugin reads the members of a node through `src/dom.ts` now, also of
+  the elements a selector of bb's markup found (#436): a form whose
+  controls are named like one of its members is read as any other, not
+  only on the paths #414 converted. A test runs TypeScript's checker over
+  the plugin's modules and fails on a new direct read of a value whose
+  type may be a form or a document (a property, an index, a destructuring,
+  an `in`, a `for…in`, a reflective read; README's Development says what
+  it does not see). bb's own pages read as before: compared as #409 did,
+  over the whole test suite the page after every step of the translator
+  was main's, but for flushes that changed nothing, and #409's benchmark
+  in Chrome showed no cost above its noise.
+
 ## 0.12.126 (bb 0.52.0)
 
 - The live check counts a text the plugin translates in its place as
