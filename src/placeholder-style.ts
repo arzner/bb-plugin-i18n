@@ -210,6 +210,6 @@ export function installPlaceholderStyle(doc: Document, css: string): () => void 
   const style = dom.createElement(doc, "style");
   style.setAttribute(PLACEHOLDER_STYLE_ATTRIBUTE, "");
   style.textContent = css;
-  (dom.head(doc) ?? dom.documentElement(doc)).append(style);
+  dom.append(dom.head(doc) ?? dom.documentElement(doc), style);
   return () => style.remove();
 }

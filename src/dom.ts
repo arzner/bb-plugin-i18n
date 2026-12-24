@@ -458,9 +458,9 @@ export function documentElement(document: Document): HTMLElement {
   return DOCUMENT_ELEMENT.call(document) as HTMLElement;
 }
 
-/** `document.head`. */
-export function head(document: Document): HTMLHeadElement {
-  return HEAD.call(document) as HTMLHeadElement;
+/** `document.head`: `null` in a document without one, whatever lib.dom's type says. */
+export function head(document: Document): HTMLHeadElement | null {
+  return HEAD.call(document) as HTMLHeadElement | null;
 }
 
 /** `document.body`. */

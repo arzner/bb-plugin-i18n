@@ -67,7 +67,7 @@ export function installLayoutStyle(doc: Document): () => void {
     const style = dom.createElement(doc, "style");
     style.setAttribute(LAYOUT_STYLE_ATTRIBUTE, "");
     style.textContent = LAYOUT_CSS;
-    (dom.head(doc) ?? dom.documentElement(doc)).append(style);
+    dom.append(dom.head(doc) ?? dom.documentElement(doc), style);
     // A stylesheet something took out is put back for the translators that
     // still use it: one entry per document, so each one's release counts.
     if (entry === undefined) {

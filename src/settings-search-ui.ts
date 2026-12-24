@@ -612,7 +612,7 @@ export class SettingsSearch {
     const style = dom.createElement(this.doc, "style");
     style.setAttribute(SETTINGS_SEARCH_STYLE_ATTRIBUTE, "");
     style.textContent = CSS;
-    (dom.head(this.doc) ?? dom.documentElement(this.doc)).append(style);
+    dom.append(dom.head(this.doc) ?? dom.documentElement(this.doc), style);
     this.style = style;
   }
 
