@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy directory | 複製目錄 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
+| Copy every importable definition | 複製所有可匯入的定義 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy file contents | 複製檔案內容 | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy file name | 複製檔名 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
 | Copy file path | 複製檔案路徑 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Copy filename | 複製檔名 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
@@ -942,6 +945,7 @@
 | Get a new command | 取得新命令 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice. | 更早獲得預設開啟的新實驗功能，並協助我們在功能面向所有人之前試用。可隨時關閉；你自己切換過的實驗功能會保留你的選擇。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Get the latest app | 取得最新應用程式 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
+| Get the latest app | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app 目前無法處理該請求，請一分鐘後重試。 | plugin bb-account (unavailable) | `src/bb-0.51-11.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app 將忘記此 bb。在你重新登入之前，遠端存取和託管服務將停止。 | plugin bb-account (text) | `src/bb-0.51-11.json` |
 | getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -980,6 +984,9 @@
 | Give the server's full address, for example https://mcp.example.com/mcp. | 請提供伺服器的完整位址，例如 https://mcp.example.com/mcp。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Gives bb a private HTTPS address on your tailnet. | 為 bb 提供你 tailnet 中的私有 HTTPS 位址。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Global | 全域 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| global settings | *kept in English on purpose* | ProjectsSettingsSection (text) | `src/bb-0.52-link-tails.json` |
+| global settings | 全域設定<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
+| global settings | 全域設定<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
 | Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project. | 全域變數可供每台已連線機器上由 BB 管理的處理程序使用。在專案中工作時，專案變數會覆寫它們。 |  | `src/bb-0.51-03.json` |
 | Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project. | 全域變數可供每台已連線機器上由 bb 管理的處理程序使用。在專案中工作時，專案變數會覆寫它們。 | ProjectsSettingsSection (text) | `src/bb-0.52-01.json` |
 | Go back | 返回 | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.51-03.json` |
@@ -1010,9 +1017,5 @@
 | has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 標頭 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | 標頭 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
-| Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Headless browser | 無頭瀏覽器 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

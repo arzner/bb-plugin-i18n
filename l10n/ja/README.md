@@ -51,14 +51,14 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5308 |
-| kept in English on purpose | 53 |
+| kept in English on purpose | 58 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 32 |
+| context-dependent translations | 42 |
 | sentences translated as one unit | 136 |
 | window titles | 45 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Continue with Google in your browser. If… |
-| [2](strings-02.md) | Continued in | Global |
-| [3](strings-03.md) | Global variables are available to BB-man… | Only this computer can reach bb right no… |
-| [4](strings-04.md) | Only this connection's tools | Search this vault |
-| [5](strings-05.md) | Search threads | Uncommitted files |
-| [6](strings-06.md) | Understand or control token, context-win… | ⚡ agent |
+| [1](strings-01.md) | % left | Context window |
+| [2](strings-02.md) | Context window exceeded | Give every thread without a project its… |
+| [3](strings-03.md) | Give the server's full address, for exam… | Only SKILL.md can be edited |
+| [4](strings-04.md) | Only some projects | Search tasks |
+| [5](strings-05.md) | Search the focused terminal scrollback. | Unavailable thread |
+| [6](strings-06.md) | Unavailable while offline | ⚡ agent |
 
 ## Templates
 
@@ -1387,6 +1387,16 @@ else the string's own row applies.
 | merged | in the plugin "bb--github-pr-status" | マージ済み | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | クローズ | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
+| Trending agent skills from | next to ". Install one and every agent you use in bb can run it." | 注目のエージェントスキル（提供元 | the skills page's intro (#469): the lead before the link "skills.sh", worded so that the link and the tail close the sentence (Typography rule 2: no space next to a full-width mark) |
+| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | ）。インストールすると、bb で使うどのエージェントでも実行できます。 | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
+| Check microphone access | next to "to see available devices." | *kept in English on purpose* | Settings → Voice input, no microphone listed (#469): the button "Check microphone access" and "to see available devices." A row cannot translate the button's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only |
+| Install | next to ", then join the bb beta to install the app on your iPhone." | *kept in English on purpose* | Settings → Mobile, iOS (#469): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." A row cannot translate the link's text (#164), and the tail would stand right after the Latin name without the space of Typography rule 2, so the line stays English whole: the tail has an empty value, "Install" stays English next to this tail only |
+| This version of the bb app can't sign in to bb on its own. | next to "and it signs in for you, or enter a code below." | *kept in English on purpose* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) |
+| Get the latest app | next to "and it signs in for you, or enter a code below." | *kept in English on purpose* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) |
+| global settings | next to "Managed in" | グローバル設定 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
+| . | next to "Managed in" | 。 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| global settings | next to "Inherited from" | グローバル設定 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
+| . | next to "Inherited from" | 。 | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 

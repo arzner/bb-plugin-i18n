@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close panel tab | Tab im Seitenbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Close popup | Popup schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Close search | Suche schließen | ThreadInfoEntries, plugin docs (aria-label) | `src/bb-0.50-18.json` |
 | Close suggestions | Vorschläge schließen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Close tab | Tab schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
 | Close tabs to the right | Tabs rechts schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
@@ -1013,8 +1016,5 @@
 | Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden |  | `src/bb-0.50-16.json` |
-| Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to archive some threads | Einige Threads konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

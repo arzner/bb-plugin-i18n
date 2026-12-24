@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
+| Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
+| Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
 | Saving the filesystem before terminating compute. | Сохранение файловой системы перед остановкой вычислительного ресурса. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Сохранение… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `core.json` |
 | Sawyer Hood | *kept in English on purpose* |  | `src/wave2-01.json` |
@@ -1004,8 +1007,5 @@
 | This composer can't submit right now. | Это поле ввода сейчас не может отправить сообщение. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This composer cannot submit programmatically. | Это поле ввода не поддерживает программную отправку. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This composer has no pickers to set. | В этом поле ввода нет параметров для выбора. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer is no longer available. | Это поле ввода больше недоступно. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer is not ready to submit yet. | Это поле ввода ещё не готово к отправке. | root-compose (text) | `src/bb-0.50.json` |
-| This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

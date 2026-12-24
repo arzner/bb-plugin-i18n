@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updated at | Fecha de actualización | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
+| Updated plan | Plan actualizado | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
+| Updated task | Tarea actualizada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Updated todos | Pendientes actualizados | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Updates | Actualizaciones | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
 | Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Actualizaciones omitidas desde la tarjeta del botón de actualización de la barra lateral. El botón queda oculto mientras todas las actualizaciones que mostraría estén en esta lista y reaparece cuando llega una nueva; \[\] lo vuelve a mostrar. Ajustes → Actualizaciones y bb updates siguen mostrando las actualizaciones omitidas. | index (text) | `src/bb-0.51-07.json` |
 | Updates with bb | Se actualiza con bb | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
 | Updating | Actualizando | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |

@@ -975,7 +975,7 @@ it. "· refreshing…" after them is an exact entry.
 Kept English whole on purpose, so that a line does not mix languages: bb
 connect's line about the machine limit ("Your <host> account has reached its
 machine limit." + the link "Revoke a device you no longer use" + "in the
-dashboard, then try again."). A row cannot cross a link (#164), the sentence
+dashboard, then try again."). A row cannot translate a link's text (#164), the sentence
 around the link has no entry, and the link has an empty value (#330).
 
 The line of a rejected pairing ("getbb.app rejected the new pairing." + the
@@ -984,6 +984,17 @@ before the tail would stand inside the sentence after the link. The lead and
 the tail have empty values, and a context entry keeps the link English next
 to that lead (`siblingText`); the other lines with the link translate it
 (#330).
+
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
+
+- the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): “인기 에이전트 스킬 출처: skills.sh. 하나를 설치하면 bb에서 사용하는 모든 에이전트가 실행할 수 있습니다.”
+- Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."): “마이크 액세스 확인 후 사용 가능한 기기를 볼 수 있습니다.”
+- the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is “먼저” (first) there only, the verb after the name in the tail: “먼저 TestFlight를 설치한 다음 bb 베타에 참여해 iPhone에 앱을 설치하세요.”
+- the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is “최신 앱을 받으면” there only: “이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. 최신 앱을 받으면 자동으로 로그인됩니다. 또는 아래에 코드를 입력하세요.”
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: “관리 위치: 전역 설정.”, “상속 위치: 전역 설정.”
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 

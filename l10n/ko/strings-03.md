@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Headers | 헤더 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
+| Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
+| Heading | 제목 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Headless browser | 헤드리스 브라우저 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | 보류됨 |  | `core.json` |
 | Help | 도움말 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 도움말 및 커뮤니티 | index (label) | `src/bb-0.52-01.json` |
@@ -125,6 +129,7 @@
 | Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install | 먼저<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1014,9 +1019,5 @@
 | Open in | 다음에서 열기 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 브라우저에서 열기 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 | Open in Docs | ‘문서’에서 열기 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
-| Open in editor | 편집기에서 열기 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | 외부 브라우저에서 열기 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | 기본 설정 앱에서 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open in right panel | 오른쪽 패널에서 열기 | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

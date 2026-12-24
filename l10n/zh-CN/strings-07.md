@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
+| Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | 使用 bb connect on 开启远程访问 | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | 在“设置 → 设备”中开启“要求登录”（或运行 \`bb access require-sign-in on\`），让 bb 只向此网络中已登录的设备开放 | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | 开启工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палитры меняют цвета bb, включая цвета подсветки синтаксиса в диффах и предпросмотрах файлов. Выбери встроенную палитру или создай свою по промпту. | SettingsView, plugin theme-preview (text) | `src/wave3.json` |
+| Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
+| Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
 | Panel | Панель | thread-detail, workspace-route (label, text) | `src/wave2-06.json` |
 | panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
 | Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
@@ -1005,8 +1008,5 @@
 | Saved drafts, browser annotations, and live browser previews | Сохранённые черновики, аннотации браузера и живые превью в браузере | SettingsView (headline) | `src/wave5.json` |
 | Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
 | Saved secret · enter to replace | Секрет сохранён · введи, чтобы заменить | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
-| Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
-| Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
-| Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

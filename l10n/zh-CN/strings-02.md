@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
+| Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Cloud (detected) | 云端（自动检测） |  | `src/bb-0.52-02.json` |
 | Code \& Reviews | 代码与审阅 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Code block | 代码块 | plugin tasks (label) | `src/bb-0.51-11.json` |
@@ -1009,8 +1012,5 @@
 | Failed to copy file path | 无法复制文件路径 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.51-05.json` |
 | Failed to copy marketplace link. | 无法复制插件市场链接。 | ToolsView (errorMessage) | `src/bb-0.51-14.json` |
 | Failed to copy message link | 无法复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Failed to copy path. | 无法复制路径。 | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.51-14.json` |
-| Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
-| Failed to copy thread link | 无法复制对话链接 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

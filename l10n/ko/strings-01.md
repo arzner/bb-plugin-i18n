@@ -16,6 +16,10 @@
 | (offline) | (오프라인) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (사용할 수 없음) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (나) | plugin github (text) | `src/bb-0.51-07.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then join the bb beta to install the app on your iPhone. | 를 설치한 다음 bb 베타에 참여해 iPhone에 앱을 설치하세요.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | . 하나를 설치하면 bb에서 사용하는 모든 에이전트가 실행할 수 있습니다.<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | .bb-env-setup.sh cancelled | .bb-env-setup.sh 취소됨 |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh failed | .bb-env-setup.sh 실패 |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh finished | .bb-env-setup.sh 완료됨 |  | `src/bb-0.52-setup.json` |
@@ -272,6 +276,8 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb 서버 안에서 실행되고 자체 도구로 머신에 접근하는 에이전트이므로, 스레드를 시작할 때 프로젝트나 머신이 필요 없습니다. 모델 선택기에 bb harness를 추가합니다. 모델 공급자 로그인은 설정 → 플러그인 → bb harness에서 하세요. 이 기능이 꺼져 있으면 bb harness 스레드를 읽을 수는 있지만 이어갈 수는 없습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | API 키(다음 단계에서 입력) | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 표현식 설명을 생성하는 중 오류가 발생했습니다. cron 표현식 구문을 확인하세요. | plugin automations (text) | `src/bb-0.52-04.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
+| and it signs in for you, or enter a code below. | 자동으로 로그인됩니다. 또는 아래에 코드를 입력하세요.<br>*only next to "Get the latest app"* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 요소에 주석 달기 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1011,8 +1017,5 @@
 | Copy commit SHA | 커밋 SHA 복사 | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy CSV | CSV 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy dev data path | 개발 데이터 경로 복사 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy directory | 디렉터리 복사 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
-| Copy every importable definition | 가져올 수 있는 정의 모두 복사 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy file contents | 파일 내용 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

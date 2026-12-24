@@ -25,6 +25,12 @@
 | , and Ratul Sarna. | ，以及 Ratul Sarna。 |  | `src/bb-0.51-01.json` |
 | , and removes worktrees in the background. | ，并在后台移除工作树。 |  | `src/bb-0.51-01.json` |
 | , as it did before 0.47.0. Turn on the new | ，与 0.47.0 之前一样。开启新的 |  | `src/bb-0.51-01.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then join the bb beta to install the app on your iPhone. | ，然后加入 bb 的 Beta 版测试，即可在 iPhone 上安装应用。<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| . | 。<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | 。安装其中任意一个，你在 bb 中使用的每个智能体都能运行它。<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | . SDK RPC calls also accept an abort signal. | 。SDK RPC 调用也接受中止信号。 |  | `src/bb-0.51-01.json` |
 | . The old "Show Git changes and Commit button" setting is now | 。旧的“Show Git changes and Commit button”设置现在是 |  | `src/bb-0.51-01.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | 。旧成员仍可使用，插件构建时会提示替代项。 |  | `src/bb-0.51-01.json` |
@@ -335,6 +341,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一个在 bb 服务器内运行、通过自身工具访问你的机器的智能体，因此对话无需项目和机器即可开始。会把 bb harness 加入模型选择器；请在“设置 → 插件 → bb harness”中登录模型提供商。关闭时，bb harness 对话可以查看，但无法继续。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | 一个 API 密钥（接下来输入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 生成表达式描述时出错。请检查 cron 表达式语法。 | plugin automations (text) | `src/bb-0.51-01.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.51-02.json` |
 | Annotate elements | 批注元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | “批注元素”仅在桌面应用中可用 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -744,6 +751,7 @@
 | Check for desktop releases | 检查桌面版发布 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Check for updates | 检查更新 |  | `src/bb-0.51-01.json` |
 | Check microphone access | 检查麦克风权限 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Check microphone access | *kept in English next to "to see available devices."* | Settings → Voice input, no microphone listed (#469): the button "Check microphone access" and "to see available devices." A row cannot translate the button's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only | `context.json` |
 | Check that a connection's server answers | 检查连接的服务器是否响应 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | 检查 bb 能否连通某个 MCP 连接，并报告服务器名称、协议版本和工具数量，或报告错误。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 请检查目标应用是否已安装。 | index (description) | `src/bb-0.51-05.json` |
@@ -1010,8 +1018,5 @@
 | closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | closed | 已关闭<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
-| Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

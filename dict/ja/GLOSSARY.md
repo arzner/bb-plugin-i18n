@@ -915,7 +915,7 @@ it. "· refreshing…" after them is an exact entry.
 Kept English whole on purpose, so that a line does not mix languages: bb
 connect's line about the machine limit ("Your <host> account has reached its
 machine limit." + the link "Revoke a device you no longer use" + "in the
-dashboard, then try again."). A row cannot cross a link (#164), the sentence
+dashboard, then try again."). A row cannot translate a link's text (#164), the sentence
 around the link has no entry, and the link has an empty value (#330).
 
 The line of a rejected pairing ("getbb.app rejected the new pairing." + the
@@ -924,6 +924,21 @@ before the tail would stand inside the sentence after the link. The lead and
 the tail have empty values, and a context entry keeps the link English next
 to that lead (`siblingText`); the other lines with the link translate it
 (#330).
+
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
+
+- the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."); the lead is 「注目のエージェントスキル（提供元」 there only, so that the link and the tail close the sentence without a space next to a full-width mark: 「注目のエージェントスキル（提供元 skills.sh）。インストールすると、bb で使うどのエージェントでも実行できます。」
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the full stop after the link is 「。」 there only: 「管理場所： グローバル設定。」, 「継承元： グローバル設定。」
+
+Kept English whole on purpose, the tail empty and the text before it
+English next to it only (the same words elsewhere keep their entry):
+
+- Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."): bb's space before the tail would stand inside the sentence.
+- the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."): the tail would follow the Latin name without the half-width space of Typography rule 2, as a translation cannot start with a space (the build trims its edges).
+- the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."): bb's space before the tail would stand inside the sentence.
 
 bb's own space after its words stays where a row puts a full-width colon
 before a name or a value that bb writes as a text of its own ("サインアウト：

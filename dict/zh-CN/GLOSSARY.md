@@ -824,7 +824,7 @@ it. "· refreshing…" after them is an exact entry.
 Kept English whole on purpose, so that a line does not mix languages: bb
 connect's line about the machine limit ("Your <host> account has reached its
 machine limit." + the link "Revoke a device you no longer use" + "in the
-dashboard, then try again."). A row cannot cross a link (#164), the sentence
+dashboard, then try again."). A row cannot translate a link's text (#164), the sentence
 around the link has no entry, and the link has an empty value (#330).
 
 The line of a rejected pairing ("getbb.app rejected the new pairing." + the
@@ -833,6 +833,21 @@ before the tail would stand inside the sentence after the link. The lead and
 the tail have empty values, and a context entry keeps the link English next
 to that lead (`siblingText`); the other lines with the link translate it
 (#330).
+
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
+
+- the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): “热门智能体技能，来自 skills.sh。安装其中任意一个，你在 bb 中使用的每个智能体都能运行它。”
+- the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is “先安装” there only: “先安装 TestFlight，然后加入 bb 的 Beta 版测试，即可在 iPhone 上安装应用。”
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the leads are “管理位置：” and “继承来源：” there only, so that bb's space after them stands next to a full-width mark (the exception to Typography rule 2 for bb's spaces), and the full stop is “。”: “管理位置： 全局设置。”, “继承来源： 全局设置。”
+
+Kept English whole on purpose, the tail empty and the text before it
+English next to it only (the same words elsewhere keep their entry):
+
+- Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."): bb's space before the tail would stand inside the sentence.
+- the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."): bb's space before the tail would stand inside the sentence.
 
 bb's own space after its words stays where a row puts a full-width colon
 before a name or a value that bb writes as a text of its own ("无法读取更改：

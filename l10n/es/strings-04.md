@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in right panel | Abrir en el panel derecho | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Open in sidebar | Abrir en la barra lateral | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Open in split | Abrir en división | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| Open in tab | Abrir en una pestaña | plugin docs (label) | `src/bb-0.51-09.json` |
 | Open Link | Abrir enlace | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | Open link again | Volver a abrir el enlace | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
 | Open links in the in-app browser | Abrir enlaces en el navegador integrado | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
@@ -1006,9 +1010,5 @@
 | Select the next provider for the composer, wrapping at the end. | Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Elige el modelo anterior del proveedor del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | Elige el proveedor anterior del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | Elige la pestaña visible anterior del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Selecciona hilos en la barra lateral y elige Responder a N hilos para enviar un mismo seguimiento a todos desde un solo cuadro de mensaje. Los hilos que están trabajando lo ponen en cola o lo reciben ya, según tu ajuste de seguimiento. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Selected microphone was not found | No se encontró el micrófono elegido | thread-and-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

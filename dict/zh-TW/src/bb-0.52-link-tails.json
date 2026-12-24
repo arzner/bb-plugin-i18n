@@ -1,0 +1,27 @@
+[
+ {
+  "en": ". Install one and every agent you use in bb can run it.",
+  "zh-TW": "",
+  "context": "plugin:skills/app · tail"
+ },
+ {
+  "en": "to see available devices.",
+  "zh-TW": "",
+  "context": "SettingsView · tail"
+ },
+ {
+  "en": ", then join the bb beta to install the app on your iPhone.",
+  "zh-TW": "",
+  "context": "SettingsView · tail"
+ },
+ {
+  "en": "and it signs in for you, or enter a code below.",
+  "zh-TW": "",
+  "context": "PairingScreen · tail"
+ },
+ {
+  "en": "global settings",
+  "zh-TW": "",
+  "context": "ProjectsSettingsSection · link"
+ }
+]

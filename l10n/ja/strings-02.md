@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Context window exceeded | コンテキストウィンドウの上限を超えました |  | `src/bb-0.52-04.json` |
+| Continue | 続行 | OnboardingFirstRun, plugin bb-harness, thread-detail (text, primaryLabel) | `src/bb-0.51-01.json` |
+| Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Continued in | 続行先： | thread-detail (text) | `src/bb-0.51-01.json` |
 | Control bb from ChatGPT, Claude and other MCP clients. | ChatGPT、Claude などの MCP クライアントから bb を操作します。 | marketplace, plugin mcp (description, manifest.description) | `src/bb-0.51-07.json` |
 | Control durable knowledge or standing context available to agents. | エージェントが使える永続的な知識や常設のコンテキストを管理します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
@@ -975,6 +978,7 @@
 | Get a new command | 新しいコマンドを取得 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice. | 新しい試験運用機能をいち早くデフォルトで有効にし、全員に公開される前の機能を試すことに協力できます。いつでもオフにできます。自分で切り替えた試験運用機能は、その選択が維持されます。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Get the latest app | 最新のアプリを入手 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
+| Get the latest app | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app は現在そのリクエストを処理できません。1分後にもう一度お試しください。 | plugin bb-account (unavailable) | `src/bb-0.51-09.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app はこの bb を登録解除します。再度サインインするまで、リモートアクセスとホスト型サービスは停止します。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.52-03.json` |
@@ -1010,8 +1014,5 @@
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | claude.ai のアーティファクトを読み取り・公開・編集する Artifact ツールを Claude Code に与えます。Claude は確認せずにプライベートなページを claude.ai に公開することがあります。ホストで claude.ai へのログインが必要です。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Give every thread without a project its own personal folder on the machine | プロジェクトのないスレッドごとに、マシン上の個人フォルダーを用意します | marketplace, plugin environment-personal-workspace (description, manifest.description) | `src/bb-0.52-01.json` |
 | Give every thread without a project its own personal workspace on the machine | プロジェクトのないスレッドに、マシン上の専用の個人ワークスペースを用意します |  | `src/bb-0.51-08.json` |
-| Give the server's full address, for example https://mcp.example.com/mcp. | サーバーの完全なアドレスを指定してください（例：https://mcp.example.com/mcp）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Gives bb a private HTTPS address on your tailnet. | tailnet 上のプライベートな HTTPS アドレスを bb に割り当てます。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
-| Global | グローバル | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

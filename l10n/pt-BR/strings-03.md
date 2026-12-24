@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
+| Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
+| Held | Em pausa |  | `core.json` |
 | Help | Ajuda | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Ajuda e comunidade | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | Hibernar após inatividade (minutos) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
@@ -109,6 +113,7 @@
 | Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | Herdado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inherited from | Herdado dos<br>*only next to "global settings"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only | `context.json` |
 | Inline code | Código em linha | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Inline visualization page | Página de visualização embutida | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Inline visualizations | Visualizações embutidas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -124,6 +129,7 @@
 | Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install | Instale o<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | Instale uma versão compatível. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Data de instalação indisponível | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -471,6 +477,7 @@
 | Manage pending automatic provider retries | Gerenciar as novas tentativas automáticas pendentes do provedor | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Gerencie trabalho agendado do bb em projetos e pastas. As automações rodam tarefas recorrentes ou únicas sem prompt manual. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Gerenciado em | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
+| Managed in | Gerenciado nos<br>*only next to "global settings"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only | `context.json` |
 | Manual | *same as English* | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-04.json` |
 | Manual compact buffer | Buffer de compactação manual |  | `src/claude-code-context.json` |
 | Manual install | Instalação manual | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
@@ -1014,9 +1021,5 @@
 | Open in | Abrir em | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | Abrir no navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 | Open in Docs | Abrir em “Documentos” | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
-| Open in editor | Abrir no editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | Abrir no navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | Abrir no app preferido | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open in right panel | Abrir no painel direito | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

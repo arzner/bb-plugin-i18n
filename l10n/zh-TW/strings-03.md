@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Headers | 標頭 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
+| Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
+| Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Headless browser | 無頭瀏覽器 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | 已暫停 |  | `core.json` |
 | Help | 說明 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 說明與社群 | index (label) | `src/bb-0.52-01.json` |
@@ -111,6 +115,7 @@
 | Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inherited from | 繼承來源：<br>*only next to "global settings"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only | `context.json` |
 | Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -126,6 +131,7 @@
 | Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install | 先安裝<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -472,6 +478,7 @@
 | Manage pending automatic provider retries | 管理待處理的提供者自動重試 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨專案和資料夾管理已排程的 bb 工作。自動化無需手動輸入提示詞即可執行週期性或一次性任務。 | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 管理於 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
+| Managed in | 管理位置：<br>*only next to "global settings"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only | `context.json` |
 | Manual | 手動 | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-04.json` |
 | Manual compact buffer | 手動壓縮緩衝區 |  | `src/claude-code-context.json` |
 | Manual install | 手動安裝 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
@@ -1014,9 +1021,5 @@
 | Open in | 開啟方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 在瀏覽器中開啟 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 | Open in Docs | 在「文件」中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
-| Open in editor | 在編輯器中開啟 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | 在外部瀏覽器中開啟 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | 在首選應用程式中開啟 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open in right panel | 在右側面板中開啟 | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

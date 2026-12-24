@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server move abandoned | 已放弃服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
+| Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
+| Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
+| Server not reachable | 无法访问服务器 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Server performance diagnostics | 服务器性能诊断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Server profiles | 服务器配置 |  | `src/bb-0.51-04.json` |
 | Server Switcher | 服务器切换器 |  | `src/bb-0.51-04.json` |
@@ -845,6 +849,7 @@
 | This thread’s machine was removed. You can still view its history. | 此对话所在的机器已被移除。你仍然可以查看其历史记录。 | plugin-frontend (removed) | `src/bb-0.51-08.json` |
 | This version is incompatible with bb. | 此版本与 bb 不兼容。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 应用无法自行登录 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
+| This version of the bb app can't sign in to bb on its own. | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | This website | 本网站 |  | `src/bb-0.51-05.json` |
 | This will open an application on this device. | 这将在此设备上打开一个应用程序。 | ApplicationUrlDialogView (text) | `src/bb-0.51-05.json` |
 | This will stop current work. | 这将停止当前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-13.json` |
@@ -939,6 +944,7 @@
 | To | 收件人 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | 要更改运行服务器的机器，请打开下方另一台机器的 ⋯ 菜单并选择 | SettingsView (text) | `src/bb-0.51-13.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 按空格键拿起可拖动的项目。拖动时用方向键移动，再按空格键放到新位置，或按 Esc 取消。 | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-11.json` |
+| to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | To-do list | 待办清单 | thread-detail (ariaLabel) | `src/bb-0.51-13.json` |
 | Today | 今天 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | 待办 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-14.json` |
@@ -1003,10 +1009,5 @@
 | Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
 | Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
-| Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
-| Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Turn on remote access with bb connect on | 使用 bb connect on 开启远程访问 | plugin connect (message) | `src/bb-0.52-popovers.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

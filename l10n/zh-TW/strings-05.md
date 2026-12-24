@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next provider for the composer, wrapping at the end. | 為輸入框選擇下一個提供者，到末尾後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next visible right-panel tab, wrapping across panel splits. | 選擇右側面板中下一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous model of the composer's provider, wrapping at the beginning. | 選擇輸入框所用提供者的上一個模型，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous provider for the composer, wrapping at the beginning. | 為輸入框選擇上一個提供者，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | 選擇右側面板中上一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | 在側邊欄中選取對話，然後選擇「回覆 N 個對話」，即可在一個輸入框中向所有對話傳送同一則追問。正在工作的對話會依你的追問設定將其排入佇列或立即接收。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Selected microphone was not found | 找不到所選麥克風 | thread-and-compose (text) | `src/bb-0.51-06.json` |
@@ -752,6 +756,7 @@
 | This thread’s machine was removed. You can still view its history. | 此對話所在的機器已被移除。你仍然可以檢視其歷史記錄。 | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 此版本與 bb 不相容。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 應用程式無法自行登入 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
+| This version of the bb app can't sign in to bb on its own. | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | This will open an application on this device. | 這將在此裝置上開啟一個應用程式。 | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
 | This will stop current work. | 這將停止目前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | 此工作流程面板的執行參數無效。 | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -837,6 +842,7 @@
 | To | 收件者 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | 要變更執行伺服器的機器，請開啟下方另一台機器的 ⋯ 選單並選擇 | SettingsView (text) | `src/bb-0.51-07.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 按空白鍵拿起可拖曳的項目。拖曳時用方向鍵移動，再按空白鍵放到新位置，或按 Esc 取消。 | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
 | To-do list | 待辦清單 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | 今天 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | 待辦 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
@@ -1003,10 +1009,5 @@
 | Update or reinstall bb. | 請更新或重新安裝 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update outside the version range | 更新超出版本範圍 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update preferences | 更新偏好設定 | SettingsView (title) | `src/bb-0.51-07.json` |
-| Update project path | 更新專案路徑 | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | 重試更新失敗 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update the bb app | 更新 bb 應用程式 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | 請更新 BB 桌面應用程式以開啟應用程式連結。 | index (text) | `src/bb-0.51-07.json` |
-| Update the BB mobile app to open application links. | 請更新 BB 行動應用程式以開啟應用程式連結。 | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

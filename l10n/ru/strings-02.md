@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clear shortcut for Open settings | Очистить горячую клавишу для «Открыть настройки» |  | `src/wave2-05.json` |
+| Clear shortcut for Open terminal | Очистить горячую клавишу для «Открыть терминал» |  | `src/wave2-05.json` |
 | Clear shortcut for Previous thread | Очистить горячую клавишу для «Предыдущий тред» |  | `src/wave2-05.json` |
 | Clear shortcut for Quick open file | Очистить горячую клавишу для «Быстрое открытие файла» |  | `src/wave2-05.json` |
 | Clear shortcut for Reload page | Очистить горячую клавишу для «Перезагрузить страницу» |  | `src/wave2-05.json` |
@@ -1015,7 +1017,5 @@
 | Expand a one-liner and route it to the right project as a new thread. | Развернуть краткое описание и направить в нужный проект как новый тред. |  | `src/wave3.json` |
 | Expand all files | Развернуть все файлы | plugin git (text) | `src/wave2-08.json` |
 | Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
-| Expand context | Развернуть контекст | TimelineFileDiffBlock, plugin git (text) | `src/wave2-01.json` |
-| Expand Personal section | Развернуть раздел «Личное» |  | `core.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

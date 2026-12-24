@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select all free | Alle kostenlosen auswählen |  | `src/bb-0.50-13.json` |
+| Select all linked threads | Alle verknüpften Threads auswählen |  | `src/bb-0.52-templates.json` |
+| Select all listed | Alle aufgeführten auswählen |  | `src/bb-0.50-13.json` |
+| Select all other instances | Alle anderen Instanzen auswählen |  | `src/bb-0.52-templates.json` |
 | Select all projects | Alle Projekte auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Select all unidentified sources | Alle nicht erkannten Quellen auswählen |  | `src/bb-0.52-templates.json` |
 | Select an environment. | Wähle eine Umgebung. | root-compose (text) | `src/bb-0.50-17.json` |
@@ -1003,9 +1007,5 @@
 | Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
 | Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Threads · Archived | Threads · Archiviert | index (text) | `src/bb-0.50-04.json` |
-| Threads — contains a thread open in split | Threads — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
-| Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
-| throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
-| Tick at least one model | Hake mindestens ein Modell an |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -16,6 +16,12 @@
 | (offline) | （離線） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （無法使用） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-07.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then join the bb beta to install the app on your iPhone. | ，然後加入 bb 的 Beta 版測試，即可在 iPhone 上安裝應用程式。<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| . | 。<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . | 。<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) | `context.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | 。安裝其中任一個，你在 bb 中使用的每個代理程式都能執行它。<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | .bb-env-setup.sh cancelled | .bb-env-setup.sh 已取消 |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh failed | .bb-env-setup.sh 失敗 |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh finished | .bb-env-setup.sh 已完成 |  | `src/bb-0.52-setup.json` |
@@ -272,6 +278,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一個在 bb 伺服器內執行、透過自身工具存取你的機器的代理程式，因此對話無需專案和機器即可開始。會把 bb harness 加入模型選擇器；請在「設定 → 外掛 → bb harness」中登入模型提供者。關閉時，bb harness 對話可以檢視，但無法繼續。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | 一個 API 金鑰（接下來輸入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 產生運算式描述時發生錯誤。請檢查 cron 運算式語法。 | plugin automations (text) | `src/bb-0.52-04.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 註解元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -617,6 +624,7 @@
 | Check again | 重新檢查 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
 | Check for desktop releases | 檢查桌面版新版本 | SettingsView (actionLabel) | `src/bb-0.51-01.json` |
 | Check microphone access | 檢查麥克風權限 | SettingsView (text) | `src/bb-0.51-01.json` |
+| Check microphone access | *kept in English next to "to see available devices."* | Settings → Voice input, no microphone listed (#469): the button "Check microphone access" and "to see available devices." A row cannot translate the button's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only | `context.json` |
 | Check that a connection's server answers | 檢查連線的伺服器是否回應 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | 檢查 bb 能否連上某個 MCP 連線，並回報伺服器名稱、通訊協定版本和工具數量，或回報錯誤。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 請檢查目標應用程式是否已安裝。 | index (description) | `src/bb-0.51-01.json` |
@@ -1011,8 +1019,5 @@
 | Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy CSV | 複製 CSV | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy dev data path | 複製開發資料路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy directory | 複製目錄 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
-| Copy every importable definition | 複製所有可匯入的定義 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy file contents | 複製檔案內容 | FilePreview (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

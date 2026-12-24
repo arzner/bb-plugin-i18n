@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in editor | Abrir no editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
+| Open in external browser | Abrir no navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
+| Open in preferred app | Abrir no app preferido | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open in right panel | Abrir no painel direito | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | Abrir na barra lateral | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Open in split | Abrir em divisão | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
 | Open in tab | Abrir em aba | plugin docs (label) | `src/bb-0.51-09.json` |
@@ -1004,9 +1008,5 @@
 | Select the next higher supported reasoning effort, wrapping after the highest. | Selecionar o próximo esforço de raciocínio suportado acima, voltando ao início depois do mais alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | Selecionar o próximo esforço de raciocínio suportado abaixo, voltando ao fim antes do mais baixo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | Selecionar o próximo modelo do provedor da caixa de mensagem, voltando ao início no fim. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next provider for the composer, wrapping at the end. | Selecionar o próximo provedor da caixa de mensagem, voltando ao início no fim. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next visible right-panel tab, wrapping across panel splits. | Selecionar a próxima aba visível do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous model of the composer's provider, wrapping at the beginning. | Selecionar o modelo anterior do provedor da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | Selecionar o provedor anterior da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6466 |
-| kept in English on purpose | 31 |
+| kept in English on purpose | 36 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 33 |
+| context-dependent translations | 41 |
 | sentences translated as one unit | 133 |
 | window titles | 43 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close search |
-| [2](strings-02.md) | Close suggestions | Failed to archive some threads |
-| [3](strings-03.md) | Failed to archive thread | Lower numbers come first in the failover… |
-| [4](strings-04.md) | Lowercase letters, numbers, and dashes o… | Please continue. |
-| [5](strings-05.md) | Please retry the thread to continue. | Select all other instances |
-| [6](strings-06.md) | Select all projects | Tick at least one model |
-| [7](strings-07.md) | Tier | 🧠 Extended |
+| [1](strings-01.md) | % left | Close pane |
+| [2](strings-02.md) | Close panel tab | Failed to add local source. |
+| [3](strings-03.md) | Failed to apply the code theme to the Pi… | Looking for servers… |
+| [4](strings-04.md) | Low | Plan review |
+| [5](strings-05.md) | Plan usage | Select all archived threads |
+| [6](strings-06.md) | Select all free | Threads · Archived |
+| [7](strings-07.md) | Threads — contains a thread open in spli… | 🧠 Extended |
 
 ## Templates
 
@@ -1409,6 +1409,14 @@ else the string's own row applies.
 | merged | in the plugin "bb--github-pr-status" | gemergt | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | geschlossen | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | and try again. | next to "getbb.app rejected the new pairing." | und es erneut versuchen. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
+| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | . Installiere einen, und jeder Agent, den du in bb nutzt, kann ihn ausführen. | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
+| to see available devices. | next to "Check microphone access" | und verfügbare Geräte anzeigen. | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot translate the button's text (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) |
+| Install | next to ", then join the bb beta to install the app on your iPhone." | Installiere | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| , then join the bb beta to install the app on your iPhone. | next to "Install" | , tritt dann der bb-Beta bei, um die App auf deinem iPhone zu installieren. | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| Get the latest app | next to "and it signs in for you, or enter a code below." | Hol dir die neueste App | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| and it signs in for you, or enter a code below. | next to "Get the latest app" | und sie meldet dich an, oder gib unten einen Code ein. | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| global settings | next to "Managed in" | den globalen Einstellungen | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
+| global settings | next to "Inherited from" | den globalen Einstellungen | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 
