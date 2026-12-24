@@ -848,15 +848,16 @@ translates the tail next to that lead (`siblingText`), going on from the
 link's infinitive: „getbb.app hat die neue Kopplung abgelehnt. Neuen Code holen und es erneut versuchen.“ Alone the tail
 has an empty value (#330).
 
-The lines bb splits with a link or a button (#469): a row cannot cross the
-control (#164), so a context entry (`siblingText`) translates the text
-after it where the line reads whole, and alone each tail has an empty
-value:
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
 
 - the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): „Angesagte Agent-Skills von skills.sh. Installiere einen, und jeder Agent, den du in bb nutzt, kann ihn ausführen.“
 - Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."); the tail goes on from the button's infinitive: „Mikrofonzugriff prüfen und verfügbare Geräte anzeigen.“
 - the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is „Installiere“ there only: „Installiere TestFlight, tritt dann der bb-Beta bei, um die App auf deinem iPhone zu installieren.“
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is „Hol dir die neueste App“ there only: „Diese Version der bb-App kann sich nicht selbst bei bb anmelden. Hol dir die neueste App und sie meldet dich an, oder gib unten einen Code ein.“
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: „Verwaltet in den globalen Einstellungen.“, „Geerbt von den globalen Einstellungen.“
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 

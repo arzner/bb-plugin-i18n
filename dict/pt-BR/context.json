@@ -219,36 +219,60 @@
     "en": ". Install one and every agent you use in bb can run it.",
     "pt-BR": ". Instale uma e qualquer agente que você use no bb poderá executá-la.",
     "siblingText": "Trending agent skills from",
-    "note": "the skills page's intro (bb 0.52, skills plugin `Ec`): \"Trending agent skills from\", the link \"skills.sh\" and \". Install one and every agent you use in bb can run it.\" (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value)"
+    "note": "the skills page's intro (bb 0.52, skills plugin `Ec`): \"Trending agent skills from\", the link \"skills.sh\" and \". Install one and every agent you use in bb can run it.\" (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": "to see available devices.",
     "pt-BR": "para ver os dispositivos disponíveis.",
     "siblingText": "Check microphone access",
-    "note": "Settings → Voice input, no microphone listed (bb 0.52, SettingsView `va`): the button \"Check microphone access\", \" \" and \"to see available devices.\" (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value)"
+    "note": "Settings → Voice input, no microphone listed (bb 0.52, SettingsView `va`): the button \"Check microphone access\", \" \" and \"to see available devices.\" (#469). A row cannot translate the button's text (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": "Install",
     "pt-BR": "Instale o",
     "siblingText": ", then join the bb beta to install the app on your iPhone.",
-    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
+    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": ", then join the bb beta to install the app on your iPhone.",
     "pt-BR": ", depois entre no beta do bb para instalar o app no seu iPhone.",
     "siblingText": "Install",
-    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
+    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": "Get the latest app",
     "pt-BR": "Baixe o app mais recente",
     "siblingText": "and it signs in for you, or enter a code below.",
-    "note": "the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason \"This version of the bb app can't sign in to bb on its own.\", the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value)"
+    "note": "the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason \"This version of the bb app can't sign in to bb on its own.\", the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": "and it signs in for you, or enter a code below.",
     "pt-BR": "e ele entra para você, ou digite um código abaixo.",
     "siblingText": "Get the latest app",
-    "note": "the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason \"This version of the bb app can't sign in to bb on its own.\", the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value)"
+    "note": "the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason \"This version of the bb app can't sign in to bb on its own.\", the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value)"
+  },
+  {
+    "en": "Managed in",
+    "pt-BR": "Gerenciado nos",
+    "siblingText": "global settings",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Managed in\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only"
+  },
+  {
+    "en": "global settings",
+    "pt-BR": "ajustes globais",
+    "siblingText": "Managed in",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Managed in\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value)"
+  },
+  {
+    "en": "Inherited from",
+    "pt-BR": "Herdado dos",
+    "siblingText": "global settings",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Inherited from\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only"
+  },
+  {
+    "en": "global settings",
+    "pt-BR": "ajustes globais",
+    "siblingText": "Inherited from",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Inherited from\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value)"
   }
 ]

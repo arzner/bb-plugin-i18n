@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updated at | Fecha de actualización | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
 | Updated plan | Plan actualizado | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
 | Updated task | Tarea actualizada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Updated todos | Pendientes actualizados | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |

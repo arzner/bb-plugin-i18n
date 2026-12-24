@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in right panel | Abrir en el panel derecho | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | Abrir en la barra lateral | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Open in split | Abrir en división | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
 | Open in tab | Abrir en una pestaña | plugin docs (label) | `src/bb-0.51-09.json` |
@@ -1009,6 +1010,5 @@
 | Select the next provider for the composer, wrapping at the end. | Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Elige el modelo anterior del proveedor del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | Elige el proveedor anterior del cuadro de mensaje, volviendo al final al llegar al principio. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

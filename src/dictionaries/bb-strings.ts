@@ -6804,6 +6804,7 @@ export const BB_STRINGS: readonly string[] = [
   "getbb.app rejected the new pairing.",
   "getbb.app rejected the new pairing. Try again.",
   "gh pr view returned unparseable output",
+  "global settings",
   "good — export the 1200×675 crop for the announcement.",
   "grammarVersions must be an ascending [min, max] range",
   "grid grid-cols-[var(--detail-label-width,96px)_minmax(0,1fr)] gap-x-3",

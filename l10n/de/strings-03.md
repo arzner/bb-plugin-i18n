@@ -407,7 +407,7 @@
 | Get release notes by email | Release Notes per E-Mail erhalten |  | `src/bb-0.50-09.json` |
 | Get release notes in your inbox. No spam. | Release Notes direkt in dein Postfach. Kein Spam. |  | `src/bb-0.50-09.json` |
 | Get the latest app | Neueste App holen | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
-| Get the latest app | Hol dir die neueste App<br>*only next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
+| Get the latest app | Hol dir die neueste App<br>*only next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app konnte diese Anfrage gerade nicht bearbeiten. Versuche es in einer Minute erneut. | plugin bb-account (unavailable) | `src/bb-0.50-28.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app vergisst dieses bb. Fernzugriff und gehostete Dienste stoppen, bis du dich erneut anmeldest. | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | getbb.app rejected the new pairing. | getbb.app hat die neue Kopplung abgelehnt. | plugin connect (lead) | `src/bb-0.50-29.json` |
@@ -448,6 +448,9 @@
 | Give your bb a private URL and open it from any browser. Your code and data never leave your machine. | Gib deinem bb eine private URL und öffne es in jedem Browser. Dein Code und deine Daten verlassen nie deinen Rechner. |  | `src/bb-0.50-09.json` |
 | Gives bb a private HTTPS address on your tailnet. | Gibt bb eine private HTTPS-Adresse in deinem Tailnet. | plugin tailscale (body) | `src/bb-0.51.json` |
 | Global | *same as English* | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| global settings | *kept in English on purpose* | ProjectsSettingsSection (text) | `src/bb-0.52-link-tails.json` |
+| global settings | den globalen Einstellungen<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
+| global settings | den globalen Einstellungen<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
 | Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project. | Globale Variablen stehen von BB verwalteten Prozessen auf jedem verbundenen Rechner zur Verfügung. Projektvariablen überschreiben sie für die Arbeit in diesem Projekt. |  | `src/bb-0.50-18.json` |
 | Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project. | Globale Variablen stehen von bb verwalteten Prozessen auf jedem verbundenen Rechner zur Verfügung. Projektvariablen überschreiben sie für die Arbeit in diesem Projekt. | ProjectsSettingsSection (text) | `src/bb-0.52-01.json` |
 | Go back | Zurück | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.50-01.json` |
@@ -635,7 +638,7 @@
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | BB-Status mit der bb CLI ansehen oder verwalten; für BB-Befehle und Konfiguration. |  | `src/bb-0.50-09.json` |
 | Inspect storage and manage thread retention (JSON output) | Speicher prüfen und die Aufbewahrung von Threads verwalten (Ausgabe als JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Installieren | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.50-16.json` |
-| Install | Installiere<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| Install | Installiere<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | Installiere eine kompatible Version. | ToolsView (text) | `src/bb-0.50-03.json` |
 | Install a version compatible with this bb. | Installiere eine Version, die mit diesem bb kompatibel ist. |  | `src/bb-0.50-09.json` |
 | Install Agentation | Agentation installieren |  | `src/bb-0.50-09.json` |
@@ -1012,6 +1015,5 @@
 | Looking for git repos you've touched recently… | Suche nach Git-Repos, an denen du kürzlich gearbeitet hast… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Looking for MCP servers to import | Suche nach importierbaren MCP-Servern | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Looking for servers… | Suche nach Servern… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Low | Niedrig | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

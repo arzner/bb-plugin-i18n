@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next provider for the composer, wrapping at the end. | 為輸入框選擇下一個提供者，到末尾後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | 選擇右側面板中下一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | 選擇輸入框所用提供者的上一個模型，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | 為輸入框選擇上一個提供者，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -755,7 +756,7 @@
 | This thread’s machine was removed. You can still view its history. | 此對話所在的機器已被移除。你仍然可以檢視其歷史記錄。 | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 此版本與 bb 不相容。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 應用程式無法自行登入 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This version of the bb app can't sign in to bb on its own. | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
+| This version of the bb app can't sign in to bb on its own. | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | This will open an application on this device. | 這將在此裝置上開啟一個應用程式。 | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
 | This will stop current work. | 這將停止目前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | 此工作流程面板的執行參數無效。 | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -1008,6 +1009,5 @@
 | Update or reinstall bb. | 請更新或重新安裝 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update outside the version range | 更新超出版本範圍 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update preferences | 更新偏好設定 | SettingsView (title) | `src/bb-0.51-07.json` |
-| Update project path | 更新專案路徑 | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -1038,15 +1038,16 @@ translates the tail next to that lead (`siblingText`), going on from the
 link's infinitive: «O getbb.app rejeitou o novo pareamento. Obter um novo código e tentar novamente.» Alone the tail
 has an empty value (#330).
 
-The lines bb splits with a link or a button (#469): a row cannot cross the
-control (#164), so a context entry (`siblingText`) translates the text
-after it where the line reads whole, and alone each tail has an empty
-value:
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
 
 - the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): «Habilidades de agentes em alta de skills.sh. Instale uma e qualquer agente que você use no bb poderá executá-la.»
 - Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."): «Verificar acesso ao microfone para ver os dispositivos disponíveis.»
 - the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is «Instale o» there only: «Instale o TestFlight, depois entre no beta do bb para instalar o app no seu iPhone.»
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Baixe o app mais recente» there only: «Esta versão do app do bb não consegue entrar no bb sozinha. Baixe o app mais recente e ele entra para você, ou digite um código abaixo.»
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the leads are «Gerenciado nos» and «Herdado dos» there only, contracted with the article: «Gerenciado nos ajustes globais.», «Herdado dos ajustes globais.»
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Only some projects | 一部のプロジェクトのみ | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
 | only the connect plugin can read the server credential | *kept in English on purpose* | plugin bb-account (message) | `src/bb-0.51-10.json` |
 | Only the definitions are copied: no keys, and nothing runs. | コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only this computer can reach bb right now. Add a route so other machines and your phone can connect. | 現在 bb に接続できるのはこのコンピューターだけです。ほかのマシンやスマートフォンから接続できるよう、ルートを追加してください。 | AddMachineDialog (emptyMessage) | `src/bb-0.51-04.json` |
@@ -1013,6 +1014,5 @@
 | Search shortcuts | ショートカットを検索 | SettingsView (placeholder) | `src/bb-0.51-05.json` |
 | Search skills | スキルを検索 | plugin skills (searchPlaceholder) | `src/bb-0.51-05.json` |
 | Search tasks | タスクを検索 | plugin tasks (aria-label) | `src/bb-0.51-09.json` |
-| Search the focused terminal scrollback. | フォーカス中のターミナルのスクロールバックを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

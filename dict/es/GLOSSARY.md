@@ -986,15 +986,16 @@ translates the tail next to that lead (`siblingText`), going on from the
 link's infinitive: «getbb.app rechazó la nueva vinculación. Obtener un código nuevo y volver a intentarlo.» Alone the tail
 has an empty value (#330).
 
-The lines bb splits with a link or a button (#469): a row cannot cross the
-control (#164), so a context entry (`siblingText`) translates the text
-after it where the line reads whole, and alone each tail has an empty
-value:
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
 
 - the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): «Habilidades de agente en tendencia de skills.sh. Instala una y cualquier agente que uses en bb podrá ejecutarla.»
 - Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."): «Comprobar acceso al micrófono para ver los dispositivos disponibles.»
 - the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is «Instala» there only: «Instala TestFlight, luego únete a la beta de bb para instalar la app en tu iPhone.»
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Descarga la última app» there only: «Esta versión de la app de bb no puede iniciar sesión en bb por sí sola. Descarga la última app e iniciará sesión por ti, o introduce un código abajo.»
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: «Gestionado en los ajustes globales.», «Heredado de los ajustes globales.»
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 

@@ -18,5 +18,10 @@
   "en": "and it signs in for you, or enter a code below.",
   "es": "",
   "context": "PairingScreen · tail"
+ },
+ {
+  "en": "global settings",
+  "es": "",
+  "context": "ProjectsSettingsSection · link"
  }
 ]

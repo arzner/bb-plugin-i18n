@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This composer is no longer available. | Это поле ввода больше недоступно. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This composer is not ready to submit yet. | Это поле ввода ещё не готово к отправке. | root-compose (text) | `src/bb-0.50.json` |
 | This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
 | This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -197,7 +198,7 @@
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | Чтобы сменить машину, на которой работает сервер, открой меню ⋯ у другой машины ниже и выбери | SettingsView (text) | `src/bb-0.50.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Чтобы поднять перетаскиваемый элемент, нажми пробел. Во время перетаскивания перемещай элемент стрелками. Нажми пробел ещё раз, чтобы положить элемент на новое место, или escape для отмены. | plugin account-pool, plugin thread-list (draggable) | `src/wave5.json` |
 | to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
-| to see available devices. | и увидеть доступные устройства.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| to see available devices. | и увидеть доступные устройства.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot translate the button's text (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | To-do list | Список дел | thread-detail (ariaLabel) | `src/wave2-11.json` |
 | Today | Сегодня | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.50.json` |
 | Todo | К выполнению | ToolsView, plugin tasks (label, todo) | `src/batch2.json` |

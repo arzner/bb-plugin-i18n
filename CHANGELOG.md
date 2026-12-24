@@ -6,11 +6,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 ## 0.12.132 (bb 0.52.0)
 
 - Lines that bb splits with a link or a button read in one language
-  (#469). A row cannot cross the control (#164), so a context entry
-  translates the text after it next to the text before it, and the words
-  before the control too where the language's word order needs it; alone
-  each tail stays English (an empty exact value), and the four tails leave
-  `dict/exclude.json`:
+  (#469). A row cannot translate the control's text (#164), so a context
+  entry translates the text after it, or the link's own words, next to
+  the text before it, and the words before the control too where the
+  language's word order needs it; alone each such text stays English (an
+  empty exact value), and the five texts leave `dict/exclude.json`:
   - the skills page's intro, "Trending agent skills from" + the link
     "skills.sh" + ". Install one and every agent you use in bb can run
     it.", in every language (ja words the lead so that the link and the
@@ -23,15 +23,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     ja);
   - the pairing screen of an outdated bb app, bb's reason + the link "Get
     the latest app" + "and it signs in for you, or enter a code below."
-    (ru, de, uk, es, pt-BR, ko).
+    (ru, de, uk, es, pt-BR, ko);
+  - a project's environment variables under Settings → Projects, "Managed
+    in" / "Inherited from" + the link "global settings" + ".", in every
+    language (pt-BR contracts the leads with the article, «nos»/«dos»;
+    ja, zh-CN and zh-TW end with a full-width 。, the Chinese leads end in
+    a full-width colon before bb's space).
 
   Where the line cannot read whole (bb's space would stand inside a
   Japanese or Chinese sentence, or the tail would follow a Latin name
   without the space ja's typography asks for), the whole line stays
   English, the words before the control next to that tail only. The other
   link-split lines of `dict/exclude.json` already read in one language
-  (English whole, or a row); sentences split by a value that read half
-  translated are #474.
+  (English whole, or a row); two English-whole lines that could read
+  translated are #475, and sentences split by a value (the first run's
+  sign-in hint with its host link among them) that read half translated
+  are #474.
 
 ## 0.12.131 (bb 0.52.0)
 

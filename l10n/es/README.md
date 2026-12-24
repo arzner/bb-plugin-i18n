@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5196 |
-| kept in English on purpose | 62 |
+| kept in English on purpose | 63 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 45 |
+| context-dependent translations | 47 |
 | sentences translated as one unit | 140 |
 | window titles | 45 |
 
@@ -70,11 +70,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Copy every importable definition |
-| [2](strings-02.md) | Copy file contents | Headless browser |
-| [3](strings-03.md) | Held | Open in right panel |
-| [4](strings-04.md) | Open in sidebar | Select the previous provider for the com… |
-| [5](strings-05.md) | Select the previous visible right-panel… | Updated at |
-| [6](strings-06.md) | Updated plan | ⚡ agent |
+| [2](strings-02.md) | Copy file contents | Heading |
+| [3](strings-03.md) | Headless browser | Open in preferred app |
+| [4](strings-04.md) | Open in right panel | Select the previous model of the compose… |
+| [5](strings-05.md) | Select the previous provider for the com… | Updated |
+| [6](strings-06.md) | Updated at | ⚡ agent |
 
 ## Templates
 
@@ -1420,12 +1420,14 @@ else the string's own row applies.
 | merged | in the plugin "bb--github-pr-status" | fusionada | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | cerrada | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | and try again. | next to "getbb.app rejected the new pairing." | y volver a intentarlo. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
-| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | . Instala una y cualquier agente que uses en bb podrá ejecutarla. | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
-| to see available devices. | next to "Check microphone access" | para ver los dispositivos disponibles. | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) |
-| Install | next to ", then join the bb beta to install the app on your iPhone." | Instala | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
-| , then join the bb beta to install the app on your iPhone. | next to "Install" | , luego únete a la beta de bb para instalar la app en tu iPhone. | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
-| Get the latest app | next to "and it signs in for you, or enter a code below." | Descarga la última app | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
-| and it signs in for you, or enter a code below. | next to "Get the latest app" | e iniciará sesión por ti, o introduce un código abajo. | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | . Instala una y cualquier agente que uses en bb podrá ejecutarla. | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
+| to see available devices. | next to "Check microphone access" | para ver los dispositivos disponibles. | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot translate the button's text (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) |
+| Install | next to ", then join the bb beta to install the app on your iPhone." | Instala | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| , then join the bb beta to install the app on your iPhone. | next to "Install" | , luego únete a la beta de bb para instalar la app en tu iPhone. | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| Get the latest app | next to "and it signs in for you, or enter a code below." | Descarga la última app | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| and it signs in for you, or enter a code below. | next to "Get the latest app" | e iniciará sesión por ti, o introduce un código abajo. | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| global settings | next to "Managed in" | los ajustes globales | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
+| global settings | next to "Inherited from" | los ajustes globales | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

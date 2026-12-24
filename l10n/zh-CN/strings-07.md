@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
 | Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |

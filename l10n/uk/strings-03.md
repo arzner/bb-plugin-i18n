@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Heading | Заголовок | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Браузер без інтерфейсу | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | Призупинено |  | `core.json` |
 | Help | Довідка | SettingsView (title) | `src/bb-0.52-01.json` |
@@ -127,7 +128,7 @@
 | Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install | Встанови<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| Install | Встанови<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1019,6 +1020,5 @@
 | Open in Docs | Відкрити в «Документах» | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | Відкрити в редакторі | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | Відкрити в зовнішньому браузері | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | Відкрити в бажаному застосунку | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

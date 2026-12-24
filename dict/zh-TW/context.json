@@ -195,36 +195,72 @@
     "en": ". Install one and every agent you use in bb can run it.",
     "zh-TW": "。安裝其中任一個，你在 bb 中使用的每個代理程式都能執行它。",
     "siblingText": "Trending agent skills from",
-    "note": "the skills page's intro (bb 0.52, skills plugin `Ec`): \"Trending agent skills from\", the link \"skills.sh\" and \". Install one and every agent you use in bb can run it.\" (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value)"
+    "note": "the skills page's intro (bb 0.52, skills plugin `Ec`): \"Trending agent skills from\", the link \"skills.sh\" and \". Install one and every agent you use in bb can run it.\" (#469). A row cannot translate the link's text (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": "Check microphone access",
     "zh-TW": "Check microphone access",
     "siblingText": "to see available devices.",
-    "note": "Settings → Voice input, no microphone listed (#469): the button \"Check microphone access\" and \"to see available devices.\" A row cannot cross the button (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only"
+    "note": "Settings → Voice input, no microphone listed (#469): the button \"Check microphone access\" and \"to see available devices.\" A row cannot translate the button's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only"
   },
   {
     "en": "Install",
     "zh-TW": "先安裝",
     "siblingText": ", then join the bb beta to install the app on your iPhone.",
-    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
+    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": ", then join the bb beta to install the app on your iPhone.",
     "zh-TW": "，然後加入 bb 的 Beta 版測試，即可在 iPhone 上安裝應用程式。",
     "siblingText": "Install",
-    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
+    "note": "Settings → Mobile, iOS (bb 0.52, SettingsView `Si`): \"Install\", the link \"TestFlight\" and \", then join the bb beta to install the app on your iPhone.\" (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value)"
   },
   {
     "en": "This version of the bb app can't sign in to bb on its own.",
     "zh-TW": "This version of the bb app can't sign in to bb on its own.",
     "siblingText": "and it signs in for you, or enter a code below.",
-    "note": "the pairing screen of an outdated bb app (#469): bb's reason, the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation)"
+    "note": "the pairing screen of an outdated bb app (#469): bb's reason, the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation)"
   },
   {
     "en": "Get the latest app",
     "zh-TW": "Get the latest app",
     "siblingText": "and it signs in for you, or enter a code below.",
-    "note": "the pairing screen of an outdated bb app (#469): bb's reason, the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation)"
+    "note": "the pairing screen of an outdated bb app (#469): bb's reason, the link \"Get the latest app\" and \"and it signs in for you, or enter a code below.\" A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation)"
+  },
+  {
+    "en": "Managed in",
+    "zh-TW": "管理位置：",
+    "siblingText": "global settings",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Managed in\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only"
+  },
+  {
+    "en": "global settings",
+    "zh-TW": "全域設定",
+    "siblingText": "Managed in",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Managed in\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value)"
+  },
+  {
+    "en": ".",
+    "zh-TW": "。",
+    "siblingText": "Managed in",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Managed in\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1)"
+  },
+  {
+    "en": "Inherited from",
+    "zh-TW": "繼承來源：",
+    "siblingText": "global settings",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Inherited from\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the lead is worded for the link's words here only"
+  },
+  {
+    "en": "global settings",
+    "zh-TW": "全域設定",
+    "siblingText": "Inherited from",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Inherited from\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value)"
+  },
+  {
+    "en": ".",
+    "zh-TW": "。",
+    "siblingText": "Inherited from",
+    "note": "Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection `Se`/`Ce`): \"Inherited from\" + the link \"global settings\" + \".\" (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1)"
   }
 ]

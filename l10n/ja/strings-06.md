@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unavailable while offline | オフライン中は利用不可 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Unavailable — machine removed | 利用不可 — マシンは削除されました | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Uncommitted | 未コミット | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.51-11.json` |
 | Uncommitted changes | コミットされていない変更 | plugin git (label) | `src/bb-0.52-03.json` |

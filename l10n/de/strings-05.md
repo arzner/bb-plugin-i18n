@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plan usage | Nutzung im Tarif | plugin provider-acp (label) | `src/bb-0.50-36.json` |
 | Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
 | Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
@@ -1006,6 +1007,5 @@
 | Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
 | Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Select all archived threads | Alle archivierten Threads auswählen |  | `src/bb-0.52-templates.json` |
-| Select all free | Alle kostenlosen auswählen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 /**
  * #469 on bb 0.52.0's markup, in every language: the lines bb splits with a
- * link or a button, where a row cannot cross the control (#164), read in one
- * language. A context entry translates the text after the control where the
- * line reads whole in that language (and, where the language's word order
- * needs it, the text before it); elsewhere the line stays English whole.
+ * link or a button, where a row cannot translate the control's text (#164),
+ * read in one language. A context entry translates the text after the
+ * control, or the link's own words, where the line reads whole in that
+ * language (and, where the language's word order needs it, the text before
+ * it); elsewhere the line stays English whole.
  *
  * - The skills page's intro (the skills plugin's `Ec` in `nn`'s `Po`):
  *   "Trending agent skills from", " ", the link "skills.sh", ". Install one
@@ -18,6 +19,9 @@
  * - The pairing screen of an outdated bb app (PairingScreen): bb's reason,
  *   " ", the link "Get the latest app", " ", "and it signs in for you, or
  *   enter a code below."
+ * - Settings → Projects, a project's environment variables
+ *   (ProjectsSettingsSection `Se`, `Ce`): " Managed in " or "Inherited
+ *   from ", the link "global settings", ".".
  *
  * Alone, each tail stays English (an empty exact value), and the texts
  * around it keep their own translation in other places.
@@ -50,11 +54,16 @@ const PAIRING_REASON = "This version of the bb app can't sign in to bb on its ow
 const PAIRING_LINK = "Get the latest app";
 const PAIRING_TAIL = "and it signs in for you, or enter a code below.";
 
+const GITHUB_STATUS = "The server\u2019s GitHub login will be used after saving.";
+const GLOBAL_LINK = "global settings";
+
 const ENGLISH = {
   skills: `${SKILLS_LEAD} skills.sh${SKILLS_TAIL}`,
   microphone: `${MIC_BUTTON} ${MIC_TAIL}`,
   testFlight: `${TESTFLIGHT_LEAD} TestFlight${TESTFLIGHT_TAIL}`,
   pairing: `${PAIRING_REASON} ${PAIRING_LINK} ${PAIRING_TAIL}`,
+  managed: `Managed in ${GLOBAL_LINK}.`,
+  inherited: `Inherited from ${GLOBAL_LINK}.`,
 };
 
 /** Each line as it reads translated, the whole of it in one language. */
@@ -64,54 +73,72 @@ const SHOWN: Record<DictionaryLocale, Record<keyof typeof ENGLISH, string>> = {
     microphone: "Проверить доступ к микрофону и увидеть доступные устройства.",
     testFlight: "Установи TestFlight, затем присоединись к бета-тестированию bb, чтобы установить приложение на iPhone.",
     pairing: "Эта версия приложения bb не может сама войти в bb. Скачай новое приложение — оно само выполнит вход. Или введи код ниже.",
+    managed: "Управляется в глобальных настройках.",
+    inherited: "Унаследовано от глобальных настроек.",
   },
   de: {
     skills: "Angesagte Agent-Skills von skills.sh. Installiere einen, und jeder Agent, den du in bb nutzt, kann ihn ausführen.",
     microphone: "Mikrofonzugriff prüfen und verfügbare Geräte anzeigen.",
     testFlight: "Installiere TestFlight, tritt dann der bb-Beta bei, um die App auf deinem iPhone zu installieren.",
     pairing: "Diese Version der bb-App kann sich nicht selbst bei bb anmelden. Hol dir die neueste App und sie meldet dich an, oder gib unten einen Code ein.",
+    managed: "Verwaltet in den globalen Einstellungen.",
+    inherited: "Geerbt von den globalen Einstellungen.",
   },
   uk: {
     skills: "Популярні навички агентів із skills.sh. Встанови одну з них, і будь-який агент, яким ти користуєшся в bb, зможе її запускати.",
     microphone: "Перевірити доступ до мікрофона і побачити доступні пристрої.",
     testFlight: "Встанови TestFlight, потім приєднайся до бета-тестування bb, щоб установити застосунок на iPhone.",
     pairing: "Ця версія застосунку bb не може сама увійти в bb. Завантаж новий застосунок — він сам виконає вхід. Або введи код нижче.",
+    managed: "Керується в глобальних налаштуваннях.",
+    inherited: "Успадковано від глобальних налаштувань.",
   },
   es: {
     skills: "Habilidades de agente en tendencia de skills.sh. Instala una y cualquier agente que uses en bb podrá ejecutarla.",
     microphone: "Comprobar acceso al micrófono para ver los dispositivos disponibles.",
     testFlight: "Instala TestFlight, luego únete a la beta de bb para instalar la app en tu iPhone.",
     pairing: "Esta versión de la app de bb no puede iniciar sesión en bb por sí sola. Descarga la última app e iniciará sesión por ti, o introduce un código abajo.",
+    managed: "Gestionado en los ajustes globales.",
+    inherited: "Heredado de los ajustes globales.",
   },
   "pt-BR": {
     skills: "Habilidades de agentes em alta de skills.sh. Instale uma e qualquer agente que você use no bb poderá executá-la.",
     microphone: "Verificar acesso ao microfone para ver os dispositivos disponíveis.",
     testFlight: "Instale o TestFlight, depois entre no beta do bb para instalar o app no seu iPhone.",
     pairing: "Esta versão do app do bb não consegue entrar no bb sozinha. Baixe o app mais recente e ele entra para você, ou digite um código abaixo.",
+    managed: "Gerenciado nos ajustes globais.",
+    inherited: "Herdado dos ajustes globais.",
   },
   ja: {
     skills: "注目のエージェントスキル（提供元 skills.sh）。インストールすると、bb で使うどのエージェントでも実行できます。",
     microphone: ENGLISH.microphone,
     testFlight: ENGLISH.testFlight,
     pairing: ENGLISH.pairing,
+    managed: "管理場所： グローバル設定。",
+    inherited: "継承元： グローバル設定。",
   },
   ko: {
     skills: "인기 에이전트 스킬 출처: skills.sh. 하나를 설치하면 bb에서 사용하는 모든 에이전트가 실행할 수 있습니다.",
     microphone: "마이크 액세스 확인 후 사용 가능한 기기를 볼 수 있습니다.",
     testFlight: "먼저 TestFlight를 설치한 다음 bb 베타에 참여해 iPhone에 앱을 설치하세요.",
     pairing: "이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. 최신 앱을 받으면 자동으로 로그인됩니다. 또는 아래에 코드를 입력하세요.",
+    managed: "관리 위치: 전역 설정.",
+    inherited: "상속 위치: 전역 설정.",
   },
   "zh-CN": {
     skills: "热门智能体技能，来自 skills.sh。安装其中任意一个，你在 bb 中使用的每个智能体都能运行它。",
     microphone: ENGLISH.microphone,
     testFlight: "先安装 TestFlight，然后加入 bb 的 Beta 版测试，即可在 iPhone 上安装应用。",
     pairing: ENGLISH.pairing,
+    managed: "管理位置： 全局设置。",
+    inherited: "继承来源： 全局设置。",
   },
   "zh-TW": {
     skills: "熱門代理程式技能，來自 skills.sh。安裝其中任一個，你在 bb 中使用的每個代理程式都能執行它。",
     microphone: ENGLISH.microphone,
     testFlight: "先安裝 TestFlight，然後加入 bb 的 Beta 版測試，即可在 iPhone 上安裝應用程式。",
     pairing: ENGLISH.pairing,
+    managed: "管理位置： 全域設定。",
+    inherited: "繼承來源： 全域設定。",
   },
 };
 
@@ -150,6 +177,18 @@ const PAIRING_SCREEN =
   `<a href="https://getbb.app/download" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">${PAIRING_LINK}</a>` +
   ` ${PAIRING_TAIL}</p></div>`;
 
+/**
+ * Settings → Projects, a project's environment variables
+ * (ProjectsSettingsSection): the GitHub token row's status (`Se`, project
+ * scope) and an inherited global variable's note (`Ce`, after the "Global"
+ * badge `xe`), each with the link "global settings" (`be`).
+ */
+const GLOBAL_LINK_MARKUP = (id: string) =>
+  `<a id="${id}" href="/settings/environment-variables" class="${LINK_CLASS}">${GLOBAL_LINK}</a>`;
+const VARIABLES =
+  `<div><span id="managed" class="text-xs text-subtle-foreground">${GITHUB_STATUS}<!--status--> Managed in ${GLOBAL_LINK_MARKUP("managed-link")}.</span></div>` +
+  `<div><p id="inherited" class="text-xs text-subtle-foreground"><span class="text-foreground">Global</span> · <!--note-->Inherited from ${GLOBAL_LINK_MARKUP("inherited-link")}.</p></div>`;
+
 /** Elsewhere: the sidebar's update badge (`SidebarUpdatesBadge`), the reason and the link side by side; a lone "Install" button. */
 const ELSEWHERE =
   `<section id="badge" aria-label="bb app update"><p id="badge-reason" class="mt-2 text-muted-foreground">${PAIRING_REASON}</p>` +
@@ -183,6 +222,12 @@ describe.each(REGISTRY)("lines split by a link or a button in %s (#469)", (local
     translator?.stop();
     window.history.replaceState(null, "", address);
     document.body.innerHTML = markup;
+    // bb's text nodes side by side (the status, then " Managed in "): a
+    // comment in the markup splits them, and goes before the translator starts.
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
+    const comments: Node[] = [];
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) comments.push(node);
+    for (const comment of comments) comment.parentNode!.removeChild(comment);
     translator = new Translator({
       dictionary,
       templates,
@@ -227,6 +272,22 @@ describe.each(REGISTRY)("lines split by a link or a button in %s (#469)", (local
     translator!.stop();
     translator = null;
     expect(text("pairing")).toBe(ENGLISH.pairing);
+  });
+
+  it("reads the environment variables' \"global settings\" lines in one language", () => {
+    start(VARIABLES, "/settings/projects");
+    expect(text("managed")).toBe(`${translated(GITHUB_STATUS)} ${shown.managed}`);
+    expect(text("inherited")).toBe(`${translated("Global")} · ${shown.inherited}`);
+    translator!.stop();
+    translator = null;
+    expect(text("managed")).toBe(`${GITHUB_STATUS} ${ENGLISH.managed}`);
+    expect(text("inherited")).toBe(`Global · ${ENGLISH.inherited}`);
+  });
+
+  it("keeps the link \"global settings\" and a full stop English without its lead", () => {
+    start(`<div><p id="alone">Open ${GLOBAL_LINK_MARKUP("alone-link")}.</p></div>`);
+    expect(text("alone")).toBe(`Open ${GLOBAL_LINK}.`.replace("Open", translated("Open")));
+    expect(document.getElementById("alone-link")!.textContent).toBe(GLOBAL_LINK);
   });
 
   it("reads all four lines of one page in one language each", () => {

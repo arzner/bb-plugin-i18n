@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updated | Оновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Updated at | Дата оновлення | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
 | Updated plan | План оновлено | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
 | Updated task | Задачу оновлено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |

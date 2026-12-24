@@ -3457,21 +3457,24 @@ section.
   pairing ("getbb.app rejected the new pairing." + the link "Get a new
   code" + " and try again.") reads whole where the tail can go on from
   the link's verb, by a context entry next to the lead (ru, uk, de, es,
-  pt-BR), and stays English whole elsewhere (#330). So do four lines
+  pt-BR), and stays English whole elsewhere (#330). So do five lines
   of #469: the skills page's intro ("Trending agent skills from" + the
   link "skills.sh" + ". Install one and every agent you use in bb can
   run it."), Settings → Voice input without a microphone (the button
   "Check microphone access" + "to see available devices."), the iOS
   card of Settings → Mobile ("Install" + the link "TestFlight" + ",
-  then join the bb beta to install the app on your iPhone.") and the
+  then join the bb beta to install the app on your iPhone."), the
   pairing screen of an outdated bb app (bb's reason + the link "Get the
-  latest app" + "and it signs in for you, or enter a code below."). A
-  context entry translates the tail next to the words before it, and
-  the words before the control too where the language's word order
-  needs it; Japanese keeps the last three lines English whole, Chinese
-  the microphone's and the pairing screen's, where bb's space would
-  stand inside the sentence or the tail would follow a Latin name
-  without the space their typography asks for. The
+  latest app" + "and it signs in for you, or enter a code below.") and a
+  project's environment variables ("Managed in" / "Inherited from" + the
+  link "global settings" + "."). A row could take a link only as a fixed
+  slot, its words as bb wrote them, so a context entry translates the
+  tail, or the link's words, next to the words before it, and those
+  words too where the language's word order needs it; Japanese keeps the
+  microphone's, the TestFlight and the pairing screen's lines English
+  whole, Chinese the microphone's and the pairing screen's, where bb's
+  space would stand inside the sentence or the tail would follow a Latin
+  name without the space their typography asks for. The
   Account Pooler's hub line reads a lone machine named "no machines" (in
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb

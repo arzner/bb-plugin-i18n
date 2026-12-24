@@ -878,15 +878,16 @@ translates the tail next to that lead (`siblingText`), going on from the
 link's infinitive: «getbb.app отклонил новое сопряжение. Получить новый код и попробовать снова.» Alone the tail
 has an empty value (#330).
 
-The lines bb splits with a link or a button (#469): a row cannot cross the
-control (#164), so a context entry (`siblingText`) translates the text
-after it where the line reads whole, and alone each tail has an empty
-value:
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
 
 - the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): «Популярные навыки агентов из skills.sh. Установи один из них, и любой агент, которым ты пользуешься в bb, сможет его запускать.»
 - Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."); the tail goes on from the button's infinitive: «Проверить доступ к микрофону и увидеть доступные устройства.»
 - the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is «Установи» there only: «Установи TestFlight, затем присоединись к бета-тестированию bb, чтобы установить приложение на iPhone.»
 - the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Скачай новое приложение» there only: «Эта версия приложения bb не может сама войти в bb. Скачай новое приложение — оно само выполнит вход. Или введи код ниже.»
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead: «Управляется в глобальных настройках.», «Унаследовано от глобальных настроек.»
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 

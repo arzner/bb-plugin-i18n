@@ -9,6 +9,9 @@
 | Give the server's full address, for example https://mcp.example.com/mcp. | サーバーの完全なアドレスを指定してください（例：https://mcp.example.com/mcp）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Gives bb a private HTTPS address on your tailnet. | tailnet 上のプライベートな HTTPS アドレスを bb に割り当てます。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 | Global | グローバル | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| global settings | *kept in English on purpose* | ProjectsSettingsSection (text) | `src/bb-0.52-link-tails.json` |
+| global settings | グローバル設定<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
+| global settings | グローバル設定<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
 | Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project. | グローバル変数は、接続されているすべてのマシンで BB が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。 |  | `src/bb-0.51-03.json` |
 | Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project. | グローバル変数は、接続されているすべてのマシンで bb が管理するプロセスから使えます。そのプロジェクトでの作業では、プロジェクト変数が優先されます。 | ProjectsSettingsSection (text) | `src/bb-0.52-01.json` |
 | Go back | 戻る | BrowserTabDeck, app-command-metadata, index (label, text) | `src/bb-0.51-03.json` |
@@ -163,7 +166,7 @@
 | Inspect or control the computers bb runs on. | bb が動作しているコンピューターを確認・操作します。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | ストレージを確認し、スレッドの保持を管理（JSON 出力） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | インストール | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install | *kept in English next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (#469): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." A row cannot cross the link (#164), and the tail would stand right after the Latin name without the space of Typography rule 2, so the line stays English whole: the tail has an empty value, "Install" stays English next to this tail only | `context.json` |
+| Install | *kept in English next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (#469): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." A row cannot translate the link's text (#164), and the tail would stand right after the Latin name without the space of Typography rule 2, so the line stays English whole: the tail has an empty value, "Install" stays English next to this tail only | `context.json` |
 | Install a compatible version. | 互換性のあるバージョンをインストールしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI スキルをインストール | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | インストール日は不明です | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1013,6 +1016,5 @@
 | Only from a thread: propose the copies for this thread only. The person can change it on the card | スレッドからのみ：コピーをこのスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only plugins included with bb are running. | bb に同梱のプラグインだけが実行中です。 | index (description) | `src/bb-0.51-04.json` |
 | Only SKILL.md can be edited | 編集できるのは SKILL.md だけです | plugin skills (disabledReason) | `src/bb-0.51-04.json` |
-| Only some projects | 一部のプロジェクトのみ | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

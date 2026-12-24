@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous model of the composer's provider, wrapping at the beginning. | Вибрати попередню модель провайдера поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | Вибрати попереднього провайдера для поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | Вибрати попередню видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Вибери треди на бічній панелі й натисни «Відповісти в N тредів», щоб надіслати всім одне уточнення з одного поля введення. Треди, що працюють, ставлять його в чергу або приймають одразу — за твоїм налаштуванням уточнень. | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -835,7 +836,7 @@
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | Щоб змінити машину, на якій працює сервер, відкрий меню ⋯ іншої машини нижче й вибери | SettingsView (text) | `src/bb-0.51-07.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Щоб узяти елемент для перетягування, натисни пробіл. Під час перетягування переміщуй елемент клавішами зі стрілками. Натисни пробіл ще раз, щоб покласти елемент на нове місце, або Escape, щоб скасувати. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
 | to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
-| to see available devices. | і побачити доступні пристрої.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
+| to see available devices. | і побачити доступні пристрої.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot translate the button's text (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | To-do list | Список справ | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | Сьогодні | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | До виконання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
@@ -1009,6 +1010,5 @@
 | Update the BB mobile app to open application links. | Онови мобільний застосунок BB, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
 | Update this app to reconnect | Онови цей застосунок, щоб під’єднатися знову | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update to | Оновити до | ToolsView (text) | `src/bb-0.51-07.json` |
-| Updated | Оновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

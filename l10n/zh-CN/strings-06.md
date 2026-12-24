@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server move abandoned | 已放弃服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server not reachable | 无法访问服务器 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
@@ -848,7 +849,7 @@
 | This thread’s machine was removed. You can still view its history. | 此对话所在的机器已被移除。你仍然可以查看其历史记录。 | plugin-frontend (removed) | `src/bb-0.51-08.json` |
 | This version is incompatible with bb. | 此版本与 bb 不兼容。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 应用无法自行登录 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This version of the bb app can't sign in to bb on its own. | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
+| This version of the bb app can't sign in to bb on its own. | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot translate the link's text (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | This website | 本网站 |  | `src/bb-0.51-05.json` |
 | This will open an application on this device. | 这将在此设备上打开一个应用程序。 | ApplicationUrlDialogView (text) | `src/bb-0.51-05.json` |
 | This will stop current work. | 这将停止当前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-13.json` |
@@ -1008,6 +1009,5 @@
 | Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
 | Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
-| Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

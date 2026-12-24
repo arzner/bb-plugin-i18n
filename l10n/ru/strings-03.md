@@ -465,7 +465,7 @@
 | Get release notes by email | Получать примечания к релизу по почте |  | `src/wave2-09.json` |
 | Get release notes in your inbox. No spam. | Получай примечания к релизу на почту. Без спама. |  | `src/wave2-09.json` |
 | Get the latest app | Скачать новое приложение | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
-| Get the latest app | Скачай новое приложение<br>*only next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
+| Get the latest app | Скачай новое приложение<br>*only next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot translate the link's text (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app сейчас не может обработать этот запрос. Попробуй снова через минуту. | plugin bb-account (unavailable) | `src/bb-0.50-plugins.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app забудет этот bb. Удалённый доступ и облачные сервисы остановятся, пока ты снова не войдёшь. | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | getbb.app rejected the new pairing. | getbb.app отклонил новое сопряжение. | plugin connect (lead) | `src/bb-0.50-plugins.json` |
@@ -511,6 +511,9 @@
 | Give your bb a private URL and open it from any browser. Your code and data never leave your machine. | Задай своему bb приватный URL и открывай его из любого браузера. Твой код и данные не покидают машину. |  | `src/wave2-09.json` |
 | Gives bb a private HTTPS address on your tailnet. | Даёт bb приватный HTTPS-адрес в твоём tailnet. | plugin tailscale (body) | `src/bb-0.51.json` |
 | Global | Глобальные | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| global settings | *kept in English on purpose* | ProjectsSettingsSection (text) | `src/bb-0.52-link-tails.json` |
+| global settings | глобальных настройках<br>*only next to "Managed in"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Managed in" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
+| global settings | глобальных настроек<br>*only next to "Inherited from"* | Settings → Projects, a project's environment variables (bb 0.52, ProjectsSettingsSection \`Se\`/\`Ce\`): "Inherited from" + the link "global settings" + "." (#469). A row cannot translate a piece inside the link (#164); the link's words go on from the lead here, so the line reads whole. Alone the link stays English (an empty exact value) | `context.json` |
 | Global variables are available to BB-managed processes on every connected machine. Project variables override them for work in that project. | Глобальные переменные доступны процессам под управлением BB на каждой подключённой машине. Переменные проекта переопределяют их для работы в этом проекте. |  | `src/bb-0.50.json` |
 | Global variables are available to bb-managed processes on every connected machine. Project variables override them for work in that project. | Глобальные переменные доступны процессам под управлением bb на каждой подключённой машине. Переменные проекта переопределяют их для работы в этом проекте. | ProjectsSettingsSection (text) | `src/bb-0.52-01.json` |
 | Go back | Назад | BrowserTabDeck, app-command-metadata, index (label, text) | `src/batch1.json` |
@@ -711,7 +714,7 @@
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | Просмотр и управление состоянием BB через CLI bb; используй для команд и настройки BB. |  | `src/wave6.json` |
 | Inspect storage and manage thread retention (JSON output) | Просматривать хранилище и управлять сроками хранения тредов (вывод в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Установить | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `core.json` |
-| Install | Установи<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| Install | Установи<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot translate the link's text (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | Установи совместимую версию. | ToolsView (text) | `src/bb-0.50.json` |
 | Install a version compatible with this bb. | Установи версию, совместимую с этой версией bb. |  | `src/wave2-09.json` |
 | Install Agentation | Установить Agentation |  | `src/wave2-03.json` |
@@ -1012,6 +1015,5 @@
 | Loading files… | Загрузка файлов… | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Loading folders… | Загрузка папок… | root-compose (message) | `src/bb-0.50.json` |
 | Loading footer customization | Загрузка настроек подвала | index (aria-label) | `src/wave6.json` |
-| Loading grilling | Загрузка grilling |  | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

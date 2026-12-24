@@ -925,12 +925,13 @@ the tail have empty values, and a context entry keeps the link English next
 to that lead (`siblingText`); the other lines with the link translate it
 (#330).
 
-The lines bb splits with a link or a button (#469): a row cannot cross the
-control (#164), so a context entry (`siblingText`) translates the text
-after it where the line reads whole, and alone each tail has an empty
-value:
+The lines bb splits with a link or a button (#469): a row cannot translate
+the control's text (#164), so a context entry (`siblingText`) translates the
+text after it, or the link's own words, where the line reads whole, and alone
+each such text has an empty value:
 
 - the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."); the lead is 「注目のエージェントスキル（提供元」 there only, so that the link and the tail close the sentence without a space next to a full-width mark: 「注目のエージェントスキル（提供元 skills.sh）。インストールすると、bb で使うどのエージェントでも実行できます。」
+- Settings → Projects, a project's environment variables ("Managed in" / "Inherited from" + the link "global settings" + "."); the link's words go on from each lead; the full stop after the link is 「。」 there only: 「管理場所： グローバル設定。」, 「継承元： グローバル設定。」
 
 Kept English whole on purpose, the tail empty and the text before it
 English next to it only (the same words elsewhere keep their entry):

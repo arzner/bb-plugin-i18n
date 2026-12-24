@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update project path | 프로젝트 경로 업데이트 | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
 | Update retry failed | 업데이트 재시도 실패 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | bb 앱 업데이트 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | 애플리케이션 링크를 열려면 BB 데스크톱 앱을 업데이트하세요. | index (text) | `src/bb-0.51-07.json` |
