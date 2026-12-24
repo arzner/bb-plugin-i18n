@@ -36,6 +36,7 @@ import {
   type NameHintRules,
   type PlaceNames,
 } from "./name-hints.js";
+import { commandTitlePlace, translateCommandTitles } from "./command-titles.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { mayBePullRequestLabel, pullRequestLabelKind, translatePullRequestLabel, type PullRequestWords } from "./pull-request-labels.js";
 import { isUpdateHint, mayBeUpdateHint, translateUpdateHint, UPDATE_ACTION_PLACE, updateRowOf, type UpdateHintWords } from "./update-hints.js";
@@ -3680,6 +3681,9 @@ export class Translator {
     if (placed === undefined) placed = this.providerNotice(node, english);
     if (placed === undefined) placed = this.skillText(node, english);
     if (placed === undefined) placed = this.marketplaceText(node, english);
+    // Commands' titles bb joined into one text under Settings → Keyboard
+    // shortcuts (#480), each by its own exact entry.
+    if (placed === undefined) placed = this.commandTitles(node, english);
     // The timeline's notice of a disconnected machine and an item of a
     // menu or a palette that names an app or a server (#353).
     if (placed === undefined) placed = this.namedText(node, english);
@@ -4676,6 +4680,38 @@ export class Translator {
     const found = this.namedTextPlace(node, parent, english);
     if (found === null || this.userLabel(node, parent, english)) return undefined;
     return this.nameHints.translate(found.place, english, found.name);
+  }
+
+  /**
+   * The translation of `english`, commands' titles bb joined with ", "
+   * under Settings → Keyboard shortcuts (#480, command-titles.ts), each by
+   * its own exact entry, a title without one as written; `null` (English)
+   * where none has one. `undefined` for any other text: one that is not
+   * between bb's words of those lines in a paragraph
+   * (`COMMAND_TITLE_PLACES`), and one the user's own entries translate as a
+   * whole.
+   */
+  private commandTitles(node: Text, english: string): string | null | undefined {
+    const parent = node.parentElement;
+    if (parent === null || dom.localName(parent) !== "p") return undefined;
+    const place = commandTitlePlace(this.siblingPiece(node, "before"), this.siblingPiece(node, "after"));
+    if (place === null || this.userLabel(node, parent, english)) return undefined;
+    return translateCommandTitles(english, (title) => resolveValue(this.dictionary, title).output, place === "list");
+  }
+
+  /**
+   * bb's English of the text right before or right after `node` among its
+   * siblings, normalized like a key, whitespace-only texts skipped; `null`
+   * where an element or nothing stands there.
+   */
+  private siblingPiece(node: Text, side: "before" | "after"): string | null {
+    const next = side === "before" ? dom.previousSibling : dom.nextSibling;
+    for (let sibling = next(node); sibling !== null; sibling = next(sibling)) {
+      if (!dom.isText(sibling)) return null;
+      const key = normalizeKey(this.englishOf(sibling));
+      if (key.length > 0) return key;
+    }
+    return null;
   }
 
   /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */

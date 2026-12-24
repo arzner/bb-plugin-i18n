@@ -1246,7 +1246,7 @@
  },
  {
   "en": "Default shortcut left unbound: also used by",
-  "ru": "Сочетание по умолчанию не назначено: оно уже используется в",
+  "ru": "Сочетание по умолчанию не назначено, оно уже используется:",
   "context": "SettingsView · children"
  },
  {

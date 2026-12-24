@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Try reloading it. | 请尝试重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Turn bb into … | 把 bb 变成 … |  | `src/bb-0.51-05.json` |
 | Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |

@@ -1459,6 +1459,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Default shortcut for Toggle model picker": "“切换模型选择器”的默认快捷键",
   "Default shortcut for Toggle panel": "“切换面板”的默认快捷键",
   "Default shortcut for Toggle sidebar": "“切换侧边栏”的默认快捷键",
+  "Default shortcut left unbound: also used by": "默认快捷键未绑定，也被以下命令使用：",
   "Default shortcuts": "默认快捷键",
   "Default shortcuts for New thread": "“新对话”的默认快捷键",
   "Default shortcuts for Next thread": "“下一个对话”的默认快捷键",
@@ -7828,6 +7829,7 @@ export const context: readonly ContextEntry[] = [
   { en: "). Remove it from", text: "）。请在以下位置将其移除：", condition: "siblingText", value: "Signed out here, but getbb.app didn't confirm it revoked this server (", note: "bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin `Ko`): \"Signed out here, but getbb.app didn't confirm it revoked this server (\" + bb's message + \"). Remove it from\" + \" \" + the link \"your dashboard\" + \".\" (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value)" },
   { en: "your dashboard", text: "仪表板", condition: "siblingText", value: "). Remove it from", note: "bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin `Ko`): \"Signed out here, but getbb.app didn't confirm it revoked this server (\" + bb's message + \"). Remove it from\" + \" \" + the link \"your dashboard\" + \".\" (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value)" },
   { en: ".", text: "。", condition: "siblingText", value: "). Remove it from", note: "bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin `Ko`): \"Signed out here, but getbb.app didn't confirm it revoked this server (\" + bb's message + \"). Remove it from\" + \" \" + the link \"your dashboard\" + \".\" (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1)" },
+  { en: ".", text: "。", condition: "siblingText", value: "Default shortcut left unbound: also used by", note: "Settings → Keyboard shortcuts, a default shortcut that another command has: \"Default shortcut left unbound: also used by\" + \" \" + the commands' titles + \".\" (bb 0.52, SettingsView, #480); the full stop after the titles is full-width here (Typography rule 1)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

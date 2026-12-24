@@ -253,7 +253,7 @@
 | Default mode | Modo por defecto |  | `src/bb-0.52-templates.json` |
 | Default notifications | Notificaciones por defecto | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | Atajo por defecto | SettingsView (text) | `src/bb-0.51-02.json` |
-| Default shortcut left unbound: also used by | Atajo por defecto sin asignar: también lo usa | SettingsView (text) | `src/bb-0.51-02.json` |
+| Default shortcut left unbound: also used by | Atajo por defecto sin asignar; también lo usa: | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcuts | Atajos por defecto | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default thread followup behavior | Comportamiento por defecto de los mensajes de seguimiento | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Default · off | Por defecto · desactivado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |

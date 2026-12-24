@@ -1165,7 +1165,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Default mode": "Modo padrão",
   "Default notifications": "Notificações padrão",
   "Default shortcut": "Atalho padrão",
-  "Default shortcut left unbound: also used by": "Atalho padrão sem tecla: também usado por",
+  "Default shortcut left unbound: also used by": "Atalho padrão sem tecla; também usado por:",
   "Default shortcuts": "Atalhos padrão",
   "Default thread followup behavior": "Comportamento padrão de continuação",
   "Default · off": "Padrão · desativado",

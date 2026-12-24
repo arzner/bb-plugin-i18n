@@ -1166,7 +1166,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Default mode": "Modo por defecto",
   "Default notifications": "Notificaciones por defecto",
   "Default shortcut": "Atajo por defecto",
-  "Default shortcut left unbound: also used by": "Atajo por defecto sin asignar: también lo usa",
+  "Default shortcut left unbound: also used by": "Atajo por defecto sin asignar; también lo usa:",
   "Default shortcuts": "Atajos por defecto",
   "Default thread followup behavior": "Comportamiento por defecto de los mensajes de seguimiento",
   "Default · off": "Por defecto · desactivado",

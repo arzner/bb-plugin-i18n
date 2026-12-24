@@ -23,5 +23,10 @@
   "en": ". Replace it with",
   "zh-CN": "",
   "context": "SettingsView · piece"
+ },
+ {
+  "en": "Default shortcut left unbound: also used by",
+  "zh-CN": "默认快捷键未绑定，也被以下命令使用：",
+  "context": "SettingsView · before the commands' titles"
  }
 ]

@@ -32,6 +32,26 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Other requirements" stay English, each a line of its own.
   `src/blocked-update.test.ts` reads
   them on bb 0.52.0's markup in all nine languages.
+- Several commands' titles under Settings → Keyboard shortcuts read in the
+  language (#480). bb joins the commands a shortcut conflicts with into
+  one text node ("Also used by " + "Open settings, New thread" + ". Context
+  determines which command runs.", and the same in "Shortcut already used
+  by …" and "Default shortcut left unbound: also used by …"), which no
+  entry had, so it stayed English in a translated line. Between bb's
+  words of those lines only (`src/command-titles.ts`), the text is read
+  title by title, each by its own exact entry, joined as the language
+  writes a list («Также используется: Открыть настройки, Новый тред.»,
+  «次でも使用： 設定を開く、新しいスレッド。»); a title without an entry,
+  a third-party plugin's command, stays as written, also one a template
+  would read or one that holds ", " (a piece that goes on in lowercase
+  belongs to the title before it); the command a new shortcut would go to
+  is one title, never split. The same class: "Default shortcut left unbound: also used
+  by" had no zh-CN entry and read half English there; ru, uk, de, es,
+  pt-BR and zh-TW end it in a colon before the titles now («Сочетание по
+  умолчанию не назначено, оно уже используется: Открыть настройки.»), and
+  ja, zh-CN and zh-TW write its full stop full-width (a context entry for
+  "."). `src/command-titles.test.ts` reads the lines on bb 0.52.0's markup
+  in all nine languages.
 
 ## 0.12.133 (bb 0.52.0)
 

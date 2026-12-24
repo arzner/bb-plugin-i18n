@@ -58,7 +58,7 @@ generated from the dictionary files named in the column File by
 | templates | 863 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 58 |
+| context-dependent translations | 59 |
 | sentences translated as one unit | 189 |
 | window titles | 45 |
 
@@ -1422,6 +1422,7 @@ else the string's own row applies.
 | ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ）。請在以下位置將其移除： | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | your dashboard | next to "). Remove it from" | 儀表板 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | . | next to "). Remove it from" | 。 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| . | next to "Default shortcut left unbound: also used by" | 。 | Settings → Keyboard shortcuts, a default shortcut that another command has: "Default shortcut left unbound: also used by" + " " + the commands' titles + "." (bb 0.52, SettingsView, #480); the full stop after the titles is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 

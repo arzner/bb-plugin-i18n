@@ -1441,7 +1441,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Default shortcut for Toggle model picker": "Standard-Tastenkürzel für „Modellauswahl umschalten“",
   "Default shortcut for Toggle panel": "Standard-Tastenkürzel für „Bereich umschalten“",
   "Default shortcut for Toggle sidebar": "Standard-Tastenkürzel für „Seitenleiste umschalten“",
-  "Default shortcut left unbound: also used by": "Standard-Tastenkürzel nicht belegt: wird auch verwendet von",
+  "Default shortcut left unbound: also used by": "Standard-Tastenkürzel nicht belegt, auch verwendet von:",
   "Default shortcuts": "Standard-Tastenkürzel",
   "Default shortcuts for New thread": "Standard-Tastenkürzel für „Neuer Thread“",
   "Default shortcuts for Next thread": "Standard-Tastenkürzel für „Nächster Thread“",

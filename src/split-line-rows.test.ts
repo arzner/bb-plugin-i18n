@@ -290,7 +290,7 @@ const MARKUP: Record<string, { html: string; english: string }> = {
     ),
     english: "Branch from:default",
   },
-  // Several titles are one text node, which stays as bb wrote it (#480).
+  // Several titles are one text node, each read by its own entry (#480).
   alsoUsedByMany: {
     html: `<div><p id="alsoUsedByMany" class="mt-1 text-xs">Also used by ${S}Open settings, New thread${S}. Context determines which command runs.</p></div>`,
     english: "Also used by Open settings, New thread. Context determines which command runs.",
@@ -361,7 +361,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Введи этот код в браузере.",
     alsoUsedBy: "Также используется: Открыть настройки. Какая команда сработает, зависит от контекста.",
     worktreeChip: "Ветка-источник:по умолчанию",
-    alsoUsedByMany: "Также используется: Open settings, New thread. Какая команда сработает, зависит от контекста.",
+    alsoUsedByMany: "Также используется: Открыть настройки, Новый тред. Какая команда сработает, зависит от контекста.",
     shortcutTaken: "Сочетание уже используется: Открыть настройки. Заменить на: Новый тред?",
   },
   de: {
@@ -420,7 +420,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Diesen Code eingeben im Browser.",
     alsoUsedBy: "Auch verwendet von: Einstellungen öffnen. Welcher Befehl ausgeführt wird, hängt vom Kontext ab.",
     worktreeChip: "Branch von:Standard",
-    alsoUsedByMany: "Auch verwendet von: Open settings, New thread. Welcher Befehl ausgeführt wird, hängt vom Kontext ab.",
+    alsoUsedByMany: "Auch verwendet von: Einstellungen öffnen, Neuer Thread. Welcher Befehl ausgeführt wird, hängt vom Kontext ab.",
     shortcutTaken: "Tastenkürzel bereits belegt durch: Einstellungen öffnen. Ersetzen durch: Neuer Thread?",
   },
   uk: {
@@ -479,7 +479,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Введи цей код у браузері.",
     alsoUsedBy: "Також використовується: Відкрити налаштування. Яка команда спрацює, залежить від контексту.",
     worktreeChip: "Гілка-джерело:за замовчуванням",
-    alsoUsedByMany: "Також використовується: Open settings, New thread. Яка команда спрацює, залежить від контексту.",
+    alsoUsedByMany: "Також використовується: Відкрити налаштування, Новий тред. Яка команда спрацює, залежить від контексту.",
     shortcutTaken: "Сполучення вже використовується: Відкрити налаштування. Замінити на: Новий тред?",
   },
   es: {
@@ -538,7 +538,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Introduce este código en tu navegador.",
     alsoUsedBy: "También lo usa: Abrir ajustes. El contexto determina qué comando se ejecuta.",
     worktreeChip: "Rama desde:predeterminada",
-    alsoUsedByMany: "También lo usa: Open settings, New thread. El contexto determina qué comando se ejecuta.",
+    alsoUsedByMany: "También lo usa: Abrir ajustes, Nuevo hilo. El contexto determina qué comando se ejecuta.",
     shortcutTaken: "El atajo ya lo usa: Abrir ajustes. ¿Reemplazarlo por Nuevo hilo?",
   },
   "pt-BR": {
@@ -597,7 +597,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Digite este código no seu navegador.",
     alsoUsedBy: "Também usado por: Abrir ajustes. O contexto determina qual comando é executado.",
     worktreeChip: "Branch de origem:padrão",
-    alsoUsedByMany: "Também usado por: Open settings, New thread. O contexto determina qual comando é executado.",
+    alsoUsedByMany: "Também usado por: Abrir ajustes, Nova conversa. O contexto determina qual comando é executado.",
     shortcutTaken: "Atalho já usado por: Abrir ajustes. Substituir por: Nova conversa?",
   },
   ja: {
@@ -656,7 +656,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Enter this code in your browser.",
     alsoUsedBy: "次でも使用： 設定を開く。どのコマンドが実行されるかはコンテキストで決まります。",
     worktreeChip: "ブランチ元：デフォルト",
-    alsoUsedByMany: "次でも使用： Open settings, New thread。どのコマンドが実行されるかはコンテキストで決まります。",
+    alsoUsedByMany: "次でも使用： 設定を開く、新しいスレッド。どのコマンドが実行されるかはコンテキストで決まります。",
     shortcutTaken: "このショートカットは次で使用中： 設定を開く。次のコマンドに置き換えますか： 新しいスレッド？",
   },
   ko: {
@@ -715,7 +715,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Enter this code in your browser.",
     alsoUsedBy: "다음에서도 사용: 설정 열기. 어떤 명령이 실행될지는 컨텍스트에 따라 정해집니다.",
     worktreeChip: "분기 기준:기본값",
-    alsoUsedByMany: "다음에서도 사용: Open settings, New thread. 어떤 명령이 실행될지는 컨텍스트에 따라 정해집니다.",
+    alsoUsedByMany: "다음에서도 사용: 설정 열기, 새 스레드. 어떤 명령이 실행될지는 컨텍스트에 따라 정해집니다.",
     shortcutTaken: "이미 사용 중인 단축키: 설정 열기. 다음으로 바꿀까요: 새 스레드?",
   },
   "zh-CN": {
@@ -774,7 +774,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Enter this code in your browser.",
     alsoUsedBy: "也被以下命令使用： 打开设置。具体运行哪个命令取决于上下文。",
     worktreeChip: "分支来源：默认",
-    alsoUsedByMany: "也被以下命令使用： Open settings, New thread。具体运行哪个命令取决于上下文。",
+    alsoUsedByMany: "也被以下命令使用： 打开设置、新对话。具体运行哪个命令取决于上下文。",
     shortcutTaken: "快捷键已被以下命令使用： 打开设置。是否替换为： 新对话？",
   },
   "zh-TW": {
@@ -833,7 +833,7 @@ const SHOWN: Record<DictionaryLocale, Record<LineId, string>> = {
     codeBrowser: "Enter this code in your browser.",
     alsoUsedBy: "也被以下命令使用： 開啟設定。實際執行哪個命令取決於上下文。",
     worktreeChip: "分支來源：預設",
-    alsoUsedByMany: "也被以下命令使用： Open settings, New thread。實際執行哪個命令取決於上下文。",
+    alsoUsedByMany: "也被以下命令使用： 開啟設定、新對話。實際執行哪個命令取決於上下文。",
     shortcutTaken: "快速鍵已被以下命令使用： 開啟設定。是否取代為： 新對話？",
   },
 };

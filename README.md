@@ -3542,7 +3542,14 @@ section.
   is bb's own label (a command's title under Settings → Keyboard shortcuts)
   or bb's words in a link (the first run's "your browser"), a row would
   keep it English, so context entries translate the pieces around it
-  (several titles are one text node, which stays English, #480);
+  (#480: several titles are one text node, `titles.join(", ")`, read
+  title by title, each by its own exact entry, never a template, and
+  joined as the language writes a list, "、" after Han or kana; a title
+  without an entry, a third-party plugin's command, stays as written; only
+  between bb's words of those lines, `COMMAND_TITLE_PLACES` of
+  `src/command-titles.ts`, also "Default shortcut left unbound: also used
+  by" + the titles + ".", whose full stop Japanese and Chinese write
+  full-width by a context entry);
   Japanese, Korean and Chinese keep the "your browser" line English whole,
   where the link would lead the sentence. Two more link-split lines read
   whole by context entries in every language (#475): Settings → Mobile

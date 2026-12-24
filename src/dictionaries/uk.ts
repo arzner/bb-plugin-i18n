@@ -1174,7 +1174,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Default mode": "Типовий режим",
   "Default notifications": "Типові сповіщення",
   "Default shortcut": "Типове сполучення клавіш",
-  "Default shortcut left unbound: also used by": "Типове сполучення не призначено: його вже використовує",
+  "Default shortcut left unbound: also used by": "Типове сполучення не призначено, воно вже використовується:",
   "Default shortcuts": "Типові сполучення клавіш",
   "Default thread followup behavior": "Типова поведінка уточнень у треді",
   "Default · off": "Типово · вимк.",

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6506 |
+| translated | 6507 |
 | kept in English on purpose | 22 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -58,7 +58,7 @@ generated from the dictionary files named in the column File by
 | templates | 863 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 57 |
+| context-dependent translations | 58 |
 | sentences translated as one unit | 187 |
 | window titles | 45 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Close video preview |
-| [2](strings-02.md) | Close voice preferences | Failed to copy file contents |
-| [3](strings-03.md) | Failed to copy file name | Machines and configuration |
-| [4](strings-04.md) | Machines cannot reach this bb yet | Plugins run as full-trust code with acce… |
-| [5](strings-05.md) | Plugins that ship with bb. | Sentry triage is re-running tests; LIN-4… |
-| [6](strings-06.md) | Serve ports are in use | Try reloading it. |
-| [7](strings-07.md) | Turn bb into … | 🧠 Extended |
+| [2](strings-02.md) | Close voice preferences | Failed to copy directory |
+| [3](strings-03.md) | Failed to copy file contents | Machines and apps use this address to re… |
+| [4](strings-04.md) | Machines and configuration | Plugins options |
+| [5](strings-05.md) | Plugins run as full-trust code with acce… | Sent to the agent just now |
+| [6](strings-06.md) | Sentry triage is re-running tests; LIN-4… | Try again. |
+| [7](strings-07.md) | Try reloading it. | 🧠 Extended |
 
 ## Templates
 
@@ -1422,6 +1422,7 @@ else the string's own row applies.
 | ). Remove it from | next to "Signed out here, but getbb.app didn't confirm it revoked this server (" | ）。请在以下位置将其移除： | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | your dashboard | next to "). Remove it from" | 仪表板 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value) |
 | . | next to "). Remove it from" | 。 | bb account, a sign-out whose revocation failed (bb 0.52, bb-account plugin \`Ko\`): "Signed out here, but getbb.app didn't confirm it revoked this server (" + bb's message + "). Remove it from" + " " + the link "your dashboard" + "." (#475). The message stays as bb wrote it and a row cannot translate the link's text (#164); the pieces read whole around them here. Alone each piece stays English (an empty exact value); the full stop after the link is full-width here (Typography rule 1) |
+| . | next to "Default shortcut left unbound: also used by" | 。 | Settings → Keyboard shortcuts, a default shortcut that another command has: "Default shortcut left unbound: also used by" + " " + the commands' titles + "." (bb 0.52, SettingsView, #480); the full stop after the titles is full-width here (Typography rule 1) |
 
 ## Sentences translated as one unit
 

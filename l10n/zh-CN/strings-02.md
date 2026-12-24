@@ -547,6 +547,7 @@
 | Default shortcut for Toggle model picker | “切换模型选择器”的默认快捷键 |  | `src/bb-0.51-02.json` |
 | Default shortcut for Toggle panel | “切换面板”的默认快捷键 |  | `src/bb-0.51-02.json` |
 | Default shortcut for Toggle sidebar | “切换侧边栏”的默认快捷键 |  | `src/bb-0.51-02.json` |
+| Default shortcut left unbound: also used by | 默认快捷键未绑定，也被以下命令使用： | SettingsView (text) | `src/bb-0.52-split-lines.json` |
 | Default shortcuts | 默认快捷键 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Default shortcuts for New thread | “新对话”的默认快捷键 |  | `src/bb-0.51-02.json` |
 | Default shortcuts for Next thread | “下一个对话”的默认快捷键 |  | `src/bb-0.51-02.json` |
@@ -1016,6 +1017,5 @@
 | Failed to copy branch name | 无法复制分支名 | plugin git, thread-detail (copyErrorMessage) | `src/bb-0.51-09.json` |
 | Failed to copy commit SHA | 无法复制提交 SHA | plugin git, thread-detail (copyErrorMessage, text) | `src/bb-0.51-09.json` |
 | Failed to copy directory | 无法复制目录 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
-| Failed to copy file contents | 无法复制文件内容 | FilePreview (errorMessage) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

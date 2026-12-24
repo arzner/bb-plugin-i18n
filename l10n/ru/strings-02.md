@@ -614,7 +614,7 @@
 | Default shortcut for Toggle model picker | Горячая клавиша по умолчанию для «Показать/скрыть выбор модели» |  | `src/wave2-05.json` |
 | Default shortcut for Toggle panel | Горячая клавиша по умолчанию для «Показать/скрыть панель» |  | `src/wave2-05.json` |
 | Default shortcut for Toggle sidebar | Горячая клавиша по умолчанию для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
-| Default shortcut left unbound: also used by | Сочетание по умолчанию не назначено: оно уже используется в | SettingsView (text) | `src/bb-0.50.json` |
+| Default shortcut left unbound: also used by | Сочетание по умолчанию не назначено, оно уже используется: | SettingsView (text) | `src/bb-0.50.json` |
 | Default shortcuts | Сочетания клавиш по умолчанию | SettingsView (text) | `src/wave2-08.json` |
 | Default shortcuts for New thread | Горячие клавиши по умолчанию для «Новый тред» |  | `src/wave2-05.json` |
 | Default shortcuts for Next thread | Горячие клавиши по умолчанию для «Следующий тред» |  | `src/wave2-05.json` |

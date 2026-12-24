@@ -1467,7 +1467,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Default shortcut for Toggle model picker": "Горячая клавиша по умолчанию для «Показать/скрыть выбор модели»",
   "Default shortcut for Toggle panel": "Горячая клавиша по умолчанию для «Показать/скрыть панель»",
   "Default shortcut for Toggle sidebar": "Горячая клавиша по умолчанию для «Показать/скрыть боковую панель»",
-  "Default shortcut left unbound: also used by": "Сочетание по умолчанию не назначено: оно уже используется в",
+  "Default shortcut left unbound: also used by": "Сочетание по умолчанию не назначено, оно уже используется:",
   "Default shortcuts": "Сочетания клавиш по умолчанию",
   "Default shortcuts for New thread": "Горячие клавиши по умолчанию для «Новый тред»",
   "Default shortcuts for Next thread": "Горячие клавиши по умолчанию для «Следующий тред»",

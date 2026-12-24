@@ -886,7 +886,7 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «在下方终端中登录 Claude Code»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «请在以下网站登录，然后粘贴其显示的代码： github.com。»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «也被以下命令使用： 打开设置。具体运行哪个命令取决于上下文。»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries; the commands' titles, one text node, read title by title, each by its own exact entry, joined as a list ("、" after Han or kana), a title without one (a third-party plugin's command) as written (#480): «也被以下命令使用： 打开设置、新对话。具体运行哪个命令取决于上下文。»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «快捷键已被以下命令使用： 打开设置。是否替换为： 新对话？»
 
 Two lines bb splits with a link read whole by context entries (#475), as

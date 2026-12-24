@@ -977,7 +977,7 @@ translated, `src/split-line-rows.test.ts` reads these on bb's markup:
 - the first run, an agent's sign-in in the terminal ("Sign in to " + the agent + " in the terminal below."): «Claude Code に下のターミナルでサインインしてください。»
 - the first run, an agent's sign-in in the browser ("Sign in " + "on " + the link with the host + ", then paste the code it shows you."): «次のサイトでサインインし、表示されたコードを貼り付けてください： github.com。»
 - the same without a host ("Sign in " + "in " + the link "your browser" + …), by context entries: stays English whole, the lead English next to the link only: the link would lead the sentence in this language's word order, and a context entry cannot leave a piece empty
-- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries: a command's title keeps its translation; several titles are one text node and stay English (#480): «次でも使用： 設定を開く。どのコマンドが実行されるかはコンテキストで決まります。»
+- Settings → Keyboard shortcuts ("Also used by " + the commands + ". Context determines which command runs."), by context entries; the commands' titles, one text node, read title by title, each by its own exact entry, joined as a list ("、" after Han or kana), a title without one (a third-party plugin's command) as written (#480): «次でも使用： 設定を開く、新しいスレッド。どのコマンドが実行されるかはコンテキストで決まります。»
 - a shortcut another command has ("Shortcut already used by" + the command + ". Replace it with" + the command + "?"), by context entries: «このショートカットは次で使用中： 設定を開く。次のコマンドに置き換えますか： 新しいスレッド？»
 
 Two lines bb splits with a link read whole by context entries (#475), as

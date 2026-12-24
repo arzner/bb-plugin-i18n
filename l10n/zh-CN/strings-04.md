@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machines and configuration | 机器与配置 |  | `src/bb-0.51-03.json` |
 | Machines cannot reach this bb yet | 机器还无法访问此 bb | root-compose (text, title) | `src/bb-0.51-08.json` |
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接，失效时切换到下一条。启用后可以添加本地网络路由。在每台机器下次连接时生效。 |  | `src/bb-0.51-12.json` |
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接。新增“设置 → 设备”，可在其中登录其他浏览器、手机和电脑，并要求登录（本地网络路由需要此项）。关闭此项也会关闭“要求登录”。 | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -1017,6 +1018,5 @@
 | Plugins | 插件 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 | Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | 插件可为 bb 添加界面、命令、服务、计划和技能。安装官方插件，或描述你自己的插件并通过提示词构建它。 |  | `src/bb-0.51-03.json` |
 | Plugins options | 插件选项 |  | `src/bb-0.51-03.json` |
-| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 插件以完全受信任的代码运行，可以访问你的计算机。请只从你信任的来源安装。 | plugin-ui (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

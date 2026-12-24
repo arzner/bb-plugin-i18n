@@ -253,7 +253,7 @@
 | Default mode | Типовий режим |  | `src/bb-0.52-templates.json` |
 | Default notifications | Типові сповіщення | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | Типове сполучення клавіш | SettingsView (text) | `src/bb-0.51-02.json` |
-| Default shortcut left unbound: also used by | Типове сполучення не призначено: його вже використовує | SettingsView (text) | `src/bb-0.51-02.json` |
+| Default shortcut left unbound: also used by | Типове сполучення не призначено, воно вже використовується: | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcuts | Типові сполучення клавіш | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default thread followup behavior | Типова поведінка уточнень у треді | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Default · off | Типово · вимк. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |

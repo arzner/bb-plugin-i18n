@@ -255,7 +255,7 @@
 | Default mode | Modo padrão |  | `src/bb-0.52-templates.json` |
 | Default notifications | Notificações padrão | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | Atalho padrão | SettingsView (text) | `src/bb-0.51-02.json` |
-| Default shortcut left unbound: also used by | Atalho padrão sem tecla: também usado por | SettingsView (text) | `src/bb-0.51-02.json` |
+| Default shortcut left unbound: also used by | Atalho padrão sem tecla; também usado por: | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcuts | Atalhos padrão | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default thread followup behavior | Comportamento padrão de continuação | SettingsView, thread-detail (text, title) | `src/bb-0.51-02.json` |
 | Default · off | Padrão · desativado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
