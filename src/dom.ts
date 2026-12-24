@@ -495,6 +495,16 @@ export function hasFocus(document: Document): boolean {
   return DOCUMENT_METHODS !== undefined ? DOCUMENT_METHODS.hasFocus.call(document) : (own(document, "hasFocus").call(document) as boolean);
 }
 
+/**
+ * `document.execCommand(command)`: deprecated, but the one copy of the
+ * selection where the Clipboard API is not (src/copy-text.ts).
+ */
+export function execCommand(document: Document, command: string): boolean {
+  return DOCUMENT_METHODS !== undefined
+    ? DOCUMENT_METHODS.execCommand.call(document, command)
+    : (own(document, "execCommand").call(document, command) as boolean);
+}
+
 /** `document.createElement(name, options)`. */
 export function createElement<K extends keyof HTMLElementTagNameMap>(
   document: Document,
