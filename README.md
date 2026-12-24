@@ -161,7 +161,7 @@ Matches are exact and only outside protected subtrees:
 
 | Area | DOM anchor |
 |---|---|
-| message bodies, yours and the agent's | `[data-markdown-preview]`, `[data-message-column]` |
+| message bodies, yours and the agent's; but bb's buttons under a message (#460): the hints of its actions ("Copy message", "Edit message", a plugin's action) and of its menu's button ("Message actions"), and the tooltips over them, outside the message's text and any other protected area; the message and the row's metadata beside the buttons stay as written | `[data-markdown-preview]`, `[data-message-column]`; the buttons: `MESSAGE_ACTION_SELECTOR` (thread-detail `vB`'s `div.absolute.top-0.flex.w-max > div.flex.max-w-full.overflow-hidden > button[aria-label]`) |
 | a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
 | queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |

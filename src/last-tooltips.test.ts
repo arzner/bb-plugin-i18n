@@ -8,6 +8,10 @@
  *   `changed-file`): bb's state in the language's words, the path whole and
  *   as written. A commit's row, whose `title` is its subject, stays as
  *   written.
+ * - #460: the buttons under a message ("Copy message", "Edit message",
+ *   "Message actions"), their hints and the tooltips over them, read
+ *   although the message's column around them keeps its hints as written;
+ *   the message's words and the row's metadata stay as written.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -74,6 +78,50 @@ const commitRow = (id: string, subject: string) =>
 /** The Git plugin's section of a thread's info panel, its lists. */
 const changes = (rows: string) => plugin("bb--git", `<section><ul class="flex flex-col">${rows}</ul></section>`);
 
+/** Radix's tooltip in its portal, while open: its trigger names it in `aria-describedby`. */
+const tooltip = (text: string, id: string) =>
+  `<div data-radix-popper-content-wrapper=""><div data-side="bottom" data-state="delayed-open" role="tooltip" id="${id}" class="z-50 rounded-md px-3 py-1.5 text-xs">` +
+  `<span id="${id}-text">${escape(text)}</span></div></div>`;
+
+const ACTION =
+  "inline-flex size-5 cursor-pointer items-center justify-center text-muted-foreground hover:text-foreground opacity-0 transition-opacity group-hover/message:opacity-100";
+
+/** A message's action (thread-detail `pB` in `mB`): an icon, its label as the hint, its tooltip's trigger. */
+const action = (id: string, label: string, icon: string, tip?: string) =>
+  `<button type="button" id="${id}" class="${ACTION}" aria-label="${escape(label)}" data-state="${tip === undefined ? "closed" : "delayed-open"}"` +
+  (tip === undefined ? "" : ` aria-describedby="${tip}"`) +
+  `><svg data-icon="${icon}" aria-hidden="true"></svg></button>`;
+
+/**
+ * A message's action row (thread-detail `vB`): the actions, the button of
+ * its menu, and the row's metadata (plugins' slots) on the side of the
+ * message's start.
+ */
+const actionRow = (actions: string, metadata = "") =>
+  `<div class="relative w-full h-5 max-md:pointer-coarse:h-7">` +
+  `<div class="absolute top-0 flex w-max items-center gap-2 data-[menu-open]:[&_button]:opacity-100 left-0 -ml-1">` +
+  `<div class="flex max-w-full items-center gap-2 overflow-hidden max-md:pointer-coarse:-m-1.5">${actions}` +
+  `<button type="button" id="more" class="${ACTION} -ml-1" aria-label="Message actions" data-no-sidebar-swipe="" aria-haspopup="menu" aria-expanded="false" data-state="closed"><svg data-icon="MoreHorizontal"></svg></button></div>` +
+  `<div class="hidden items-center gap-2 whitespace-nowrap text-xs" id="metadata" aria-label="Message metadata" data-message-action-metadata="">${metadata}</div>` +
+  `</div></div>`;
+
+/** The actions bb registers for an agent's message (thread-detail), the copy action's tooltip open. */
+const ACTIONS =
+  action("copy", "Copy message", "Copy", "radix-_r_7_") + action("edit", "Edit message", "Edit") + action("add", "Add to chat", "MessageSquarePlus") + action("link", "Copy link", "Link");
+
+/** An agent's message (thread-detail `DB`): its text, then the action row, in its column. */
+const agentMessage = (text: string, row = actionRow(ACTIONS)) =>
+  `<div data-timeline-row-id="thr:msg:1"><div class="min-w-0" data-message-column="assistant">` +
+  `<div data-markdown-preview=""><p id="text">${escape(text)}</p><button type="button" id="in-text" aria-label="Copy message" title="Copy message"></button></div>` +
+  `${row}</div></div>`;
+
+/** A person's message (thread-detail `EB`): the bubble, then the action row under it, at its end. */
+const userMessage = (text: string) =>
+  `<div class="w-full" data-message-column=""><div class="group/message ml-auto flex w-fit max-w-[70%] flex-col items-end">` +
+  `<div class="flex w-fit max-w-full flex-col items-end"><div class="max-w-full rounded-xl border px-4 py-2.5 text-sm"><div data-markdown-preview=""><p id="user-text">${escape(text)}</p></div></div>` +
+  actionRow(action("user-copy", "Copy message", "Copy") + action("user-edit", "Edit message", "Edit")).replace(' id="more"', ' id="user-more"').replace(' id="metadata"', ' id="user-metadata"') +
+  `</div></div></div>`;
+
 /** Paths that read like bb's words, a template's, or hold bb's separator. */
 const PATHS = ["README.md", "dialogs/edit-me.txt", "Settings", "src/Modified · notes.md", "docs/Open in TextMate"];
 
@@ -133,6 +181,73 @@ describe.each(REGISTRY)("the last tooltips in %s", (locale) => {
       expect(byId("commit-2").getAttribute("title")).toBe("Modified · README.md");
       expect(byId("stray").getAttribute("title")).toBe("Added · notes.md");
       expect(byId("outside").getAttribute("title")).toBe("Modified · README.md");
+    });
+  });
+
+  describe("a message's action buttons (#460)", () => {
+    const word = (english: string) => translateValue(dictionary, english, templates) ?? english;
+
+    it("reads bb's buttons and the tooltip over one, the message and its metadata as written", () => {
+      start(agentMessage("Copy message", actionRow(ACTIONS, `<span id="meta" title="Copy message">Copy message</span>`)) + tooltip("Copy message", "radix-_r_7_"));
+      for (const [id, english] of [["copy", "Copy message"], ["edit", "Edit message"], ["add", "Add to chat"], ["link", "Copy link"], ["more", "Message actions"]]) {
+        expect(word(english), english).not.toBe(english);
+        expect(byId(id).getAttribute("aria-label"), english).toBe(word(english));
+      }
+      expect(byId("radix-_r_7_-text").textContent).toBe(word("Copy message"));
+      expect(byId("text").textContent).toBe("Copy message");
+      expect(byId("in-text").getAttribute("aria-label")).toBe("Copy message");
+      expect(byId("in-text").getAttribute("title")).toBe("Copy message");
+      expect(byId("metadata").getAttribute("aria-label")).toBe("Message metadata");
+      expect(byId("meta").getAttribute("title")).toBe("Copy message");
+      expect(byId("meta").textContent).toBe("Copy message");
+    });
+
+    it("reads a person's message's buttons under the bubble", () => {
+      start(userMessage("Edit message"));
+      expect(byId("user-copy").getAttribute("aria-label")).toBe(word("Copy message"));
+      expect(byId("user-edit").getAttribute("aria-label")).toBe(word("Edit message"));
+      expect(byId("user-more").getAttribute("aria-label")).toBe(word("Message actions"));
+      expect(byId("user-text").textContent).toBe("Edit message");
+    });
+
+    it("reads a row bb draws later or anew, a label bb changes, and gives the English back when turned off", async () => {
+      start(agentMessage("Done", ""));
+      const column = document.querySelector("[data-message-column]")!;
+      column.insertAdjacentHTML("beforeend", actionRow(action("copy", "Copy message", "Copy")));
+      await settle();
+      expect(byId("copy").getAttribute("aria-label")).toBe(word("Copy message"));
+      expect(byId("more").getAttribute("aria-label")).toBe(word("Message actions"));
+      byId("copy").setAttribute("aria-label", "Edit message");
+      await settle();
+      expect(byId("copy").getAttribute("aria-label")).toBe(word("Edit message"));
+      // bb's icon turns into a check once copied: the button keeps its reading.
+      byId("copy").replaceChildren(document.createElementNS("http://www.w3.org/2000/svg", "svg"));
+      await settle();
+      expect(byId("copy").getAttribute("aria-label")).toBe(word("Edit message"));
+      translator!.stop();
+      translator = null;
+      expect(byId("copy").getAttribute("aria-label")).toBe("Edit message");
+      expect(byId("more").getAttribute("aria-label")).toBe("Message actions");
+    });
+
+    it("keeps the same markup English in a message's text, under data-bb-i18n-skip and outside a message", () => {
+      const lookalike = actionRow(action("lookalike", "Copy message", "Copy")).replace(' id="more"', ' id="lookalike-more"').replace(' id="metadata"', "");
+      start(
+        `<div data-message-column="assistant"><div data-markdown-preview="">${lookalike}</div></div>` +
+          `<div data-bb-i18n-skip="">${agentMessage("Hi")}</div>`,
+      );
+      expect(byId("lookalike").getAttribute("aria-label")).toBe("Copy message");
+      expect(byId("lookalike-more").getAttribute("aria-label")).toBe("Message actions");
+      expect(byId("copy").getAttribute("aria-label")).toBe("Copy message");
+      expect(byId("more").getAttribute("aria-label")).toBe("Message actions");
+    });
+
+    it("gives the English back to a button bb moves into the message's text", async () => {
+      start(agentMessage("Hi"));
+      expect(byId("edit").getAttribute("aria-label")).toBe(word("Edit message"));
+      document.querySelector("[data-markdown-preview]")!.append(byId("edit"));
+      await settle();
+      expect(byId("edit").getAttribute("aria-label")).toBe("Edit message");
     });
   });
 });

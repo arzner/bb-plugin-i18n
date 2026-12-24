@@ -100,6 +100,7 @@ import {
   APPROVAL_TITLE_SELECTOR,
   APPROVAL_TOOL_SELECTOR,
   ARCHIVED_GROUP_NAME_SELECTOR,
+  ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN,
   ATTRIBUTE_PROTECTED_SELECTOR,
   CHILD_CARD_IN_PANEL,
   CHILD_PANEL_SELECTOR,
@@ -140,6 +141,7 @@ import {
   MENTION_NAME_LABEL_SELECTOR,
   MENTION_PLUGIN_LABEL_SELECTOR,
   MENTION_PLUGIN_SUBTITLE_SELECTOR,
+  MESSAGE_ACTION_SELECTOR,
   NOTICE_ROW_ID,
   ERROR_ROW_ID,
   WARNING_ROW_ID,
@@ -228,6 +230,9 @@ import {
   type TemplateMatcher,
 } from "./translate.js";
 
+/** A message's column, which keeps its hints as written but for its action buttons (`messageAction`, #460). */
+const MESSAGE_COLUMN = "[data-message-column]";
+
 /** The protected areas, all and all but a queued message's row (`queuedArea`). */
 const PROTECTED_AREAS = { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW };
 
@@ -238,6 +243,25 @@ const PROTECTED_AREAS = { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUE
  */
 function inProtectedArea(element: Element): boolean {
   return queuedArea(element, PROTECTED_AREAS);
+}
+
+/**
+ * Whether `element` is one of bb's own buttons under a message
+ * (`MESSAGE_ACTION_SELECTOR`, #460): its hints are read although the
+ * message's column around it keeps hints as written, unless another
+ * protection holds it.
+ */
+function messageAction(element: Element): boolean {
+  return dom.matches(element, MESSAGE_ACTION_SELECTOR) && dom.closest(element, ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN) === null;
+}
+
+/**
+ * Whether `element`'s hints keep bb's English for the area around it
+ * (`ATTRIBUTE_PROTECTED_SELECTOR`): a message's action button is read
+ * (`messageAction`, #460).
+ */
+function hintsProtected(element: Element): boolean {
+  return dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null && !messageAction(element);
 }
 
 export interface TranslatorStats {
@@ -3249,10 +3273,12 @@ export class Translator {
       // and its content is cut off by the check on every text node. A label
       // of ours that bb moved in here gets its English back. An editor's
       // placeholder there is read for the stylesheet. A row's body is
-      // read (#385, #394, `rowDetail`).
-      if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null && !(dom.tagName(element) === "PRE" && this.rowDetail(element) !== null)) {
+      // read (#385, #394, `rowDetail`), and so are a message's action
+      // buttons, in it or on it (#460, `messageAction`).
+      if (hintsProtected(element) && !(dom.tagName(element) === "PRE" && this.rowDetail(element) !== null)) {
         this.notePlaceholders(element);
         this.restoreWithin(element, moved);
+        this.translateMessageActions(element);
         return;
       }
       // translate="no" may hold a translate="yes" further in; only a subtree
@@ -3308,6 +3334,20 @@ export class Translator {
     }
   }
 
+  /**
+   * Reads the hints of bb's own buttons under a message in `root` or on it
+   * (`messageAction`, #460), which the message's column around them keeps
+   * out of the walk: one `closest` for a root in a message's text or
+   * another protected area, else one `querySelectorAll`.
+   */
+  private translateMessageActions(root: Element): void {
+    if (dom.closest(root, ATTRIBUTE_PROTECTED_BESIDES_MESSAGE_COLUMN) !== null) return;
+    if (messageAction(root)) this.translateAttributes(root);
+    for (const button of dom.querySelectorAll(root, MESSAGE_ACTION_SELECTOR)) {
+      if (messageAction(button)) this.translateAttributes(button);
+    }
+  }
+
   /** Whether the walk of `walkSubtree` takes `candidate` in (`NodeFilter`). */
   private acceptInWalk(candidate: Element, protectedAreas: boolean, moved: boolean): number {
     if (
@@ -3317,6 +3357,8 @@ export class Translator {
     ) {
       this.notePlaceholders(candidate);
       if (protectedAreas) this.restoreWithin(candidate, moved);
+      // A message's action buttons are read in its column (#460).
+      if (dom.matches(candidate, MESSAGE_COLUMN)) this.translateMessageActions(candidate);
       return NodeFilter.FILTER_REJECT;
     }
     // bb's editor is translate="no" itself, for what is typed there;
@@ -3724,7 +3766,8 @@ export class Translator {
     }
     // Hints of ours in a protected area, under translate="no" or on a name
     // a person gave get their English back (never in the prompt editor).
-    if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
+    // A message's action button is read in its column (#460).
+    if (hintsProtected(element) || this.keptAsWritten(element)) {
       this.restoreAttributes(element);
       return;
     }
@@ -3918,7 +3961,7 @@ export class Translator {
       // editor, a message), or marked it, ends this pass over it and puts
       // back what is still ours: a marker's change is not queued.
       this.writeAttribute(element, attribute, next);
-      if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
+      if (hintsProtected(element) || this.keptAsWritten(element)) {
         this.restoreAttributes(element);
         return;
       }
@@ -4065,7 +4108,7 @@ export class Translator {
     // hint does.
     if (
       this.nameHints.labelRows(english, "tooltip").length > 0 &&
-      dom.closest(trigger, ATTRIBUTE_PROTECTED_SELECTOR) === null &&
+      !hintsProtected(trigger) &&
       !this.keptAsWritten(trigger) &&
       !developerPlugin(trigger)
     ) {
@@ -4081,9 +4124,10 @@ export class Translator {
     // The tooltip reads as its button: English where the button's hints
     // stay English (translate="no", a protected area, a name), even before
     // the button gets its English back in this pass; else a translation the
-    // button shows, or the name hint the button gets.
+    // button shows, or the name hint the button gets. A message's action
+    // button is read in its column (#460): its tooltip reads as it does.
     if (
-      trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null ||
+      hintsProtected(trigger) ||
       this.keptAsWritten(trigger) ||
       this.keptHint(trigger, "aria-label", hint)
     ) {
@@ -4106,7 +4150,7 @@ export class Translator {
    */
   private placeTooltip(trigger: Element, hint: string, english: string): string | null | undefined {
     if (
-      trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null ||
+      hintsProtected(trigger) ||
       this.keptAsWritten(trigger) ||
       this.keptHint(trigger, "aria-label", hint)
     ) {
@@ -9563,7 +9607,8 @@ export class Translator {
    * it out of reads it no more (`letGo`; a timer moved into a message).
    */
   private restoreWithin(element: Element, moved: boolean): void {
-    this.restoreAttributes(element);
+    // A message's action buttons keep what they read (#460).
+    if (!messageAction(element)) this.restoreAttributes(element);
     const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
       if (dom.isText(current)) {
@@ -9572,7 +9617,7 @@ export class Translator {
         if (!this.tracks(text)) continue;
         if (this.keepsEnglish(text.parentElement)) this.giveBack(text);
         else this.forgetOverwrittenText(text);
-      } else {
+      } else if (!messageAction(current as Element)) {
         this.restoreAttributes(current as Element);
       }
     }
