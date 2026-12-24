@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as dom from "./dom.js";
 import { dictionaryFor, REGISTRY, settingsSearchIndexFor } from "./engine.js";
 import { isLabelKey, type SettingsSearchIndex } from "./settings-search.js";
 import {
@@ -421,7 +422,10 @@ describe("settings search in the sidebar", () => {
   it("cancels a pending frame without touching timers of the same number", () => {
     const bb = new FakeSidebar();
     const cleared = vi.spyOn(window, "clearTimeout");
-    const cancelled = vi.spyOn(window, "cancelAnimationFrame");
+    // The window the document's prototype gives, where the search reads it
+    // (src/dom.ts, #433): vitest's jsdom environment gives `document` an own
+    // `defaultView`, the test's global object. In a browser both are the window.
+    const cancelled = vi.spyOn(dom.defaultView(document)!, "cancelAnimationFrame");
     start(locale);
     bb.type(value);
     search!.stop();

@@ -10,6 +10,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TITLES } from "./dictionaries/index.js";
+import * as dom from "./dom.js";
 import { REGISTRY, titlesFor } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 import { ADDRESS_POLL_MS, TitleTranslator } from "./title-translator.js";
@@ -25,6 +26,14 @@ const screenOf = ({ path, query }: Pick<TitleEntry, "path" | "query">) => {
 };
 
 const go = (pathname: string) => window.history.pushState(null, "", pathname);
+
+/**
+ * The window the document's prototype gives, where the translator reads it
+ * (src/dom.ts, #433): vitest's jsdom environment gives `document` an own
+ * `defaultView` that gives the test's global object instead. In a browser
+ * both are the window.
+ */
+const view = dom.defaultView(document) as unknown as { navigation?: EventTarget };
 
 /** Lets the MutationObserver deliver what bb wrote. */
 const delivered = async () => {
@@ -48,7 +57,7 @@ afterEach(() => {
   translator = null;
   document.documentElement.removeAttribute("translate");
   vi.useRealTimers();
-  delete (window as unknown as { navigation?: unknown }).navigation;
+  delete view.navigation;
 });
 
 describe.each(REGISTRY)("the window title in %s", (locale) => {
@@ -158,7 +167,7 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
 
   it("gives the title back when the screen changes and bb keeps the text (Navigation API)", async () => {
     const navigation = new EventTarget();
-    (window as unknown as { navigation: EventTarget }).navigation = navigation;
+    view.navigation = navigation;
     go("/settings");
     bbWrites("Settings");
     start(madeUp());
@@ -174,7 +183,7 @@ describe.each(REGISTRY)("the window title in %s", (locale) => {
 
   it("decides by the search as well: a catalog collection named like a view keeps bb's title", () => {
     const navigation = new EventTarget();
-    (window as unknown as { navigation: EventTarget }).navigation = navigation;
+    view.navigation = navigation;
     go("/plugins?view=installed");
     bbWrites("Installed · Plugins");
     const shown = start(madeUp());
