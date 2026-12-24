@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "2f2c7a009d5acc504809b8a4c6b7280205311cbb",
- "run": 51513827202,
- "date": "2026-12-24T05:18:15.731Z",
+ "commit": "f66775cc7f35f2f59f6ae12c53c985be8ad31cdd",
+ "run": 51532588657,
+ "date": "2026-12-24T07:25:48.750Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
@@ -293,8 +293,8 @@
  },
  "collected": {
   "de": [
-   "Skills",
    "Threads",
+   "Skills",
    "Plugins",
    "Account Pooler",
    "bb account",
@@ -332,19 +332,19 @@
    "Account Pooler",
    "Experimental",
    "bb account",
-   "bb harness",
    "BB guide",
    "bb connect",
+   "bb harness",
    "Git",
    "Worktree",
    "General",
    "BB Official",
    "bb cloud AI",
-   "Auto",
    "GitHub",
    "Open {name}",
    "Plugin Guide",
-   "GitHub Copilot",
+   "Auto",
+   "Listed",
    "Plan",
    "Plugin",
    "Claude Code",
@@ -354,9 +354,9 @@
   "ja": [
    "Account Pooler",
    "bb account",
-   "bb harness",
    "BB guide",
    "bb connect",
+   "bb harness",
    "Git",
    "BB Official",
    "bb cloud AI",
@@ -379,8 +379,6 @@
    "GitHub",
    "Open {name}",
    "Plugin Guide",
-   "GitHub Copilot",
-   "Listed",
    "Claude Code",
    "Codex"
   ],
@@ -395,14 +393,14 @@
    "Git",
    "Worktree",
    "BB Official",
-   "Menu",
    "bb cloud AI",
-   "Auto",
+   "Menu",
    "GitHub",
    "Open {name}",
    "Plugin Guide",
+   "Auto",
+   "Listed",
    "Plugin",
-   "Branch",
    "Claude Code",
    "Codex",
    "Status"
@@ -424,20 +422,19 @@
   ],
   "uk": [
    "Account Pooler",
-   "BB guide",
    "bb account",
+   "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "BB Official",
    "bb cloud AI",
    "GitHub",
    "Open {name}",
    "Plugin Guide",
-   "GitHub Copilot",
+   "Listed",
    "Claude Code",
-   "Codex",
-   "Listed"
+   "Codex"
   ],
   "zh-CN": [
    "Account Pooler",
@@ -446,11 +443,11 @@
    "bb connect",
    "bb harness",
    "Git",
-   "BB Official",
    "bb cloud AI",
+   "BB Official",
    "GitHub",
-   "Open {name}",
    "Plugin Guide",
+   "Open {name}",
    "Claude Code",
    "Codex"
   ],
@@ -467,8 +464,7 @@
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
-   "Codex",
-   "Listed"
+   "Codex"
   ]
  }
 }
