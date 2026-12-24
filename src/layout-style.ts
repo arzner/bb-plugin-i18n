@@ -25,6 +25,7 @@
  *   "Auto-merge on" beside it, and in the narrowest panels the pill
  *   itself. The row and the link wrap instead, a line of 20 px each.
  */
+import * as dom from "./dom.js";
 import { ACCOUNT_DIALOG_SELECTOR } from "./translate.js";
 
 /** Marks the plugin's layout `<style>` element so it can be found and removed. */
@@ -62,11 +63,11 @@ const installed = new WeakMap<Document, { style: HTMLStyleElement; users: number
 export function installLayoutStyle(doc: Document): () => void {
   let entry = installed.get(doc);
   if (entry === undefined || !entry.style.isConnected) {
-    for (const stale of doc.querySelectorAll(`style[${LAYOUT_STYLE_ATTRIBUTE}]`)) stale.remove();
-    const style = doc.createElement("style");
+    for (const stale of dom.documentQuerySelectorAll(doc, `style[${LAYOUT_STYLE_ATTRIBUTE}]`)) dom.remove(stale);
+    const style = dom.createElement(doc, "style");
     style.setAttribute(LAYOUT_STYLE_ATTRIBUTE, "");
     style.textContent = LAYOUT_CSS;
-    (doc.head ?? doc.documentElement).append(style);
+    (dom.head(doc) ?? dom.documentElement(doc)).append(style);
     // A stylesheet something took out is put back for the translators that
     // still use it: one entry per document, so each one's release counts.
     if (entry === undefined) {
