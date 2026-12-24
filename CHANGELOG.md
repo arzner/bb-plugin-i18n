@@ -12,16 +12,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the settings form and the copy of the untranslated strings' panel
   without the Clipboard API read the document's members from its
   prototypes (#433).
-- The plugin reads the members of a node through `src/dom.ts` now, also
-  of the elements a selector of bb's markup found (#436): a form whose
+- The plugin reads the members of a node through `src/dom.ts` now, also of
+  the elements a selector of bb's markup found (#436): a form whose
   controls are named like one of its members is read as any other, not
   only on the paths #414 converted. A test runs TypeScript's checker over
   the plugin's modules and fails on a new direct read of a value whose
-  type may be a form or a document (a property, an index, a
-  destructuring, an `in`, a reflective read). bb's own pages read as
-  before: over the whole test suite the page after every step of the
-  translator is main's, but for flushes that changed nothing, and #409's
-  benchmark in Chrome shows no cost above its noise.
+  type may be a form or a document (a property, an index, a destructuring,
+  an `in`, a `for…in`, a reflective read; README's Development says what
+  it does not see). bb's own pages read as before: compared as #409 did,
+  over the whole test suite the page after every step of the translator
+  was main's, but for flushes that changed nothing, and #409's benchmark
+  in Chrome showed no cost above its noise.
 
 ## 0.12.126 (bb 0.52.0)
 
