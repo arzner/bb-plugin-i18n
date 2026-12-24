@@ -846,9 +846,16 @@ describe("summarySources and summaryMatcher (#280)", () => {
       expect(isTranslated(translation), translation).toBe(true);
       expect(isTranslation(english, translation), translation).toBe(true);
     }
-    // The words twice is no longer what the plugin writes; the counts of
-    // other words or without their words are no item of the list.
+    // The words twice is no longer what the plugin writes, so the pairing
+    // rejects it; coverage still reads it, each concept a part of its own,
+    // as it reads a wrong plural: a translation, not a right one.
     expect(isTranslation("Ran 1 command, ran 2 tools", "Ausgeführt: 1 Befehl; ausgeführt: 2 Tools")).toBe(false);
+    expect(isTranslated("Ausgeführt: 1 Befehl; ausgeführt: 2 Tools")).toBe(true);
+    // An item after a Latin letter takes ", ", never 、 (#472 review); the
+    // counts of other words or without their words are no item of the list.
+    expect(isTranslated("Ausgeführt: 1 Befehl、2 Tools")).toBe(false);
+    expect(isTranslated("Erkundet: 1 Datei; ausgeführt: 1 Befehl、2 Tools")).toBe(false);
+    expect(isTranslated("Ausgeführt: 1 Befehl, 2 Tools、1 Befehl")).toBe(false);
     expect(isTranslated("Ausgeführt: 1 Befehl, 2 Bilder")).toBe(false);
     expect(isTranslated("Ausgeführt: 1 Befehl; 2 Tools")).toBe(false);
     expect(isTranslated("Ausgeführt: 1 Befehl, ausgeführt: 2 Tools")).toBe(false);
@@ -888,8 +895,12 @@ describe("summarySources and summaryMatcher (#280)", () => {
     expect(translated("探索：3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
     expect(translated("3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
     expect(translated("探索：3個のファイル、1回の検索; 編集：2個のファイル")).toBe(false);
-    // Concepts with the same words before their counts: the words once (#470).
+    // Concepts with the same words before their counts: the words once
+    // (#470), the next item after 、 as after Han or kana, never ", ".
     expect(translated("編集：3個のファイル、2個のファイル")).toBe(true);
+    expect(translated("探索：1回の検索、編集：3個のファイル、2個のファイル")).toBe(true);
+    expect(translated("編集：3個のファイル, 2個のファイル")).toBe(false);
+    expect(translated("編集：3個のファイル、2個のファイル, 1個のファイル")).toBe(false);
     const translation = translationMatcher({
       entries: [],
       punctuation: TRAILING_PUNCTUATION.source,
@@ -1035,6 +1046,26 @@ describe("summaries of the shipped dictionaries (#280)", () => {
         expect(piece, summary).not.toBe(restOf(summary));
         expect(isTranslated(piece), piece).toBe(true);
         expect(isTranslation(restOf(summary), piece), piece).toBe(true);
+      }
+    });
+
+    it("reads a list's next item in a summary only after the separator the plugin writes there (#472 review)", () => {
+      // Only the summaries' own regexes: "Ran {name}" reads any text after its words.
+      const isSummary = translatedMatcher({
+        list: [],
+        punctuation: TRAILING_PUNCTUATION.source,
+        sources: summarySources({
+          patterns: PATTERNS[locale],
+          rows: ROWS[locale],
+          dictionary: DICTIONARIES[locale],
+          rules: workSummaryRules(locale),
+        }),
+      });
+      for (const summary of ["Ran 1 command, ran 2 tools", "Running 2 commands, running 1 subagent", "Explored 1 file, ran 1 command, ran 2 tools"]) {
+        const one = step(summary);
+        expect(isSummary(one), one).toBe(true);
+        const swapped = one.includes("、") ? one.replace(/、(?=\d)(?!.*、\d)/u, ", ") : one.replace(/, (?=\d)(?!.*, \d)/u, "、");
+        if (swapped !== one) expect(isSummary(swapped), swapped).toBe(false);
       }
     });
 

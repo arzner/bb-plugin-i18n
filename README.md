@@ -1895,6 +1895,9 @@ express that, so the language's templates read it concept by concept
   their noun («이미지 1장 확인함, 이미지 2장 생성함»). In a group's header
   the first concept's words are bb's verb's piece, so the concept after
   it names its own («Выполнено» + «1 команда; выполнено: 1 инструмент»).
+  bb 0.52 shows no such header of several concepts: only the rollup of a
+  running turn gathers them, and its row shows the latest step instead
+  (#378); a group of rows of one concept is "Ran" + "3 commands".
 - A summary so split is translated whole or not at all: where a concept
   has no template, it stays English, and no other template reads it
   ("Ran {name}" would take "2 commands, explored 1 file" for a name).

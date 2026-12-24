@@ -142,7 +142,7 @@ const SINGLE = [
   "Denied 2 file changes",
 ];
 
-/** What the plugin shows, as written down for three languages. */
+/** What the plugin shows, as written down for some languages. */
 const EXPECTED: Readonly<
   Record<
     string,
@@ -225,6 +225,61 @@ const EXPECTED: Readonly<
       ["Exploring 2 files, running 1 command", "探索中：", "2個のファイル、実行中：1件のコマンド"],
       ["Updating plan, exploring 1 file", "プランを", "更新中、探索中：1個のファイル"],
     ],
+  },
+  // The words neighbouring concepts share, named once in every language
+  // that starts its concepts with them (#470).
+  uk: {
+    step: "Вивчено: 3 файли, 1 пошук; змінено: 2 файли; виконано: 1 команда",
+    steps: {
+      "Ran 1 command, ran 1 tool": "Виконано: 1 команда, 1 інструмент",
+      "Ran 2 commands, ran 1 subagent": "Виконано: 2 команди, 1 субагент",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Вивчено: 1 файл; виконано: 1 команда, 2 інструменти",
+    },
+    headers: [],
+  },
+  es: {
+    step: "Explorado: 3 archivos, 1 búsqueda; 2 archivos editados; ejecutado: 1 comando",
+    steps: {
+      "Ran 2 commands, ran 1 subagent": "Ejecutado: 2 comandos, 1 subagente",
+      // A tool keeps «usada» (#396), so its words are not the command's.
+      "Ran 1 command, ran 1 tool": "Ejecutado: 1 comando; 1 herramienta usada",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Ejecutado: 1 subagente; 2 herramientas usadas; ejecutado: 1 paso de plugin",
+    },
+    headers: [],
+  },
+  "pt-BR": {
+    step: "Explorou 3 arquivos, 1 busca; 2 arquivos editados; executou 1 comando",
+    steps: {
+      "Ran 1 command, ran 1 tool": "Executou 1 comando, 1 ferramenta",
+      "Ran 2 commands, ran 1 subagent": "Executou 2 comandos, 1 subagente",
+      "Explored 1 file, ran 1 command, ran 2 tools": "Explorou 1 arquivo; executou 1 comando, 2 ferramentas",
+    },
+    headers: [],
+  },
+  // After Han the next item takes 、, as the items of a list.
+  "zh-CN": {
+    step: "已探索 3 个文件、1 次搜索，已编辑 2 个文件，已运行 1 条命令",
+    steps: {
+      "Ran 1 command, ran 1 tool": "已运行 1 条命令、1 个工具",
+      "Explored 1 file, ran 1 command, ran 2 tools": "已探索 1 个文件，已运行 1 条命令、2 个工具",
+    },
+    headers: [],
+  },
+  "zh-TW": {
+    step: "已探索 3 個檔案、1 次搜尋，已編輯 2 個檔案，已執行 1 個命令",
+    steps: {
+      "Ran 1 command, ran 1 tool": "已執行 1 個命令、1 個工具",
+      "Explored 1 file, ran 1 command, ran 2 tools": "已探索 1 個檔案，已執行 1 個命令、2 個工具",
+    },
+    headers: [],
+  },
+  // A Korean concept starts with its noun, so every one keeps its verb.
+  ko: {
+    step: "탐색함: 파일 3개, 검색 1회, 파일 2개 편집함, 명령 1개 실행함",
+    steps: {
+      "Ran 1 command, ran 1 tool": "명령 1개 실행함, 도구 1개 실행함",
+    },
+    headers: [],
   },
 };
 
