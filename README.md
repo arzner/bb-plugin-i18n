@@ -2786,7 +2786,9 @@ translates by the place's name hints around a name the page shows ("Install
 in `tools/livecheck-screens.mjs`, #452), also a title tooltip. It measures
 a label by the element whose own text it is, and a label whose words sit in
 a child element (a clamped `<p>` around a `<span>`) by the element that cuts
-it, listed apart (#72).
+it, listed apart (#72); bb's English of a cut label is laid out on the
+label's twin in a copy of the page's part around it, never in the page's
+own nodes, whose every change the plugin would take for bb's (#356).
 Every description of the plugin catalog is measured that way on the
 Plugins page, in a hidden copy of a card's description at each card width
 the page shows, also those on cards no screen shows (#448, the screens

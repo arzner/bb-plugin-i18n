@@ -1395,14 +1395,16 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
 }
 
 /**
- * In the page: `measure(twin)` of each of `fields` (`list`), on its twin in
- * a copy of the page around it in bb's English layout, as a Map; a field
- * without a twin is left out. A translated button beside a field takes the
- * room its English placeholder had, so the clipped-placeholder check
- * measures the English there (#336), with the twin's own font (a container
- * query may size it otherwise).
+ * In the page: `measure(twin, element)` of each element of `list`, on its
+ * twin in a copy of the page around it in bb's English layout, as a Map;
+ * an element without a twin is left out. A translated button beside a
+ * field takes the room its English placeholder had, so the
+ * clipped-placeholder check measures the English there (#336), with the
+ * twin's own font (a container query may size it otherwise); so does the
+ * clipped-label check measure a label's English (#356): never in the
+ * page's own nodes, whose every change the plugin's observer sees.
  *
- * The copy is of the field's root, its ancestor right in the body, built
+ * The copy is of the element's root, its ancestor right in the body, built
  * node by node in a document of its own (elements made by tag, not cloned:
  * nothing of a custom element's registry or `is` value comes along), with
  * bb's English in every text the plugin translated (`textOriginal(node)`,
@@ -1425,7 +1427,7 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * placeholders (`aria-label`, `title`, shown by CSS `attr()`) stay
  * translated, rules that match the root by its place among its siblings
  * or the body as a child of `<html>` (`html > body`) do not match the
- * copy, and a field in an open modal dialog, a popover or a fullscreen
+ * copy, and an element in an open modal dialog, a popover or a fullscreen
  * element (the top layer, laid out apart) has no twin.
  *
  * The copy keeps the page's state and code out of the page: its radio
@@ -1439,8 +1441,8 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * `<selectedcontent>`, an element with code of its own (a name defined as
  * a custom element, a prototype that is not its tag's: a built-in it
  * customizes) and an element with an open shadow root become empty boxes
- * of their size; nothing of these is read but their box. A field in one of
- * these, a root that is one, or a body that is one has no twin. What still
+ * of their size; nothing of these is read but their box. An element in one
+ * of these, a root that is one, or a body that is one has no twin. What still
  * can: a `url()` in a style of the copy (inline or a rule) loads again
  * where the resource is not cached, a closed shadow root of a plain
  * element is not seen, `id`s are there twice for the moment (a form of the
@@ -1617,9 +1619,9 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   };
   if (coded(body) || coded(html)) return results;
   const roots = new Map();
-  for (const field of list) {
-    const root = rootOf(field);
-    if (root && !coded(root)) roots.set(root, [...(roots.get(root) ?? []), field]);
+  for (const element of list) {
+    const root = rootOf(element);
+    if (root && !coded(root)) roots.set(root, (roots.get(root) ?? new Set()).add(element));
   }
   const token = Math.random().toString(36).slice(2);
   const displayOf = (node) => view.getComputedStyle(node).display;
@@ -1646,10 +1648,11 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       // one would load its imports again and come later in the cascade.
       if (name === "style") return [twin, false];
       if (namespace !== HTML) return [twin, true];
+      // An HTML element only: nothing else's HTML members are read.
+      if (measured.has(node)) twins.set(node, twin);
       if (is(node, fields)) {
         const original = placeholderOriginal(node);
         if (original !== undefined) setAttribute(twin, "placeholder", original);
-        if (measured.includes(node)) twins.set(node, twin);
       }
       if (name === "input" || name === "textarea" || name === "select") controls.push([node, twin, name]);
       return [twin, true];
@@ -1733,7 +1736,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     appendChild(box, second);
     try {
       prepend(html, box);
-      for (const field of measured) if (twins.has(field)) results.set(field, measure(twins.get(field)));
+      for (const element of measured) if (twins.has(element)) results.set(element, measure(twins.get(element), element));
     } finally {
       remove(box);
     }
@@ -2207,25 +2210,11 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     overflowY: style.overflowY,
   });
   const clippedBox = (element, style) => window.__i18nClipped(clipBox(element, style));
-  // `only`: the texts to put bb's English back into, else every one inside.
-  const englishFits = (element, style, only = null) => {
-    const swaps = [];
-    const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    let textNode;
-    while ((textNode = inner.nextNode())) {
-      if (only && !only.includes(textNode)) continue;
-      const original = originalOf(textNode);
-      if (original !== undefined) swaps.push([textNode, textNode.data, original]);
-    }
-    if (!swaps.length) return false;
-    try {
-      for (const [textNode, , original] of swaps) textNode.data = original;
-      return !clippedBox(element, style);
-    } finally {
-      for (const [textNode, saved] of swaps) if (textNode.data !== saved) textNode.data = saved;
-    }
-  };
-  const clipped = [];
+  // The labels cut with the translation, measured with bb's English below:
+  // `{ element, text, size, nested }`, `size` with the translation.
+  const cutLabels = [];
+  // The texts that get bb's English back in the copy: a label's own.
+  const english = new Set();
   const elements = scope
     ? roots.flatMap((root) => [root, ...dom.querySelectorAll(root, "*")])
     : [...dom.querySelectorAll(body, "*")];
@@ -2252,8 +2241,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box)) continue;
     cutOwn.push(element);
-    // Its size with the translation, before the English is swapped in.
-    if (englishFits(element, style)) clipped.push({ text: own, ...window.__i18nClipSize(box) });
+    // Every text in it gets bb's English back.
+    const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let textNode = inner.nextNode(); textNode; textNode = inner.nextNode()) english.add(textNode);
+    cutLabels.push({ element, text: own, size: window.__i18nClipSize(box), nested: false });
   }
   // Labels whose words sit in child elements (#72): the element that cuts
   // them has no translation of its own, and the child that holds it does
@@ -2266,12 +2257,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // cuts by design (`unclipped`). Deepest first; an element whose
   // translations of ours all lie in elements inside it that were measured
   // already (a clipped label of its own, or one found here) is not measured
-  // again. The same rule: counted where bb's English fits (`englishFits`
-  // puts it back into the label's own texts). Reported apart from the
-  // clipped labels (`nested`).
+  // again. The same rule: counted where bb's English fits (the label's own
+  // texts get it back). Reported apart from the clipped labels (`nested`).
   const NESTED_TEXTS = 3;
   const NESTED_WALK = 40;
-  const nested = [];
   const measured = [...cutOwn];
   // In an element measured before that lies inside `element`: an ancestor
   // measured by its own box is no measure of what holds a narrower box.
@@ -2302,9 +2291,31 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     if (!window.__i18nClipped(box) || ours.every((node) => measuredIn(element, node))) continue;
     measured.push(element);
     // bb's English in the label's own texts, not in an agent's words beside them.
-    if (englishFits(element, style, texts)) {
-      nested.push({ text: texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" "), ...window.__i18nClipSize(box) });
-    }
+    for (const node of texts) english.add(node);
+    const text = texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" ");
+    cutLabels.push({ element, text, size: window.__i18nClipSize(box), nested: true });
+  }
+  // bb's English of each cut label, measured on its twin in a copy of the
+  // page's part around it (`inEnglishLayout`, #356): putting it into the
+  // page's own nodes would make the plugin forget them (its observer sees
+  // every change, and a restored translation is bb's text for it then).
+  // A label without a twin (the top layer, inside an element with code of
+  // its own) has no English layout: its cut translation counts.
+  const labelFits = cutLabels.length
+    ? window.__i18nInEnglish(
+        cutLabels.map(({ element }) => element),
+        {
+          textOriginal: (node) => (english.has(node) ? originalOf(node) : undefined),
+          placeholderOriginal: () => undefined,
+          measure: (twin) => !clippedBox(twin, getComputedStyle(twin)),
+          fields,
+        },
+      )
+    : new Map();
+  const clipped = [];
+  const nested = [];
+  for (const { element, text, size, nested: inChild } of cutLabels) {
+    if (labelFits.get(element) ?? true) (inChild ? nested : clipped).push({ text, ...size });
   }
   // The placeholders the plugin translated, of the fields that show them
   // (empty and rendered), cut where the English was not (#336).

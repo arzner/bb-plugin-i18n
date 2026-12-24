@@ -1300,9 +1300,13 @@ async function settle(page) {
  * offsetParent); the screens keep their rule, so their numbers do not move.
  *
  * bb itself cuts some labels; a label counts as clipped only when the English
- * it replaced fits: the English goes back into every translated text node of
- * the element (window.__i18nOriginals) for one synchronous layout, then the
- * translation is restored. An element with a translation of its own is
+ * it replaced fits: measured on the label's twin in a copy of the page's
+ * part around it, with bb's English in the label's translated texts
+ * (window.__i18nOriginals), laid out apart from the page's body for one
+ * synchronous step (`inEnglishLayout` of tools/livecheck-screens.mjs,
+ * #356): the page's own nodes are never written, so the plugin forgets
+ * none of its translations; a label without a twin (the top layer) counts.
+ * An element with a translation of its own is
  * checked by its own text; a label whose words sit in child elements (a
  * clamped `<p>` around a `<span>`, #72) by the element that cuts it, when
  * that holds at most three texts. Those are reported apart (`nested`,

@@ -815,7 +815,9 @@ have the usage panel on the home screen, `home-usage`, #206). Both follow
 the same rules:
 
 - **Clipped labels**: shorten the translation and run the check again. A
-  label counts as clipped only where its English text would have fitted. The
+  label counts as clipped only where its English text would have fitted,
+  measured on a copy of the page's part around it with bb's English (#356;
+  the page itself is never written, the plugin keeps its translations). The
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
   of a plugin's details: its panel tab's title (whole in its tooltip) and

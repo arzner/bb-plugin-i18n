@@ -1,0 +1,178 @@
+// The clipped-label check of the live check against the plugin itself, in
+// Google Chrome (#356): bb's English of a cut label is measured on a copy
+// of the page's part around it, never in the page's own nodes, so the
+// plugin forgets none of its translations. The translator is bundled as
+// the plugin bundles it (esbuild). Without Chrome the tests are skipped,
+// except in CI.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { build } from "esbuild";
+import { beforeAll, describe, expect, it } from "vitest";
+
+import { chromeForFile } from "../vitest.chrome.ts";
+
+import { workSummaryRules } from "../src/patterns.ts";
+import { CONTEXT, DICTIONARIES, NAME_HINTS, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
+import {
+  ATTRIBUTE_PROTECTED_SELECTOR,
+  PROTECTED_BESIDES_QUEUED_ROW,
+  PROTECTED_SELECTOR,
+  TRAILING_PUNCTUATION,
+  TRANSLATE_NO,
+  TRANSLATE_YES,
+  USER_CONTENT_SELECTOR,
+} from "../src/translate.ts";
+import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { PLACEHOLDER_FIELDS, pageInputs, pageScript, scanPage } from "./livecheck-screens.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** The translator for a page: `window.__translator(locale)` starts one on the body. */
+const ENTRY = `
+import { approvalLabelsFor, contextFor, dictionaryFor, nameHintsFor, patternsFor, rowsFor } from "./src/engine.ts";
+import { Translator } from "./src/translator.ts";
+window.__translator = (locale) => {
+  const translator = new Translator({
+    dictionary: dictionaryFor(locale),
+    templates: patternsFor(locale),
+    approvalLabels: approvalLabelsFor(locale),
+    nameHints: nameHintsFor(locale),
+    context: contextFor(locale),
+    rows: rowsFor(locale),
+    root: document.body,
+    editorPlaceholders: [],
+  });
+  translator.start();
+  return translator;
+};
+`;
+
+/** What tools/livecheck.mjs gives the page of `locale`. */
+const scriptFor = (locale) =>
+  pageScript(
+    pageInputs({
+      dictionary: DICTIONARIES[locale],
+      context: CONTEXT[locale],
+      patterns: PATTERNS[locale],
+      rows: ROWS[locale],
+      nameHints: NAME_HINTS[locale],
+      punctuation: TRAILING_PUNCTUATION.source,
+      rules: workSummaryRules(locale),
+      locale,
+      engine: engineSource(root),
+      protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+      dom: domSource(root),
+    }),
+  );
+
+const SCAN = [USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, null, null, PLACEHOLDER_FIELDS, ATTRIBUTE_PROTECTED_SELECTOR];
+
+/** One line cut with an ellipsis (`truncate`). */
+const TRUNCATE = "display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 14px sans-serif";
+
+const chrome = chromeForFile();
+let bundle = "";
+
+beforeAll(async () => {
+  if (chrome.browser === null) return;
+  const result = await build({
+    stdin: { contents: ENTRY, resolveDir: root, loader: "ts", sourcefile: "livecheck-labels-entry.ts" },
+    bundle: true,
+    write: false,
+    format: "iife",
+    logLevel: "silent",
+  });
+  bundle = result.outputFiles[0].text;
+}, 60_000);
+
+/** A page of bb's English in `locale` with the check's page script and the plugin started, settled. */
+async function translated(page, html, locale) {
+  await page.setContent(html);
+  // The check's init script comes before the plugin, as on the throwaway bb.
+  await page.addScriptTag({ content: scriptFor(locale) });
+  await page.addScriptTag({ content: bundle });
+  await page.evaluate((locale) => {
+    window.__plugin = window.__translator(locale);
+  }, locale);
+  await settle(page);
+}
+
+/** The plugin's batch and the check's records, done. */
+async function settle(page) {
+  await page.evaluate(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    window.__plugin.flush();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+}
+
+describe("scanPage measures bb's English of a cut label on a copy (#356)", () => {
+  it("leaves the page and the plugin's translations as they were: «Todo» stays bb's «All»", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      // The thread list's filter: bb's "All" is «Todo» in Spanish, itself an
+      // English key of bb's (the tasks plugin's status, «Pendiente»).
+      await translated(
+        page,
+        `<!doctype html><html><body><main><div style="display: flex; width: 400px">` +
+          `<span id="all" style="${TRUNCATE}; width: 10px">All</span><button id="save" type="button">Save</button>` +
+          `</div></main></body></html>`,
+        "es",
+      );
+      const before = await page.evaluate(() => ({
+        all: document.getElementById("all").textContent,
+        save: document.getElementById("save").textContent,
+        stats: window.__plugin.stats(),
+        recorded: window.__i18nOriginals.get(document.getElementById("all").firstChild)?.original,
+      }));
+      expect(before).toMatchObject({ all: "Todo", save: "Guardar", recorded: "All" });
+      const html = await page.evaluate(() => document.body.innerHTML);
+
+      // Cut with the translation and in English too: not reported, and measured.
+      const { clipped } = await page.evaluate(scanPage, SCAN);
+      expect(clipped).toEqual([]);
+      await settle(page);
+
+      const after = await page.evaluate(() => ({
+        all: document.getElementById("all").textContent,
+        save: document.getElementById("save").textContent,
+        stats: window.__plugin.stats(),
+        html: document.body.innerHTML,
+        bodies: document.documentElement.querySelectorAll(":scope > body").length,
+      }));
+      // Nothing of the page changed, and the plugin still knows its «Todo».
+      expect(after).toEqual({ all: "Todo", save: "Guardar", stats: before.stats, html, bodies: 1 });
+      // The plugin still takes bb's writes as before.
+      await page.evaluate(() => {
+        document.getElementById("save").firstChild.data = "Cancel";
+      });
+      await settle(page);
+      expect(await page.evaluate(() => document.getElementById("save").textContent)).toBe("Cancelar");
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("reports a translation cut where bb's English fits its twin, and not where it is cut too", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await translated(
+        page,
+        `<!doctype html><html><body><main>` +
+          `<span id="fits" style="${TRUNCATE}; width: 60px">Archive</span>` +
+          `<span id="cut" style="${TRUNCATE}; width: 20px">Archive</span>` +
+          `</main></body></html>`,
+        "de",
+      );
+      const { clipped } = await page.evaluate(scanPage, SCAN);
+      expect(await page.evaluate(() => document.getElementById("fits").textContent)).toBe("Archivieren");
+      expect(clipped).toEqual([{ text: "Archivieren", width: 60, needed: expect.any(Number) }]);
+      expect(clipped[0].needed).toBeGreaterThan(60);
+    } finally {
+      await page.close();
+    }
+  });
+});
