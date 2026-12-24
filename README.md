@@ -3527,7 +3527,18 @@ section.
   notifications' hint, Storage & retention's disk space, Tasks' Active and
   Manage tabs, agent threads, a missing task and an attachment that did
   not upload, MCP connections' heading for screen readers, the composer's
-  worktree chip with bb's "default"). Where the value
+  worktree chip with bb's "default"). A plugin update that bb blocks reads
+  whole in every shape bb writes (#479): bb's reason (the plugin's
+  `engines.bb` or `engines.bbPluginSdk` that this bb does not meet or that
+  is invalid, or, with no reason, "<version> isn’t compatible with this
+  bb."), the installed version as a fixed slot, and bb's " remains
+  installed. Keep using it …", a row per reason; a reason no row knows
+  leaves the paragraph English whole, also a range with a space at its
+  edge, which no row's name takes. Templates read the range upgrade's line
+  with a reason ("<reason> <version> remains installed.", one text); no
+  template reads a reason alone, which would read in the paragraph where
+  its row does not, so the other reasons under "Other requirements" stay
+  English, each a line of its own. Where the value
   is bb's own label (a command's title under Settings → Keyboard shortcuts)
   or bb's words in a link (the first run's "your browser"), a row would
   keep it English, so context entries translate the pieces around it

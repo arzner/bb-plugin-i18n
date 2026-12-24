@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 859 |
+| templates | 863 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 51 |
-| sentences translated as one unit | 204 |
+| sentences translated as one unit | 209 |
 | window titles | 45 |
 
 ## Strings
@@ -539,6 +539,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | `{name}`에 설치되었습니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. |
 | Installed the bb CLI skills on `{name}` | `{name}`에 bb CLI 스킬을 설치함 |
 | It isn’t compatible with this bb. `{name}` remains installed. | 이 bb와 호환되지 않습니다. `{name}` 버전이 설치된 상태로 유지됩니다. |
+| Requires bb `{name}`, running bb is `{name2}`. `{name3}` remains installed. | 필요한 bb: `{name}`, 실행 중인 bb: `{name2}`. `{name3}` 버전이 설치된 상태로 유지됩니다. |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. `{name3}` remains installed. | 필요한 bb 플러그인 SDK: `{name}`, 실행 중인 SDK: `{name2}`. `{name3}` 버전이 설치된 상태로 유지됩니다. |
+| Declares invalid engines.bb range "`{name}`". `{name2}` remains installed. | 잘못된 engines.bb 범위를 선언했습니다: "`{name}`". `{name2}` 버전이 설치된 상태로 유지됩니다. |
+| Declares invalid engines.bbPluginSdk range "`{name}`". `{name2}` remains installed. | 잘못된 engines.bbPluginSdk 범위를 선언했습니다: "`{name}`". `{name2}` 버전이 설치된 상태로 유지됩니다. |
 | Kept as direct installs: `{name}` | 직접 설치로 유지됨: `{name}` |
 | Last refresh failed: {message} | 마지막 새로 고침 실패: {message} |
 | Line `{n}`: expected NAME=value. | `{n}`번째 줄: NAME=value 형식이어야 합니다. |
@@ -1627,6 +1631,11 @@ Lines of the English column are spellings of the same sentence.
 | MCP in │ this project | 이 │ 프로젝트의 MCP | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 | Branch from: │ default | 분기 기준: │ 기본값 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 | Reuse: │ default | 재사용: │ 기본값 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| `{name}` isn’t compatible with this bb. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | `{name}` 버전은 이 bb와 호환되지 않습니다. │ \[…\] │ 버전이 설치된 상태로 유지됩니다. 이 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요. | a plugin's page, an update that bb blocks: bb's reason ("the version bb blocks, when the server gives no reason") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb `{name}`, running bb is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 필요한 bb: `{name}`, 실행 중인 bb: `{name2}`. │ \[…\] │ 버전이 설치된 상태로 유지됩니다. 이 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요. | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 필요한 bb 플러그인 SDK: `{name}`, 실행 중인 SDK: `{name2}`. │ \[…\] │ 버전이 설치된 상태로 유지됩니다. 이 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요. | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bb range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 잘못된 engines.bb 범위를 선언했습니다: "`{name}`". │ \[…\] │ 버전이 설치된 상태로 유지됩니다. 이 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요. | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bbPluginSdk range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 잘못된 engines.bbPluginSdk 범위를 선언했습니다: "`{name}`". │ \[…\] │ 버전이 설치된 상태로 유지됩니다. 이 버전을 계속 사용하고, 호환되는 플러그인 버전이 나오면 다시 확인하세요. | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
 
 ## Window titles
 

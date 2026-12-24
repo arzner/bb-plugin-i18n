@@ -15,6 +15,23 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   build ships the fragments to the engine (`EXCLUDED_FRAGMENTS`), and
   `src/excluded-fragments.test.ts` checks every fragment in every
   language: no template and no entry reads it, alone on the page too.
+- A plugin update that bb blocks reads in one language (#479): bb's reason
+  ("Requires bb >=0.53.0, running bb is 0.52.0.", the plugin SDK's, an
+  invalid `engines.bb` or `engines.bbPluginSdk`, or "<version> isn’t
+  compatible with this bb." without one) + the installed version + bb's
+  " remains installed. Keep using it and check again when a compatible
+  plugin version is available.", a fragment of `dict/exclude.json`. A row
+  per reason reads the paragraph, the versions as written; a reason no row
+  knows leaves it English whole. The reasons are the server's
+  (`evaluateCompatibility`), so neither the snapshot nor the gate test saw
+  them. Templates read the same reasons on the range upgrade's line
+  ("<reason> <version> remains installed.", one text), which read half
+  translated beside bb's translated line about the release. No template
+  reads a reason alone: it would read in the paragraph where the row does
+  not (a range with a space at its edge), so the other reasons under
+  "Other requirements" stay English, each a line of its own.
+  `src/blocked-update.test.ts` reads
+  them on bb 0.52.0's markup in all nine languages.
 
 ## 0.12.133 (bb 0.52.0)
 

@@ -80,8 +80,9 @@ const COUNTS = [1, 2, 5, 21];
  * reasons, #421).
  */
 // Product names and abbreviations every glossary keeps as written (rule 1):
-// "Git" and "CLI" in the lines split around a value (#474).
-const NAMES = ["Git", "CLI", "MCP"];
+// "Git" and "CLI" in the lines split around a value (#474), "SDK" in a
+// blocked update's reason (#479).
+const NAMES = ["Git", "CLI", "MCP", "SDK"];
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   // Spanish and Brazilian Portuguese spell these words as English does
   // ("apps", "https", "local", "terminal", "web", "marketplace", "tokens"
@@ -117,11 +118,16 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
  * English before its words are looked for in the translation: a command in
  * backticks (bb connect's reason "Run `bb connect unexpose 5173 --host
  * host_2` to prune this share.", #421), the product's name "bb connect"
- * and its section in Settings > Machines ("via Connect"). The command's
- * survival is checked in server-text-leftovers.test.ts.
+ * and its section in Settings > Machines ("via Connect"), and a plugin
+ * manifest's field ("engines.bb" in a blocked update's reason, #479). The
+ * command's survival is checked in server-text-leftovers.test.ts.
  */
 function keptAsWritten(english: string): string {
-  return english.replace(/`[^`]*`/g, " ").replace(/\bbb connect\b/g, " ").replace(/\bvia Connect\b/g, "via");
+  return english
+    .replace(/`[^`]*`/g, " ")
+    .replace(/\bbb connect\b/g, " ")
+    .replace(/\bvia Connect\b/g, "via")
+    .replace(/\bengines\.\w+/g, " ");
 }
 
 /**

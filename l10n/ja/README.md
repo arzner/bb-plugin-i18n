@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 854 |
+| templates | 858 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 56 |
-| sentences translated as one unit | 194 |
+| sentences translated as one unit | 199 |
 | window titles | 45 |
 
 ## Strings
@@ -534,6 +534,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | `{name}` にインストール済みです。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。 |
 | Installed the bb CLI skills on `{name}` | `{name}` に bb CLI のスキルをインストールしました |
 | It isn’t compatible with this bb. `{name}` remains installed. | この bb と互換性がありません。`{name}` がインストールされたままです。 |
+| Requires bb `{name}`, running bb is `{name2}`. `{name3}` remains installed. | bb `{name}` が必要です。実行中の bb は `{name2}` です。`{name3}` がインストールされたままです。 |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. `{name3}` remains installed. | bb プラグイン SDK `{name}` が必要です。実行中の SDK は `{name2}` です。`{name3}` がインストールされたままです。 |
+| Declares invalid engines.bb range "`{name}`". `{name2}` remains installed. | 無効な engines.bb の範囲 "`{name}`" が宣言されています。`{name2}` がインストールされたままです。 |
+| Declares invalid engines.bbPluginSdk range "`{name}`". `{name2}` remains installed. | 無効な engines.bbPluginSdk の範囲 "`{name}`" が宣言されています。`{name2}` がインストールされたままです。 |
 | Kept as direct installs: `{name}` | 直接インストールとして保持：`{name}` |
 | Last refresh failed: {message} | 最後の更新に失敗しました：{message} |
 | Line `{n}`: expected NAME=value. | `{n}`行目：NAME=value の形式が必要です。 |
@@ -1617,6 +1621,11 @@ Lines of the English column are spellings of the same sentence.
 | MCP in │ this project | このプロジェクトの MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
 | Branch from: │ default | ブランチ元： │ デフォルト | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 | Reuse: │ default | 再利用： │ デフォルト | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| `{name}` isn’t compatible with this bb. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | `{name}` はこの bb と互換性がありません。 │ \[…\] │ がインストールされたままです。引き続き使用し、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that bb blocks: bb's reason ("the version bb blocks, when the server gives no reason") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb `{name}`, running bb is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | bb `{name}` が必要です。実行中の bb は `{name2}` です。 │ \[…\] │ がインストールされたままです。引き続き使用し、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Requires bb plugin SDK `{name}`, running SDK is `{name2}`. │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | bb プラグイン SDK `{name}` が必要です。実行中の SDK は `{name2}` です。 │ \[…\] │ がインストールされたままです。引き続き使用し、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that bb blocks: bb's reason ("the plugin's engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bb range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 無効な engines.bb の範囲 "`{name}`" が宣言されています。 │ \[…\] │ がインストールされたままです。引き続き使用し、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bb") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
+| Declares invalid engines.bbPluginSdk range "`{name}`". │ \[…\] │ remains installed. Keep using it and check again when a compatible plugin version is available. | 無効な engines.bbPluginSdk の範囲 "`{name}`" が宣言されています。 │ \[…\] │ がインストールされたままです。引き続き使用し、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that bb blocks: bb's reason ("an invalid engines.bbPluginSdk") + " " + the installed version + " remains installed. Keep using it and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written, a reason no row knows leaves the paragraph English whole (#479) |
 
 ## Window titles
 
