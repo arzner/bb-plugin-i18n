@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "912829b44c4b73eeb865aaab411ca437d426c1a4",
- "run": 51641523013,
- "date": "2026-12-24T18:37:01.590Z",
+ "commit": "f71e74cdc50c2e9450281cde93d6dada35368a9f",
+ "run": 51655520376,
+ "date": "2026-12-24T20:09:39.619Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
@@ -34,8 +34,8 @@
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 74.5,
-   "translatedNodes": 1619,
+   "coverage": 74.8,
+   "translatedNodes": 1642,
    "englishNodes": 554,
    "screens": 35,
    "clipped": 0
@@ -149,12 +149,12 @@
     "opened": 75
    },
    "es": {
-    "coverage": 92.3,
-    "translatedNodes": 228,
+    "coverage": 92.4,
+    "translatedNodes": 232,
     "englishNodes": 19,
-    "screens": 71,
+    "screens": 75,
     "clipped": 0,
-    "opened": 71
+    "opened": 75
    },
    "ja": {
     "coverage": 94.4,
@@ -173,12 +173,12 @@
     "opened": 75
    },
    "pt-BR": {
-    "coverage": 93.1,
-    "translatedNodes": 230,
+    "coverage": 93.2,
+    "translatedNodes": 234,
     "englishNodes": 17,
-    "screens": 71,
+    "screens": 75,
     "clipped": 0,
-    "opened": 71
+    "opened": 75
    },
    "ru": {
     "coverage": 94.4,
@@ -295,9 +295,9 @@
   "de": [
    "GitHub",
    "Skills",
-   "Account Pooler",
    "Plugins",
    "Threads",
+   "Account Pooler",
    "bb account",
    "BB guide",
    "bb connect",
@@ -328,22 +328,21 @@
   ],
   "es": [
    "GitHub",
-   "Plugins",
    "Account Pooler",
+   "Plugins",
    "Experimental",
    "bb account",
    "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "Worktree",
    "General",
    "BB Official",
    "bb cloud AI",
+   "Auto",
    "Open {name}",
    "Plugin Guide",
-   "Auto",
-   "Listed",
    "Plan",
    "Plugin",
    "Claude Code",
@@ -353,18 +352,17 @@
   "ja": [
    "GitHub",
    "Account Pooler",
-   "BB guide",
    "bb account",
+   "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "BB Official",
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
-   "Codex",
-   "GitHub Copilot"
+   "Codex"
   ],
   "ko": [
    "GitHub",
@@ -384,8 +382,8 @@
   ],
   "pt-BR": [
    "GitHub",
-   "Account Pooler",
    "Plugins",
+   "Account Pooler",
    "Experimental",
    "bb account",
    "BB guide",
@@ -393,14 +391,15 @@
    "bb harness",
    "Git",
    "Worktree",
+   "Menu",
    "BB Official",
    "bb cloud AI",
-   "Menu",
    "Open {name}",
    "Plugin Guide",
    "Auto",
    "Listed",
    "Plugin",
+   "Claude",
    "Claude Code",
    "Codex",
    "Status"
@@ -413,10 +412,10 @@
    "bb connect",
    "bb harness",
    "Git",
-   "BB Official",
    "bb cloud AI",
-   "Open {name}",
+   "BB Official",
    "Plugin Guide",
+   "Open {name}",
    "Claude Code",
    "Codex"
   ],
@@ -432,7 +431,6 @@
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
-   "Listed",
    "Claude Code",
    "Codex"
   ],
@@ -441,9 +439,9 @@
    "Account Pooler",
    "bb account",
    "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "BB Official",
    "bb cloud AI",
    "Open {name}",
