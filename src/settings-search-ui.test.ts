@@ -419,6 +419,20 @@ describe("settings search in the sidebar", () => {
     expect(document.activeElement).toBe(bb.field);
   });
 
+  it("passes over a click dispatched on a label's text, and keeps working", () => {
+    const bb = new FakeSidebar();
+    start(locale);
+    const query = busyQuery();
+    bb.type(query);
+    search!.flush();
+    const hits = search!.listed();
+    const label = rows()[2]!.querySelector("[data-english]")!;
+    label.firstChild!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(bb.field.value).toBe(query);
+    label.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(bb.field.value).toBe(hits[2]!.query);
+  });
+
   it("cancels a pending frame without touching timers of the same number", () => {
     const bb = new FakeSidebar();
     const cleared = vi.spyOn(window, "clearTimeout");
