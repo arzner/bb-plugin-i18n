@@ -25,7 +25,10 @@
  * over the sources and names the few exceptions. `maybe` holds the reads
  * of an optional chain (`node?.member`). A query by an HTML or an SVG tag
  * (`querySelector(element, "svg")`) is typed as lib.dom types it; by a
- * MathML tag, which the plugin does not query, it gives an `Element`.
+ * MathML tag or a deprecated HTML one (`font`), which the plugin does not
+ * query, it gives an `Element`. `addEventListener` types a document's and
+ * an HTML element's events; an SVG element's listener gets an `Event`, a
+ * form's `this` is an `HTMLElement`.
  *
  * The module has no imports: the live check runs it in the page too
  * (tools/livecheck-engine.mjs), inlined in src/queued-status.ts and for

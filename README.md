@@ -2812,19 +2812,24 @@ gave), a window, a record of the plugin's. `src/dom-reads.test.ts` runs
 TypeScript's checker over the project's modules and fails on a direct
 read of a value whose type may be a form or a document: an interface of
 lib.dom on the form's or the document's prototype chain (`Element`,
-`ChildNode`, `HTMLDocument`, …), also as a type parameter's constraint,
-in a union or an intersection, or a type built from lib.dom's members
-that one fits (`Pick<Document, "body">`). A read there is a property
-access, an index, a destructuring, an `in` or a reflective read
-(`Reflect.get`, `Object.hasOwn`, …). The lint goes by the types: a value
-typed `any`, or by a type of the plugin's own that a form happens to fit,
-is not seen. It names the files it leaves out (`src/dom.ts`, the plugin's
-own React panel). jsdom has no named properties:
+`ChildNode`, `HTMLDocument`, …), a class that extends a form, also as a
+type parameter's constraint, in `Readonly` and its kin, in a union or an
+intersection, or a type built from lib.dom's members that one fits
+(`Pick<Document, "body">`). A read there is a property access, an index,
+a destructuring (by its source, nested with its default), an `in`, a
+`for…in` or one of the reflective reads the test lists (`Reflect.get`,
+`Object.hasOwn`, `Object.prototype.hasOwnProperty.call`, …). The lint
+goes by the types: a value typed `any`, or by a type of the plugin's
+own that a form happens to fit, and a reflective read under another
+name are not seen. It names the files it leaves out (`src/dom.ts`, the
+plugin's own React panel). jsdom has no named properties:
 `src/form-controls.test.ts` stands in with own getters. In Chrome,
-`src/form-controls-chrome.test.ts` names a form's controls and
-`src/document-names-chrome.test.ts` a page's images after every member,
-and both check what their pages go through: walks, climbs, queries, a
-dialog's title found by id, the window title, the stylesheets. A test
+`src/form-controls-chrome.test.ts` names a form's controls after every
+member of a form but `constructor` and checks the translator's walks and
+climbs on start, as bb adds the page and as bb writes it anew;
+`src/document-names-chrome.test.ts` names a page's images after every
+member of the document but `constructor` and checks the same with a
+dialog's title found by id, the window title and both stylesheets. A test
 that counts or replaces a member does so on the prototype
 (`Document.prototype.createTreeWalker`), where `src/dom.ts` reads it. The
 live check's scan reads the page the same way (#361).
@@ -3239,12 +3244,15 @@ section.
   whose forms or images are named like a member of the document
   (`createTreeWalker`, `body`) are read as any other: the plugin reads
   their members through the prototypes (#414, #436, #433), as far as the
-  [lint](#development) sees its reads. Should a read still fail near a
-  form whose controls hide one of its members, that text, hint or row is
-  left as bb wrote it and the error goes to the console (`reportError`);
-  the rest of the form and of the page is translated. An error with no
-  such form near, also one a named image of the document would cause,
-  ends the work in progress as any other error of the plugin.
+  [lint](#development) sees its reads. Should a read still fail on a
+  page that holds a form whose controls hide one of its members (the
+  translator looks for one in the whole page, or the subtree off it,
+  once something failed, and remembers a form it found), the node, the
+  subtree or the step it was at is left as bb wrote it and the error goes
+  to the console (`reportError`); the rest of the page is translated. An
+  error on a page without such a form, also one a named image of the
+  document would cause, ends the work in progress as any other error of
+  the plugin.
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
