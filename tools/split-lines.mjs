@@ -124,7 +124,12 @@ function isCacheMaker(node) {
   // The compiler's runtime, imported: `Z.c` of a module's namespace, or a
   // `c` / `_c` that no function around the call binds (a parameter `c` is
   // any function).
-  if (ts.isPropertyAccessExpression(callee)) return callee.name.text === "c" && ts.isIdentifier(unwrap(callee.expression));
+  if (ts.isPropertyAccessExpression(callee)) {
+    const namespace = unwrap(callee.expression);
+    if (callee.name.text !== "c" || !ts.isIdentifier(namespace)) return false;
+    const scope = declaringScope(namespace, namespace.text);
+    return scope === null || ts.isSourceFile(scope);
+  }
   if (!ts.isIdentifier(callee) || (callee.text !== "c" && callee.text !== "_c")) return false;
   const scope = declaringScope(callee, callee.text);
   return scope === null || ts.isSourceFile(scope);
@@ -238,8 +243,8 @@ function indexAssignments(file) {
   };
   const visit = (node) => {
     // A parameter holds what the caller passes before any assignment: a value.
-    if (ts.isParameter(node) && ts.isIdentifier(node.name)) {
-      add(declaringScope(node.name, node.name.text), node.name.text, node);
+    if (ts.isParameter(node)) {
+      for (const name of boundNames(node.name)) add(declaringScope(name, name.text), name.text, node);
     }
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
       add(declaringScope(node.name, node.name.text), node.name.text, node.initializer);
@@ -256,6 +261,15 @@ function indexAssignments(file) {
   };
   visit(file);
   return index;
+}
+
+/** The identifiers a binding binds: a name, or every name of a destructuring pattern. */
+function boundNames(binding, into = []) {
+  if (ts.isIdentifier(binding)) into.push(binding);
+  else if (ts.isObjectBindingPattern(binding) || ts.isArrayBindingPattern(binding)) {
+    for (const element of binding.elements) if (!ts.isOmittedExpression(element)) boundNames(element.name, into);
+  }
+  return into;
 }
 
 /** A name's declaration as a key (its declaring scope and the name): two namesakes are two bindings. */

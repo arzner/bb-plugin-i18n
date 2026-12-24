@@ -83,6 +83,18 @@ describe("linesOf", () => {
     ]);
   });
 
+  it("takes a destructured parameter's own value too, and no parameter's `c` for the cache", () => {
+    expect(lines("function f({h}){if(!h)h=`your browser`;return q(`p`,{children:[`Open `,h]})}")).toEqual([
+      ["Open ", VALUE],
+      ["Open ", "your browser"],
+    ]);
+    const source = "function f(api){let hosts=api.c(2),h=hosts[0];if(!h)h=`your browser`;return q(`p`,{children:[`Open `,h]})}";
+    expect(lines(source)).toEqual([
+      ["Open ", VALUE],
+      ["Open ", "your browser"],
+    ]);
+  });
+
   it("reads a router's link (`to`) as a link", () => {
     // bb 0.52's Settings → Mobile without a route (AddMachineDialog).
     expect(lines("(0,G.jsxs)(`p`,{children:[`Set one up in`,` `,(0,G.jsx)(t,{to:y({section:`machines`}),children:`Settings → Machines`}),`.`]})")).toEqual([
