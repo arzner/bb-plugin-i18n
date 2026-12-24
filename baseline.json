@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "283d256611c71217820b6d5e4697679b3f3d4b87",
- "run": 51541542351,
- "date": "2026-12-24T08:22:49.193Z",
+ "commit": "aac911edd1b8360096bbee5b98730a594ccc5e2f",
+ "run": 51561073471,
+ "date": "2026-12-24T10:18:13.240Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
@@ -297,12 +297,12 @@
    "Skills",
    "Plugins",
    "Account Pooler",
-   "bb account",
    "Threads",
+   "bb account",
    "BB guide",
-   "Git",
    "bb connect",
    "bb harness",
+   "Git",
    "Workflows",
    "Worktree",
    "Browser",
@@ -340,13 +340,14 @@
    "General",
    "BB Official",
    "bb cloud AI",
-   "Auto",
-   "Open {name}",
    "Plugin Guide",
+   "Open {name}",
+   "Auto",
    "Plan",
    "Plugin",
    "Claude Code",
    "Codex",
+   "Listed",
    "Panel"
   ],
   "ja": [
@@ -372,35 +373,36 @@
    "bb connect",
    "bb harness",
    "Git",
-   "BB Official",
    "bb cloud AI",
-   "Open {name}",
+   "BB Official",
    "Plugin Guide",
-   "Listed",
+   "Open {name}",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "Listed"
   ],
   "pt-BR": [
    "GitHub",
    "Plugins",
    "Account Pooler",
-   "bb account",
    "Experimental",
+   "bb account",
    "BB guide",
    "bb connect",
    "bb harness",
    "Git",
    "Worktree",
+   "Menu",
    "BB Official",
    "bb cloud AI",
-   "Menu",
    "Open {name}",
    "Plugin Guide",
    "Auto",
-   "Listed",
    "Plugin",
+   "Claude",
    "Claude Code",
    "Codex",
+   "Listed",
    "Status"
   ],
   "ru": [
@@ -416,25 +418,22 @@
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
-   "Codex",
-   "GitHub Copilot"
+   "Codex"
   ],
   "uk": [
    "GitHub",
    "Account Pooler",
    "bb account",
-   "bb harness",
    "BB guide",
    "bb connect",
+   "bb harness",
    "Git",
    "BB Official",
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
-   "GitHub Copilot",
    "Claude Code",
-   "Codex",
-   "Listed"
+   "Codex"
   ],
   "zh-CN": [
    "GitHub",
@@ -463,9 +462,9 @@
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
-   "Listed",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "Listed"
   ]
  }
 }
