@@ -24,6 +24,7 @@
  *   Where bb's markup differs, nothing is hidden and the fields'
  *   descriptions point to the section.
  */
+import * as dom from "./dom.js";
 import { messagesFor } from "./messages.js";
 
 const en = messagesFor(null);
@@ -53,11 +54,11 @@ export function hidingRule(): string {
 }
 
 function ensureStyle(document: Document): void {
-  if (document.getElementById(STYLE_ID) !== null) return;
-  const style = document.createElement("style");
+  if (dom.getElementById(document, STYLE_ID) !== null) return;
+  const style = dom.createElement(document, "style");
   style.id = STYLE_ID;
   style.textContent = hidingRule();
-  document.head.appendChild(style);
+  dom.head(document).appendChild(style);
 }
 
 /** bb 0.52's settings search: its location state and the flash of the target. */
@@ -75,10 +76,10 @@ function searchedLabel(window: Window | null): string | null {
 }
 
 function giveBack(row: Element): void {
-  const label = row.getAttribute(RELEASED_ANCHOR);
+  const label = dom.attribute(row, RELEASED_ANCHOR);
   if (label === null) return;
-  row.setAttribute("data-settings-anchor", label);
-  row.removeAttribute(RELEASED_ANCHOR);
+  dom.setAttribute(row, "data-settings-anchor", label);
+  dom.removeAttribute(row, RELEASED_ANCHOR);
 }
 
 /**
@@ -92,43 +93,43 @@ function giveBack(row: Element): void {
  * flashed it), it is taken to the section's control with the same anchor.
  */
 export function hideBbSettingsForm(section: Element): () => void {
-  const document = section.ownerDocument;
+  const document = dom.ownerDocument(section);
   ensureStyle(document);
-  const detail = section.closest(PLUGIN_DETAIL_SELECTOR);
+  const detail = dom.closest(section, PLUGIN_DETAIL_SELECTOR);
   if (detail === null) return () => undefined;
   const released = new Set<Element>();
   let searchMoved = false;
   const release = () => {
-    const branch = Array.from(detail.children).find((child) => child.contains(section));
+    const branch = Array.from(dom.children(detail)).find((child) => dom.contains(child, section));
     // A row bb moved next to the section (into one wrapper) gets its anchor
     // back: the rule would hide the wrapper, and the section with it.
     for (const row of released) {
-      if (branch !== undefined && !branch.contains(row) && detail.contains(row)) continue;
+      if (branch !== undefined && !dom.contains(branch, row) && dom.contains(detail, row)) continue;
       giveBack(row);
       released.delete(row);
     }
     const hit = new Set<string>();
-    for (const row of Array.from(detail.querySelectorAll("[data-settings-anchor]"))) {
-      if (branch === undefined || branch.contains(row)) continue;
-      const label = row.getAttribute("data-settings-anchor");
+    for (const row of Array.from(dom.querySelectorAll(detail, "[data-settings-anchor]"))) {
+      if (branch === undefined || dom.contains(branch, row)) continue;
+      const label = dom.attribute(row, "data-settings-anchor");
       if (label === null || !LABELS.includes(label)) continue;
-      row.setAttribute(RELEASED_ANCHOR, label);
-      row.removeAttribute("data-settings-anchor");
+      dom.setAttribute(row, RELEASED_ANCHOR, label);
+      dom.removeAttribute(row, "data-settings-anchor");
       // bb flashes the row its search scrolled to (not on a back navigation).
-      if (row.classList.contains(SEARCH_FLASH)) hit.add(label);
-      row.classList.remove(SEARCH_FLASH);
+      if (dom.classList(row).contains(SEARCH_FLASH)) hit.add(label);
+      dom.classList(row).remove(SEARCH_FLASH);
       released.add(row);
     }
-    const searched = searchedLabel(document.defaultView);
+    const searched = searchedLabel(dom.defaultView(document));
     if (searchMoved || searched === null || !hit.has(searched)) return;
-    const target = Array.from(section.querySelectorAll<HTMLElement>("[data-settings-anchor]")).find(
-      (element) => element.dataset.settingsAnchor === searched,
+    const target = Array.from(dom.querySelectorAll<HTMLElement>(section, "[data-settings-anchor]")).find(
+      (element) => dom.dataset(element).settingsAnchor === searched,
     );
     if (target === undefined) return;
     searchMoved = true;
-    target.scrollIntoView({ block: "center" });
-    target.classList.add(SEARCH_FLASH);
-    setTimeout(() => target.classList.remove(SEARCH_FLASH), SEARCH_FLASH_MS);
+    dom.scrollIntoView(target, { block: "center" });
+    dom.classList(target).add(SEARCH_FLASH);
+    setTimeout(() => dom.classList(target).remove(SEARCH_FLASH), SEARCH_FLASH_MS);
   };
   release();
   // bb renders its rows when its settings arrive, and again on a reload.
