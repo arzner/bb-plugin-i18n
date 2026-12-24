@@ -11,10 +11,11 @@
  * the function assigns it, also through the React compiler's cache
  * (`t[3] === a ? c = t[4] : (c = …, t[3] = a, t[4] = c)`): bb's first-run
  * sign-in hint is "Sign in " + `h` + ", then paste the code it shows you."
- * with `h` a fragment of "on " and a link. A fragment and an inline element
- * (`span`, `strong`, `code`, a link, a component) are part of the line; a
- * block (`div`, `p`, a list) ends it. A conditional (`a ? "x" : "y"`, `a
- * && x`) gives each of its branches a variant of the line.
+ * with `h` a fragment of "on " and a link. A fragment, an inline element
+ * (`span`, `strong`, `code`) and a link are part of the line; a block
+ * (`div`, `p`, a list) and a component without an address are values of it,
+ * and their own children a line of their own. A conditional (`a ? "x" :
+ * "y"`, `a && x`) gives each of its branches a variant of the line.
  *
  * The test src/split-lines.test.ts renders every variant that holds a piece
  * of dict/exclude.json or a piece a language leaves English on purpose (an
@@ -120,8 +121,13 @@ function isCacheMaker(node) {
   if (!ts.isCallExpression(node) || node.arguments.length !== 1 || !ts.isNumericLiteral(unwrap(node.arguments[0]))) return false;
   let callee = unwrap(node.expression);
   if (ts.isBinaryExpression(callee) && callee.operatorToken.kind === ts.SyntaxKind.CommaToken) callee = unwrap(callee.right);
-  const name = ts.isPropertyAccessExpression(callee) ? callee.name.text : ts.isIdentifier(callee) ? callee.text : null;
-  return name === "c" || name === "_c";
+  // The compiler's runtime, imported: `Z.c` of a module's namespace, or a
+  // `c` / `_c` that no function around the call binds (a parameter `c` is
+  // any function).
+  if (ts.isPropertyAccessExpression(callee)) return callee.name.text === "c" && ts.isIdentifier(unwrap(callee.expression));
+  if (!ts.isIdentifier(callee) || (callee.text !== "c" && callee.text !== "_c")) return false;
+  const scope = declaringScope(callee, callee.text);
+  return scope === null || ts.isSourceFile(scope);
 }
 
 /**
@@ -231,6 +237,10 @@ function indexAssignments(file) {
     values.push(value);
   };
   const visit = (node) => {
+    // A parameter holds what the caller passes before any assignment: a value.
+    if (ts.isParameter(node) && ts.isIdentifier(node.name)) {
+      add(declaringScope(node.name, node.name.text), node.name.text, node);
+    }
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
       add(declaringScope(node.name, node.name.text), node.name.text, node.initializer);
     } else if (
@@ -324,6 +334,8 @@ function variantsOf(node, index, depth, seen) {
 function rendersLine(node) {
   node = unwrap(node);
   if (elementOf(node) !== null) return true;
+  // A variable or a list of children: `variantsOf` reads what it holds.
+  if (ts.isIdentifier(node) || ts.isArrayLiteralExpression(node)) return true;
   if (ts.isConditionalExpression(node)) return rendersLine(node.whenTrue) || rendersLine(node.whenFalse);
   if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) return rendersLine(node.right);
   if (literalText(node) !== null) return true;
@@ -365,8 +377,9 @@ function isSplit(children) {
 /**
  * The split lines of a bundle: `{ children }` for each element whose
  * children read as a line with two parts or more, each variant once. An
- * element inside another line's inline elements is read as part of that
- * line, not again on its own, unless it is a block.
+ * inline element or a fragment inside another line is read as part of that
+ * line, not again on its own; a block or a component starts a line of its
+ * own wherever it stands.
  */
 export function linesOf(file) {
   const index = indexAssignments(file);

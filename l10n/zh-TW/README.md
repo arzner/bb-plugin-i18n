@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 58 |
-| sentences translated as one unit | 181 |
+| sentences translated as one unit | 184 |
 | window titles | 45 |
 
 ## Strings
@@ -1558,7 +1558,8 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 個外掛 · │ 重新整理於 `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 | Open this │ \[…\] │ link? | 開啟此 │ \[…\] │ 連結？ | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
 | Always allow │ \[…\] │ links for this BB site on this device | 在此裝置上一律允許此 BB 網站的 │ \[…\] │ 連結 | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
-| \[…\] │ is controlling this tab | \[…\] │ 正在控制此分頁 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ 正在控制 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over, short since bb truncates it on a phone; the label stays as written (#474) |
+| Browser Automation │ is controlling this tab | 瀏覽器自動化正在控制 │ ∅ | a browser tab the Browser Automation plugin controls (bb 0.52, BrowserTabDeck; browser-automation's \`controllerLabel\`): the plugin's name as everywhere else + " is controlling this tab", short since bb truncates it on a phone (#474) |
 | Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | 你的對話、設定和外掛資料將遷移到 │ \[…\] │ 。完成後，所有機器和應用程式都會切換過去，目前的伺服器機器會作為一般機器繼續執行。 | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
 | Machines and apps use this address to reach the server on │ \[…\] │ after the move. | 遷移後，機器和應用程式將透過此位址連線到位於 │ \[…\] │ 上的伺服器。 | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
 | \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ 。bb 會將它重新命名為旁邊的備份資料夾，絕不會合併。 | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
@@ -1609,8 +1610,10 @@ Lines of the English column are spellings of the same sentence.
 | Sign in │ on │ \[…\] │ . | 請在以下網站登入： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Enter this code │ on │ \[…\] │ . | 請在以下網站輸入此代碼： │ ∅ │ \[…\] │ 。 | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Opens these files in a plugin-provided viewer: │ named │ \[…\] | 在外掛提供的檢視器中開啟以下名稱的檔案： │ ∅ │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
-| Manage │ labels, presets, folders | 管理 │ 標籤、預設、資料夾 | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
+| Manage │ labels, presets, folders | 管理 │ 標籤、預設組合、資料夾 | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
 | MCP in │ this project | 此專案中的 MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
+| Branch from: │ default | 分支來源： │ 預設 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| Reuse: │ default | 重複使用： │ 預設 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 
 ## Window titles
 

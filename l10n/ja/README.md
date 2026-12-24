@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 56 |
-| sentences translated as one unit | 191 |
+| sentences translated as one unit | 194 |
 | window titles | 45 |
 
 ## Strings
@@ -1561,7 +1561,8 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ plugins · │ Refreshed `{name}` | `{n}`個のプラグイン │ · │ 更新日時：`{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 | Open this │ \[…\] │ link? | この │ \[…\] │ リンクを開きますか？ | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
 | Always allow │ \[…\] │ links for this BB site on this device | このデバイスのこの BB サイトでは常に │ \[…\] │ リンクを許可 | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
-| \[…\] │ is controlling this tab | \[…\] │ がこのタブを操作しています | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ が操作中 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over, short since bb truncates it on a phone; the label stays as written (#474) |
+| Browser Automation │ is controlling this tab | ブラウザー自動操作が操作中 │ ∅ | a browser tab the Browser Automation plugin controls (bb 0.52, BrowserTabDeck; browser-automation's \`controllerLabel\`): the plugin's name as everywhere else + " is controlling this tab", short since bb truncates it on a phone (#474) |
 | Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | スレッド、設定、プラグインのデータの移行先： │ \[…\] │ 。完了するとすべてのマシンとアプリが切り替わり、現在のサーバーマシンは通常のマシンとして動作し続けます。 | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
 | Machines and apps use this address to reach the server on │ \[…\] │ after the move. | 移行後、マシンとアプリはこのアドレスを使って次のマシン上のサーバーに接続します： │ \[…\] │ 。 | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
 | \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ 。bb はこのフォルダーの名前を変えて隣にバックアップフォルダーとして残し、統合はしません。 | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
@@ -1576,7 +1577,7 @@ Lines of the English column are spellings of the same sentence.
 | Update │ \[…\] │ to │ \[…\] │ ? | ∅ │ \[…\] │ を次のバージョンに更新しますか： │ \[…\] │ ？ | a plugin's page, the update dialog's title: "Update " + the plugin's name + " to " + the version + "?" (bb 0.52, ToolsView); the name and the version stay as written (#474) |
 | Keep using │ \[…\] │ and check again when a compatible plugin version is available. | バージョン │ \[…\] │ を使い続け、互換性のあるプラグインのバージョンが出たら再確認してください。 | a plugin's page, an update that waits for a compatible version: "Keep using " + the version + " and check again when a compatible plugin version is available." (bb 0.52, ToolsView); the version stays as written (#474) |
 | Opens these files in a plugin-provided viewer: │ \[…\] │ and files named │ \[…\] | 次のファイルを、プラグインが提供するビューアーで開きます： │ \[…\] │ と、次の名前のファイル： │ \[…\] | a plugin's page, the files it opens in its viewer: "Opens these files in a plugin-provided viewer:" + the extensions + "and files named" + the file names, each in a span of its own (bb 0.52, ToolsView); the extensions and the names stay as written (#474) |
-| Switched from │ \[…\] │ to │ \[…\] | 切り替え： │ \[…\] │ → │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
+| Switched from │ \[…\] │ to │ \[…\] | ∅ │ \[…\] │ → │ \[…\] | a thread's model fallback notice: "Switched from " + the model + " to" + " " + the model, after "Model fallback" (bb 0.52, thread-detail); the models stay as written (#474) |
 | \[…\] │ / │ `{n}` │ tokens | \[…\] │ / │ `{n}`トークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
 | \[…\] │ / │ `{n}`k │ tokens | \[…\] │ / │ `{n}`kトークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
 | \[…\] │ / │ `{n}`m │ tokens | \[…\] │ / │ `{n}`mトークン │ ∅ | a thread's context window: the tokens used + " " + "/ " + the model's window + " tokens", both in en-US compact notation, lowercased ("12k / 200k", bb 0.52 thread-detail \`XG\`); the counts stay as written, the window picks the noun's form (#474) |
@@ -1614,6 +1615,8 @@ Lines of the English column are spellings of the same sentence.
 | Opens these files in a plugin-provided viewer: │ named │ \[…\] | 次の名前のファイルを、プラグインが提供するビューアーで開きます： │ ∅ │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
 | Manage │ labels, presets, folders | 管理 │ ラベル、プリセット、フォルダー | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
 | MCP in │ this project | このプロジェクトの MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
+| Branch from: │ default | ブランチ元： │ デフォルト | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| Reuse: │ default | 再利用： │ デフォルト | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 
 ## Window titles
 

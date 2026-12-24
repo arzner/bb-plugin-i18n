@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 59 |
-| sentences translated as one unit | 195 |
+| sentences translated as one unit | 198 |
 | window titles | 45 |
 
 ## Strings
@@ -1589,7 +1589,8 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ plugins · │ Refreshed `{name}` | **0, 1:** `{n}` │ plugin · │ Atualizado em `{name}`<br>**1000000, 2, 3, 4:** `{n}` │ plugins · │ Atualizado em `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 | Open this │ \[…\] │ link? | Abrir este link do │ \[…\] │ no aplicativo? | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
 | Always allow │ \[…\] │ links for this BB site on this device | Sempre permitir links do │ \[…\] │ para este site do BB neste dispositivo | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
-| \[…\] │ is controlling this tab | \[…\] │ controla esta aba | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ está no controle | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over, short since bb truncates it on a phone; the label stays as written (#474) |
+| Browser Automation │ is controlling this tab | Automação do navegador │ está no controle | a browser tab the Browser Automation plugin controls (bb 0.52, BrowserTabDeck; browser-automation's \`controllerLabel\`): the plugin's name as everywhere else + " is controlling this tab", short since bb truncates it on a phone (#474) |
 | Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | Suas conversas, ajustes e dados de plugins vão para │ \[…\] │ . Quando terminar, todas as máquinas e apps passam a usá-la, e a máquina servidor atual continua funcionando como uma máquina comum. | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
 | Machines and apps use this address to reach the server on │ \[…\] │ after the move. | Depois da mudança, máquinas e apps usam este endereço para alcançar o servidor em │ \[…\] │ . | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
 | \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ . O bb renomeia a pasta para uma pasta de backup ao lado dela e nunca a mescla. | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
@@ -1642,6 +1643,8 @@ Lines of the English column are spellings of the same sentence.
 | Opens these files in a plugin-provided viewer: │ named │ \[…\] | Abre num visualizador fornecido por um plugin │ os arquivos chamados │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
 | Manage │ labels, presets, folders | Gerenciar │ etiquetas, predefinições, pastas | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
 | MCP in │ this project | MCP neste │ projeto | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
+| Branch from: │ default | Branch de origem: │ padrão | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| Reuse: │ default | Reutilizar: │ padrão | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 
 ## Window titles
 

@@ -381,6 +381,7 @@
 {"children":[{"tag":"span","children":["Dockerfile"]},{"value":true}],"where":["plugin:environment-modal-sandbox/app"]}
 {"children":[{"tag":"span","children":["Docs"]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:docs/app"]}
 {"children":[{"tag":"span","children":["Endless theme family"]},{"value":true}],"where":["plugin:theme-preview/app"]}
+{"children":[{"tag":"span","children":["Environment"]},{"value":true}],"where":["plugin:thread-list/app"]}
 {"children":[{"tag":"span","children":["Estimated context"]},{"tag":"span","children":[{"value":true},"% used"]}],"where":["thread-detail"]}
 {"children":[{"tag":"span","children":["Example ",{"value":true}," of ",{"value":true},": "]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":["Failed to load this file's diff."]},{"value":true}],"where":["plugin:git/app"]}
@@ -628,6 +629,10 @@
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["acme-app ",{"tag":"span","children":["· worktree"]}]}]},{"tag":"span","children":["Full Access"]}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["from the next turn"]}]},{"value":true}],"where":["ModelReasoningMenu"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":["retry-notes.md"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":["default"]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":[{"value":true}]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":["default"]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":[{"value":true}]}]}]},{"value":true}],"where":["plugin:environment-git-worktree/app"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
 {"children":[{"tag":"span","children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]}]},{"value":true}]},{"tag":"span","children":[{"value":true},{"tag":"span","children":["+",{"value":true}," more"]}]}],"where":["root-compose"]}
@@ -710,6 +715,8 @@
 {"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["needs you"]}],"where":["ToolsView"]}
 {"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["not running"]},{"value":true}],"where":["ToolsView"]}
 {"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Couldn't load surrounding context."]}," ",{"value":true}]}],"where":["TimelineFileDiffBlock"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
 {"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Hello"]},{"tag":"span","children":["A friendly example plugin."]}]},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Loading context…"]}]}],"where":["TimelineFileDiffBlock","plugin:git/app"]}
 {"children":[{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Opens a search view"]}]}],"where":["CommandPaletteBody"]}
@@ -1168,7 +1175,11 @@
 {"children":[{"value":true},{"tag":"span","children":["~/.bb/plugins/hello"]},{"value":true},{"value":true},{"value":true}],"where":["plugin:plugin-api-docs/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Add API key…"]},{"tag":"span","children":["Metered fallback, never routes first"]}]}],"where":["plugin:account-pool/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Archive the existing bb data at ",{"value":true}]},{"tag":"span","children":[{"value":true},". bb renames it to a backup folder next to it and never merges it."]}]}],"where":["MachineRenameDialog"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":["default"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Branch from:"]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:environment-git-worktree/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Floating widget"]},{"tag":"span","children":["2 agents active"]}]}],"where":["plugin:plugin-api-docs/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":["default"]}]}],"where":["plugin:environment-git-worktree/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Reuse:"]},{"tag":"span","children":[{"value":true}]}]}],"where":["plugin:environment-git-worktree/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Claude"]},{"tag":"span","children":["Opens ChatGPT with a device code"]}]}],"where":["plugin:account-pool/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Claude"]},{"tag":"span","children":["Opens claude.ai, paste the code back"]}]}],"where":["plugin:account-pool/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"tag":"span","children":["Sign in to ","Codex"]},{"tag":"span","children":["Opens ChatGPT with a device code"]}]}],"where":["plugin:account-pool/app"]}
@@ -1219,6 +1230,8 @@
 {"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["this machine"]},{"tag":"span","children":[{"value":true}]}],"where":["root-compose"]}
 {"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["this machine"]}],"where":["root-compose"]}
 {"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":["· message"]}],"where":["index"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"tag":"span","children":[{"value":true}]},{"value":true}]}],"where":["plugin:thread-list/app"]}
+{"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"tag":"span","children":["Environment"]},{"value":true}]},{"tag":"span","children":[{"value":true}]}],"where":["plugin:thread-list/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retry"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retrying…"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}
 {"children":[{"value":true},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"span","children":[{"value":true}]},{"tag":"button","children":["Retry"]},{"tag":"button","children":[{"value":true}]}],"where":["plugin:tasks/app"]}

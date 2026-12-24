@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 55 |
-| sentences translated as one unit | 188 |
+| sentences translated as one unit | 191 |
 | window titles | 43 |
 
 ## Strings
@@ -1578,7 +1578,8 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ plugins · │ Refreshed `{name}` | **1:** `{n}` │ Plugin · │ Aktualisiert am `{name}`<br>**0, 2, 3:** `{n}` │ Plugins · │ Aktualisiert am `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 | Open this │ \[…\] │ link? | Link vom Typ │ \[…\] │ öffnen? | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
 | Always allow │ \[…\] │ links for this BB site on this device | Links vom Typ │ \[…\] │ für diese BB-Website auf diesem Gerät immer erlauben | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
-| \[…\] │ is controlling this tab | \[…\] │ steuert diesen Tab | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ steuert | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over, short since bb truncates it on a phone; the label stays as written (#474) |
+| Browser Automation │ is controlling this tab | Browser-Automatisierung │ steuert | a browser tab the Browser Automation plugin controls (bb 0.52, BrowserTabDeck; browser-automation's \`controllerLabel\`): the plugin's name as everywhere else + " is controlling this tab", short since bb truncates it on a phone (#474) |
 | Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | Deine Threads, Einstellungen und Plugin-Daten ziehen um auf │ \[…\] │ . Sobald das erledigt ist, wechseln alle Rechner und Apps, und der bisherige Server-Rechner läuft als normaler Rechner weiter. | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
 | Machines and apps use this address to reach the server on │ \[…\] │ after the move. | Nach dem Umzug erreichen Rechner und Apps den Server auf │ \[…\] │ über diese Adresse. | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
 | \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ . bb benennt den Ordner in einen Sicherungsordner daneben um und führt nichts zusammen. | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
@@ -1629,8 +1630,10 @@ Lines of the English column are spellings of the same sentence.
 | Sign in │ on │ \[…\] │ . | Anmelden │ auf │ \[…\] │ . | the first run, an agent's sign-in in the browser: "Sign in " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Enter this code │ on │ \[…\] │ . | Diesen Code eingeben │ auf │ \[…\] │ . | the first run, an agent's sign-in with a code: "Enter this code " + "on " + the link with the sign-in page's host + "." (bb 0.52, OnboardingFirstRun \`bn\`); the host stays as written (#474) |
 | Opens these files in a plugin-provided viewer: │ named │ \[…\] | Öffnet in einem vom Plugin bereitgestellten Viewer │ Dateien namens │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
-| Manage │ labels, presets, folders | Verwalten │ Labels, Vorlagen, Ordner | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
+| Manage │ labels, presets, folders | Verwalten │ Labels, Voreinstellungen, Ordner | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
 | MCP in │ this project | MCP in │ diesem Projekt | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
+| Branch from: │ default | Branch von: │ Standard | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| Reuse: │ default | Wiederverwenden: │ Standard | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 
 ## Window titles
 

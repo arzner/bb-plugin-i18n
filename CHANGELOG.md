@@ -25,7 +25,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   queue's count from bb, New project's setup title and machine picker
   ("last seen <time>"), Automations' timeout, Codex's hidden arguments,
   Tasks' Manage tab, agent threads and a missing task, MCP connections'
-  heading for screen readers. ru, uk and ko write the sizes as their
+  heading for screen readers, the composer's worktree chip with bb's
+  "default" ("Branch from:" / "Reuse:" + "default"). A browser tab the
+  Browser Automation plugin controls names the plugin as everywhere else
+  («Автоматизация браузера управляет»), short since bb truncates the line
+  on a phone. ru, uk and ko write the sizes as their
   templates do («256 КБ свободно из 1 ТБ», «256KB 사용 가능 / 1TB»), ko
   without a compromise particle after a value. Where the value is bb's own
   label (a command's title under Settings → Keyboard shortcuts) or bb's
@@ -39,10 +43,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   link would lead the sentence.
 - The whole class is now checked: `npm run strings` writes the lines bb
   splits into pieces to `dict/source/bb-lines.jsonl` (`tools/split-lines.mjs`,
-  1269 lines in bb 0.52.0), and `src/split-lines.test.ts` renders each that
+  1282 lines in bb 0.52.0), and `src/split-lines.test.ts` renders each that
   holds a piece left English on purpose, or a fragment without any entry,
   with the real translator in every language and fails on one that reads
-  half translated, so a new bb release cannot bring such a line unnoticed. Lines its markup cannot render as bb
+  half translated: a new bb release's line of that kind fails it once its
+  snapshot is taken. A missing translation of a whole label is left to the
+  missing strings' report, and a value bb formats (a time, a size) is
+  rendered as "2", so those lines have tests on bb's markup. Lines its markup cannot render as bb
   does are listed there with the reason and the test that reads them on
   bb's markup (`src/split-line-rows.test.ts` for this release's).
 - Two lines that bb splits with a link and that stayed English whole read

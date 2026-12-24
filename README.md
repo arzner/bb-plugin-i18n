@@ -1360,15 +1360,17 @@ test `src/split-lines.test.ts` renders every line that holds a piece left
 English on purpose (a fragment of `dict/exclude.json`, or a piece with an
 empty value that a context entry translates beside its line) or a
 fragment without any entry (lowercase, a word or running on with a space
-or a comma: "named", "labels, presets, folders") with the real
+or a comma, also a word that ends the sentence: "named", "instead.",
+"labels, presets, folders") with the real
 translator in every language, each value as the text "2", and fails on one
 whose other pieces are translated while that piece stays English: a half
 translated line. Code stays as written, the developer plugins stay English
 (#160), and a missing translation of a whole label is left to the missing
 strings' report. The markup is close to bb's, not bb's (a value bb formats,
 which branches go together), so a line it cannot render as bb does is listed
-in the test with its reason and the test that reads it on bb's markup; an
-exception that no language meets any more fails the test too.
+in the test by its texts and values in order, with its reason and the test
+that reads it on bb's markup; an exception that no language meets any more
+fails the test too.
 `npm run dict` takes the texts of these lines for bb's own as well: a context
 entry's lone "." after a link is bb's JSX child, not in `bb-app.jsonl`.
 
@@ -3521,7 +3523,8 @@ section.
   and plugin lines (Automations' timeout, Codex's hidden arguments, push
   notifications' hint, Storage & retention's disk space, Tasks' Active and
   Manage tabs, agent threads, a missing task and an attachment that did
-  not upload, MCP connections' heading for screen readers). Where the value
+  not upload, MCP connections' heading for screen readers, the composer's
+  worktree chip with bb's "default"). Where the value
   is bb's own label (a command's title under Settings → Keyboard shortcuts)
   or bb's words in a link (the first run's "your browser"), a row would
   keep it English, so context entries translate the pieces around it

@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 57 |
-| sentences translated as one unit | 179 |
+| sentences translated as one unit | 182 |
 | window titles | 45 |
 
 ## Strings
@@ -1556,7 +1556,8 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 个插件 · │ 刷新于 `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 | Open this │ \[…\] │ link? | 打开此 │ \[…\] │ 链接？ | the application link dialog (bb 0.52, ApplicationUrlDialogView): the dialog's title "Open this " + the link's scheme + " link?"; the scheme stays as written (#474) |
 | Always allow │ \[…\] │ links for this BB site on this device | 在此设备上始终允许此 BB 站点的 │ \[…\] │ 链接 | the application link dialog (bb 0.52, ApplicationUrlDialogView): the checkbox's label "Always allow " + the link's scheme + " links for this BB site on this device"; the scheme stays as written (#474) |
-| \[…\] │ is controlling this tab | \[…\] │ 正在控制此标签页 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over; the label stays as written (#474) |
+| \[…\] │ is controlling this tab | \[…\] │ 正在控制 | a browser tab an agent controls (bb 0.52, BrowserTabDeck): the controller's label + " is controlling this tab", next to the buttons Stop and Take over, short since bb truncates it on a phone; the label stays as written (#474) |
+| Browser Automation │ is controlling this tab | 浏览器自动化正在控制 │ ∅ | a browser tab the Browser Automation plugin controls (bb 0.52, BrowserTabDeck; browser-automation's \`controllerLabel\`): the plugin's name as everywhere else + " is controlling this tab", short since bb truncates it on a phone (#474) |
 | Your threads, settings and plugin data move to │ \[…\] │ . Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine. | 你的对话、设置和插件数据将迁移到 │ \[…\] │ 。完成后，所有机器和应用都会切换过去，当前的服务器机器会作为普通机器继续运行。 | Settings → Machines → Move the server: the dialog's description "Your threads, settings and plugin data move to " + the machine's name + ". Every machine and app switches over …" (bb 0.52, MachineRenameDialog \`ee\`); the name stays as written (#474) |
 | Machines and apps use this address to reach the server on │ \[…\] │ after the move. | 迁移后，机器和应用将通过此地址访问位于 │ \[…\] │ 上的服务器。 | Settings → Machines → Move the server: the hint under the new address, "Machines and apps use this address to reach the server on " + the machine's name + " " + "after the move." (bb 0.52, MachineRenameDialog \`ne\`); the name stays as written (#474) |
 | \[…\] │ . bb renames it to a backup folder next to it and never merges it. | \[…\] │ 。bb 会将它重命名为旁边的备份文件夹，绝不会合并。 | Settings → Machines → Move the server, a folder of old bb data on the new machine: the option's description, the folder's size + ". bb renames it to a backup folder next to it and never merges it." (bb 0.52, MachineRenameDialog); the size stays as written (#474) |
@@ -1609,6 +1610,8 @@ Lines of the English column are spellings of the same sentence.
 | Opens these files in a plugin-provided viewer: │ named │ \[…\] | 在插件提供的查看器中打开以下名称的文件： │ ∅ │ \[…\] | a plugin's page, the files it opens in its viewer when it names files only: "Opens these files in a plugin-provided viewer:" + "named" + the file names, each in a span of its own (bb 0.52, ToolsView); the names stay as written (#474) |
 | Manage │ labels, presets, folders | 管理 │ 标签、预设、文件夹 | Tasks, the Agents view's tab: "Manage" + "labels, presets, folders", two spans (bb 0.52, tasks plugin) (#474) |
 | MCP in │ this project | 此项目中的 MCP │ ∅ | MCP connections, a project's heading for screen readers without the project's name: "MCP in " + bb's "this project" (bb 0.52, mcp-gateway plugin) (#474) |
+| Branch from: │ default | 分支来源： │ 默认 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Branch from:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
+| Reuse: │ default | 复用： │ 默认 | the composer's worktree chip (bb 0.52, environment-git-worktree plugin): "Reuse:" + bb's own "default" in place of a branch's name, two spans in the chip's button (#474) |
 
 ## Window titles
 

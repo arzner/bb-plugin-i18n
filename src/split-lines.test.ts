@@ -71,11 +71,13 @@ const KNOWN_KEYS = new Map(
 
 /**
  * A piece without any entry that reads as a fragment of a sentence, not as
- * a name: it starts in lowercase (not with bb's own name) and is a word, or
- * runs on with a space or a comma ("named", "labels, presets, folders").
+ * a name: it starts in lowercase (not with bb's own name) and is a word,
+ * also one that ends the sentence ("named", "instead."), or runs on with a
+ * space or a comma ("labels, presets, folders"). A name with a dot inside
+ * ("skills.sh") is none.
  * A missing translation of a whole label is the missing strings' report's.
  */
-const FRAGMENT = /^(?!bb\b)[a-z](?:[a-z]*$|[^]*[ ,])/;
+const FRAGMENT = /^(?!bb\b)[a-z](?:[a-z]*[.!?…:;]?$|[^]*[ ,])/;
 
 /** Elements whose text is code and stays as written. */
 const CODE = new Set(["code", "kbd", "pre", "samp"]);
@@ -91,75 +93,84 @@ const READ_ELSEWHERE: readonly { where: string; pieces: string; locales?: readon
   ...["Its", "Their"].flatMap((lead) => [
     {
       where: "ThreadDeleteDialog",
-      pieces: `"${lead}" + " " + " " + "will be deleted too." + " " + "This action cannot be undone."`,
+      pieces: `"${lead}" + " " + <value> + " " + "will be deleted too." + " " + "This action cannot be undone."`,
       why: "the count is \"3 child threads\" in its span, which the row's `{n} child threads` reads (rows-dom.test.ts)",
     },
     {
       where: "ThreadArchiveDialog",
-      pieces: `"This will stop current work. " + "${lead}" + " " + " " + "will be archived too. Archived threads stay available and can be unarchived."`,
+      pieces: `"This will stop current work. " + "${lead}" + " " + <value> + " " + "will be archived too. Archived threads stay available and can be unarchived."`,
       why: "the count is \"3 child threads\" in its span, which the row's `{n} child threads` reads (rows-dom.test.ts)",
     },
   ]),
   {
     where: "SidebarUpdatesBadge",
-    pieces: '"bb update" + "from "',
+    pieces: '<value> + "bb update" + "from " + <value>',
     why: "bb writes \"from <version>\" only with the new version's \"bb <version>\", never beside \"bb update\"",
   },
+  // bb writes "and files named" only after the extensions and "named" only
+  // without them; the rows read both (split-line-rows.test.ts).
   {
     where: "ToolsView",
-    pieces: '"Opens these files in a plugin-provided viewer:" + "and files named"',
-    why: "bb writes \"and files named\" only after the extensions, which the row reads (split-line-rows.test.ts)",
+    pieces: '"Opens these files in a plugin-provided viewer:" + "and files named" + <value>',
+    why: "never rendered: \"and files named\" without the extensions",
   },
   {
     where: "ToolsView",
-    pieces: '"Opens these files in a plugin-provided viewer:" + "named"',
-    why: "bb writes \"named\" only without the extensions, which the row reads (split-line-rows.test.ts)",
+    pieces: '"Opens these files in a plugin-provided viewer:" + <value> + "named" + <value>',
+    why: "never rendered: \"named\" after the extensions",
   },
   {
-    where: "plugin:automations/app",
-    pieces: '"bash" + "s timeout"',
-    why: "\"bash\" is the interpreter's name in a span of its own beside the timeout, which the row reads (split-line-rows.test.ts)",
+    where: "plugin:account-pool/app",
+    pieces: '<value> + <value> + "used " + <value> + "refreshing usage…"',
+    why: "the time is one of the Account Pooler's \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\", which its rows read (pooler-row-badges.test.ts)",
   },
   {
-    where: "plugin:automations/app",
-    pieces: '"bash" + "s timeout" + "Working directory unavailable"',
-    why: "\"bash\" is the interpreter's name in a span of its own beside the timeout, which the row reads (split-line-rows.test.ts)",
+    where: "plugin:push-notifications/app",
+    pieces: '"Enable " + <value> + " notifications above to receive updates."',
+    why: "the channel is bb's \"web\" or \"desktop\", which the rows read (split-line-rows.test.ts)",
   },
+  {
+    where: "plugin:connect/app",
+    pieces: '"Remote access uses your bb account. Once you sign in, this bb gets a private URL like" + " " + "you." + <value> + ". Your code and data stay on this machine."',
+    why: "\"you.\" begins the address in its span, a fixed slot of the row (rows-dom.test.ts reads bb connect's rows)",
+  },
+  {
+    where: "thread-detail",
+    pieces: '<value> + " " + "/ " + <value> + " tokens" + <value> + "% left"',
+    locales: ["es", "pt-BR"],
+    why: "the row's \"tokens\" is the English word, as the glossary has it (\"800 tokens\")",
+  },
+  ...[
+    '<value> + "bash" + <value> + <value> + "s timeout" + <value> + <value>',
+    '<value> + "bash" + <value> + <value> + "s timeout" + <value> + <value> + <value>',
+    '<value> + "bash" + <value> + <value> + "s timeout" + <value> + "Working directory unavailable"',
+    '<value> + "bash" + <value> + <value> + "s timeout" + <value> + "Working directory unavailable" + <value>',
+  ].map((pieces) => ({
+    where: "plugin:automations/app",
+    pieces,
+    why: "\"bash\" is the interpreter's name in a span of its own beside the timeout, which the row reads (split-line-rows.test.ts)",
+  })),
   {
     where: "plugin:environment-project-checkout/app",
     pieces: '"New" + "branch"',
     locales: ["pt-BR"],
     why: "pt-BR writes \"branch\" as in English, its glossary's word («Nova branch»)",
   },
-  {
-    where: "plugin:account-pool/app",
-    pieces: '"used " + "refreshing usage…"',
-    why: "the time is one of the Account Pooler's \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\", which its rows read (pooler-row-badges.test.ts)",
-  },
-  {
-    where: "plugin:push-notifications/app",
-    pieces: '"Enable " + " notifications above to receive updates."',
-    why: "the channel is bb's \"web\" or \"desktop\", which the rows read (split-line-rows.test.ts)",
-  },
-  {
-    where: "thread-detail",
-    pieces: '" " + "/ " + " tokens" + "% left"',
-    locales: ["es", "pt-BR"],
-    why: "the row's \"tokens\" is the English word, as the glossary has it (\"800 tokens\")",
-  },
   // The first run's sign-in hint (OnboardingFirstRun `bn`): bb writes "in "
-  // before its own "your browser" only, and "on " before the host only.
+  // before its own "your browser" only and "on " before the sign-in page's
+  // host only; the rows and the context entries read both
+  // (split-line-rows.test.ts).
   ...[
-    '"Enter this code " + "in " + "."',
-    '"Sign in " + "in " + "."',
-    '"Sign in " + "in " + ", then paste the code it shows you."',
+    '"Enter this code " + "in " + <value> + "."',
+    '"Sign in " + "in " + <value> + "."',
+    '"Sign in " + "in " + <value> + ", then paste the code it shows you."',
     '"Enter this code " + "on " + "your browser" + "."',
     '"Sign in " + "on " + "your browser" + "."',
     '"Sign in " + "on " + "your browser" + ", then paste the code it shows you."',
   ].map((pieces) => ({
     where: "OnboardingFirstRun",
     pieces,
-    why: "bb writes \"in \" before its own \"your browser\" only and \"on \" before the sign-in page's host only (split-line-rows.test.ts)",
+    why: "never rendered: \"in \" before the host, or \"on \" before \"your browser\"",
   })),
 ];
 
@@ -213,6 +224,13 @@ function piecesOf(children: readonly Child[], into: string[] = []): string[] {
   return into;
 }
 
+/** A line as the failures list it: its texts, each value as `<value>`, inline elements flattened. */
+function shapeOf(children: readonly Child[]): string[] {
+  return children.flatMap((child) =>
+    typeof child === "string" ? [JSON.stringify(child)] : "value" in child ? ["<value>"] : shapeOf(child.children),
+  );
+}
+
 function render(children: readonly Child[], parent: Node, texts: Text[]): void {
   for (const child of children) {
     if (typeof child === "string") {
@@ -235,6 +253,16 @@ afterEach(() => {
   translator?.stop();
   translator = null;
   document.body.innerHTML = "";
+});
+
+it("takes a fragment for one, a name or a whole label for none", () => {
+  for (const fragment of ["named", "instead.", "again.", "now?", "labels, presets, folders", "and check again"]) {
+    expect(FRAGMENT.test(fragment), fragment).toBe(true);
+  }
+  // "you." reads as one too, the start of bb connect's address: an exception.
+  for (const other of ["skills.sh", "bb couldn’t connect to its helper.", "Setup guide", "README"]) {
+    expect(FRAGMENT.test(other), other).toBe(false);
+  }
 });
 
 it("reads bb's split lines from the snapshot", () => {
@@ -308,7 +336,7 @@ describe.each(REGISTRY)("bb's split lines in %s (#474)", (locale) => {
       const translated = texts.some((text, index) => text.data !== before[index]);
       const stayed = texts.some((text, index) => text.data === before[index] && !inCode(text) && english(before[index]!));
       if (!translated || !stayed) continue;
-      const pieces = before.map((piece) => JSON.stringify(piece)).join(" + ");
+      const pieces = shapeOf(line.children).join(" + ");
       for (const where of line.where) {
         if (DEVELOPER_PLUGINS.test(where)) continue;
         const key = `${where}: ${pieces}`;

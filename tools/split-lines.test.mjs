@@ -59,6 +59,30 @@ describe("linesOf", () => {
     ]);
   });
 
+  it("follows variables in a conditional's branches", () => {
+    // bb 0.52's worktree picker: `yo = L === null ? qa : Qa` with `qa = "Branch from:"`.
+    const source = "function f(e){let a=`your browser`,b=`the terminal`,h=e?a:b;return q(`p`,{children:[`Open `,h]})}";
+    expect(lines(source)).toEqual([
+      ["Open ", "your browser"],
+      ["Open ", "the terminal"],
+    ]);
+  });
+
+  it("keeps a parameter's own value beside what the function assigns it", () => {
+    expect(lines("function f(h){if(!h)h=`your browser`;return q(`p`,{children:[`Open `,h]})}")).toEqual([
+      ["Open ", VALUE],
+      ["Open ", "your browser"],
+    ]);
+  });
+
+  it("takes only the compiler's runtime for the cache, not a parameter named c", () => {
+    const source = "function f(c){let hosts=c(2),h=hosts[0];if(!h)h=`your browser`;return q(`p`,{children:[`Open `,h]})}";
+    expect(lines(source)).toEqual([
+      ["Open ", VALUE],
+      ["Open ", "your browser"],
+    ]);
+  });
+
   it("reads a router's link (`to`) as a link", () => {
     // bb 0.52's Settings → Mobile without a route (AddMachineDialog).
     expect(lines("(0,G.jsxs)(`p`,{children:[`Set one up in`,` `,(0,G.jsx)(t,{to:y({section:`machines`}),children:`Settings → Machines`}),`.`]})")).toEqual([

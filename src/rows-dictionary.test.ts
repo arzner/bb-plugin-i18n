@@ -88,7 +88,7 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   // by the glossary, #474).
   "pt-BR": [
     ...NAMES,
-    ...["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
+    ...["branch", "Branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
     ...["apps", "backup", "desktop", "https", "local", "marketplace", "site", "terminal", "tokens", "web"],
   ],
   es: [
@@ -101,9 +101,10 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   // bb connect's "private URL like …" (#330), German's adjective spelled
   // as the English one («eine private URL»); German, Spanish and Brazilian
   // Portuguese say "Hub" for the Account Pooler's hub, as in its settings,
-  // German "Agent" for an agent (Agent-Threads).
+  // German "Agent" for an agent (Agent-Threads), "Branch" for a branch
+  // ("Branch von:") and "Browser" in "Browser-Automatisierung".
   ru: [...NAMES, "URL"],
-  de: [...NAMES, "URL", "private", "Hub", "PRs", "Host", "Agent"],
+  de: [...NAMES, "URL", "private", "Hub", "PRs", "Host", "Agent", "Browser", "Branch"],
   "zh-CN": [...NAMES, "URL"],
   ja: [...NAMES, "URL"],
   ko: [...NAMES, "URL"],
