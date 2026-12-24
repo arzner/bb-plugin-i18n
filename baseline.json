@@ -1,71 +1,71 @@
 {
  "schema": 1,
- "commit": "f66775cc7f35f2f59f6ae12c53c985be8ad31cdd",
- "run": 51532588657,
- "date": "2026-12-24T07:25:48.750Z",
+ "commit": "283d256611c71217820b6d5e4697679b3f3d4b87",
+ "run": 51541542351,
+ "date": "2026-12-24T08:22:49.193Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 72.8,
-   "translatedNodes": 1545,
-   "englishNodes": 577,
-   "screens": 31,
+   "coverage": 72.5,
+   "translatedNodes": 1607,
+   "englishNodes": 609,
+   "screens": 35,
    "clipped": 0
   },
   "es": {
    "coverage": 74.9,
-   "translatedNodes": 1590,
-   "englishNodes": 532,
-   "screens": 31,
+   "translatedNodes": 1659,
+   "englishNodes": 557,
+   "screens": 35,
    "clipped": 0
   },
   "ja": {
-   "coverage": 79,
-   "translatedNodes": 1677,
-   "englishNodes": 446,
-   "screens": 31,
+   "coverage": 78.8,
+   "translatedNodes": 1748,
+   "englishNodes": 469,
+   "screens": 35,
    "clipped": 0
   },
   "ko": {
-   "coverage": 79.8,
-   "translatedNodes": 1694,
-   "englishNodes": 429,
-   "screens": 31,
+   "coverage": 79.6,
+   "translatedNodes": 1765,
+   "englishNodes": 452,
+   "screens": 35,
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 74.2,
-   "translatedNodes": 1574,
-   "englishNodes": 548,
-   "screens": 31,
+   "coverage": 73.9,
+   "translatedNodes": 1637,
+   "englishNodes": 579,
+   "screens": 35,
    "clipped": 0
   },
   "ru": {
-   "coverage": 80,
-   "translatedNodes": 1698,
-   "englishNodes": 424,
-   "screens": 31,
+   "coverage": 79.8,
+   "translatedNodes": 1769,
+   "englishNodes": 447,
+   "screens": 35,
    "clipped": 0
   },
   "uk": {
-   "coverage": 78.8,
-   "translatedNodes": 1673,
-   "englishNodes": 449,
-   "screens": 31,
+   "coverage": 78.7,
+   "translatedNodes": 1744,
+   "englishNodes": 472,
+   "screens": 35,
    "clipped": 0
   },
   "zh-CN": {
-   "coverage": 79.9,
-   "translatedNodes": 1696,
-   "englishNodes": 426,
-   "screens": 31,
+   "coverage": 79.7,
+   "translatedNodes": 1767,
+   "englishNodes": 449,
+   "screens": 35,
    "clipped": 0
   },
   "zh-TW": {
-   "coverage": 79.8,
-   "translatedNodes": 1693,
-   "englishNodes": 429,
-   "screens": 31,
+   "coverage": 79.6,
+   "translatedNodes": 1764,
+   "englishNodes": 452,
+   "screens": 35,
    "clipped": 0
   }
  },
@@ -73,66 +73,66 @@
   "width": 390,
   "locales": {
    "de": {
-    "coverage": 77.1,
-    "translatedNodes": 1433,
-    "englishNodes": 425,
-    "screens": 33,
+    "coverage": 76.7,
+    "translatedNodes": 1484,
+    "englishNodes": 452,
+    "screens": 37,
     "clipped": 0
    },
    "es": {
-    "coverage": 79.5,
-    "translatedNodes": 1478,
-    "englishNodes": 380,
-    "screens": 33,
+    "coverage": 79.2,
+    "translatedNodes": 1534,
+    "englishNodes": 402,
+    "screens": 37,
     "clipped": 0
    },
    "ja": {
-    "coverage": 84.1,
-    "translatedNodes": 1563,
-    "englishNodes": 296,
-    "screens": 33,
+    "coverage": 83.7,
+    "translatedNodes": 1621,
+    "englishNodes": 316,
+    "screens": 37,
     "clipped": 0
    },
    "ko": {
-    "coverage": 85,
-    "translatedNodes": 1580,
-    "englishNodes": 279,
-    "screens": 33,
+    "coverage": 84.6,
+    "translatedNodes": 1638,
+    "englishNodes": 299,
+    "screens": 37,
     "clipped": 0
    },
    "pt-BR": {
-    "coverage": 78.6,
-    "translatedNodes": 1460,
-    "englishNodes": 398,
-    "screens": 33,
+    "coverage": 78.1,
+    "translatedNodes": 1512,
+    "englishNodes": 424,
+    "screens": 37,
     "clipped": 0
    },
    "ru": {
-    "coverage": 85.2,
-    "translatedNodes": 1583,
-    "englishNodes": 275,
-    "screens": 33,
+    "coverage": 84.8,
+    "translatedNodes": 1641,
+    "englishNodes": 295,
+    "screens": 37,
     "clipped": 0
    },
    "uk": {
-    "coverage": 83.9,
-    "translatedNodes": 1559,
-    "englishNodes": 299,
-    "screens": 33,
+    "coverage": 83.5,
+    "translatedNodes": 1617,
+    "englishNodes": 319,
+    "screens": 37,
     "clipped": 0
    },
    "zh-CN": {
-    "coverage": 85.2,
-    "translatedNodes": 1583,
-    "englishNodes": 276,
-    "screens": 33,
+    "coverage": 84.7,
+    "translatedNodes": 1641,
+    "englishNodes": 296,
+    "screens": 37,
     "clipped": 0
    },
    "zh-TW": {
-    "coverage": 85,
-    "translatedNodes": 1579,
-    "englishNodes": 279,
-    "screens": 33,
+    "coverage": 84.6,
+    "translatedNodes": 1637,
+    "englishNodes": 299,
+    "screens": 37,
     "clipped": 0
    }
   }
@@ -141,167 +141,168 @@
   "mode": "full",
   "locales": {
    "de": {
-    "coverage": 90.1,
-    "translatedNodes": 209,
-    "englishNodes": 23,
-    "screens": 64,
+    "coverage": 89.9,
+    "translatedNodes": 223,
+    "englishNodes": 25,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "es": {
-    "coverage": 92.7,
-    "translatedNodes": 215,
-    "englishNodes": 17,
-    "screens": 64,
+    "coverage": 92.3,
+    "translatedNodes": 229,
+    "englishNodes": 19,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "ja": {
-    "coverage": 94.8,
-    "translatedNodes": 220,
-    "englishNodes": 12,
-    "screens": 64,
+    "coverage": 94.4,
+    "translatedNodes": 234,
+    "englishNodes": 14,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "ko": {
-    "coverage": 94.8,
-    "translatedNodes": 220,
-    "englishNodes": 12,
-    "screens": 64,
+    "coverage": 94.4,
+    "translatedNodes": 234,
+    "englishNodes": 14,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "pt-BR": {
-    "coverage": 93.5,
-    "translatedNodes": 217,
-    "englishNodes": 15,
-    "screens": 64,
+    "coverage": 93.1,
+    "translatedNodes": 231,
+    "englishNodes": 17,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "ru": {
-    "coverage": 94.8,
-    "translatedNodes": 220,
-    "englishNodes": 12,
-    "screens": 64,
+    "coverage": 94.4,
+    "translatedNodes": 234,
+    "englishNodes": 14,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "uk": {
-    "coverage": 94.8,
-    "translatedNodes": 220,
-    "englishNodes": 12,
-    "screens": 64,
+    "coverage": 94.4,
+    "translatedNodes": 234,
+    "englishNodes": 14,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "zh-CN": {
-    "coverage": 94.8,
-    "translatedNodes": 220,
-    "englishNodes": 12,
-    "screens": 64,
+    "coverage": 94.4,
+    "translatedNodes": 234,
+    "englishNodes": 14,
+    "screens": 73,
     "clipped": 0,
-    "opened": 64
+    "opened": 73
    },
    "zh-TW": {
-    "coverage": 94.8,
-    "translatedNodes": 220,
-    "englishNodes": 12,
-    "screens": 64,
+    "coverage": 94.2,
+    "translatedNodes": 228,
+    "englishNodes": 14,
+    "screens": 70,
     "clipped": 0,
-    "opened": 64
+    "opened": 70
    }
   },
   "compact": {
    "width": 390,
    "locales": {
     "de": {
-     "coverage": 89.4,
-     "translatedNodes": 185,
+     "coverage": 90.2,
+     "translatedNodes": 203,
      "englishNodes": 22,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "es": {
-     "coverage": 89.9,
-     "translatedNodes": 186,
+     "coverage": 90.7,
+     "translatedNodes": 204,
      "englishNodes": 21,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "ja": {
-     "coverage": 92.3,
-     "translatedNodes": 191,
+     "coverage": 92.9,
+     "translatedNodes": 209,
      "englishNodes": 16,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "ko": {
-     "coverage": 92.3,
-     "translatedNodes": 191,
+     "coverage": 92.9,
+     "translatedNodes": 209,
      "englishNodes": 16,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "pt-BR": {
-     "coverage": 82.6,
-     "translatedNodes": 171,
-     "englishNodes": 36,
-     "screens": 37,
+     "coverage": 82.2,
+     "translatedNodes": 185,
+     "englishNodes": 40,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "ru": {
-     "coverage": 92.3,
-     "translatedNodes": 191,
+     "coverage": 92.9,
+     "translatedNodes": 209,
      "englishNodes": 16,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "uk": {
-     "coverage": 92.3,
-     "translatedNodes": 191,
+     "coverage": 92.9,
+     "translatedNodes": 209,
      "englishNodes": 16,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "zh-CN": {
-     "coverage": 92.3,
-     "translatedNodes": 191,
+     "coverage": 92.9,
+     "translatedNodes": 209,
      "englishNodes": 16,
-     "screens": 37,
+     "screens": 43,
      "clipped": 0,
-     "opened": 37
+     "opened": 43
     },
     "zh-TW": {
-     "coverage": 92.3,
-     "translatedNodes": 191,
+     "coverage": 92.6,
+     "translatedNodes": 200,
      "englishNodes": 16,
-     "screens": 37,
+     "screens": 40,
      "clipped": 0,
-     "opened": 37
+     "opened": 40
     }
    }
   }
  },
  "collected": {
   "de": [
-   "Threads",
+   "GitHub",
    "Skills",
    "Plugins",
    "Account Pooler",
    "bb account",
+   "Threads",
    "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "Workflows",
    "Worktree",
    "Browser",
@@ -309,7 +310,6 @@
    "BB Official",
    "bb cloud AI",
    "Code & Reviews",
-   "GitHub",
    "Navigation",
    "Open {name}",
    "Plugin Guide",
@@ -321,13 +321,13 @@
    "Plan",
    "Plugin",
    "System",
-   "Branch",
    "Claude Code",
    "Codex",
    "Name",
    "Status"
   ],
   "es": [
+   "GitHub",
    "Plugins",
    "Account Pooler",
    "Experimental",
@@ -340,11 +340,9 @@
    "General",
    "BB Official",
    "bb cloud AI",
-   "GitHub",
+   "Auto",
    "Open {name}",
    "Plugin Guide",
-   "Auto",
-   "Listed",
    "Plan",
    "Plugin",
    "Claude Code",
@@ -352,6 +350,7 @@
    "Panel"
   ],
   "ja": [
+   "GitHub",
    "Account Pooler",
    "bb account",
    "BB guide",
@@ -360,33 +359,33 @@
    "Git",
    "BB Official",
    "bb cloud AI",
-   "GitHub",
-   "Open {name}",
-   "Plugin Guide",
-   "Claude Code",
-   "Codex",
-   "GitHub Copilot"
-  ],
-  "ko": [
-   "Account Pooler",
-   "bb account",
-   "BB guide",
-   "bb connect",
-   "bb harness",
-   "Git",
-   "BB Official",
-   "bb cloud AI",
-   "GitHub",
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
    "Codex"
   ],
+  "ko": [
+   "GitHub",
+   "Account Pooler",
+   "bb account",
+   "BB guide",
+   "bb connect",
+   "bb harness",
+   "Git",
+   "BB Official",
+   "bb cloud AI",
+   "Open {name}",
+   "Plugin Guide",
+   "Listed",
+   "Claude Code",
+   "Codex"
+  ],
   "pt-BR": [
+   "GitHub",
    "Plugins",
    "Account Pooler",
-   "Experimental",
    "bb account",
+   "Experimental",
    "BB guide",
    "bb connect",
    "bb harness",
@@ -395,7 +394,6 @@
    "BB Official",
    "bb cloud AI",
    "Menu",
-   "GitHub",
    "Open {name}",
    "Plugin Guide",
    "Auto",
@@ -406,6 +404,7 @@
    "Status"
   ],
   "ru": [
+   "GitHub",
    "Account Pooler",
    "bb account",
    "BB guide",
@@ -414,44 +413,46 @@
    "Git",
    "BB Official",
    "bb cloud AI",
-   "GitHub",
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "GitHub Copilot"
   ],
   "uk": [
+   "GitHub",
    "Account Pooler",
    "bb account",
-   "BB guide",
-   "Git",
-   "bb connect",
    "bb harness",
+   "BB guide",
+   "bb connect",
+   "Git",
    "BB Official",
    "bb cloud AI",
-   "GitHub",
    "Open {name}",
    "Plugin Guide",
-   "Listed",
+   "GitHub Copilot",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "Listed"
   ],
   "zh-CN": [
+   "GitHub",
    "Account Pooler",
    "bb account",
    "BB guide",
    "bb connect",
    "bb harness",
    "Git",
-   "bb cloud AI",
    "BB Official",
-   "GitHub",
-   "Plugin Guide",
+   "bb cloud AI",
    "Open {name}",
+   "Plugin Guide",
    "Claude Code",
    "Codex"
   ],
   "zh-TW": [
+   "GitHub",
    "Account Pooler",
    "bb account",
    "BB guide",
@@ -460,9 +461,9 @@
    "Git",
    "BB Official",
    "bb cloud AI",
-   "GitHub",
    "Open {name}",
    "Plugin Guide",
+   "Listed",
    "Claude Code",
    "Codex"
   ]
