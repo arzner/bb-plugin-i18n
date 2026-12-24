@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Lower agent CPU priority | Niedrigere CPU-Priorität für Agents |  | `src/bb-0.50-20.json` |
+| Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Weniger CPU, schnellerer Start und stabilere Runden – dazu bb harness, MCP-Verbindungen, Geräteanmeldung und Sammelantwort | SettingsView (headline) | `src/bb-0.52-01.json` |
+| Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Kleinere Zahlen kommen in der Failover-Reihenfolge zuerst. Bei Gleichstand gilt die Reihenfolge, in der die Konten hinzugefügt wurden. Bestehende Unterhaltungen bleiben angeheftet. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Lowercase letters, numbers, and dashes only. | Nur Kleinbuchstaben, Ziffern und Bindestriche. |  | `src/bb-0.50-09.json` |
 | Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.50-18.json` |
 | Machine access | Rechnerzugriff |  | `src/bb-0.50-01.json` |
@@ -1014,8 +1017,5 @@
 | Plan ready for review | Plan bereit zum Review | thread-detail (text) | `src/bb-0.50-23.json` |
 | Plan review | Plan-Review | thread-detail (label) | `src/bb-0.50-23.json` |
 | Plan usage | Nutzung im Tarif | plugin provider-acp (label) | `src/bb-0.50-36.json` |
-| Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
-| Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

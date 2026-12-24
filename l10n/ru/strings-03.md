@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expand context | Развернуть контекст | TimelineFileDiffBlock, plugin git (text) | `src/wave2-01.json` |
+| Expand Personal section | Развернуть раздел «Личное» |  | `core.json` |
 | Expand Pinned section | Развернуть раздел «Закреплённые» |  | `core.json` |
 | Expand queued messages | Развернуть сообщения в очереди |  | `src/wave2-01.json` |
 | Expand the right panel over the conversation, or restore the conversation. | Развернуть правую панель поверх переписки или вернуть переписку. | app-command-metadata (text) | `src/wave5.json` |
@@ -463,6 +465,7 @@
 | Get release notes by email | Получать примечания к релизу по почте |  | `src/wave2-09.json` |
 | Get release notes in your inbox. No spam. | Получай примечания к релизу на почту. Без спама. |  | `src/wave2-09.json` |
 | Get the latest app | Скачать новое приложение | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
+| Get the latest app | Скачай новое приложение<br>*only next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app сейчас не может обработать этот запрос. Попробуй снова через минуту. | plugin bb-account (unavailable) | `src/bb-0.50-plugins.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app забудет этот bb. Удалённый доступ и облачные сервисы остановятся, пока ты снова не войдёшь. | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | getbb.app rejected the new pairing. | getbb.app отклонил новое сопряжение. | plugin connect (lead) | `src/bb-0.50-plugins.json` |
@@ -708,6 +711,7 @@
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | Просмотр и управление состоянием BB через CLI bb; используй для команд и настройки BB. |  | `src/wave6.json` |
 | Inspect storage and manage thread retention (JSON output) | Просматривать хранилище и управлять сроками хранения тредов (вывод в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Установить | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `core.json` |
+| Install | Установи<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | Установи совместимую версию. | ToolsView (text) | `src/bb-0.50.json` |
 | Install a version compatible with this bb. | Установи версию, совместимую с этой версией bb. |  | `src/wave2-09.json` |
 | Install Agentation | Установить Agentation |  | `src/wave2-03.json` |
@@ -1009,7 +1013,5 @@
 | Loading folders… | Загрузка папок… | root-compose (message) | `src/bb-0.50.json` |
 | Loading footer customization | Загрузка настроек подвала | index (aria-label) | `src/wave6.json` |
 | Loading grilling | Загрузка grilling |  | `src/wave2-03.json` |
-| Loading handoff | Загрузка handoff |  | `src/wave2-03.json` |
-| Loading hosts… | Загрузка хостов… | plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
+| Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
 | Panel | Панель | thread-detail, workspace-route (label, text) | `src/wave2-06.json` |
 | panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
 | Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
@@ -1006,7 +1008,5 @@
 | Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
 | Saved secret · enter to replace | Секрет сохранён · введи, чтобы заменить | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
-| Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
-| Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

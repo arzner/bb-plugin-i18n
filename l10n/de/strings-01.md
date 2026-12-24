@@ -25,6 +25,10 @@
 | , and Ratul Sarna. | , und Ratul Sarna. |  | `src/bb-0.50-05.json` |
 | , and removes worktrees in the background. | , und entfernt Worktrees im Hintergrund. |  | `src/bb-0.50-05.json` |
 | , as it did before 0.47.0. Turn on the new | , wie vor 0.47.0. Aktiviere die neue |  | `src/bb-0.50-05.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then join the bb beta to install the app on your iPhone. | , tritt dann der bb-Beta bei, um die App auf deinem iPhone zu installieren.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | . Installiere einen, und jeder Agent, den du in bb nutzt, kann ihn ausführen.<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | . SDK RPC calls also accept an abort signal. | . SDK-RPC-Aufrufe akzeptieren auch ein Abbruchsignal. |  | `src/bb-0.50-05.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Die alte Einstellung „Show Git changes and Commit button“ ist jetzt |  | `src/bb-0.50-05.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz. |  | `src/bb-0.50-05.json` |
@@ -340,6 +344,8 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Ein Agent, der im bb-Server läuft und deine Rechner über seine Tools erreicht, sodass ein Thread zum Start weder Projekt noch Rechner braucht. Fügt bb harness zur Modellauswahl hinzu; bei einem Modellanbieter meldest du dich unter Einstellungen → Plugins → bb harness an. Solange dies aus ist, lassen sich Threads von bb harness lesen, aber nicht fortsetzen. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | Ein API-Schlüssel, den du als Nächstes eingibst | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Beim Erzeugen der Beschreibung des Ausdrucks ist ein Fehler aufgetreten. Prüfe die Syntax des Cron-Ausdrucks. | plugin automations (text) | `src/bb-0.50-28.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
+| and it signs in for you, or enter a code below. | und sie meldet dich an, oder gib unten einen Code ein.<br>*only next to "Get the latest app"* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.50-29.json` |
 | and try again. | und es erneut versuchen.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51.json` |
@@ -1007,8 +1013,5 @@
 | Close issue | Issue schließen | plugin github (text) | `src/bb-0.50-31.json` |
 | Close other tabs | Andere Tabs schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
 | Close pane | Bereich schließen | thread-detail, workspace-route (aria-label) | `src/bb-0.50-24.json` |
-| Close panel tab | Tab im Seitenbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
-| Close popup | Popup schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
-| Close search | Suche schließen | ThreadInfoEntries, plugin docs (aria-label) | `src/bb-0.50-18.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

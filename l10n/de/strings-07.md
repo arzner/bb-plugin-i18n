@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
+| throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
+| Tick at least one model | Hake mindestens ein Modell an |  | `src/bb-0.50-14.json` |
 | Tier | Stufe | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Tightening the type so | Der Typ wird verschärft, damit |  | `src/bb-0.50-14.json` |
 | Time | Uhrzeit | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
@@ -19,6 +22,8 @@
 | To | An | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | Um den Rechner zu ändern, auf dem der Server läuft, öffne das Menü ⋯ eines anderen Rechners unten und wähle | SettingsView (text) | `src/bb-0.50-21.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Drücke die Leertaste, um ein ziehbares Element aufzunehmen. Verschiebe es beim Ziehen mit den Pfeiltasten. Drücke erneut die Leertaste, um es an der neuen Position abzulegen, oder Escape zum Abbrechen. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.50-27.json` |
+| to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| to see available devices. | und verfügbare Geräte anzeigen.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | To-do list | To-do-Liste | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
 | Today | Heute | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.50-05.json` |
 | Todo | Zu erledigen | ToolsView, plugin tasks (label, todo) | `src/bb-0.50-26.json` |

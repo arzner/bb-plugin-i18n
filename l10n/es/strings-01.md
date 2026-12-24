@@ -16,6 +16,10 @@
 | (offline) | (sin conexión) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (no disponible) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (tú) | plugin github (text) | `src/bb-0.51-07.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then join the bb beta to install the app on your iPhone. | , luego únete a la beta de bb para instalar la app en tu iPhone.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | . Instala una y cualquier agente que uses en bb podrá ejecutarla.<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | .bb-env-setup.sh cancelled | .bb-env-setup.sh cancelado |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh failed | .bb-env-setup.sh falló |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh finished | .bb-env-setup.sh terminó |  | `src/bb-0.52-setup.json` |
@@ -271,6 +275,8 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Un agente que se ejecuta dentro del servidor de bb y llega a tus máquinas con sus herramientas, así que un hilo no necesita proyecto ni máquina para empezar. Añade bb harness al selector de modelos; inicia sesión en un proveedor de modelos en Ajustes → Plugins → bb harness. Mientras esté desactivado, los hilos de bb harness se pueden leer, pero no continuar. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | Una clave de API, que introduces a continuación | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | No se pudo generar la descripción de la expresión. Revisa la sintaxis de la expresión cron. | plugin automations (text) | `src/bb-0.52-04.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
+| and it signs in for you, or enter a code below. | e iniciará sesión por ti, o introduce un código abajo.<br>*only next to "Get the latest app"* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-04.json` |
 | and try again. | y volver a intentarlo.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
@@ -1016,8 +1022,5 @@
 | Copy dev data path | Copiar ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy directory | Copiar directorio | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | Copiar todas las definiciones importables | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy file contents | Copiar contenido del archivo | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy file name | Copiar nombre de archivo | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
-| Copy file path | Copiar ruta del archivo | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

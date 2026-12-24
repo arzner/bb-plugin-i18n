@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in right panel | Відкрити в правій панелі | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Open in sidebar | Відкрити на бічній панелі | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Open in split | Відкрити поруч | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
 | Open in tab | Відкрити у вкладці | plugin docs (label) | `src/bb-0.51-09.json` |
 | Open Link | Відкрити посилання | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | Open link again | Відкрити посилання ще раз | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
@@ -1005,8 +1008,5 @@
 | Select the next provider for the composer, wrapping at the end. | Вибрати наступного провайдера для поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Вибрати наступну видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Вибрати попередню модель провайдера поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | Вибрати попереднього провайдера для поля введення, на початку — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | Вибрати попередню видиму вкладку правої панелі, по колу через усі розділи панелі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Вибери треди на бічній панелі й натисни «Відповісти в N тредів», щоб надіслати всім одне уточнення з одного поля введення. Треди, що працюють, ставлять його в чергу або приймають одразу — за твоїм налаштуванням уточнень. | SettingsView (description) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Port to share | 要共享的端口 | plugin connect (aria-label) | `src/bb-0.51-03.json` |
+| Post front matter is not closed | 文章的 front matter 未闭合 |  | `src/bb-0.51-03.json` |
+| Post must start with --- front matter | 文章必须以 --- front matter 开头 |  | `src/bb-0.51-03.json` |
 | Posting… | 正在发布… | plugin github (text) | `src/bb-0.51-09.json` |
 | PR review | PR 审阅 | plugin skills (label) | `src/bb-0.51-14.json` |
 | PR unavailable | PR 不可用 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -1003,8 +1006,5 @@
 | Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Server move abandoned | 已放弃服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
-| Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
-| Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
-| Server not reachable | 无法访问服务器 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

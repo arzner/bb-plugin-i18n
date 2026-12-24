@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Make bb yours | 打造属于你的 bb | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
+| Make default | 设为默认 | plugin bb-harness (text) | `src/bb-0.51-03.json` |
+| Make prompt box larger | 放大输入框 |  | `src/bb-0.51-03.json` |
 | Make prompt box smaller | 缩小输入框 |  | `src/bb-0.51-03.json` |
 | Make sure no agent is still working in them. This can’t be undone. | 请确保没有智能体仍在其中工作。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Make the selected BB guide skills available to agents. | 让所选的 BB guide 技能对智能体可用。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
@@ -1013,8 +1016,5 @@
 | Port module to TS | 将模块移植到 TS |  | `src/bb-0.51-03.json` |
 | Port must be an integer between 1 and 65535 | 端口必须是 1 到 65535 之间的整数 | plugin connect (text) | `src/bb-0.51-03.json` |
 | Port the settings panel | 移植设置面板 |  | `src/bb-0.51-03.json` |
-| Port to share | 要共享的端口 | plugin connect (aria-label) | `src/bb-0.51-03.json` |
-| Post front matter is not closed | 文章的 front matter 未闭合 |  | `src/bb-0.51-03.json` |
-| Post must start with --- front matter | 文章必须以 --- front matter 开头 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

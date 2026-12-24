@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next visible right-panel tab, wrapping across panel splits. | Selecionar a próxima aba visível do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous model of the composer's provider, wrapping at the beginning. | Selecionar o modelo anterior do provedor da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous provider for the composer, wrapping at the beginning. | Selecionar o provedor anterior da caixa de mensagem, voltando ao fim no início. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | Selecionar a aba visível anterior do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Selecione conversas na barra lateral e escolha Responder a N conversas para enviar uma mesma continuação a todas em uma só caixa de mensagem. Conversas em andamento colocam na fila ou recebem na hora, conforme seu ajuste de continuação. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Selected microphone was not found | O microfone selecionado não foi encontrado | thread-and-compose (text) | `src/bb-0.51-06.json` |
@@ -837,6 +840,8 @@
 | To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | Para mudar qual máquina roda o servidor, abra o menu ⋯ de outra máquina abaixo e escolha | SettingsView (text) | `src/bb-0.51-07.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Para pegar um item arrastável, pressione a barra de espaço. Enquanto arrasta, use as setas para mover o item. Pressione espaço de novo para soltar o item na nova posição, ou pressione Esc para cancelar. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| to see available devices. | para ver os dispositivos disponíveis.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | To-do list | Lista de tarefas | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | Hoje | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | A fazer | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
@@ -1004,9 +1009,5 @@
 | Update outside the version range | Atualização fora da faixa de versões | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update preferences | Preferências de atualização | SettingsView (title) | `src/bb-0.51-07.json` |
 | Update project path | Atualizar caminho do projeto | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | Falha ao tentar a atualização de novo | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update the bb app | Atualizar o app do bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | Atualize o app para desktop do BB para abrir links de apps. | index (text) | `src/bb-0.51-07.json` |
-| Update the BB mobile app to open application links. | Atualize o app para celular do BB para abrir links de apps. | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

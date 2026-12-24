@@ -51,15 +51,15 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6572 |
-| kept in English on purpose | 91 |
+| kept in English on purpose | 95 |
 | same as English | 186 |
-| not used: sentence fragment | 10 |
+| not used: sentence fragment | 9 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 858 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 39 |
+| context-dependent translations | 45 |
 | sentences translated as one unit | 133 |
 | window titles | 45 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clear shortcut for Open terminal |
-| [2](strings-02.md) | Clear shortcut for Previous thread | Expand Personal section |
-| [3](strings-03.md) | Expand Pinned section | Loading hosts… |
-| [4](strings-04.md) | Loading image | Pane IDs must be unique |
-| [5](strings-05.md) | Panel | Saving plugin settings failed |
-| [6](strings-06.md) | Saving the filesystem before terminating… | This composer is not ready yet. |
-| [7](strings-07.md) | This composer isn't on screen. | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear shortcut for Open server settings |
+| [2](strings-02.md) | Clear shortcut for Open settings | Expand browser preview |
+| [3](strings-03.md) | Expand context | Loading grilling |
+| [4](strings-04.md) | Loading handoff | Palettes change bb's colors, including s… |
+| [5](strings-05.md) | Pane arrangement | Saving name |
+| [6](strings-06.md) | Saving overwrites the edits made outside… | This composer is no longer available. |
+| [7](strings-07.md) | This composer is not ready to submit yet… | 🧠 Extended |
 
 ## Templates
 
@@ -1417,6 +1417,12 @@ else the string's own row applies.
 | merged | in the plugin "bb--github-pr-status" | влит | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | закрыт | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | and try again. | next to "getbb.app rejected the new pairing." | и попробовать снова. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
+| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | . Установи один из них, и любой агент, которым ты пользуешься в bb, сможет его запускать. | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
+| to see available devices. | next to "Check microphone access" | и увидеть доступные устройства. | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) |
+| Install | next to ", then join the bb beta to install the app on your iPhone." | Установи | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| , then join the bb beta to install the app on your iPhone. | next to "Install" | , затем присоединись к бета-тестированию bb, чтобы установить приложение на iPhone. | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| Get the latest app | next to "and it signs in for you, or enter a code below." | Скачай новое приложение | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| and it signs in for you, or enter a code below. | next to "Get the latest app" | — оно само выполнит вход. Или введи код ниже. | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

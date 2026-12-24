@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous visible right-panel tab, wrapping across panel splits. | Elige la pestaña visible anterior del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Selecciona hilos en la barra lateral y elige Responder a N hilos para enviar un mismo seguimiento a todos desde un solo cuadro de mensaje. Los hilos que están trabajando lo ponen en cola o lo reciben ya, según tu ajuste de seguimiento. | SettingsView (description) | `src/bb-0.52-01.json` |
+| Selected microphone was not found | No se encontró el micrófono elegido | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Selection actions | Acciones de la selección | thread-detail (aria-label) | `src/bb-0.51-06.json` |
 | Selection copied | Selección copiada | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
 | Select… | Elegir… | ToolsView (text) | `src/bb-0.51-06.json` |
@@ -830,6 +833,8 @@
 | To | Para | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | Para cambiar qué máquina ejecuta el servidor, abre el menú ⋯ de otra máquina abajo y elige | SettingsView (text) | `src/bb-0.51-07.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Para coger un elemento arrastrable, pulsa la barra espaciadora. Mientras arrastras, usa las flechas para moverlo. Pulsa de nuevo espacio para soltarlo en su nueva posición o Escape para cancelar. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| to see available devices. | para ver los dispositivos disponibles.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | To-do list | Lista de tareas | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | Hoy | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | Pendiente | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
@@ -1005,9 +1010,5 @@
 | Update to | Actualizar a | ToolsView (text) | `src/bb-0.51-07.json` |
 | Updated | Actualizado | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Updated at | Fecha de actualización | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
-| Updated plan | Plan actualizado | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
-| Updated task | Tarea actualizada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updated todos | Pendientes actualizados | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updates | Actualizaciones | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

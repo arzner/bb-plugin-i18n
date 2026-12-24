@@ -965,6 +965,16 @@ translates the tail next to that lead (`siblingText`), going on from the
 link's infinitive: «getbb.app відхилив нове сполучення. Отримати новий код і спробувати знову.» Alone the tail
 has an empty value (#330).
 
+The lines bb splits with a link or a button (#469): a row cannot cross the
+control (#164), so a context entry (`siblingText`) translates the text
+after it where the line reads whole, and alone each tail has an empty
+value:
+
+- the skills page's intro ("Trending agent skills from" + the link "skills.sh" + ". Install one and every agent you use in bb can run it."): «Популярні навички агентів із skills.sh. Встанови одну з них, і будь-який агент, яким ти користуєшся в bb, зможе її запускати.»
+- Settings → Voice input with no microphone listed (the button "Check microphone access" + "to see available devices."); the tail goes on from the button's infinitive: «Перевірити доступ до мікрофона і побачити доступні пристрої.»
+- the iOS card under Settings → Mobile ("Install" + the link "TestFlight" + ", then join the bb beta to install the app on your iPhone."); "Install" is «Встанови» there only: «Встанови TestFlight, потім приєднайся до бета-тестування bb, щоб установити застосунок на iPhone.»
+- the pairing screen of an outdated bb app (bb's reason "This version of the bb app can't sign in to bb on its own." + the link "Get the latest app" + "and it signs in for you, or enter a code below."); the link is «Завантаж новий застосунок» there only: «Ця версія застосунку bb не може сама увійти в bb. Завантаж новий застосунок — він сам виконає вхід. Або введи код нижче.»
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | uk |

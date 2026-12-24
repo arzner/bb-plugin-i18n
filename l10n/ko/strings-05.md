@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next visible right-panel tab, wrapping across panel splits. | 오른쪽 패널에 보이는 다음 탭을 선택하며, 패널 분할을 넘어 순환합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous model of the composer's provider, wrapping at the beginning. | 입력창 공급자의 이전 모델을 선택하며, 처음에서는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the previous provider for the composer, wrapping at the beginning. | 입력창의 이전 공급자를 선택하며, 처음에서는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | 오른쪽 패널에 보이는 이전 탭을 선택하며, 패널 분할을 넘어 순환합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | 사이드바에서 스레드를 선택하고 스레드 N개에 답장을 선택하면, 하나의 입력창에서 모든 스레드에 같은 후속 메시지를 보냅니다. 작업 중인 스레드는 후속 메시지 설정에 따라 대기열에 넣거나 바로 받습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Selected microphone was not found | 선택한 마이크를 찾을 수 없습니다 | thread-and-compose (text) | `src/bb-0.51-06.json` |
@@ -837,6 +840,8 @@
 | To | 받는 사람 | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
 | To change which machine runs the server, open the ⋯ menu on another machine below and choose | 서버를 실행할 머신을 바꾸려면 아래의 다른 머신에서 ⋯ 메뉴를 열고 다음을 선택하세요: | SettingsView (text) | `src/bb-0.51-07.json` |
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | 끌 수 있는 항목을 집으려면 스페이스바를 누르세요. 끄는 동안 화살표 키로 항목을 옮기세요. 스페이스바를 다시 누르면 항목이 새 위치에 놓이고, Esc를 누르면 취소됩니다. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
+| to see available devices. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| to see available devices. | 후 사용 가능한 기기를 볼 수 있습니다.<br>*only next to "Check microphone access"* | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | To-do list | 할 일 목록 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | 오늘 | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
 | Todo | 할 일 | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
@@ -1004,9 +1009,5 @@
 | Update outside the version range | 버전 범위를 벗어난 업데이트 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update preferences | 업데이트 환경설정 | SettingsView (title) | `src/bb-0.51-07.json` |
 | Update project path | 프로젝트 경로 업데이트 | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | 업데이트 재시도 실패 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update the bb app | bb 앱 업데이트 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | 애플리케이션 링크를 열려면 BB 데스크톱 앱을 업데이트하세요. | index (text) | `src/bb-0.51-07.json` |
-| Update the BB mobile app to open application links. | 애플리케이션 링크를 열려면 BB 모바일 앱을 업데이트하세요. | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

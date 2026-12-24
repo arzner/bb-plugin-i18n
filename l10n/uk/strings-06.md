@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updated at | Дата оновлення | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
+| Updated plan | План оновлено | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
+| Updated task | Задачу оновлено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Updated todos | Список справ оновлено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Updates | Оновлення | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
 | Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Оновлення, пропущені з картки кнопки оновлень на бічній панелі. Кнопка лишається прихованою, поки кожне оновлення, яке вона показала б, є в цьому списку, і з’являється знову, коли надходить нове; \[\] показує її знову. Налаштування → Оновлення та bb updates усе одно показують пропущені оновлення. | index (text) | `src/bb-0.51-07.json` |
 | Updates with bb | Оновлюється разом із bb | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |

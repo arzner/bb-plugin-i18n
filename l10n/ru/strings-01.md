@@ -25,7 +25,10 @@
 | , and Ratul Sarna. | , и Ratul Sarna. |  | `src/wave5.json` |
 | , and removes worktrees in the background. | , и удаляет рабочие деревья в фоне. |  | `src/wave5.json` |
 | , as it did before 0.47.0. Turn on the new | , как было до 0.47.0. Включи новую |  | `src/wave5.json` |
-| . Install one and every agent you use in bb can run it. | . Установи один из них, и любой используемый в bb агент сможет его запускать.<br>*not used: sentence fragment* | plugin skills (text) | `src/wave2-04.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| , then join the bb beta to install the app on your iPhone. | , затем присоединись к бета-тестированию bb, чтобы установить приложение на iPhone.<br>*only next to "Install"* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | . Установи один из них, и любой агент, которым ты пользуешься в bb, сможет его запускать.<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | . SDK RPC calls also accept an abort signal. | . RPC-вызовы SDK также принимают сигнал прерывания. |  | `src/wave5.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
@@ -353,6 +356,8 @@
 | An API key, which you enter next | Ключ API — введёшь его следующим шагом | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Не удалось сформировать описание выражения. Проверь синтаксис cron-выражения. | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | An https manifest URL, | URL-адрес манифеста https,<br>*not used: sentence fragment* | SettingsView (text) | `src/batch2.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
+| and it signs in for you, or enter a code below. | — оно само выполнит вход. Или введи код ниже.<br>*only next to "Get the latest app"* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | and opened PR #418. | и открыл пул-реквест #418.<br>*not used: sentence fragment* |  | `src/wave2-11.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.50-plugins.json` |
 | and try again. | и попробовать снова.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
@@ -1012,7 +1017,5 @@
 | Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
 | Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
 | Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
-| Clear shortcut for Open settings | Очистить горячую клавишу для «Открыть настройки» |  | `src/wave2-05.json` |
-| Clear shortcut for Open terminal | Очистить горячую клавишу для «Открыть терминал» |  | `src/wave2-05.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

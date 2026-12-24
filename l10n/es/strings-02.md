@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy file contents | Copiar contenido del archivo | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy file name | Copiar nombre de archivo | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
+| Copy file path | Copiar ruta del archivo | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Copy filename | Copiar nombre de archivo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy HTML source | Copiar código HTML | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy install link | Copiar enlace de instalación | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -938,6 +941,7 @@
 | Get a new command | Obtener un comando nuevo | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice. | Recibe antes los experimentos nuevos activados por defecto y ayúdanos a probar funciones antes de que lleguen a todos. Desactívalo cuando quieras; los experimentos que cambies tú conservan tu elección. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Get the latest app | Obtener la última app | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
+| Get the latest app | Descarga la última app<br>*only next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app no pudo atender esa solicitud ahora mismo. Inténtalo de nuevo en un minuto. | plugin bb-account (unavailable) | `src/bb-0.51-11.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app olvida este bb. El acceso remoto y los servicios alojados se detienen hasta que vuelvas a iniciar sesión. | plugin bb-account (text) | `src/bb-0.51-11.json` |
 | getbb.app rejected the new pairing. | getbb.app rechazó la nueva vinculación. | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -1010,8 +1014,5 @@
 | Headers supplied by a command cannot be imported. | Los encabezados que aporta un comando no se pueden importar. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
-| Held | En pausa |  | `core.json` |
-| Help | Ayuda | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | Ayuda y comunidad | index (label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

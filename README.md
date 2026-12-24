@@ -2214,7 +2214,11 @@ texts and hints of the sidebar's usage panel, see
 
 `dict/exclude.json` is shared by all languages. It lists English fragments of
 sentences that bb splits with a link or inline code: translating such a piece
-alone gives a half-English sentence, so it stays English.
+alone gives a half-English sentence, so it stays English. A fragment whose
+line reads whole in a language with a [context entry](#context-dependent-translations)
+beside the link leaves the list instead (context entries refuse an excluded
+key): every language gives it an empty exact value, and the context entry
+translates it in its line only (#330, #469).
 
 ### Context-dependent translations
 
@@ -3453,7 +3457,21 @@ section.
   pairing ("getbb.app rejected the new pairing." + the link "Get a new
   code" + " and try again.") reads whole where the tail can go on from
   the link's verb, by a context entry next to the lead (ru, uk, de, es,
-  pt-BR), and stays English whole elsewhere (#330). The
+  pt-BR), and stays English whole elsewhere (#330). So do four lines
+  of #469: the skills page's intro ("Trending agent skills from" + the
+  link "skills.sh" + ". Install one and every agent you use in bb can
+  run it."), Settings → Voice input without a microphone (the button
+  "Check microphone access" + "to see available devices."), the iOS
+  card of Settings → Mobile ("Install" + the link "TestFlight" + ",
+  then join the bb beta to install the app on your iPhone.") and the
+  pairing screen of an outdated bb app (bb's reason + the link "Get the
+  latest app" + "and it signs in for you, or enter a code below."). A
+  context entry translates the tail next to the words before it, and
+  the words before the control too where the language's word order
+  needs it; Japanese keeps the last three lines English whole, Chinese
+  the microphone's and the pairing screen's, where bb's space would
+  stand inside the sentence or the tail would follow a Latin name
+  without the space their typography asks for. The
   Account Pooler's hub line reads a lone machine named "no machines" (in
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb

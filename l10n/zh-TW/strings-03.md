@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
+| Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Headless browser | 無頭瀏覽器 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
 | Held | 已暫停 |  | `core.json` |
 | Help | 說明 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 說明與社群 | index (label) | `src/bb-0.52-01.json` |
@@ -126,6 +129,7 @@
 | Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install | 先安裝<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1015,8 +1019,5 @@
 | Open in browser | 在瀏覽器中開啟 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 | Open in Docs | 在「文件」中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | 在編輯器中開啟 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | 在外部瀏覽器中開啟 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | 在首選應用程式中開啟 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open in right panel | 在右側面板中開啟 | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

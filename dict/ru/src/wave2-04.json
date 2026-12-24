@@ -470,11 +470,6 @@
   "context": "components/promptbox/mentions/MentionMenu.tsx"
  },
  {
-  "en": ". Install one and every agent you use in bb can run it.",
-  "ru": ". Установи один из них, и любой используемый в bb агент сможет его запускать.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "A review is running right now. Nothing has been checked yet.",
   "ru": "Сейчас выполняется проверка. Пока ничего не проверено.",
   "context": "видно в интерфейсе (собрано копилкой)"

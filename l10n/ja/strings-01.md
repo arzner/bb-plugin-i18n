@@ -16,6 +16,9 @@
 | (offline) | （オフライン） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （利用不可） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （自分） | plugin github (text) | `src/bb-0.51-07.json` |
+| , then join the bb beta to install the app on your iPhone. | *kept in English on purpose* | SettingsView (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | *kept in English on purpose* | plugin skills (text) | `src/bb-0.52-link-tails.json` |
+| . Install one and every agent you use in bb can run it. | ）。インストールすると、bb で使うどのエージェントでも実行できます。<br>*only next to "Trending agent skills from"* | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) | `context.json` |
 | .bb-env-setup.sh cancelled | .bb-env-setup.sh がキャンセルされました |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh failed | .bb-env-setup.sh が失敗しました |  | `src/bb-0.52-setup.json` |
 | .bb-env-setup.sh finished | .bb-env-setup.sh が完了しました |  | `src/bb-0.52-setup.json` |
@@ -272,6 +275,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb サーバー内で動作し、自身のツールでマシンにアクセスするエージェントです。そのため、スレッドの開始にプロジェクトやマシンは不要です。モデル選択に bb harness が追加されます。モデルプロバイダーへのサインインは「設定 → プラグイン → bb harness」で行います。オフの間、bb harness のスレッドは閲覧できますが、続行はできません。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | API キー（次に入力します） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 式の説明を生成中にエラーが発生しました。cron 式の構文を確認してください。 | plugin automations (text) | `src/bb-0.52-03.json` |
+| and it signs in for you, or enter a code below. | *kept in English on purpose* | PairingScreen (text) | `src/bb-0.52-link-tails.json` |
 | and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-03.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 要素に注釈を付ける | plugin agent-annotations (text) | `src/bb-0.51-07.json` |
@@ -617,6 +621,7 @@
 | Check again | 再確認 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
 | Check for desktop releases | デスクトップ版のリリースを確認 | SettingsView (actionLabel) | `src/bb-0.51-01.json` |
 | Check microphone access | マイクへのアクセスを確認 | SettingsView (text) | `src/bb-0.51-01.json` |
+| Check microphone access | *kept in English next to "to see available devices."* | Settings → Voice input, no microphone listed (#469): the button "Check microphone access" and "to see available devices." A row cannot cross the button (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only | `context.json` |
 | Check that a connection's server answers | 接続先のサーバーが応答するか確認 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | bb が1つの MCP 接続に到達できるかを確認し、サーバーの名前、プロトコルのバージョン、ツールの数、またはエラーを報告します。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 開く先のアプリがインストールされていることを確認してください。 | index (description) | `src/bb-0.51-01.json` |
@@ -1011,8 +1016,5 @@
 | Context compaction interrupted | コンテキストの圧縮が中断されました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
 | Context compaction skipped | コンテキストの圧縮をスキップしました | plugin bb-harness, plugin provider-acp, plugin provider-pi (summary) | `src/bb-0.51-09.json` |
 | Context window | コンテキストウィンドウ | thread-detail (text) | `src/bb-0.51-01.json` |
-| Context window exceeded | コンテキストウィンドウの上限を超えました |  | `src/bb-0.52-04.json` |
-| Continue | 続行 | OnboardingFirstRun, plugin bb-harness, thread-detail (text, primaryLabel) | `src/bb-0.51-01.json` |
-| Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in external browser | 외부 브라우저에서 열기 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
+| Open in preferred app | 기본 설정 앱에서 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open in right panel | 오른쪽 패널에서 열기 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | 사이드바에서 열기 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Open in split | 분할 창에서 열기 | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
 | Open in tab | 탭에서 열기 | plugin docs (label) | `src/bb-0.51-09.json` |
@@ -1005,8 +1008,5 @@
 | Select the next lower supported reasoning effort, wrapping before the lowest. | 지원되는 다음으로 낮은 추론 수준을 선택하며, 가장 낮은 수준 다음에는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | 입력창 공급자의 다음 모델을 선택하며, 끝에서는 처음으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | 입력창의 다음 공급자를 선택하며, 끝에서는 처음으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next visible right-panel tab, wrapping across panel splits. | 오른쪽 패널에 보이는 다음 탭을 선택하며, 패널 분할을 넘어 순환합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous model of the composer's provider, wrapping at the beginning. | 입력창 공급자의 이전 모델을 선택하며, 처음에서는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | 입력창의 이전 공급자를 선택하며, 처음에서는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

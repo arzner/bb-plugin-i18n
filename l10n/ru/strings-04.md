@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading handoff | Загрузка handoff |  | `src/wave2-03.json` |
+| Loading hosts… | Загрузка хостов… | plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
 | Loading image | Загрузка изображения | plugin-sdk-thread-members (aria-label) | `src/bb-0.50.json` |
 | Loading image… | Загрузка изображения… | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 | Loading implement | Загрузка implement |  | `src/wave2-06.json` |
@@ -1015,7 +1017,5 @@
 | Pairing code | Код сопряжения | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.50-plugins.json` |
 | Palette | Палитра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `core.json` |
 | Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палитры меняют цвета bb, включая цвета подсветки синтаксиса в диффах и предпросмотрах файлов. Выбери встроенную палитру или создай свою по промпту. | SettingsView, plugin theme-preview (text) | `src/wave3.json` |
-| Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
-| Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

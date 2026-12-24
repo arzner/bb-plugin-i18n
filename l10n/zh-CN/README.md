@@ -51,14 +51,14 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6506 |
-| kept in English on purpose | 7 |
+| kept in English on purpose | 11 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 31 |
+| context-dependent translations | 37 |
 | sentences translated as one unit | 124 |
 | window titles | 45 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cloud |
-| [2](strings-02.md) | Cloud (detected) | Failed to copy thread link |
-| [3](strings-03.md) | Failed to copy value | Make prompt box larger |
-| [4](strings-04.md) | Make prompt box smaller | Post must start with --- front matter |
-| [5](strings-05.md) | Posting… | Server not reachable |
-| [6](strings-06.md) | Server performance diagnostics | Turn on remote access with bb connect on |
-| [7](strings-07.md) | Turn on Require sign-in before you open… | 🧠 Extended |
+| [1](strings-01.md) | % left | Closed agent |
+| [2](strings-02.md) | Closed Pull Request | Failed to copy message link |
+| [3](strings-03.md) | Failed to copy path. | Main |
+| [4](strings-04.md) | Make bb yours | Port the settings panel |
+| [5](strings-05.md) | Port to share | Server move abandoned |
+| [6](strings-06.md) | Server move cancelled | Turn on |
+| [7](strings-07.md) | Turn on HTTPS certificates | 🧠 Extended |
 
 ## Templates
 
@@ -1392,6 +1392,12 @@ else the string's own row applies.
 | merged | in the plugin "bb--github-pr-status" | 已合并 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | 已关闭 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
+| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | 。安装其中任意一个，你在 bb 中使用的每个智能体都能运行它。 | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
+| Check microphone access | next to "to see available devices." | *kept in English on purpose* | Settings → Voice input, no microphone listed (#469): the button "Check microphone access" and "to see available devices." A row cannot cross the button (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the button stays English next to it only |
+| Install | next to ", then join the bb beta to install the app on your iPhone." | 先安装 | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| , then join the bb beta to install the app on your iPhone. | next to "Install" | ，然后加入 bb 的 Beta 版测试，即可在 iPhone 上安装应用。 | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| This version of the bb app can't sign in to bb on its own. | next to "and it signs in for you, or enter a code below." | *kept in English on purpose* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) |
+| Get the latest app | next to "and it signs in for you, or enter a code below." | *kept in English on purpose* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) |
 
 ## Sentences translated as one unit
 

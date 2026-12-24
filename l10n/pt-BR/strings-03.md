@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
+| Held | Em pausa |  | `core.json` |
 | Help | Ajuda | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Ajuda e comunidade | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | Hibernar após inatividade (minutos) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
@@ -124,6 +127,7 @@
 | Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install | Instale o<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | Instale uma versão compatível. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Data de instalação indisponível | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1015,8 +1019,5 @@
 | Open in browser | Abrir no navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 | Open in Docs | Abrir em “Documentos” | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | Abrir no editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | Abrir no navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | Abrir no app preferido | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open in right panel | Abrir no painel direito | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -51,14 +51,14 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5247 |
-| kept in English on purpose | 53 |
+| kept in English on purpose | 57 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
 | hints with the name their place shows | 361 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 32 |
+| context-dependent translations | 38 |
 | sentences translated as one unit | 126 |
 | window titles | 45 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy file contents |
-| [2](strings-02.md) | Copy file name | Headless browser |
-| [3](strings-03.md) | Held | Open in right panel |
-| [4](strings-04.md) | Open in sidebar | Select the previous provider for the com… |
-| [5](strings-05.md) | Select the previous visible right-panel… | Update the BB mobile app to open applica… |
-| [6](strings-06.md) | Update this app to reconnect | ⚡ agent |
+| [1](strings-01.md) | % left | Copy dev data path |
+| [2](strings-02.md) | Copy directory | Headers |
+| [3](strings-03.md) | Headers supplied by a command cannot be… | Open in editor |
+| [4](strings-04.md) | Open in external browser | Select the next provider for the compose… |
+| [5](strings-05.md) | Select the next visible right-panel tab,… | Update project path |
+| [6](strings-06.md) | Update retry failed | ⚡ agent |
 
 ## Templates
 
@@ -1392,6 +1392,12 @@ else the string's own row applies.
 | merged | in the plugin "bb--github-pr-status" | 병합됨 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | 닫힘 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
+| . Install one and every agent you use in bb can run it. | next to "Trending agent skills from" | . 하나를 설치하면 bb에서 사용하는 모든 에이전트가 실행할 수 있습니다. | the skills page's intro (bb 0.52, skills plugin \`Ec\`): "Trending agent skills from", the link "skills.sh" and ". Install one and every agent you use in bb can run it." (#469). A row cannot cross the link (#164); the tail goes on after the link, so the intro reads whole. Alone the tail stays English (an empty exact value) |
+| to see available devices. | next to "Check microphone access" | 후 사용 가능한 기기를 볼 수 있습니다. | Settings → Voice input, no microphone listed (bb 0.52, SettingsView \`va\`): the button "Check microphone access", " " and "to see available devices." (#469). A row cannot cross the button (#164); the tail goes on from the button's verb, so the line reads whole. Alone the tail stays English (an empty exact value) |
+| Install | next to ", then join the bb beta to install the app on your iPhone." | 먼저 | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| , then join the bb beta to install the app on your iPhone. | next to "Install" | 를 설치한 다음 bb 베타에 참여해 iPhone에 앱을 설치하세요. | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) |
+| Get the latest app | next to "and it signs in for you, or enter a code below." | 최신 앱을 받으면 | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
+| and it signs in for you, or enter a code below. | next to "Get the latest app" | 자동으로 로그인됩니다. 또는 아래에 코드를 입력하세요. | the pairing screen of an outdated bb app (bb 0.52, PairingScreen): bb's reason "This version of the bb app can't sign in to bb on its own.", the link "Get the latest app" and "and it signs in for you, or enter a code below." (#469). A row cannot cross the link (#164); the link and the tail read as one sentence. Alone the tail stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in external browser | 在外部瀏覽器中開啟 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
+| Open in preferred app | 在首選應用程式中開啟 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open in right panel | 在右側面板中開啟 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | 在側邊欄中開啟 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Open in split | 在分割畫面中開啟 | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
 | Open in tab | 在分頁中開啟 | plugin docs (label) | `src/bb-0.51-09.json` |
@@ -1005,8 +1008,5 @@
 | Select the next lower supported reasoning effort, wrapping before the lowest. | 選擇下一個更低的受支援推理強度，到最低後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | 選擇輸入框所用提供者的下一個模型，到末尾後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | 為輸入框選擇下一個提供者，到末尾後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next visible right-panel tab, wrapping across panel splits. | 選擇右側面板中下一個可見的分頁，跨分割畫面循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous model of the composer's provider, wrapping at the beginning. | 選擇輸入框所用提供者的上一個模型，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | 為輸入框選擇上一個提供者，到開頭後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

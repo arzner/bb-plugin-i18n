@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy path. | 无法复制路径。 | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.51-14.json` |
+| Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
+| Failed to copy thread link | 无法复制对话链接 | index (text) | `src/bb-0.51-06.json` |
 | Failed to copy value | 无法复制值 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-09.json` |
 | Failed to create | 创建失败 |  | `core.json` |
 | Failed to create project. | 无法创建项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
@@ -373,6 +376,7 @@
 | Get release notes by email | 通过电子邮件接收发布说明 |  | `src/bb-0.51-02.json` |
 | Get release notes in your inbox. No spam. | 在收件箱中接收发布说明，无垃圾邮件。 |  | `src/bb-0.51-02.json` |
 | Get the latest app | 获取最新应用 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
+| Get the latest app | *kept in English next to "and it signs in for you, or enter a code below."* | the pairing screen of an outdated bb app (#469): bb's reason, the link "Get the latest app" and "and it signs in for you, or enter a code below." A row cannot cross the link (#164), and bb's space before the tail would stand inside the sentence, so the line stays English whole: the tail has an empty value, the reason and the link stay English next to it only (the reason and the link elsewhere keep their translation) | `context.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app 当前无法处理该请求，请一分钟后重试。 | plugin bb-account (unavailable) | `src/bb-0.51-08.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app 将忘记此 bb。在你重新登录之前，远程访问和托管服务将停止。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.51-02.json` |
@@ -596,6 +600,7 @@
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | 使用 bb CLI 查看或管理 BB 状态；用于 BB 命令和配置。 |  | `src/bb-0.51-02.json` |
 | Inspect storage and manage thread retention (JSON output) | 检查存储并管理对话保留（JSON 输出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 安装 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-07.json` |
+| Install | 先安装<br>*only next to ", then join the bb beta to install the app on your iPhone."* | Settings → Mobile, iOS (bb 0.52, SettingsView \`Si\`): "Install", the link "TestFlight" and ", then join the bb beta to install the app on your iPhone." (#469). A row cannot cross the link (#164); the lead and the tail read whole around the app's name. Alone the tail stays English (an empty exact value) | `context.json` |
 | Install a compatible version. | 请安装兼容的版本。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Install a version compatible with this bb. | 请安装与此 bb 兼容的版本。 |  | `src/bb-0.51-02.json` |
 | Install Agentation | 安装 Agentation |  | `src/bb-0.51-02.json` |
@@ -1009,8 +1014,5 @@
 | Machines offline | 机器离线 | sidebar-update-preferences (text) | `src/bb-0.51-06.json` |
 | macOS or Linux | macOS 或 Linux | AddMachineDialog (label) | `src/bb-0.51-05.json` |
 | Main | 主要 | plugin-frontend (aria-label) | `src/bb-0.51-08.json` |
-| Make bb yours | 打造属于你的 bb | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
-| Make default | 设为默认 | plugin bb-harness (text) | `src/bb-0.51-03.json` |
-| Make prompt box larger | 放大输入框 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

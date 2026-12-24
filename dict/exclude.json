@@ -20,10 +20,6 @@
   "why": "Start of a sentence that ends with the link \"its Settings page\" (also excluded). Translating half of it mixes languages."
  },
  {
-  "en": ". Install one and every agent you use in bb can run it.",
-  "why": "Tail of a sentence that starts with a link to the skills catalog."
- },
- {
   "en": "Release, capabilities, and health live on",
   "why": "Start of a sentence that ends with the link \"its plugin page\"."
  },
@@ -144,10 +140,6 @@
   "why": "Continuation of a changelog sentence after a heading or inline code, starting in lowercase; translating it piecemeal gives a half-English string (rule in dictionary.test.ts)."
  },
  {
-  "en": "to see available devices.",
-  "why": "Continuation of a changelog sentence after a heading or inline code, starting in lowercase; translating it piecemeal gives a half-English string (rule in dictionary.test.ts)."
- },
- {
   "en": "to summarize local command failures.",
   "why": "Continuation of a changelog sentence after a heading or inline code, starting in lowercase; translating it piecemeal gives a half-English string (rule in dictionary.test.ts)."
  },
@@ -165,10 +157,6 @@
  },
  {
   "en": ", or",
-  "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
- },
- {
-  "en": ", then join the bb beta to install the app on your iPhone.",
   "why": "Fragment of a sentence that bb assembles around a value or a link; translated alone it gives a half-English sentence."
  },
  {
@@ -678,10 +666,6 @@
  {
   "en": ", or open Settings → Devices on a device that is already signed in, then enter the code.",
   "why": "Tail of the same pairing-screen sentence, after the inline code `bb access pair`."
- },
- {
-  "en": "and it signs in for you, or enter a code below.",
-  "why": "Tail of \"<update reason> Get the latest app and it signs in for you, …\" on the pairing screen, after a link."
  },
  {
   "en": "and files named",

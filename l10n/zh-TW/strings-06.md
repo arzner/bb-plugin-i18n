@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update retry failed | 重試更新失敗 | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update the bb app | 更新 bb 應用程式 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
+| Update the BB desktop app to open application links. | 請更新 BB 桌面應用程式以開啟應用程式連結。 | index (text) | `src/bb-0.51-07.json` |
+| Update the BB mobile app to open application links. | 請更新 BB 行動應用程式以開啟應用程式連結。 | index (text) | `src/bb-0.51-07.json` |
 | Update this app to reconnect | 請更新此應用程式以重新連線 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update to | 更新到 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Updated | 已更新 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
