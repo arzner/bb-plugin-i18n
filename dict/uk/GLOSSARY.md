@@ -506,22 +506,30 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     the participle as in items 4 and 6: «Створено / Видалено / Змінено /
     Перейменовано: {n} файл», «Переглянуто / Згенеровано: {n} зображення»,
     «Виконано: {n} команда / субагент / інструмент / крок плагіна» (bb's
-    one verb "Ran", as «Виконується: …» in progress; not «Запущено: {n}
+    one verb "Ran", as «Виконує …» in progress; not «Запущено: {n}
     субагент», which kept «Виконано: 1 інструмент; запущено: 2 субагенти»,
     347 px, from a phone's row of 326 px, #470),
     «План оновлено {n} раз / рази / разів»; web research «Вивчено в
-    інтернеті: 2 запити, 1 вебсторінка» («в інтернеті» keeps it apart from
-    exploration, so «запит» needs no «пошуковий», #396). In progress, a verb with the count as its
-    object where the noun reads the same («Створює / Видаляє / Редагує /
-    Перейменовує {n} файл», «Переглядає / Генерує {n} зображення»,
-    «Вивчає в інтернеті: …»), a colon after «Виконується» («Виконується:
-    {n} команда / субагент / інструмент / крок плагіна»), «Оновлення
-    плану». A summary of several concepts joins them with «; » and
+    мережі: 2 запити, 1 вебсторінка» («в мережі» keeps it apart from
+    exploration, so «запит» needs no «пошуковий», #396; not «в інтернеті»:
+    «Вивчено: 1 файл; вивчено в інтернеті: 1 запит» took 329 px of a
+    phone's row of 326 px, «в мережі» 317 px, #471). In progress, the
+    agent's verb with the count as its object («Створює / Видаляє / Змінює
+    / Перейменовує {n} файл», «Переглядає / Генерує {n} зображення»,
+    «Вивчає в мережі: …», «Виконує {n} команду / команди / команд»,
+    «Виконує {n} субагент / інструмент / крок плагіна», an inanimate
+    object as a program's), «Оновлення плану». Not «Редагує» and
+    «Виконується: {n} команда» (#471): «Редагує 1 файл; виконується: 1
+    інструмент» took 311 px, «Змінює 1 файл; виконує 1 інструмент» 270 px,
+    and «Змінює» is the closed «Змінено». These are the summary's forms
+    only: a single file's row keeps «Редагує <файл>», the bare "Running"
+    «Виконується»; a group's header of one concept reads as the template
+    («Виконує» + «3 команди», «Змінює» + «2 файли»). A summary of several concepts joins them with «; » and
     lowercases every one after the first: «Вивчено: 3 файли, 1 пошук;
     змінено: 2 файли; виконано: 1 команда». Neighbouring concepts whose
     translations start with the same words before the count name them
     once, the later counts going on as items of the first one's list
-    (#470): «Виконано: 1 команда, 1 інструмент», «Виконується: 2 команди,
+    (#470): «Виконано: 1 команда, 1 інструмент», «Виконує 2 команди,
     1 субагент» (the words twice, «Виконано: 1 команда; виконано: 1
     інструмент», took 331 px of a phone's row of 326 px; now 253 px). A
     group's header keeps the

@@ -422,17 +422,25 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    „Nachricht von“ ("Message from"); the title is a fixed slot and stays as
    written.
 10. **Work summaries** (#263). „Partizip: Anzahl“ as in item 6: „Erstellt /
-    Gelöscht / Bearbeitet / Umbenannt: {n} Datei(en)“, „Angesehen / Erzeugt:
+    Gelöscht / Geändert / Umbenannt: {n} Datei(en)“, „Angesehen / Erzeugt:
     {n} Bild(er)“, „Ausgeführt: {n} Subagent(s)“, „Recherchiert: 2
-    Suchanfragen, 1 Webseite“; in progress „Wird erstellt / gelöscht /
-    bearbeitet / umbenannt: …“, „Wird angesehen / erzeugt: …“, „Wird
+    Anfragen, 1 Webseite“; in progress „Wird erstellt / gelöscht /
+    geändert / umbenannt: …“, „Wird angesehen / erzeugt: …“, „Wird
     recherchiert: …“, „Läuft: {n} Befehl(e) / Subagent(s) / Tool(s) /
     Plugin-Schritt(e)“. The plan: „Plan {n}-mal aktualisiert“, „Plan wird
     aktualisiert“ (a group's header „Plan“ + „2-mal aktualisiert“). A
     summary of several concepts joins them with „; “; a concept after the
     first starts lowercase where it starts with its verb before a colon and
     keeps its capital where it starts with a noun: „Erkundet: 3 Dateien, 1
-    Suche; bearbeitet: 2 Dateien; Plan 2-mal aktualisiert“. Neighbouring
+    Suche; geändert: 2 Dateien; Plan 2-mal aktualisiert“. The summary's
+    "edited" is „Geändert“, not the glossary's „Bearbeitet“ (#471): „Wird
+    erkundet: 1 Datei; wird bearbeitet: 1 Datei“ took 327 px of a phone's
+    row of 326 px, „wird geändert“ 319 px. A single file's row keeps
+    „Bearbeitet <Datei>“; a group's header of edited files reads as the
+    template („Geändert:“ + „2 Dateien“). Web research counts „Anfragen“,
+    not „Suchanfragen“ (#471: „Ausgeführt: 1 Befehl; recherchiert: 1
+    Suchanfrage“ took 348 px, „1 Anfrage“ 314 px): „recherchiert“ already
+    says it is a web search, as ru «запрос» and uk «запит». Neighbouring
     concepts whose translations start with the same words before the count
     name them once, the later counts going on as items of the first one's
     list (#470): „Ausgeführt: 2 Befehle, 1 Subagent“, „Läuft: 2 Befehle,

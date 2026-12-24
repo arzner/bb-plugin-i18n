@@ -454,26 +454,34 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     the participle as in items 4 and 6: «Создано / Удалено / Изменено /
     Переименовано: {n} файл», «Просмотрено / Сгенерировано: {n}
     изображение», «Выполнено: {n} команда / субагент / инструмент / шаг
-    плагина» (bb's one verb "Ran", as «Выполняется: …» in progress and the
+    плагина» (bb's one verb "Ran", as «Выполняет …» in progress and the
     group header's «Выполнено»; not «Запущено: {n} субагент», which kept
     «Выполнено: 2 команды; запущено: 1 субагент», 335 px, from a phone's
     row of 326 px, #470), «План обновлён {n} раз / раза»; web research «Изучено в
-    интернете: 2 запроса, 1 веб-страница» («в интернете» keeps it apart from
-    exploration, so «запрос» needs no «поисковый», #396). In progress, a verb with the count as its
-    object where the noun reads the same («Создаёт / Удаляет / Редактирует /
+    сети: 2 запроса, 1 веб-страница» («в сети» keeps it apart from
+    exploration, so «запрос» needs no «поисковый», #396; not «в интернете»:
+    «Изучено: 1 файл; изучено в интернете: 1 запрос» took 348 px of a
+    phone's row of 326 px, «в сети» 306 px, #471). In progress, the agent's
+    verb with the count as its object («Создаёт / Удаляет / Изменяет /
     Переименовывает {n} файл», «Просматривает / Генерирует {n}
-    изображение», «Изучает в интернете: …»), a colon after «Выполняется»
-    («Выполняется: {n} команда / субагент / инструмент / шаг плагина»),
-    «Обновление плана». A summary of several concepts joins them with «; »
+    изображение», «Изучает в сети: …», «Выполняет {n} команду / команды /
+    команд», «Выполняет {n} субагент / инструмент / шаг плагина», an
+    inanimate object as a program's), «Обновление плана». Not «Редактирует»
+    and «Выполняется: {n} команда» (#471): «Редактирует 1 файл; выполняется:
+    1 команда» took 330 px, «Изменяет 1 файл; выполняет 1 команду» 288 px,
+    and «Изменяет» is the closed «Изменено». These are the summary's forms
+    only: a single file's row keeps «Редактирует <файл>», the bare "Running"
+    «Выполняется»; a group's header of one concept reads as the template
+    («Выполняет» + «3 команды», «Изменяет» + «2 файла»). A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas) and lowercases every one
     after the first: «Изучено: 3 файла, 1 поиск; изменено: 2 файла;
     выполнено: 1 команда». Neighbouring concepts whose translations start
     with the same words before the count name them once, the later counts
     going on as items of the first one's list (#470): «Выполнено: 1
-    команда, 1 инструмент; изменено: 2 файла», «Выполняется: 2 команды,
+    команда, 1 инструмент; изменено: 2 файла», «Выполняет 2 команды,
     1 субагент» (the words twice, «Выполнено: 1 команда; выполнено: 1
     инструмент», took 361 px of a phone's row of 326 px; now 271 px). Only
-    the same words up to the count: «Изучено: 1 файл; изучено в интернете:
+    the same words up to the count: «Изучено: 1 файл; изучено в сети:
     2 запроса». A group's header keeps the pieces of its first
     concept and adds the rest after the second piece: «Изучено:» + «3
     файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда»; the first

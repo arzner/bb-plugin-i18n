@@ -2848,6 +2848,18 @@ that counts or replaces a member does so on the prototype
 (`Document.prototype.createTreeWalker`), where `src/dom.ts` reads it. The
 live check's scan reads the page the same way (#361).
 
+`node tools/measure-summaries.mjs` measures bb's work summaries on a phone
+without a bb (#471): it builds 11,125 summaries of one, two and three
+concepts, closed and running, translates them with the checkout's engine
+and measures them in Chrome with bb's CSS and its Inter at 15 px against
+the 326 px of the row's title at 390 px. It serves bb's `/assets/` to the
+page, so the fonts load (over `file://` they do not, and a fallback font
+measures Latin and Cyrillic too narrow), and its widths match the live
+check's. It weighs each summary by how often it is likely seen (`WEIGHTS`:
+exploring, editing and commands with small counts first); `--out` and
+`--base` compare two checkouts, `--list <lang>` names what is cut, `--text
+<lang>` measures a wording.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
@@ -3507,6 +3519,22 @@ section.
   English. In a group's header without a row for its first concept ("Ran"
   + "2 commands, …"), the verb and the rest read as two labels, in
   English's order.
+- On a phone (390 px) a work summary of two concepts is often wider than
+  its row's 326 px in the translation where the English fits, and is cut
+  with an ellipsis; the row's hint shows it whole (#396, #470, #471). The
+  dictionaries use the shortest natural words for the common ones, and
+  `tools/measure-summaries.mjs` measures them. Weighted by how often a
+  summary is likely seen, half or more of what is left is an exploration
+  with a search beside another concept («Изучено: 1 файл, 1 поиск;
+  выполнено: 1 команда», 352 px; „Erkundet: 1 Datei, 1 Suche;
+  ausgeführt: 1 Befehl“, 332 px), in every language. Besides that: tools
+  beside other work in Russian and Ukrainian («Изменено: 2 файла;
+  выполнено: 1 инструмент», 337 px); two concepts in progress in Japanese
+  (探索中：1個のファイル、実行中：1件のコマンド, 327 px, each with its 中 and
+  its counter), German, Spanish and Portuguese. A summary of three
+  concepts nearly fills the row in English and is cut in every language
+  but Korean. Shorter words would be abbreviations or drop a count, so
+  these stay cut.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

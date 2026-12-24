@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 39 |
-| sentences translated as one unit | 129 |
+| sentences translated as one unit | 134 |
 | window titles | 45 |
 
 ## Strings
@@ -321,13 +321,13 @@ examples of the numbers it is used for.
 | Renamed `{n}` file<br>Renamed `{n}` files | **1, 21, 31:** Переименовано: `{n}` файл<br>**2, 3, 4:** Переименовано: `{n}` файла<br>**0, 5, 6, 0.5:** Переименовано: `{n}` файлов |
 | Creating `{n}` file<br>Creating `{n}` files | **1, 21, 31:** Создаёт `{n}` файл<br>**2, 3, 4:** Создаёт `{n}` файла<br>**0, 5, 6, 0.5:** Создаёт `{n}` файлов |
 | Deleting `{n}` file<br>Deleting `{n}` files | **1, 21, 31:** Удаляет `{n}` файл<br>**2, 3, 4:** Удаляет `{n}` файла<br>**0, 5, 6, 0.5:** Удаляет `{n}` файлов |
-| Editing `{n}` file<br>Editing `{n}` files | **1, 21, 31:** Редактирует `{n}` файл<br>**2, 3, 4:** Редактирует `{n}` файла<br>**0, 5, 6, 0.5:** Редактирует `{n}` файлов |
+| Editing `{n}` file<br>Editing `{n}` files | **1, 21, 31:** Изменяет `{n}` файл<br>**2, 3, 4:** Изменяет `{n}` файла<br>**0, 5, 6, 0.5:** Изменяет `{n}` файлов |
 | Renaming `{n}` file<br>Renaming `{n}` files | **1, 21, 31:** Переименовывает `{n}` файл<br>**2, 3, 4:** Переименовывает `{n}` файла<br>**0, 5, 6, 0.5:** Переименовывает `{n}` файлов |
-| Running `{n}` command<br>Running `{n}` commands | **1, 21, 31:** Выполняется: `{n}` команда<br>**2, 3, 4:** Выполняется: `{n}` команды<br>**0, 5, 6, 0.5:** Выполняется: `{n}` команд |
+| Running `{n}` command<br>Running `{n}` commands | **1, 21, 31:** Выполняет `{n}` команду<br>**2, 3, 4:** Выполняет `{n}` команды<br>**0, 5, 6, 0.5:** Выполняет `{n}` команд |
 | Ran `{n}` subagent<br>Ran `{n}` subagents | **1, 21, 31:** Выполнено: `{n}` субагент<br>**2, 3, 4:** Выполнено: `{n}` субагента<br>**0, 5, 6, 0.5:** Выполнено: `{n}` субагентов |
-| Running `{n}` subagent<br>Running `{n}` subagents | **1, 21, 31:** Выполняется: `{n}` субагент<br>**2, 3, 4:** Выполняется: `{n}` субагента<br>**0, 5, 6, 0.5:** Выполняется: `{n}` субагентов |
-| Running `{n}` tool<br>Running `{n}` tools | **1, 21, 31:** Выполняется: `{n}` инструмент<br>**2, 3, 4:** Выполняется: `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполняется: `{n}` инструментов |
-| Running `{n}` plugin step<br>Running `{n}` plugin steps | **1, 21, 31:** Выполняется: `{n}` шаг плагина<br>**2, 3, 4:** Выполняется: `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполняется: `{n}` шагов плагина |
+| Running `{n}` subagent<br>Running `{n}` subagents | **1, 21, 31:** Выполняет `{n}` субагент<br>**2, 3, 4:** Выполняет `{n}` субагента<br>**0, 5, 6, 0.5:** Выполняет `{n}` субагентов |
+| Running `{n}` tool<br>Running `{n}` tools | **1, 21, 31:** Выполняет `{n}` инструмент<br>**2, 3, 4:** Выполняет `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполняет `{n}` инструментов |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | **1, 21, 31:** Выполняет `{n}` шаг плагина<br>**2, 3, 4:** Выполняет `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполняет `{n}` шагов плагина |
 | Viewed `{n}` image<br>Viewed `{n}` images | **1, 21, 31:** Просмотрено: `{n}` изображение<br>**2, 3, 4:** Просмотрено: `{n}` изображения<br>**0, 5, 6, 0.5:** Просмотрено: `{n}` изображений |
 | Viewing `{n}` image<br>Viewing `{n}` images | **1, 21, 31:** Просматривает `{n}` изображение<br>**2, 3, 4:** Просматривает `{n}` изображения<br>**0, 5, 6, 0.5:** Просматривает `{n}` изображений |
 | Generated `{n}` image<br>Generated `{n}` images | **1, 21, 31:** Сгенерировано: `{n}` изображение<br>**2, 3, 4:** Сгенерировано: `{n}` изображения<br>**0, 5, 6, 0.5:** Сгенерировано: `{n}` изображений |
@@ -335,8 +335,8 @@ examples of the numbers it is used for.
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План обновлён `{n}` раз<br>**2, 3, 4:** План обновлён `{n}` раза<br>**0, 5, 6, 0.5:** План обновлён `{n}` раз |
 | `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` запрос<br>**2, 3, 4:** `{n}` запроса<br>**0, 5, 6, 0.5:** `{n}` запросов |
 | `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` шаг плагина<br>**2, 3, 4:** `{n}` шага плагина<br>**0, 5, 6, 0.5:** `{n}` шагов плагина |
-| Researched {list} | Изучено в интернете: {list} |
-| Researching {list} | Изучает в интернете: {list} |
+| Researched {list} | Изучено в сети: {list} |
+| Researching {list} | Изучает в сети: {list} |
 | `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` изменение в файлах<br>**2, 3, 4:** `{n}` изменения в файлах<br>**0, 5, 6, 0.5:** `{n}` изменений в файлах |
 | Waiting for approval on {list} | Ожидание одобрения: {list} |
 | Denied {list} | Отклонено: {list} |
@@ -1461,14 +1461,19 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ {list} | Изучает │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1, 21, 31:** План обновлён │ `{n}` раз<br>**2, 3, 4:** План обновлён │ `{n}` раза<br>**0, 5, 6, 0.5:** План обновлён │ `{n}` раз | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
 | Updating │ plan | Обновление │ плана | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
-| Researched │ {list} | Изучено в интернете: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
-| Researching │ {list} | Изучает в интернете: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Изучено в сети: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Изучает в сети: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Ожидание │ одобрения: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Отклонено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Deleted │ `{n}` file<br>Deleted │ `{n}` files | **1, 21, 31:** Удалено: │ `{n}` файл<br>**2, 3, 4:** Удалено: │ `{n}` файла<br>**0, 5, 6, 0.5:** Удалено: │ `{n}` файлов | timeline: header of a group of deleted files (bb splits "Deleted 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare «Удалён» is a single file's row and agrees with no count. |
 | Renamed │ `{n}` file<br>Renamed │ `{n}` files | **1, 21, 31:** Переименовано: │ `{n}` файл<br>**2, 3, 4:** Переименовано: │ `{n}` файла<br>**0, 5, 6, 0.5:** Переименовано: │ `{n}` файлов | timeline: header of a group of renamed files (bb splits "Renamed 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare «Переименован» is a single file's row and agrees with no count. |
 | Deleting │ `{n}` file<br>Deleting │ `{n}` files | **1, 21, 31:** Удаляет │ `{n}` файл<br>**2, 3, 4:** Удаляет │ `{n}` файла<br>**0, 5, 6, 0.5:** Удаляет │ `{n}` файлов | timeline: header of a group of files being deleted (bb splits "Deleting 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template «Удаляет {n} файл»; the bare «Удаляется» agrees with no count. |
 | Renaming │ `{n}` file<br>Renaming │ `{n}` files | **1, 21, 31:** Переименовывает │ `{n}` файл<br>**2, 3, 4:** Переименовывает │ `{n}` файла<br>**0, 5, 6, 0.5:** Переименовывает │ `{n}` файлов | timeline: header of a group of files being renamed (bb splits "Renaming 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «Переименовывается» agrees with no count. |
+| Running │ `{n}` command<br>Running │ `{n}` commands | **1, 21, 31:** Выполняет │ `{n}` команду<br>**2, 3, 4:** Выполняет │ `{n}` команды<br>**0, 5, 6, 0.5:** Выполняет │ `{n}` команд | timeline: header of a group of running commands (bb splits "Running 2 commands" at its first space); more concepts of the summary may follow the count (#263). As the one-node template (#471); the bare «Выполняется» agrees with no count. |
+| Running │ `{n}` subagent<br>Running │ `{n}` subagents | **1, 21, 31:** Выполняет │ `{n}` субагент<br>**2, 3, 4:** Выполняет │ `{n}` субагента<br>**0, 5, 6, 0.5:** Выполняет │ `{n}` субагентов | timeline: header of a group of running subagents (bb splits "Running 2 subagents" at its first space); more concepts of the summary may follow the count (#263). As the one-node template (#471); the bare «Выполняется» agrees with no count. |
+| Running │ `{n}` tool<br>Running │ `{n}` tools | **1, 21, 31:** Выполняет │ `{n}` инструмент<br>**2, 3, 4:** Выполняет │ `{n}` инструмента<br>**0, 5, 6, 0.5:** Выполняет │ `{n}` инструментов | timeline: header of a group of running tools (bb splits "Running 2 tools" at its first space); more concepts of the summary may follow the count (#263). As the one-node template (#471); the bare «Выполняется» agrees with no count. |
+| Running │ `{n}` plugin step<br>Running │ `{n}` plugin steps | **1, 21, 31:** Выполняет │ `{n}` шаг плагина<br>**2, 3, 4:** Выполняет │ `{n}` шага плагина<br>**0, 5, 6, 0.5:** Выполняет │ `{n}` шагов плагина | timeline: header of a group of running plugin steps (bb splits "Running 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). As the one-node template (#471); the bare «Выполняется» agrees with no count. |
+| Editing │ `{n}` file<br>Editing │ `{n}` files | **1, 21, 31:** Изменяет │ `{n}` файл<br>**2, 3, 4:** Изменяет │ `{n}` файла<br>**0, 5, 6, 0.5:** Изменяет │ `{n}` файлов | timeline: header of a group of files being edited (bb splits "Editing 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template «Изменяет {n} файл» (#471); the bare «Редактирует» stays a single file's row. |
 | Generating │ `{n}` image<br>Generating │ `{n}` images | **1, 21, 31:** Генерирует │ `{n}` изображение<br>**2, 3, 4:** Генерирует │ `{n}` изображения<br>**0, 5, 6, 0.5:** Генерирует │ `{n}` изображений | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare noun «Генерация» takes no count in the nominative. |
 | Searched files │ for `{name}` in `{name2}` | Выполнен поиск │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Выполнен поиск │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |

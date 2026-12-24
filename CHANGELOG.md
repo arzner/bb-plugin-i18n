@@ -3,6 +3,33 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.130 (bb 0.52.0)
+
+- Shorter words in the work summaries a phone's row cuts (#471), measured
+  with bb's Inter (#439 had measured a fallback font, narrower for Latin
+  and Cyrillic). The summary's forms only; a single file's row and bb's
+  bare verbs keep their words, and a group's header of one concept reads
+  as the template (new rows):
+  - ru: in progress the agent's verb with its object, «Выполняет {n}
+    команду / субагент / инструмент / шаг плагина» (was «Выполняется:
+    {n} команда»), «Изменяет {n} файл» (was «Редактирует», as the closed
+    «Изменено»); web research «Изучено в сети» / «Изучает в сети» (was «в
+    интернете»). «Редактирует 1 файл; выполняется: 1 команда» took 330 px
+    of the row's 326 px, now 288 px.
+  - uk: the same, «Виконує {n} команду / субагент / інструмент / крок
+    плагіна», «Змінює {n} файл», «Вивчено в мережі» / «Вивчає в мережі».
+  - de: „Geändert: {n} Datei(en)“ and „Wird geändert:“ (was „Bearbeitet“),
+    web research „{n} Anfrage(n)“ (was „Suchanfrage(n)“).
+  - Two-concept summaries cut where the English fits, weighted by how
+    often each is likely seen: ru 41.2 → 32.0 %, uk 26.6 → 22.6 %, de
+    28.5 → 23.6 %. No single concept is cut, and none newly. ja, es and
+    pt-BR have no shorter natural wording; what stays cut is in the
+    README's known limitations.
+- `tools/measure-summaries.mjs` measures bb's work summaries offline: the
+  plugin's engine translates 11,125 of them, Chrome measures them with
+  bb's CSS and its fonts served from bb's `/assets/`, and a weighted report
+  compares two checkouts.
+
 ## 0.12.129 (bb 0.52.0)
 
 - A work summary names the words neighbouring concepts share once (#470):
