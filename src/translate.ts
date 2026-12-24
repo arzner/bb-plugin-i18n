@@ -30,6 +30,23 @@ export const PLUGIN_UI_ATTRIBUTE = "data-bb-i18n-ui";
 export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
 
 /**
+ * A skill's description on its card in the skills registry (Skills →
+ * Browse, `/extensions/skills`, bb 0.52's skills plugin: `dc` renders the
+ * resource card `rn`, the description its span in the card's second row,
+ * `span.col-span-2.row-start-2`, after the empty button over the card): the
+ * `summary` skills.sh lists for the skill, the `description` its author
+ * wrote into its SKILL.md, fetched at run time (#391). bb's strings do not
+ * carry it, it changes as the author edits the skill, and it may read like
+ * a key or a template of bb's ("Settings", "Open {name} in editor"). So it
+ * is protected as a whole, text and hints, like a plugin's overview. bb's
+ * own words on the card stay translated: the byline's "by", the counts'
+ * hints, the fork button's hint. A registry skill's page shows no summary:
+ * its SKILL.md is rendered Markdown (`[data-markdown-preview]`).
+ */
+export const SKILL_REGISTRY_DESCRIPTION_SELECTOR =
+  '[data-bb-plugin="bb--skills"] div.group > button:first-child:empty ~ span.col-span-2.row-start-2';
+
+/**
  * Subtrees inside which nothing is ever translated.
  *
  * This is conversation content, not interface labels: swapping text there would
@@ -42,7 +59,9 @@ export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
  * An extra selector is harmless; a missing one is a hole in the protection.
  *
  * A plugin's overview on its page (`PLUGIN_OVERVIEW_SELECTOR`) is protected
- * the same way: it is the listing's own prose, not a label of bb's.
+ * the same way: it is the listing's own prose, not a label of bb's. So is a
+ * skill's description on its card in the skills registry
+ * (`SKILL_REGISTRY_DESCRIPTION_SELECTOR`, #391): its author's.
  *
  * A queued message's row is protected for the message it holds; bb's status
  * of the message in it is translated all the same (`queuedArea` of
@@ -52,6 +71,7 @@ const PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
+  SKILL_REGISTRY_DESCRIPTION_SELECTOR,
   "[data-timeline-file-diff]",
   "[data-queued-message-row]",
   "[data-prompt-mention]",
@@ -2403,6 +2423,7 @@ const ATTRIBUTE_PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
+  SKILL_REGISTRY_DESCRIPTION_SELECTOR,
   "[data-timeline-file-diff]",
   "[data-prompt-mention]",
   "[data-bb-i18n-skip]",

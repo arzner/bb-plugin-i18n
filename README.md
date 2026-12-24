@@ -163,6 +163,7 @@ Matches are exact and only outside protected subtrees:
 |---|---|
 | message bodies, yours and the agent's; but bb's buttons under a message (#460): the hints of its actions ("Copy message", "Edit message", a plugin's action) and of its menu's button ("Message actions"), and the tooltips over them, outside the message's text and any other protected area; the message and the row's metadata beside the buttons stay as written | `[data-markdown-preview]`, `[data-message-column]`; the buttons: `MESSAGE_ACTION_SELECTOR` (thread-detail `vB`'s `div.absolute.top-0.flex.w-max > div.flex.max-w-full.overflow-hidden > button[aria-label]`) |
 | a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
+| a skill's description on its card in the skills registry (Skills → Browse, bb 0.52, #391): skills.sh's summary, the skill author's words; bb's byline "by <source>", the counts and the buttons' hints on the card are translated | the card's `span.col-span-2.row-start-2` after the empty button over it, in `[data-bb-plugin="bb--skills"]` (`SKILL_REGISTRY_DESCRIPTION_SELECTOR`); see [A skill's description in the registry](#a-skills-description-in-the-registry) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
 | queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp`; but the body of an error's, a warning's or an operation's row in a thread's timeline, its detail whole (#385, #394, the `pre` of thread-detail `QU` in a row `…:error:<seq>`, `…:op:warning:<seq>`, `…:op:operation:<seq>` or `…:op:provider-turn-watchdog:<seq>`, outside any other protected area and without another mark of one on itself), where only bb's own details and its sentences around a provider's values are read, each row kind by its own entries, and the body of a thread's setup row (#418, `…:op:thread-provisioning:<seq>`), where only bb's steps are read, line by line, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
@@ -813,6 +814,25 @@ One word in there is the renderer's own: the heading "Footnotes" that bb's
 Markdown renderer writes over a listing's footnotes. bb renders it with
 the markup of an author's `## Footnotes`, so it stays English too (no
 overview of bb 0.52.0's built-in plugins has footnotes).
+
+### A skill's description in the registry
+
+The skills registry (Skills → Browse, `/extensions/skills`) lists the
+catalog of skills.sh. A card's description is the summary skills.sh
+lists for the skill: the `description` its author wrote into the
+skill's SKILL.md, fetched while bb runs. bb's strings do not carry it,
+it changes whenever the author edits the skill, and the agent reads the
+same words to choose the skill ("…mentions any 'grill' trigger
+phrases"). So it stays English as written, as a whole, like [a
+plugin's overview](#a-plugins-overview), also where it reads like a
+label or a template of bb's ("Settings", "Open Quill in editor"). bb's
+own words on the card stay translated: the byline "by <source>", the
+counts' hints ("1.2K installs"), the hints of the button over the card
+and of the fork button. A registry skill's page shows no such summary:
+its SKILL.md is rendered Markdown, which stays as written anyway. The
+[live check](docs/RELEASE.md) does not count the descriptions, so the
+coverage of `extensions_skills` does not depend on what skills.sh lists
+that day.
 
 ### Third-party plugin names
 
@@ -3732,9 +3752,9 @@ section.
   left in the live check where its reason is English (the provider's). The skills
   registry's descriptions are skills.sh's: each skill's author wrote it,
   bb fetches it at run time and its strings do not carry it, so no
-  dictionary has an entry for one (#382); one that equals a label of bb's
-  is still read like that label, and the live check counts them as
-  English left (#391).
+  dictionary has an entry for one (#382), and they stay English as
+  written, one that equals a label of bb's too (#391, [A skill's
+  description in the registry](#a-skills-description-in-the-registry)).
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs
