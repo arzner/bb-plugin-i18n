@@ -22,9 +22,12 @@ import {
 } from "../src/translate.ts";
 import { domSource, queuedSource } from "./livecheck-engine.mjs";
 import {
+  COLUMN_GAP_PX,
+  GITHUB_LIST_HEADER,
   PLACEHOLDER_FIELDS,
   USAGE_PANEL,
   catalogDescriptionClips,
+  columnHeaderClips,
   countsAsEnglish,
   pageScript,
   recordTitles,
@@ -590,6 +593,83 @@ describe("catalogDescriptionClips: every catalog description in a card of each w
       await page.setContent(`<!doctype html><html><body><p>Kurz.</p>${card(200, "Kurz.", true)}</body></html>`);
       await page.addScriptTag({ content: script });
       await expect(page.evaluate(catalogDescriptionClips, descriptions)).rejects.toThrow(/no plugin card with a catalog description/);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The GitHub plugin's column headers (#240, #255)
+// ---------------------------------------------------------------------------
+
+describe("columnHeaderClips: a column header that runs into the next one (#255)", () => {
+  // bb 0.52's header row (`J`): cells of fixed widths, a word that is longer
+  // runs over, neither clipped nor cut. Monospace 10 px: about 6 px a letter.
+  const header = (cells, { gap = 12, hidden = false } = {}) =>
+    `<div class="hidden items-center uppercase tracking-wider" style="display: ${hidden ? "none" : "flex"}; align-items: flex-start; gap: ${gap}px; width: 600px; font: 10px/1.2 monospace; text-transform: uppercase">` +
+    cells.map(([text, width]) => `<span style="${width === null ? "flex: 1; min-width: 0" : `width: ${width}px; flex-shrink: 0`}">${text}</span>`).join("") +
+    "</div>";
+  const labels = [
+    ["ID", ["Nr."]],
+    ["Title", ["Titel"]],
+    ["Assignee", ["Zugewiesener", "Zu Bearb Von"]],
+    ["Status", ["Statuswertlang"]],
+    ["Updated", ["Aktualisiert"]],
+  ];
+
+  it("names the row and the labels of the GitHub plugin's lists", () => {
+    expect(GITHUB_LIST_HEADER.labels).toEqual(["ID", "Title", "Assignee", "Status", "Updated"]);
+    expect(COLUMN_GAP_PX).toBe(6);
+  });
+
+  it("reports a label that runs into the next text or wraps where bb's English does not, and leaves the page as it was", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        '<!doctype html><html><body><div data-bb-plugin="github">' +
+          // Runs into "Status"; "Status" runs into "Aktualisiert"; that one runs
+          // over into the empty column after it, as bb's "Updated" may.
+          header([["Nr.", 30], ["Titel", null], ["Zugewiesener", 50], ["Statuswertlang", 60], ["Aktualisiert", 40], ["", 60]]) +
+          // Without a gap "ID" runs into the title in bb's English too.
+          header([["Nr.", 10], ["Titel", null]], { gap: 0 }) +
+          // Wraps to two lines in its cell; bb's English takes one.
+          header([["ID", 30], ["Titel", null], ["Zu Bearb Von", 50], ["Status", 60]]) +
+          // bb's narrow layout: the row is hidden, not measured.
+          header([["Nr.", 30], ["Titel", null], ["Zugewiesener", 20]], { hidden: true }) +
+          "</div>" +
+          // Another plugin's row of the same look is not the GitHub plugin's.
+          header([["Zugewiesener", 10], ["Titel", null]]) +
+          "</body></html>",
+      );
+      const before = await page.evaluate(() => document.body.innerHTML);
+      const { rows, shown, clipped } = await page.evaluate(columnHeaderClips, [GITHUB_LIST_HEADER.row, labels, COLUMN_GAP_PX]);
+      expect([rows, shown]).toEqual([4, 3]);
+      expect(clipped.map(({ text, english }) => [text, english])).toEqual([
+        ["Zugewiesener", "Assignee"],
+        ["Statuswertlang", "Status"],
+        ["Zu Bearb Von", "Assignee"],
+      ]);
+      const [runs, , wraps] = clipped;
+      // Its room: up to the next text less the gap; its text is wider.
+      expect(runs.width).toBeGreaterThan(50);
+      expect(runs.width).toBeLessThan(62);
+      expect(runs.needed).toBeGreaterThan(runs.width);
+      expect(runs.neededHeight).toBeUndefined();
+      expect(wraps.neededHeight).toBeGreaterThan(wraps.height);
+      expect(await page.evaluate(() => document.body.innerHTML)).toBe(before);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("finds no row where the plugin shows none", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent('<!doctype html><html><body><div data-bb-plugin="github"><p class="uppercase tracking-wider">Issues</p></div></body></html>');
+      expect(await page.evaluate(columnHeaderClips, [GITHUB_LIST_HEADER.row, labels, COLUMN_GAP_PX])).toEqual({ rows: 0, shown: 0, clipped: [] });
     } finally {
       await page.close();
     }

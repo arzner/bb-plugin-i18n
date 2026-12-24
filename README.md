@@ -2942,34 +2942,54 @@ stand-in for `gh` first on its PATH: it answers the plugin's reads from
 the fixture (a repository `livecheck/demo` with open and closed issues,
 open, draft, merged and closed pull requests, labels, one to three
 assignees or none, an app as an author, comments; its times dated back
-from now), refuses everything else, a call that would change GitHub above
-all, never reaches the network, and logs every call. bb puts the PATH of
-the user's login shell first (it reads it with `$SHELL -ilc`), where a
-profile may put a real, signed-in `gh` (`~/.local/bin`, Homebrew); so the
-throwaway bb's SHELL is a stand-in too, the user's shell run as it is,
-except that bb's read of the login PATH gets the stand-in for `gh` first.
-It also gets an empty `GH_CONFIG_DIR` and none of the variables of a
-GitHub token or host. Then the check installs the plugin (`bb plugin
-install builtin:github`), sets its `extraRepos` to the fixture's
-repository (no project gets a GitHub remote, so no other plugin asks about
-the demo) and syncs (`bb github sync`): the lists must have come from the
-stand-in, with every item of the fixture, or the plugin is disabled again
-and its screens are not checked (a problem). On those screens, and only
-there, the check answers the browser's requests to GitHub itself (a
-person's avatar is `https://github.com/<login>.png`: a pixel for an
-image, anything else fails); bb's plugin catalog shows a publisher's
-GitHub avatar, and its initials where that does not load, so the other
-screens stay as they were. The query field's suggestions (every
-qualifier and its hint) open when the field gets the focus: the check
-focuses it, never types, scores them as a screen of their own
-(`plugins_github_github-suggestions`) and leaves the field again. The
-popover pass opens the plugin's menus there as on every screen (a row's
-state and "⋮" menus, the "Edit" of the assignees and the labels, the
-issue's state) and picks nothing; a call that would change GitHub all
-the same is refused by the stand-in and is a problem of the run. With routes on the command line they are checked with
-the word `github` among them, or for one of their routes; a bb given with
-`--base` gets no stand-in, and a route of the plugin given there is opened
-as any other.
+from now), each in the exact shape bb 0.52 asks it (the lists' GraphQL
+query word for word, an issue's `--json` fields, a REST read with GET),
+refuses everything else, a call that would change GitHub above all (any
+method but GET, a GraphQL mutation, `gh issue close`), never reaches the
+network, and logs every call. bb puts the PATH of the user's login shell
+first (it reads it with `$SHELL -ilc`), where a profile may put a real,
+signed-in `gh` (`~/.local/bin`, Homebrew); so the throwaway bb's SHELL is
+a stand-in too, the user's shell run as it is, except that bb's read of
+the login PATH gets the stand-in's directory put first in its command.
+Before bb starts, the check reads the login PATH as bb does, through that
+shell, and the first `gh` on it must be the stand-in and answer as it
+does; otherwise no bb starts and the run fails. bb's server, its CLI and
+the stand-in get an empty `GH_CONFIG_DIR` and none of the variables of a
+GitHub token or host (an agent thread's commands still run in the user's
+login shell, profile and all, as on any bb; the check's prompts ask them
+for nothing on GitHub).
+Then the check installs the plugin (`bb plugin install builtin:github`),
+sets its `extraRepos` to the fixture's repository (no project gets a
+GitHub remote, so no other plugin asks about the demo) and syncs (`bb
+github sync`): that sync's lists must have come from the stand-in, with
+every item of the fixture, or the plugin is disabled again and its
+screens are not checked (a problem). The plugin's routes are the last of
+a layout's; from the first of them to the end of the layout the check
+answers the browser's requests to GitHub itself, in every page of the
+layout (a person's avatar is `https://github.com/<login>.png`: a pixel
+for an image, anything else fails); bb's plugin catalog shows a
+publisher's GitHub avatar, and its initials where that does not load, so
+the screens before them stay as they were. The column "Updated" counts
+its short times (`githubListTime`, "12 ч") as translated. The lists'
+column headers have fixed widths and let a longer word run over into the
+next column unclipped (#240), which no clipped-label check sees: where
+bb shows them, a header that runs into the next one's text (closer than
+6 px) or wraps, where bb's English in a hidden copy of the row does not,
+is a clipped label in child elements (`plugins_github_github-columns`,
+`columnHeaderClips`). The query
+field's suggestions (every qualifier and its hint) open when the field
+gets the focus: the check focuses it, never types, scores them as a
+screen of their own (`plugins_github_github-suggestions`) and leaves the
+field again. The popover pass opens the plugin's menus there as on every
+screen and picks nothing; a call that would change GitHub all the same is
+refused by the stand-in and is a problem of the run. Each trigger key
+opens once per layout, so of the look-alike menus only the first is
+opened (the "Edit" of the assignees, not of the labels; the issues' row
+"⋮", not the pull requests'), and in zh-TW the state menus, whose 開啟
+("Open") is also the skip list's "Turn on", are left closed (#465). With
+routes on the command line they are checked with the word `github` among
+them, or for one of their routes; a bb given with `--base` gets no
+stand-in, and a route of the plugin given there is opened as any other.
 
 On every route's screen and every agent thread's, at desktop width (1500
 px) and on the phone, and in the phone's drawer, the popover pass then
@@ -3039,13 +3059,21 @@ One action is taken, on the check's own throwaway bb only (#453, the
 maintainer's decision), as a step of its own outside the pass, which
 keeps its rule that it only opens: "Copy link" of a thread's menu, once
 per layout (the context menu of the thread's row in the sidebar at desktop
-width, its long-press menu on the phone), so that the toast bb shows after
-it is scored inside itself like a popover (`thread-menu~toast-copy_link`,
-of the kind `toast`, in the pass's section). For that click the page's
-clipboard is the check's (`clipboardStandIn`): `navigator.clipboard` and
-`document.execCommand("copy")` only record what bb gives them, so the
-link reaches no clipboard, the browser's own neither, and it must have
-been the thread's. A missing toast, one that says the copy failed, or one
+width, on the home screen right after its pass, or at the end of the
+layout when the home screen was not checked; its long-press menu on the
+phone), so that the toast bb shows after it is scored inside itself like
+a popover (`thread-menu~toast-copy_link`, of the kind `toast`, in the
+pass's section). The thread is the first agent thread of the run, or,
+without agent threads, a placeholder thread the check creates (as for
+the phone's menu). From that click on, for as long as the page's document
+lasts, the page's clipboard is the check's (`clipboardStandIn`):
+`navigator.clipboard` and `document.execCommand("copy")` only record
+what bb gives them, so the link reaches no clipboard, the browser's own
+neither; the next route opens a new document. What was recorded must be
+one link of the page's origin with the thread's id in its path. Only a
+toast with the step's title ("Thread link copied", or "Failed to copy
+thread link", in English or the language's words) counts; any other is
+not the step's. A missing toast, one that says the copy failed, or one
 without a label is a problem of the pass. Without the pass (`--popovers
 off`) there is no such step.
 

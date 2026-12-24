@@ -255,6 +255,15 @@ describe("screen scenario", () => {
     ]);
   });
 
+  it("fails a run whose toast after \"Copy link\" kept English (#453)", () => {
+    const run = screenRun();
+    const [toast] = run.report.popovers.locales.de.screens;
+    toast.english = 1;
+    expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      expect.stringMatching(/^desktop: the toast after "Copy link" was not scored as translated \(#453\)/),
+    ]);
+  });
+
   it("fails a run whose window title was not counted as translated (#110)", () => {
     const english = screenRun();
     english.report.locales.de.titles = { checked: 1, translated: 0, english: [{ text: "Appearance · Settings", screens: ["settings_appearance"], covered: true }] };

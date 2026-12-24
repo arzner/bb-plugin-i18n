@@ -483,15 +483,16 @@ export function screenErrors(run, { locale, bbApp }) {
   );
   check(!phoneShots.length, `no phone screenshot of ${phoneShots.join(", ")}`);
   // The one action the check takes (#453): "Copy link" of the thread's
-  // menu at desktop width and on the phone, its toast scored in the pass's
-  // section, translated, and nothing of it a problem of the pass.
+  // menu at desktop width and on the phone, its toast (the step's, told
+  // by its title, `findToast`) scored in the pass's section, translated
+  // with no English left, and nothing of it a problem of the pass.
   const pass = report.popovers;
   for (const [layout, data, suffix] of [
     ["desktop", pass?.locales?.[locale], ""],
     ["phone", pass?.compact?.locales?.[locale], `@${PHONE_WIDTH}`],
   ]) {
     const toast = data?.screens?.find(({ screen }) => screen === `${TOAST_SCREEN}${suffix}`);
-    check(data?.opened?.toast === 1 && toast?.translated > 0, `${layout}: the toast after "Copy link" was not scored as translated (#453): ${JSON.stringify(toast ?? data?.opened ?? null)}`);
+    check(data?.opened?.toast === 1 && toast?.translated > 0 && toast.english === 0, `${layout}: the toast after "Copy link" was not scored as translated (#453): ${JSON.stringify(toast ?? data?.opened ?? null)}`);
   }
   const toastProblems = (pass?.problems ?? []).filter((item) => item.includes(TOAST_SCREEN.split("~")[0]));
   check(!toastProblems.length, `the "Copy link" step has problems: ${JSON.stringify(toastProblems)}`);

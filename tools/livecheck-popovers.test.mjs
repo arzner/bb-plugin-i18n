@@ -31,6 +31,7 @@ import {
   TRIGGER_MARK,
   clearMarks,
   clipboardStandIn,
+  copiedLinkProblem,
   copiedTexts,
   englishByText,
   englishOf,
@@ -768,26 +769,36 @@ describe("the pass in the page", () => {
 
 describe("the toast of the one action the check takes (#453)", () => {
   // bb 0.52's "Copy link" of a thread (its `copyLink` action): the clipboard's
-  // writeText, else `document.execCommand("copy")`, then sonner's toast.
-  const COPY_PAGE = `<ol data-sonner-toaster><li data-sonner-toast data-type="success" data-mounted="true">Old toast</li></ol>
-    <button id="copy">Link kopieren</button>
+  // writeText, else `document.execCommand("copy")`, then sonner's toast with
+  // its title in `[data-title]`. Another toast (`#other`) may show at the
+  // same time: it is not the step's.
+  const COPY_PAGE = `<ol data-sonner-toaster><li data-sonner-toast data-type="success" data-mounted="true"><div data-content><div data-title>Thread-Link kopiert</div></div></li></ol>
+    <button id="copy">Link kopieren</button><button id="other">Other</button><button id="late">Late</button>
     <script>
+      const toast = (type, title) => {
+        const element = document.createElement("li");
+        element.setAttribute("data-sonner-toast", "");
+        element.setAttribute("data-type", type);
+        element.setAttribute("data-mounted", "false");
+        element.innerHTML = '<div data-icon></div><div data-content><div data-title></div><div data-description>Details</div></div>';
+        element.querySelector("[data-title]").textContent = title;
+        document.querySelector("ol").append(element);
+        setTimeout(() => element.setAttribute("data-mounted", "true"), 100);
+      };
       document.getElementById("copy").addEventListener("click", async () => {
-        const link = location.origin + "/threads/thr_1";
+        const link = location.origin + "/projects/p_1/threads/thr_1";
         let copied = false;
         try { await navigator.clipboard.writeText(link); copied = true; } catch {}
         if (!copied) copied = document.execCommand("copy");
-        setTimeout(() => {
-          const toast = document.createElement("li");
-          toast.setAttribute("data-sonner-toast", "");
-          toast.setAttribute("data-type", copied ? "success" : "error");
-          toast.setAttribute("data-mounted", "false");
-          toast.textContent = copied ? "Thread-Link kopiert" : "Link nicht kopiert";
-          document.querySelector("ol").append(toast);
-          setTimeout(() => toast.setAttribute("data-mounted", "true"), 100);
-        }, 50);
+        setTimeout(() => toast(copied ? "success" : "error", copied ? "Thread-Link kopiert" : "Thread-Link nicht kopiert"), 150);
       });
+      // Someone else's toast, right after the click.
+      document.getElementById("other").addEventListener("click", () => toast("success", "Gespeichert"));
+      // A copy of the page's own, later: the stand-in still records it.
+      document.getElementById("late").addEventListener("click", () => navigator.clipboard.writeText("late"));
     </script>`;
+  const COPIED = ["Thread-Link kopiert", "Thread link copied"];
+  const FAILED = ["Thread-Link nicht kopiert", "Failed to copy thread link"];
 
   /** The page at an address of the loopback, served by the test: a secure context, which has `navigator.clipboard`. */
   const copyPage = async () => {
@@ -797,12 +808,12 @@ describe("the toast of the one action the check takes (#453)", () => {
     return page;
   };
 
-  it("names bb's item and toast", () => {
-    expect(TOAST_STEP).toEqual({ item: "Copy link", toast: "Thread link copied" });
+  it("names bb's item and toasts", () => {
+    expect(TOAST_STEP).toEqual({ item: "Copy link", toast: "Thread link copied", failed: "Failed to copy thread link" });
     expect(popoverScreen("thread-menu", "toast", TOAST_STEP.item)).toBe("thread-menu~toast-copy_link");
   });
 
-  it("copies to the stand-in only, finds the new toast once it is mounted, and takes the stand-in away", async (context) => {
+  it("copies to the stand-in only, finds the step's toast by its title once it is mounted, and keeps the stand-in", async (context) => {
     if (chrome.browser === null) context.skip();
     const page = await copyPage();
     try {
@@ -818,26 +829,30 @@ describe("the toast of the one action the check takes (#453)", () => {
       });
       await page.evaluate(clipboardStandIn);
       await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
-      expect(await page.evaluate(findToast, [TOASTS, SEEN_MARK, POPUP_MARK])).toBeNull();
+      const find = [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED];
+      // The old toast has the step's title, but was there before.
+      expect(await page.evaluate(findToast, find)).toBeNull();
       await page.click("#copy");
-      const type = await page
-        .waitForFunction(findToast, [TOASTS, SEEN_MARK, POPUP_MARK], { timeout: 3000, polling: 50 })
-        .then((handle) => handle.jsonValue());
-      expect(type).toBe("success");
-      expect(await page.locator(`[${POPUP_MARK}]`).textContent()).toBe("Thread-Link kopiert");
+      await page.click("#other");
+      // Another toast shows first: not the step's, never marked.
+      await page.waitForFunction(() => [...document.querySelectorAll("[data-sonner-toast]")].some((toast) => toast.textContent.startsWith("Gespeichert") && toast.dataset.mounted === "true"));
+      expect(await page.evaluate(findToast, find)).toBeNull();
+      const outcome = await page.waitForFunction(findToast, find, { timeout: 3000, polling: 50 }).then((handle) => handle.jsonValue());
+      expect(outcome).toBe("copied");
+      expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(1);
+      expect(await page.locator(`[${POPUP_MARK}] [data-title]`).textContent()).toBe("Thread-Link kopiert");
       const copied = await page.evaluate(copiedTexts);
-      expect(copied).toHaveLength(1);
-      expect(copied[0]).toMatch(/\/threads\/thr_1$/);
+      expect(copied).toEqual({ copied: ["http://127.0.0.1:39999/projects/p_1/threads/thr_1"], origin: "http://127.0.0.1:39999" });
+      expect(copiedLinkProblem(copied, "thr_1")).toBeNull();
       expect(await page.evaluate(() => window.__realCopies)).toBe(0);
-      // Gone again: the page's own methods are back.
-      expect(
-        await page.evaluate(() => [
-          Object.hasOwn(navigator.clipboard, "writeText"),
-          Object.hasOwn(navigator.clipboard, "write"),
-          Object.hasOwn(document, "execCommand"),
-          "__livecheckCopied" in window,
-        ]),
-      ).toEqual([false, false, false, false]);
+      // The stand-in stays with the document: a late copy is recorded, not made.
+      await page.click("#late");
+      await page.waitForFunction(() => window.__livecheckCopied.length === 2);
+      expect((await page.evaluate(copiedTexts)).copied[1]).toBe("late");
+      expect(await page.evaluate(() => window.__realCopies)).toBe(0);
+      // A new document has the page's own clipboard again.
+      await page.reload();
+      expect(await page.evaluate(() => [Object.hasOwn(navigator.clipboard, "writeText"), Object.hasOwn(document, "execCommand"), "__livecheckCopied" in window])).toEqual([false, false, false]);
     } finally {
       await page.close();
     }
@@ -852,15 +867,45 @@ describe("the toast of the one action the check takes (#453)", () => {
       await page.evaluate(() => Object.defineProperty(navigator.clipboard, "writeText", { configurable: true, value: async () => { throw new Error("denied"); } }));
       await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
       await page.click("#copy");
-      const type = await page
-        .waitForFunction(findToast, [TOASTS, SEEN_MARK, POPUP_MARK], { timeout: 3000, polling: 50 })
+      const outcome = await page
+        .waitForFunction(findToast, [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED], { timeout: 3000, polling: 50 })
         .then((handle) => handle.jsonValue());
-      expect(type).toBe("error");
-      expect(await page.evaluate(copiedTexts)).toEqual(["(document.execCommand copy)"]);
+      expect(outcome).toBe("failed");
+      const copied = await page.evaluate(copiedTexts);
+      expect(copied.copied).toEqual(["(document.execCommand copy)"]);
+      expect(copiedLinkProblem(copied, "thr_1")).toMatch(/not a link of the page's origin/);
       // Any other command goes to the page as before.
       expect(await page.evaluate(() => typeof document.execCommand("selectAll"))).toBe("boolean");
     } finally {
       await page.close();
     }
+  });
+
+  it("finds no toast whose title is not the step's", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await copyPage();
+    try {
+      await page.evaluate(markPopups, [TOASTS, SEEN_MARK]);
+      await page.click("#other");
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(findToast, [TOASTS, SEEN_MARK, POPUP_MARK, COPIED, FAILED])).toBeNull();
+      expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("takes one link of the page's origin with the thread's id in its path, and nothing else", () => {
+    const origin = "http://127.0.0.1:39886";
+    const ok = (link) => copiedLinkProblem({ copied: [link], origin }, "thr_1");
+    expect(ok(`${origin}/threads/thr_1`)).toBeNull();
+    expect(ok(`${origin}/projects/p_1/threads/thr_1?messageSeq=3`)).toBeNull();
+    expect(ok(`${origin}/threads/thr_12`)).toMatch(/not the thread's/);
+    expect(ok(`${origin}/threads/xthr_1`)).toMatch(/not the thread's/);
+    expect(ok(`${origin}/threads?id=thr_1`)).toMatch(/not the thread's/);
+    expect(ok(`http://evil.example/threads/thr_1`)).toMatch(/not a link of the page's origin/);
+    expect(ok("thr_1")).toMatch(/not a link of the page's origin/);
+    expect(copiedLinkProblem({ copied: [], origin }, "thr_1")).toMatch(/^0 text\(s\)/);
+    expect(copiedLinkProblem({ copied: [`${origin}/threads/thr_1`, `${origin}/threads/thr_1`], origin }, "thr_1")).toMatch(/^2 text\(s\)/);
   });
 });

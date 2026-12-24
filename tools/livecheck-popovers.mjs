@@ -714,32 +714,40 @@ export function quietTooltipCopy(mark) {
  * The one action the check takes (#453, a maintainer's decision, on the
  * check's own throwaway bb only): `item`, bb's "Copy link" in a thread's
  * menu, clicked once per layout as a step of its own, outside the pass's
- * rule that it only opens, so that the toast bb shows after it (`toast`,
- * bb's English) is scored like a popover. The link goes to the check's
- * stand-in for the clipboard (`clipboardStandIn`), never to a clipboard.
+ * rule that it only opens, so that the toast bb shows after it is scored
+ * like a popover: `toast`, its title when the copy went well, `failed`
+ * when it did not (bb's English). The link goes to the check's stand-in
+ * for the clipboard (`clipboardStandIn`), never to a clipboard.
  */
-export const TOAST_STEP = Object.freeze({ item: "Copy link", toast: "Thread link copied" });
+export const TOAST_STEP = Object.freeze({ item: "Copy link", toast: "Thread link copied", failed: "Failed to copy thread link" });
 
 /** A toast bb shows (sonner's `li`, bb's title and description in it). */
 export const TOASTS = "[data-sonner-toast]";
 
 /**
- * In the page: the toast that showed after the step's click, marked with
- * `mark`, as its type (sonner's `data-type`: `success`, `error`, or
- * "toast" without one), or null while there is none: one of `toasts` not
- * marked `seen` (`markPopups` before the click), mounted and shown (sonner
- * slides it in from no opacity). Uses nothing outside its arguments.
+ * In the page: the toast of the step that showed after its click, marked
+ * with `mark`, as "copied" or "failed", or null while there is none: one of
+ * `toasts` not marked `seen` (`markPopups` before the click), mounted and
+ * shown (sonner slides it in from no opacity), whose title (sonner's
+ * `[data-title]`, else the toast's text, spaces squeezed) is one of
+ * `copied` or of `failed` (the step's titles in English and as the
+ * language spells them). Any other toast is not the step's and stays
+ * unmarked. Uses nothing outside its arguments.
  */
-export function findToast([toasts, seen, mark]) {
-  const toast = [...document.querySelectorAll(toasts)].find((element) => {
-    if (element.hasAttribute(seen) || element.getAttribute("data-mounted") === "false" || element.getAttribute("data-removed") === "true") return false;
-    if (element.checkVisibility && !element.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+export function findToast([toasts, seen, mark, copied, failed]) {
+  const titleOf = (element) => (element.querySelector("[data-title]") ?? element).textContent.replace(/\s+/g, " ").trim();
+  for (const element of document.querySelectorAll(toasts)) {
+    if (element.hasAttribute(seen) || element.getAttribute("data-mounted") === "false" || element.getAttribute("data-removed") === "true") continue;
+    if (element.checkVisibility && !element.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
     const box = element.getBoundingClientRect();
-    return box.width > 0 && box.height > 0;
-  });
-  if (!toast) return null;
-  toast.setAttribute(mark, "");
-  return toast.getAttribute("data-type") || "toast";
+    if (!(box.width > 0 && box.height > 0)) continue;
+    const title = titleOf(element);
+    const outcome = copied.includes(title) ? "copied" : failed.includes(title) ? "failed" : null;
+    if (!outcome) continue;
+    element.setAttribute(mark, "");
+    return outcome;
+  }
+  return null;
 }
 
 /**
@@ -750,7 +758,9 @@ export function findToast([toasts, seen, mark]) {
  * given (`window.__livecheckCopied`) and nothing reaches a clipboard, the
  * browser's own neither. The first two resolve, as a copy that went well;
  * `execCommand` says it did not, so a copy that came that far is a failure
- * bb shows. `copiedTexts` reads the record and takes the stand-in away.
+ * bb shows. The stand-in stays for as long as the document does: a copy
+ * that comes late is recorded too, never a real one, and the next route
+ * opens a new document.
  */
 export function clipboardStandIn() {
   const copied = [];
@@ -760,7 +770,7 @@ export function clipboardStandIn() {
     Object.defineProperty(clipboard, "writeText", { configurable: true, value: async (text) => void copied.push(String(text)) });
     Object.defineProperty(clipboard, "write", { configurable: true, value: async () => void copied.push("(not a text)") });
   }
-  const execCommand = document.execCommand;
+  const execCommand = Document.prototype.execCommand;
   Object.defineProperty(document, "execCommand", {
     configurable: true,
     value: (command, ...rest) => {
@@ -773,16 +783,32 @@ export function clipboardStandIn() {
   });
 }
 
-/** In the page: what bb gave the stand-in for the clipboard (`clipboardStandIn`), which it takes away again. */
+/** In the page: what bb gave the stand-in for the clipboard so far (`clipboardStandIn`), and the page's origin. */
 export function copiedTexts() {
-  const copied = window.__livecheckCopied ?? [];
-  delete window.__livecheckCopied;
-  if (navigator.clipboard) {
-    delete navigator.clipboard.writeText;
-    delete navigator.clipboard.write;
-  }
-  delete document.execCommand;
-  return copied;
+  return { copied: [...(window.__livecheckCopied ?? [])], origin: location.origin };
+}
+
+/**
+ * What the stand-in for the clipboard got for the step (`copiedTexts`) as a
+ * problem, or null for exactly one text that is a link of the page's own
+ * origin with the thread `threadId` as one of its path's segments.
+ */
+export function copiedLinkProblem({ copied, origin }, threadId) {
+  if (copied.length !== 1) return `${copied.length} text(s) went to the check's stand-in for the clipboard, not one link`;
+  let url = null;
+  try {
+    url = new URL(copied[0]);
+  } catch {}
+  if (!url || url.origin !== origin) return `what went to the check's stand-in for the clipboard is not a link of the page's origin`;
+  const segments = url.pathname.split("/").map((segment) => {
+    try {
+      return decodeURIComponent(segment);
+    } catch {
+      return segment;
+    }
+  });
+  if (!segments.includes(threadId)) return `the link that went to the check's stand-in for the clipboard is not the thread's`;
+  return null;
 }
 
 /** In the page: takes the pass's marks away again (`marks`: attribute names). */

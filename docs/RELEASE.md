@@ -899,17 +899,28 @@ and the issue list's query suggestions (`plugins_github_github-suggestions`)
 are screens too: the check installs the plugin in the throwaway bb and
 serves it a fixture repository, `livecheck/demo`, from its own stand-in
 for `gh` (`tools/livecheck-github.mjs`). No account, token or request
-reaches GitHub: the stand-in answers only the reads of that repository,
-refuses everything else (also `gh auth token`) and records every call;
-a write is a problem of the run. When a release changes what the plugin
-asks `gh` (another GraphQL query, new `--json` fields, another endpoint),
-the run fails with "GitHub plugin not set up, its screens not checked"
-and leaves the three screens out (the log names the calls refused):
-compare the calls the plugin makes in `github/dist/server.js` with
-`ghAnswer` and the fixture and update them. A moved query field or
-suggestion list shows as a problem of `…-suggestions`: update
-`GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in
-`tools/livecheck-screens.mjs`.
+reaches GitHub: the stand-in answers only the reads of that repository
+in the exact shape bb 0.52 asks them, refuses everything else (also
+`gh auth token`) and records every call; a write is a problem of the
+run, and no bb starts unless the stand-in is the `gh` bb would run (also
+on its login shell's PATH). When a release changes the plugin's
+lists query (`REPOSITORY_LISTS_QUERY`) or how it sends it, its sync gets
+no lists and the run says "GitHub plugin not set up, its screens not
+checked" and leaves the four screens out. A change to another call (new
+`--json` fields of `issue view`, another endpoint) is refused when a
+screen makes it: the screen shows bb's error instead of the fixture and
+fails as a problem of its own. Either way the log ends with the calls the
+stand-in refused: compare the calls the plugin makes in
+`github/dist/server.js` with `ghAnswer` and the fixture and update them.
+A moved query field or suggestion list shows as a problem of
+`…-suggestions`: update `GITHUB_QUERY_FIELD` and `GITHUB_SUGGESTIONS` in
+`tools/livecheck-screens.mjs`. The lists' column headers run over into
+the next column rather than clip: one that runs into the next header or
+wraps is listed under clipped labels in child elements as
+`…-columns` (`columnHeaderClips`); give it a shorter word in the list's
+header only (`markup: github-list-header`, as Russian «Кому» for
+"Assignee"). A moved header row is a problem of `…-columns`: update
+`GITHUB_LIST_HEADER`.
 When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
 its route and steps.
 
@@ -974,12 +985,14 @@ runs a smaller one, `--popovers off` none.
 
 The pass opens and never acts, with one exception (#453): to score a
 toast, it clicks "Copy link" in a thread's context menu once per language
-at desktop width and once on the phone, on a placeholder thread of the
-throwaway bb, with the browser's clipboard replaced by a recorder for that
-click. The toast is scored as `thread-menu~toast-copy_link` (and `…@390`).
-A new bb that renames the action or its toast, or copies another way,
-shows under "Popover problems" ("no toast after …", "… text(s), not the
-thread's link"): update
+at desktop width (on the home screen after its pass) and once on the
+phone, on the run's first agent thread, or without agent threads on a
+placeholder thread of the throwaway bb, with the browser's clipboard
+replaced by a recorder from that click until the page goes. The toast is
+scored as `thread-menu~toast-copy_link` (and `…@390`); only a toast with
+the step's title counts. A new bb that renames the action or its toasts,
+or copies another way, shows under "Popover problems" ("no toast "Thread
+link copied" or …", "… not one link", "… not the thread's"): update
 `TOAST_STEP` in `tools/livecheck-popovers.mjs`.
 
 The plugin's own collection of untranslated strings runs on the throwaway

@@ -19,6 +19,7 @@ import {
   DEFAULT_ROUTES,
   EXPERIMENTS,
   FULL_DESCRIPTION,
+  GITHUB_LIST_HEADER,
   OPEN_MENUS,
   ROUTE_STEPS,
   cssString,
@@ -1463,8 +1464,12 @@ describe("ROUTE_STEPS (#328)", () => {
 
   it("give every select, panel and field the labels and selectors they need", () => {
     const { document } = new JSDOM("<!doctype html><body></body>").window;
-    for (const [, { screen, expand, selects = [], panels = [], fields = [] }] of steps) {
+    for (const [, { screen, expand, selects = [], panels = [], fields = [], columns = null }] of steps) {
       if (screen) expect(() => document.querySelectorAll(screen)).not.toThrow();
+      if (columns) {
+        expect(() => document.querySelectorAll(columns.row)).not.toThrow();
+        for (const label of columns.labels) expect(label).toMatch(/^[A-Z]/);
+      }
       if (expand) expect(() => document.querySelectorAll(expand)).not.toThrow();
       for (const { label, name } of selects) {
         expect(label).toMatch(/^[A-Z]/);
@@ -1481,6 +1486,21 @@ describe("ROUTE_STEPS (#328)", () => {
         expect(() => document.querySelectorAll(`${field}, ${popup}`)).not.toThrow();
       }
     }
+  });
+
+  it("measure the column headers of the GitHub plugin's two lists, not its issue's page (#255)", () => {
+    expect(GITHUB_ROUTES.filter((route) => ROUTE_STEPS[route]?.columns === GITHUB_LIST_HEADER)).toEqual(GITHUB_ROUTES.slice(0, 2));
+    // bb 0.52's header row (`J`) and the plugin's other uppercase texts.
+    const { document } = new JSDOM(`<!doctype html><body>
+      <div data-bb-plugin="github">
+        <h3 class="text-[11px] font-medium uppercase tracking-wider">Assignees</h3>
+        <div class="@container"><div id="row" class="hidden items-center gap-3 text-[11px] font-medium uppercase tracking-wider @[48rem]:flex">
+          <span>ID</span><span>Title</span><span>Assignee</span><span>Status</span><span>Updated</span><span></span>
+        </div></div>
+      </div>
+      <div class="uppercase tracking-wider" id="elsewhere"><span>Status</span></div>
+    </body>`).window;
+    expect([...document.querySelectorAll(GITHUB_LIST_HEADER.row)].map(({ id }) => id)).toEqual(["row"]);
   });
 
   it("focus the GitHub plugin's query field and score its suggestions only (#255)", () => {

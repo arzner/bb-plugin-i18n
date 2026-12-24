@@ -23,8 +23,11 @@
  *   its own directories first (`~/.local/bin`, Homebrew), where a real `gh`
  *   may be signed in; without this one bb would find that `gh`;
  * - an empty GH_CONFIG_DIR and none of the variables that hold a GitHub
- *   token or host (TOKEN_VARIABLES): a real `gh`, should one be reached all
- *   the same, has no account to send.
+ *   token or host (TOKEN_VARIABLES), for bb's CLI too.
+ *
+ * Before bb starts, the check makes sure that the `gh` bb would run on each
+ * of those PATHs is the stand-in and answers as it (`verifyStandIns`), and
+ * starts no bb otherwise: nothing undoes what a real `gh` read or sent.
  *
  * The browser shows a person's avatar from github.com
  * (`https://github.com/<login>.png`): on the plugin's screens the check
@@ -35,7 +38,8 @@
  * Nothing here imports more than Node's own modules: the stand-in for
  * `gh` runs this file as a program.
  */
-import { accessSync, appendFileSync, constants, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { accessSync, appendFileSync, constants, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename, delimiter, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -297,9 +301,57 @@ export const GITHUB_ROUTES = Object.freeze([
   `/plugins/github/github/issues/${GITHUB_REPO}/${GITHUB_ISSUE}`,
 ]);
 
+/** The GitHub plugin's panel (bb 0.52 navPanel `github`), the start of every route of it. */
+const GITHUB_PANEL = "/plugins/github/github";
+
+/**
+ * Whether `route` (a route of the command line, `/…` with a query or a
+ * fragment perhaps) opens the GitHub plugin's panel or a page of it
+ * (#255): every route its screens may show GitHub's images on.
+ */
+export function githubRoute(route) {
+  const path = route.replace(/[?#].*$/s, "").replace(/\/+$/, "");
+  return path === GITHUB_PANEL || path.startsWith(`${GITHUB_PANEL}/`);
+}
+
 const url = (kind, number) => `https://github.com/${GITHUB_REPO}/${kind === "pr" ? "pull" : "issues"}/${number}`;
 /** An author as GitHub's GraphQL has it: a user has an id, an app does not (the plugin writes "app/<login>"). */
 const author = (item) => (item.app ? { login: item.author } : { login: item.author, id: `U_${item.author}` });
+
+/** The fields of an item the plugin's query asks for (bb 0.52 `Ee` of github/dist/server.js). */
+const ITEM_FIELDS = `
+  number title state author { login ... on User { id } }
+  labels(first: 100) { nodes { name } }
+  assignees(first: 100) { nodes { login } }
+  url body updatedAt
+`;
+
+/**
+ * The plugin's query of its lists (bb 0.52 `jo`, `fetchRepoItems`), as it
+ * sends it. The stand-in answers this query only: one that asks for more
+ * or other fields is refused, so the sync of a bb that changed it fails
+ * and says so (`turnOnGithub`), rather than show lists without them.
+ */
+export const REPOSITORY_LISTS_QUERY = `query RepositoryLists($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    hasIssuesEnabled
+    openIssues: issues(first: 100, states: [OPEN], orderBy: {field: CREATED_AT, direction: DESC}) {
+      nodes { ${ITEM_FIELDS} }
+    }
+    closedIssues: issues(first: 50, states: [CLOSED], orderBy: {field: CREATED_AT, direction: DESC}) {
+      nodes { ${ITEM_FIELDS} }
+    }
+    openPrs: pullRequests(first: 50, states: [OPEN], orderBy: {field: CREATED_AT, direction: DESC}) {
+      nodes { ${ITEM_FIELDS} }
+    }
+    closedPrs: pullRequests(first: 30, states: [CLOSED, MERGED], orderBy: {field: CREATED_AT, direction: DESC}) {
+      nodes { ${ITEM_FIELDS} }
+    }
+  }
+}`;
+
+/** A query's text with its white space as one space: the same query, however it is indented. */
+const squeezed = (text) => text.replace(/\s+/g, " ").trim();
 
 /** The fixture's lists as `gh api graphql` answers the plugin's query `RepositoryLists` (bb 0.52 `fetchRepoItems`). */
 export function repositoryLists(now) {
@@ -330,8 +382,16 @@ export function repositoryLists(now) {
   };
 }
 
-/** Only the fields `--json` asks for, as `gh` gives them. */
-const pick = (record, fields) => Object.fromEntries(fields.split(",").filter((field) => field in record).map((field) => [field, record[field]]));
+/**
+ * Only the fields `--json` asks for, as `gh` gives them; null when one of
+ * them is not the fixture's: a bb that asks for a new field gets a refusal,
+ * not a page without it.
+ */
+const pick = (record, fields) => {
+  const names = fields.split(",").filter(Boolean);
+  if (!names.length || names.some((field) => !Object.hasOwn(record, field))) return null;
+  return Object.fromEntries(names.map((field) => [field, record[field]]));
+};
 
 /** An issue of the fixture as `gh issue view --json` has it, every field the plugin asks for. */
 export function issueView(issue, now) {
@@ -418,52 +478,123 @@ export function reviewComments(pull, now) {
 export const pullFiles = (pull) => [(pull.files ?? []).map((file) => ({ ...file }))];
 
 /**
- * What a call of `gh` writes or changes on GitHub: an issue's or a pull
- * request's subcommand that does, `api` with another method than GET, or
- * a GraphQL mutation. The stand-in refuses it like any call it does not
- * serve, and the check reports it (`callsVerdict`).
+ * `gh api`'s options that take a value (gh 2.x `api`): the value is the
+ * next argument, or after `=` (`--method=POST`), or right after a short
+ * option (`-XPOST`, `-ftitle=x`).
+ */
+const API_VALUE_OPTIONS = Object.freeze({
+  "-X": "method",
+  "--method": "method",
+  "-f": "field",
+  "--raw-field": "field",
+  "-F": "field",
+  "--field": "field",
+  "--input": "input",
+  "-H": "header",
+  "--header": "header",
+  "--hostname": "hostname",
+  "-q": "jq",
+  "--jq": "jq",
+  "-t": "template",
+  "--template": "template",
+  "--cache": "cache",
+  "-p": "preview",
+  "--preview": "preview",
+});
+
+/**
+ * A call of `gh api` (`args` without `api`) as gh reads it, whatever the
+ * order of its options: `{ endpoint, method, fields, input, hostname,
+ * flags }`. `method` is the one given, else POST with a field or an input
+ * and GET without (gh's own rule); `fields` are `name=value` as given;
+ * `flags` the options without a value (`--paginate`, `--slurp`).
+ */
+export function apiCall(args) {
+  const call = { endpoint: null, method: null, fields: [], input: null, hostname: null, flags: [], other: [] };
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+    let name = null;
+    let value = null;
+    if (Object.hasOwn(API_VALUE_OPTIONS, arg)) {
+      name = API_VALUE_OPTIONS[arg];
+      value = args[index + 1] ?? "";
+      index += 1;
+    } else if (/^--[a-z-]+=/.test(arg) && Object.hasOwn(API_VALUE_OPTIONS, arg.slice(0, arg.indexOf("=")))) {
+      name = API_VALUE_OPTIONS[arg.slice(0, arg.indexOf("="))];
+      value = arg.slice(arg.indexOf("=") + 1);
+    } else if (/^-[A-Za-z]./.test(arg) && Object.hasOwn(API_VALUE_OPTIONS, arg.slice(0, 2))) {
+      name = API_VALUE_OPTIONS[arg.slice(0, 2)];
+      value = arg.slice(2);
+    } else if (arg.startsWith("-")) {
+      call.flags.push(arg);
+      continue;
+    } else if (call.endpoint === null) {
+      call.endpoint = arg;
+      continue;
+    } else {
+      call.other.push(arg);
+      continue;
+    }
+    if (name === "method") call.method = value.toUpperCase();
+    else if (name === "field") call.fields.push(value);
+    else if (name === "input") call.input = value;
+    else if (name === "hostname") call.hostname = value;
+    else call.other.push(arg);
+  }
+  call.method ??= call.fields.length || call.input !== null ? "POST" : "GET";
+  return call;
+}
+
+/** The value of the field `name` (`-f name=value`) of a call of `gh api` (`apiCall`), or null. */
+const fieldOf = ({ fields }, name) => {
+  const field = fields.find((item) => item.startsWith(`${name}=`));
+  return field === undefined ? null : field.slice(name.length + 1);
+};
+
+/**
+ * The text of a GraphQL call's query (`apiCall` of `gh api graphql`): its
+ * field `query`, or the `query` of the JSON body its `--input` holds (""
+ * where that cannot be read), or null without either.
+ */
+function graphqlQuery(call) {
+  const query = fieldOf(call, "query");
+  if (query !== null) return query;
+  if (call.input === null) return null;
+  try {
+    const body = JSON.parse(readFileSync(call.input, "utf8"));
+    return typeof body?.query === "string" ? body.query : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Whether a call of `gh` would write or change something on GitHub: an
+ * issue's or a pull request's subcommand other than a read, `api` with a
+ * method other than GET or HEAD (gh POSTs a call with a field or an
+ * input), or a GraphQL call that is not a query (GitHub's GraphQL takes
+ * every operation as a POST: a mutation is told by its text, and a call
+ * whose text cannot be read counts as one). The stand-in refuses it like
+ * any call it does not serve, and the check reports it (`callsVerdict`).
  */
 export function writes(args) {
   const [command, sub] = args;
   if (command === "issue") return !["view", "list", "status"].includes(sub);
   if (command === "pr") return !["view", "list", "status", "diff", "checks"].includes(sub);
   if (command === "repo") return !["view", "list"].includes(sub);
+  if (command === "release" || command === "label" || command === "gist" || command === "secret" || command === "variable") {
+    return !["view", "list"].includes(sub);
+  }
   if (command !== "api") return false;
-  for (let index = 1; index < args.length; index += 1) {
-    const arg = args[index];
-    const method = arg === "--method" || arg === "-X" ? args[index + 1] : /^(?:--method=|-X)(.+)$/.exec(arg)?.[1];
-    // GitHub's GraphQL takes every query as a POST; a mutation is told by its text.
-    if (method && method.toUpperCase() !== "GET" && args[1] !== "graphql") return true;
+  const call = apiCall(args.slice(1));
+  if (call.endpoint === "graphql") {
+    const query = graphqlQuery(call);
+    if (query === null) return call.method !== "GET" && call.method !== "HEAD";
+    // A document of queries only: every operation starts with `query` or `{`.
+    const operations = query.replace(/#[^\n]*/g, "").replace(/"(?:[^"\\]|\\.)*"/g, '""');
+    return !/^\s*(?:query\b|\{)/.test(operations) || /(?:^|[}\s])(?:mutation|subscription)\b/.test(operations);
   }
-  return /\bmutation\b/.test(graphqlQuery(args) ?? "");
-}
-
-/** The query text of `gh api graphql` (`-f query=…`, `--raw-field query=…`, `--input <file>`), or null. */
-function graphqlQuery(args) {
-  if (args[1] !== "graphql") return null;
-  for (let index = 2; index < args.length; index += 1) {
-    const arg = args[index];
-    const field = ["-f", "-F", "--raw-field", "--field"].includes(arg) ? args[index + 1] : /^--(?:raw-)?field=(.*)$/s.exec(arg)?.[1];
-    if (field?.startsWith("query=")) return field.slice("query=".length);
-    if (arg === "--input") {
-      try {
-        return readFileSync(args[index + 1], "utf8");
-      } catch {
-        return "";
-      }
-    }
-  }
-  return null;
-}
-
-/** The value of `-f <name>=<value>` in a call of `gh api graphql`. */
-function graphqlField(args, name) {
-  for (let index = 2; index < args.length - 1; index += 1) {
-    if (["-f", "-F", "--raw-field", "--field"].includes(args[index]) && args[index + 1].startsWith(`${name}=`)) {
-      return args[index + 1].slice(name.length + 1);
-    }
-  }
-  return null;
+  return call.method !== "GET" && call.method !== "HEAD";
 }
 
 /** The value of an option (`-R <repo>`, `--json <fields>`) in a call. */
@@ -505,25 +636,27 @@ export function ghAnswer(args, now = Date.now()) {
     };
   }
   if (command === "api") {
-    const rest = args.slice(1).filter((arg) => !["--paginate", "--slurp"].includes(arg));
-    const [path] = rest;
-    if (path === "user" && rest.length === 1) return json({ login: GITHUB_VIEWER, id: 1 });
-    if (path === "graphql") {
-      const query = graphqlQuery(args) ?? "";
-      if (!/^\s*query RepositoryLists\b/.test(query)) return refused(args);
-      if (`${graphqlField(args, "owner")}/${graphqlField(args, "name")}` !== GITHUB_REPO) {
-        return notFound(`a Repository with the name '${graphqlField(args, "owner")}/${graphqlField(args, "name")}'`);
-      }
+    const call = apiCall(args.slice(1));
+    const plain = !call.other.length && call.input === null && (call.hostname === null || call.hostname === "github.com");
+    const flags = [...call.flags].sort().join(" ");
+    if (!plain) return refused(args);
+    if (call.endpoint === "user" && call.method === "GET" && !call.fields.length && !flags) return json({ login: GITHUB_VIEWER, id: 1 });
+    if (call.endpoint === "graphql") {
+      // The plugin's query exactly, with its two variables and nothing else.
+      const query = fieldOf(call, "query");
+      const [owner, name] = [fieldOf(call, "owner"), fieldOf(call, "name")];
+      if (query === null || squeezed(query) !== squeezed(REPOSITORY_LISTS_QUERY) || call.fields.length !== 3 || flags) return refused(args);
+      if (`${owner}/${name}` !== GITHUB_REPO) return notFound(`a Repository with the name '${owner}/${name}'`);
       return json(repositoryLists(now));
     }
     const prefix = `repos/${GITHUB_REPO}/`;
-    if (rest.length !== 1 || !path.startsWith(prefix)) return refused(args);
-    const tail = path.slice(prefix.length);
-    if (tail === "assignees?per_page=100") return json(assignable.map((login) => ({ login })));
-    if (tail === "labels?per_page=100") return json(labels.map((name) => ({ name })));
+    if (call.method !== "GET" || call.fields.length || !call.endpoint?.startsWith(prefix)) return refused(args);
+    const tail = call.endpoint.slice(prefix.length);
+    if (!flags && tail === "assignees?per_page=100") return json(assignable.map((login) => ({ login })));
+    if (!flags && tail === "labels?per_page=100") return json(labels.map((name) => ({ name })));
     const [, number, what] = /^pulls\/(\d+)\/(comments|files)\?per_page=100$/.exec(tail) ?? [];
     const pull = pulls.find((item) => item.number === Number(number));
-    if (!pull || !args.includes("--slurp")) return refused(args);
+    if (!pull || flags !== "--paginate --slurp") return refused(args);
     return json(what === "comments" ? reviewComments(pull, now) : pullFiles(pull));
   }
   if ((command === "issue" || command === "pr") && sub === "view") {
@@ -535,7 +668,8 @@ export function ghAnswer(args, now = Date.now()) {
     if (!item) return notFound(`an ${command === "issue" ? "issue" : "PullRequest"} with the number of ${args[2]}`);
     // The fixture describes one pull request in full; the others have no page.
     if (command === "pr" && item.number !== GITHUB_PULL) return refused(args);
-    return json(pick(command === "issue" ? issueView(item, now) : pullView(item, now), fields));
+    const picked = pick(command === "issue" ? issueView(item, now) : pullView(item, now), fields);
+    return picked ? json(picked) : refused(args);
   }
   return refused(args);
 }
@@ -559,6 +693,14 @@ export function readCalls(path) {
     });
 }
 
+/** Whether a logged call (its arguments, each cut at 200 characters) asked for the lists of GITHUB_REPO. */
+const listsOf = (args) => {
+  if (args[0] !== "api") return false;
+  const call = apiCall(args.slice(1));
+  const [owner, name] = GITHUB_REPO.split("/");
+  return call.endpoint === "graphql" && fieldOf(call, "owner") === owner && fieldOf(call, "name") === name;
+};
+
 /**
  * What the stand-in's log says (`readCalls`): `served`, how many calls it
  * answered; `synced`, whether the plugin's lists of GITHUB_REPO came from
@@ -569,16 +711,13 @@ export function callsVerdict(calls) {
   const words = ({ args }) => `gh ${args.slice(0, 3).join(" ")}`;
   return {
     served: calls.filter(({ kind }) => kind === "read").length,
-    synced: calls.some(({ args, kind, code }) => kind === "read" && code === 0 && args[0] === "api" && args[1] === "graphql"),
+    synced: calls.some(({ args, kind, code }) => kind === "read" && code === 0 && listsOf(args)),
     writes: calls.filter(({ kind }) => kind === "write").map(words),
     refused: calls.filter(({ kind }) => kind === "refused").map(words),
   };
 }
 
-/** A path the stand-ins' scripts can hold as they are, in sh and in sed: no quote, no space, no `#`, `&` or `\`. */
-const PLAIN_PATH = /^[\w./-]+$/;
-
-/** `'…'` for sh. */
+/** `'…'` for sh: any text, spaces and quotes included. */
 const quote = (text) => `'${text.replaceAll("'", `'\\''`)}'`;
 
 /** The stand-in for `gh` (`ghAnswer`): this module, run by `node` with `gh` and the arguments. */
@@ -589,39 +728,109 @@ export function ghScript({ node, module }) {
 /** The markers bb puts around the environment its login shell prints (bb 0.52 HostToolchain, `__BB_SHELL_ENV_START__`). */
 export const SHELL_ENV_MARKERS = Object.freeze(["__BB_SHELL_ENV_START__", "__BB_SHELL_ENV_END__"]);
 
+/** bb 0.52's read of the login environment (HostToolchain `SHELL_COMMAND`), run as `<shell> -ilc` or, for sh and dash, `-lc`. */
+export const SHELL_COMMAND = `printf '%s\\n' ${SHELL_ENV_MARKERS[0]}; /usr/bin/env; printf '%s\\n' ${SHELL_ENV_MARKERS[1]}`;
+
+/** The flag bb 0.52 runs a shell's read of the login environment with (`-lc` for sh and dash, else `-ilc`). */
+export const probeFlag = (shell) => (["sh", "dash"].includes(basename(shell)) ? "-lc" : "-ilc");
+
 /**
  * The stand-in for the user's shell (`shell`, an absolute path): the shell
  * itself, as it is called, except for bb's read of the login PATH (a call
- * that prints SHELL_ENV_MARKERS), whose PATH gets `bin` first.
+ * whose command names SHELL_ENV_MARKERS[0]). That one runs as
+ * `<shell> <flag> 'PATH=<bin>:"$PATH"; export PATH; <command>'`: once the
+ * profiles ran, before the environment is printed, so `bin` comes first
+ * in what bb reads, however the profiles set PATH and whatever they print
+ * (bb reads the output as it is). A call that names the marker in another
+ * shape than bb's two arguments is refused (exit code 1): bb then keeps
+ * the PATH it was given, where `bin` is first too.
  */
 export function shellScript({ shell, bin }) {
-  if (!PLAIN_PATH.test(bin)) throw new Error(`the stand-in for gh is in a directory the shell's stand-in cannot name: ${bin}`);
-  const [start, end] = SHELL_ENV_MARKERS;
+  const prefix = `PATH=${quote(bin)}:"$PATH"; export PATH; `;
   return [
     "#!/bin/sh",
-    `# The shell of the live check's throwaway bb (#255, tools/livecheck-github.mjs): ${shell} as it is,`,
+    `# The shell of the live check's throwaway bb (#255, tools/livecheck-github.mjs): ${shell.replace(/\s+/g, " ")} as it is,`,
     "# except for bb's read of the login PATH, where the live check's stand-in for gh goes first.",
+    `real=${quote(shell)}`,
     'case "$*" in',
-    `  *${start}*)`,
-    `    out=$(${quote(shell)} "$@")`,
-    "    status=$?",
-    `    printf '%s\\n' "$out" | sed '/^${start}$/,/^${end}$/s#^PATH=#PATH=${bin}:#'`,
-    '    exit "$status"',
+    `  *${SHELL_ENV_MARKERS[0]}*)`,
+    '    case "$#:$1" in',
+    `      2:-lc|2:-ilc|2:-lic) exec "$real" "$1" ${quote(prefix)}"$2" ;;`,
+    "    esac",
+    "    echo 'the live check: an unexpected read of the login environment' >&2",
+    "    exit 1",
     "    ;;",
     "esac",
-    `exec ${quote(shell)} "$@"`,
+    'exec "$real" "$@"',
     "",
   ].join("\n");
+}
+
+/**
+ * The environment bb 0.52 reads from its login shell's output
+ * (HostToolchain `parseShellEnvironment`): what follows the line end of
+ * the first `__BB_SHELL_ENV_START__` up to the next line that starts with
+ * `__BB_SHELL_ENV_END__`; its last `PATH=` line wins. Null where bb reads
+ * nothing (the shell failed, no markers, no PATH).
+ */
+export function shellEnvironmentPath({ status, stdout }) {
+  if (status !== 0 || typeof stdout !== "string") return null;
+  const [startMarker, endMarker] = SHELL_ENV_MARKERS;
+  const start = stdout.indexOf(`${startMarker}\n`);
+  const end = stdout.indexOf(`\n${endMarker}`, start);
+  if (start < 0 || end < 0) return null;
+  let path = null;
+  for (const line of stdout.slice(start + startMarker.length + 1, end).split("\n")) {
+    if (line.slice(0, line.indexOf("=")) === "PATH") path = line.slice(line.indexOf("=") + 1);
+  }
+  return path || null;
 }
 
 const executable = (path) => {
   try {
     accessSync(path, constants.X_OK);
-    return true;
+    return statSync(path).isFile();
   } catch {
     return false;
   }
 };
+
+/**
+ * Throws unless the throwaway bb, started with `env` (`standInEnv`), runs
+ * the check's stand-in for gh and no other (#255): checked before bb
+ * starts, as nothing undoes what a real gh would have read or sent. bb
+ * 0.52 looks `gh` up on its login shell's PATH (each read bb takes of it,
+ * `-lc` and, but for sh and dash, `-ilc`, through the shell's stand-in,
+ * `shellEnvironmentPath`), then on the PATH it was given; the GitHub
+ * plugin takes the first `gh` that answers `--version` (and only then
+ * /opt/homebrew/bin/gh or /usr/local/bin/gh). So on each such PATH the
+ * first `gh` must be the stand-in, and `gh --version` there must be the
+ * stand-in's answer: a stand-in that cannot run (a directory mounted
+ * noexec) would let the lookup go on to a real one. Returns the PATHs
+ * checked.
+ */
+export function verifyStandIns(standIns, env, { timeout = 30000 } = {}) {
+  const own = join(standIns.bin, "gh");
+  const flags = probeFlag(standIns.shell) === "-lc" ? ["-lc"] : ["-lc", "-ilc"];
+  const paths = flags.map((flag) => {
+    const probe = spawnSync(standIns.shell, [flag, SHELL_COMMAND], { env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout });
+    return [shellEnvironmentPath({ status: probe.status, stdout: probe.stdout }), env.PATH].filter(Boolean).join(delimiter);
+  });
+  for (const path of new Set(paths)) {
+    const first = path
+      .split(delimiter)
+      .filter(Boolean)
+      .map((dir) => join(dir, "gh"))
+      .find(executable);
+    if (first !== own) throw new Error(`the throwaway bb would run ${first ?? "no gh"} as gh, not the check's stand-in`);
+    // Not logged (an empty LOG_ENV): the log is the throwaway bb's calls.
+    const answer = spawnSync("gh", ["--version"], { env: { ...env, PATH: path, [LOG_ENV]: "" }, encoding: "utf8", timeout: 10000 });
+    if (answer.stdout !== `${STAND_IN_VERSION}\n`) {
+      throw new Error(`gh on the throwaway bb's PATH does not answer as the check's stand-in (${answer.error?.code ?? `exit code ${answer.status}`})`);
+    }
+  }
+  return [...new Set(paths)];
+}
 
 /**
  * The user's shell as bb picks it (bb 0.52 `selectUserShell`): SHELL, the
