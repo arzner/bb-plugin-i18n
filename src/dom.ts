@@ -549,6 +549,42 @@ export function documentQuerySelectorAll(document: Document, selector: string): 
     : (own(document, "querySelectorAll").call(document, selector) as NodeListOf<Element>);
 }
 
+/** `element?.closest(selector)`, typed as `closest` is. */
+function maybeClosest<K extends keyof HTMLElementTagNameMap>(element: Element | null | undefined, selector: K): HTMLElementTagNameMap[K] | null | undefined;
+function maybeClosest<K extends keyof SVGElementTagNameMap>(element: Element | null | undefined, selector: K): SVGElementTagNameMap[K] | null | undefined;
+function maybeClosest<E extends Element = Element>(element: Element | null | undefined, selector: string): E | null | undefined;
+function maybeClosest(element: Element | null | undefined, selector: string): Element | null | undefined {
+  return element == null ? undefined : closest(element, selector);
+}
+
+/** `element?.querySelector(selector)`, typed as `querySelector` is. */
+function maybeQuerySelector<K extends keyof HTMLElementTagNameMap>(
+  element: Element | null | undefined,
+  selector: K,
+): HTMLElementTagNameMap[K] | null | undefined;
+function maybeQuerySelector<K extends keyof SVGElementTagNameMap>(
+  element: Element | null | undefined,
+  selector: K,
+): SVGElementTagNameMap[K] | null | undefined;
+function maybeQuerySelector<E extends Element = Element>(element: Element | null | undefined, selector: string): E | null | undefined;
+function maybeQuerySelector(element: Element | null | undefined, selector: string): Element | null | undefined {
+  return element == null ? undefined : querySelector(element, selector);
+}
+
+/** `element?.querySelectorAll(selector)`, typed as `querySelectorAll` is. */
+function maybeQuerySelectorAll<K extends keyof HTMLElementTagNameMap>(
+  element: Element | null | undefined,
+  selector: K,
+): NodeListOf<HTMLElementTagNameMap[K]> | undefined;
+function maybeQuerySelectorAll<K extends keyof SVGElementTagNameMap>(
+  element: Element | null | undefined,
+  selector: K,
+): NodeListOf<SVGElementTagNameMap[K]> | undefined;
+function maybeQuerySelectorAll<E extends Element = Element>(element: Element | null | undefined, selector: string): NodeListOf<E> | undefined;
+function maybeQuerySelectorAll(element: Element | null | undefined, selector: string): NodeListOf<Element> | undefined {
+  return element == null ? undefined : querySelectorAll(element, selector);
+}
+
 /**
  * The reads of an optional chain, `node?.member`: `undefined` where there
  * is no node, as `?.` gives, else the read above. Unlike `?.` they take
@@ -570,18 +606,15 @@ export const maybe = {
   childElementCount: (element: Element | null | undefined): number | undefined => (element == null ? undefined : childElementCount(element)),
   matches: (element: Element | null | undefined, selector: string): boolean | undefined =>
     element == null ? undefined : matches(element, selector),
-  closest: <E extends Element = Element>(element: Element | null | undefined, selector: string): E | null | undefined =>
-    element == null ? undefined : closest<E>(element, selector),
+  closest: maybeClosest,
   attribute: (element: Element | null | undefined, name: string): string | null | undefined =>
     element == null ? undefined : attribute(element, name),
   hasAttribute: (element: Element | null | undefined, name: string): boolean | undefined =>
     element == null ? undefined : hasAttribute(element, name),
   toggleAttribute: (element: Element | null | undefined, name: string, force?: boolean): boolean | undefined =>
     element == null ? undefined : toggleAttribute(element, name, force),
-  querySelector: <E extends Element = Element>(element: Element | null | undefined, selector: string): E | null | undefined =>
-    element == null ? undefined : querySelector<E>(element, selector),
-  querySelectorAll: <E extends Element = Element>(element: Element | null | undefined, selector: string): NodeListOf<E> | undefined =>
-    element == null ? undefined : querySelectorAll<E>(element, selector),
+  querySelector: maybeQuerySelector,
+  querySelectorAll: maybeQuerySelectorAll,
   remove: (element: Element | null | undefined): void => {
     if (element != null) remove(element);
   },
