@@ -851,7 +851,8 @@ export function clearMarks(marks) {
 
 /**
  * In the page: the title tooltips of the shown elements, each text once,
- * as `{ text, translated, english }` (`window.__i18nTranslated`,
+ * as `{ text, translated, english }` (`window.__i18nTranslated`, or the
+ * plugin's translation of bb's English there, `window.__i18nTitleOriginals`;
  * `window.__i18nEnglish`): the browser shows a title on a hover as it is,
  * so reading it is the hover. Not those the plugin leaves as written, as it
  * reads a hint: protected for its attributes (`hintProtected`), a name a
@@ -888,15 +889,25 @@ export function titleTexts([userContentSelector, translateNo, translateYes, hint
     rectsOf(element).length > 0 &&
     !dom.closest(element, '[inert], [aria-hidden="true"], [role="dialog"][data-state="closed"]') &&
     visible(element, { visibilityProperty: true, opacityProperty: true });
-  const seen = new Set();
-  const out = [];
+  // Each text once, in the page's order: translated where any element
+  // that shows it holds the plugin's translation there.
+  const seen = new Map();
   for (const element of member(Document.prototype, "querySelectorAll")(document, "[title]")) {
     if (!(element instanceof HTMLElement) || !shown(element)) continue;
     if (dom.closest(element, hintProtected) || dom.closest(element, userContentSelector) || translationOff(element)) continue;
-    const text = (dom.attribute(element, "title") ?? "").replace(/\s+/g, " ").trim();
-    if (!text || seen.has(text)) continue;
-    seen.add(text);
-    out.push({ text, translated: Boolean(window.__i18nTranslated(text)), english: Boolean(window.__i18nEnglish(text)) });
+    const title = dom.attribute(element, "title") ?? "";
+    const text = title.replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    // A translation, or what the plugin wrote over bb's English there as its
+    // translation, by its own engine for a title of a place (#452).
+    const record = window.__i18nTitleOriginals?.get(element);
+    const written = Boolean(record) && record.written === title;
+    const known = seen.get(text);
+    if (known) {
+      known.translated ||= written;
+      continue;
+    }
+    seen.set(text, { text, translated: Boolean(window.__i18nTranslated(text)) || written, english: Boolean(window.__i18nEnglish(text)) });
   }
-  return out;
+  return [...seen.values()];
 }

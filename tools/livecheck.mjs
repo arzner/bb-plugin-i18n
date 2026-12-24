@@ -400,12 +400,6 @@ const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionarie
 const engine = engineSource(root);
 /** bb's English strings: a popover is named by its trigger's label only when it is one (`publicLabel`). */
 const BB_LABELS = new Set(BB_STRINGS);
-/**
- * The places of the name hints whose texts the plugin translates on a
- * checked screen, read by the page like templates (`pageInputs`
- * `placed`): a queued message's notice and the words of its wait.
- */
-const SCREEN_PLACES = ["queued-notice", "queued-wait"];
 // Where the plugin leaves a text as written, as it reads it: bb's status in
 // a queued message's protected row is translated (#352).
 const protection = { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } };
@@ -458,10 +452,13 @@ for (const code of locales) {
     context,
     patterns,
     rows,
-    // A queued message's notice and the words of its wait, which the
-    // plugin reads by their place (#389, #390), and the short times of the
-    // GitHub plugin's column "Updated" (#254, src/github-list-time.ts).
-    placed: [...nameHints.filter(({ place }) => SCREEN_PLACES.includes(place)), ...githubListTime],
+    // What the plugin writes in a place, which its own engine of name hints
+    // reads in the page (#452): a queued message's notice and wait (#389,
+    // #390), a plugin card's tooltip, a menu's "Open in <editor>", …
+    nameHints,
+    // The short times of the GitHub plugin's column "Updated" (#254, #255,
+    // src/github-list-time.ts).
+    githubListTime,
     punctuation: TRAILING_PUNCTUATION.source,
     rules: workSummaryRules(code),
     locale: code,
@@ -1432,13 +1429,23 @@ async function settle(page) {
  * offsetParent); the screens keep their rule, so their numbers do not move.
  *
  * bb itself cuts some labels; a label counts as clipped only when the English
- * it replaced fits: the English goes back into every translated text node of
- * the element (window.__i18nOriginals) for one synchronous layout, then the
- * translation is restored. An element with a translation of its own is
+ * it replaced fits: measured on the label's twin in a copy of the page's
+ * part around it, with bb's English in every text the plugin translated
+ * there (window.__i18nOriginals; the translated pieces beside it too,
+ * whose width gives it its room, #383, and the row pieces the plugin
+ * emptied or wrote as a value alone, window.__i18nLayoutOriginals), laid
+ * out apart from the page's body for one synchronous step
+ * (`inEnglishLayout` of tools/livecheck-screens.mjs, #356): the page's own
+ * nodes are never written, so the plugin forgets none of its translations.
+ * A label without a twin (in the top layer: a modal `<dialog>`, an open
+ * popover; inside an element with code of its own) has no English layout,
+ * and its cut translation counts; bb 0.52's dialogs and menus are none.
+ * An element with a translation of its own is
  * checked by its own text; a label whose words sit in child elements (a
  * clamped `<p>` around a `<span>`, #72) by the element that cuts it, when
  * that holds at most three texts. Those are reported apart (`nested`,
- * `clippedNested` of report.json), and the CI gate does not count them yet.
+ * `clippedNested` of report.json); the CI gate fails on them like on the
+ * others (`--fail-on-nested`, #442).
  *
  * The placeholders the plugin translated are measured too, where a field
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when

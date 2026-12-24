@@ -119,6 +119,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | script (bb harness, background script) | скрипт; «Фоновий скрипт» | |
 | gateway (MCP gateway) | шлюз | |
 | Early access (tag after a plugin name) | Бета | short: the tag shares the settings sidebar row with the plugin name; the full «Ранній доступ» stays in the plugin name |
+| 1 update available, {n} updates available (the title of the updates sheet: the sidebar's badge, a phone's drawer) | Є 1 оновлення, Є {n} оновлення | short: the title shares its line with the sheet's two buttons; at 390 px ru «Доступно 1 обновление» was cut there (159 px for 165), uk's «Доступне 1 оновлення» is as wide |
 
 ## Permission and session modes
 

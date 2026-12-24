@@ -447,8 +447,8 @@ format is described in the README ("Templates with numbers and names").
     (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
     with, `{label}` the providers, all as written); the badge's tooltip
     「同梱元：プラグイン「{name}」。」, 「同梱元：プラグイン「{name}」。{name2} が読み取ります。」 (rows), 「読み取るプロバイダー：{name}」, and a
-    provider's skill's menu 「{name} に同梱」; the registry card's byline 「提供元：{name}」
-    (the source as written), its counts 「{n}件のスター」, 「{n}K件のインストール」 and bb's short
+    provider's skill's menu 「{name} に同梱」; the registry card's byline 「提供 {name}」
+    (the source as written; no 「元：」, which made it wider than bb's "by" and cut it at 390 px, #459), its counts 「{n}件のスター」, 「{n}K件のインストール」 and bb's short
     forms 「{n}K件のスター」, 「{n}M件のインストール」 (one form: a thousand of anything), the
     placeholder 「スキル「{name}」を読み込み中」, a file's note 「{name} を読み込めませんでした。」, the path's hints
     「スキルのパスをコピー：{name}」, 「{name} を新しいタブで開く」, the delete dialog 「「{name}」を現在の場所から削除しますか？この操作は取り消せません。」, and a person's

@@ -53,7 +53,7 @@
 | 1 thread is running. Updating restarts bb and interrupts it. | Выполняется 1 тред. Обновление перезапустит bb и прервёт его. |  | `src/bb-0.52-templates.json` |
 | 1 thread is running. Updating restarts bb, and it resumes after the update. | Выполняется 1 тред. Обновление перезапустит bb, а тред продолжится после обновления. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 неархивированный тред на этой машине: | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| 1 update available | Доступно 1 обновление | SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
+| 1 update available | Есть 1 обновление | SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
 | 1 week | 1 неделя | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | 1 year | 1 год | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | 12 running | 12 выполняются | ToolsView (text) | `src/bb-0.50.json` |

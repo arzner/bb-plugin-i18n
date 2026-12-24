@@ -291,6 +291,73 @@ export function countdownNumber(text: string): string | null {
 }
 
 /**
+ * What translates one of bb's words of a wait: the `queued-wait` entries
+ * of the name hints (name-hints.ts `translate` of that place), `hint`
+ * bb's words with `names` in their slots; `null` where none reads them.
+ */
+export type WaitWords = (hint: string, names: string | readonly string[]) => string | null;
+
+/** What bb writes before its countdown after a scheduled send, a text of its own in bb's DOM (#390). */
+const COUNTDOWN_DOT = "· ";
+/** bb's day before a time tomorrow ("Tomorrow 5:30 PM", plugin-frontend `a_`). */
+const TOMORROW = "Tomorrow ";
+
+/**
+ * bb's countdown `text` after a scheduled send ("in 5m", or "· in 5m"
+ * where bb's dot is in the same text) in the language's words, by the
+ * `queued-wait` entries (`words`); `null` to keep it as written. The
+ * translator writes it so (#390), and the live check reads it so (#452).
+ */
+export function translateCountdown(text: string, words: WaitWords): string | null {
+  const dot = text.startsWith(COUNTDOWN_DOT) ? COUNTDOWN_DOT : "";
+  const time = text.slice(dot.length);
+  const number = countdownNumber(time);
+  const output = number === null ? null : words(time, number);
+  return output === null ? null : dot + output;
+}
+
+/**
+ * A retry's status `status` (`readRetryStatus`) with bb's words in the
+ * language's, by the entries of `queued-wait` (`words`): "held by
+ * <plugin> · <reason>" (every split of the plugin's name and its reason at
+ * bb's separator reading the same, else as written), "retrying at <time>"
+ * ("Tomorrow <time>" by its own entry where the language has one),
+ * "attempt <n>"; the failed turn's reason as written. `null` where none
+ * of bb's words has an entry. The translator writes it so (#390), and the
+ * live check reads it so (#452).
+ */
+export function translateRetryStatus(status: RetryStatus, words: WaitWords): string | null {
+  let read = false;
+  const piece = (hint: string, output: string | null) => {
+    if (output !== null) read = true;
+    return output ?? hint;
+  };
+  const parts: string[] = [];
+  if (status.head !== null) parts.push(status.head);
+  if (status.hold !== null) {
+    const hint = `${RETRY_HOLD}${status.hold}`;
+    // The plugin's name and its reason may hold bb's separator too: the
+    // hold is read where every split gives one translation.
+    const pieces = status.hold.split(SEPARATOR);
+    let output: string | null | undefined;
+    for (let at = 1; at < pieces.length && output !== null; at += 1) {
+      const names = [pieces.slice(0, at).join(SEPARATOR), pieces.slice(at).join(SEPARATOR)];
+      const split = words(hint, names);
+      output = output === undefined || output === split ? split : null;
+    }
+    parts.push(piece(hint, output ?? null));
+  }
+  if (status.time !== null) {
+    const hint = `${status.time.resuming ? "resuming" : "retrying"} at ${status.time.at}`;
+    const tomorrow = status.time.at.startsWith(TOMORROW) ? words(hint, status.time.at.slice(TOMORROW.length)) : null;
+    parts.push(piece(hint, tomorrow ?? words(hint, status.time.at)));
+  }
+  const attempt = `attempt ${status.attempt}`;
+  parts.push(piece(attempt, words(attempt, status.attempt)));
+  return read ? parts.join(SEPARATOR) : null;
+}
+
+/**
  * bb's system notices with a name (thread-detail `zL`), each with the icon
  * of its kind (`HL`): bb's words before the name and after it.
  */

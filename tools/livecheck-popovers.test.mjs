@@ -17,7 +17,7 @@ import {
   TRANSLATE_YES,
   USER_CONTENT_SELECTOR,
 } from "../src/translate.ts";
-import { domSource, queuedSource } from "./livecheck-engine.mjs";
+import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 import {
   POPOVER_LIMITS,
   POPOVER_TRIGGERS,
@@ -750,6 +750,55 @@ describe("the pass in the page", () => {
       ]);
       expect(titles.map(({ text }) => text)).toEqual(["Thema", "Settings", "Help", "Theme"]);
     });
+  });
+
+  it("counts a title the plugin translated in its place, by its engine of name hints (#452)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        '<!doctype html><html><body><button id="install" title="Install Quill">+</button><button id="never" title="Plugin „Quill“ installieren">+</button></body></html>',
+      );
+      await page.addScriptTag({
+        content: pageScript({
+          list: [],
+          punctuation: TRAILING_PUNCTUATION.source,
+          sources: [],
+          names: { engine: engineSource(root), entries: [{ en: "Install {name}", text: "Plugin „{name}“ installieren", place: "plugin" }] },
+          protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+          dom: domSource(root),
+        }),
+      });
+      // The plugin's write over bb's English; the other title was never bb's English.
+      await page.evaluate(() => document.getElementById("install").setAttribute("title", "Plugin „Quill“ installieren"));
+      await page.waitForTimeout(50);
+      const titles = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(titles).toEqual([{ text: "Plugin „Quill“ installieren", translated: true, english: true }]);
+      // Each text once, translated where any element shows the plugin's translation, whatever their order (review of #458).
+      await page.evaluate(() => document.body.append(document.getElementById("install")));
+      const reversed = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(reversed).toEqual(titles);
+      await page.evaluate(() => document.getElementById("install").remove());
+      const left = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(left).toEqual([{ text: "Plugin „Quill“ installieren", translated: false, english: true }]);
+    } finally {
+      await page.close();
+    }
   });
 
   it("reads each title tooltip once, not a name a person gave", async (context) => {

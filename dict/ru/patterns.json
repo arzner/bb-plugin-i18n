@@ -719,7 +719,7 @@
   { "en": "Enter a value of at least {n}.", "ru": "Введи значение не меньше {n}." },
   { "en": "Enter a value of at most {n}.", "ru": "Введи значение не больше {n}." },
   { "en": "Source: {n} selected", "ru": "Источник: выбрано {n}" },
-  { "en": "{n} updates available", "ru": "Доступно {n} обновление|Доступно {n} обновления|Доступно {n} обновлений" },
+  { "en": "{n} updates available", "ru": "Есть {n} обновление|Есть {n} обновления|Есть {n} обновлений" },
   { "en": "Enter a value of at least -{n}.", "ru": "Введи значение не меньше -{n}." },
   { "en": "Enter a value of at most -{n}.", "ru": "Введи значение не больше -{n}." },
   { "en": "Last used {n}m ago", "ru": "Последнее использование: {n} мин назад" },

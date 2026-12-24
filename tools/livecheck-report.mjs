@@ -671,13 +671,14 @@ function renderPopovers(popovers, lines) {
     : "";
   lines.push(
     "",
-    "## Popovers (not in the CI gate yet)",
+    "## Popovers",
     "",
     `Menus, selects, popovers, context menus and tooltips the popover pass opened on each screen (#132)` +
       `${mode ? `, ${mode} pass` : ""}: opened by their triggers only (role and \`aria-haspopup\`), never an ` +
       `item clicked, each scored inside the popover alone and closed again.${bounds} The toast after the one ` +
       'action the check takes, "Copy link" of a thread\'s menu on its own throwaway bb (#453), is scored the ' +
-      "same way. Counted apart from the screens above, so the coverage there stays comparable with main.",
+      "same way. Counted apart from the screens above, so the coverage there stays comparable with main; CI fails " +
+      "on their clipped labels like on the screens'.",
     "",
     "| Language | Popovers and tooltips scored | Coverage of their labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders | Triggers left closed | Nothing to score | Time |",
     "|---|---|---|---|---|---|---|---|---|---|",

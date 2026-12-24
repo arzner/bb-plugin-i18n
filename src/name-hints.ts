@@ -330,6 +330,26 @@ export const NAME_PLACES = [
  */
 export type NamePlace = (typeof NAME_PLACES)[number] | LabelPlaceId;
 
+/**
+ * The places of `NAME_PLACES` whose names the translator writes as the
+ * place shows them, which may be in the language's words (translator.ts
+ * `namePlace`, a place's `shown`): a built-in plugin's name, bb's own label
+ * of a panel tab, a card or a sortable row, the sender of a queued message.
+ * In every other place of the code a name stays as bb wrote it; a place of
+ * `LABEL_PLACES` says so by its `shown`. The live check reads a place's
+ * text so (#452).
+ */
+export const SHOWN_NAME_PLACES: ReadonlySet<NamePlace> = new Set<NamePlace>(["plugin", "panel-tab", "card", "sortable", "queued-sender"]);
+
+/**
+ * The places of `SHOWN_NAME_PLACES` that show bb's own label as the place
+ * shows it, by an exact entry or a template (translator.ts `shownLabel`: a
+ * panel tab, a card, a sortable row); in the others a shown name is an
+ * exact entry's (a built-in plugin's name, the sender of a queued
+ * message).
+ */
+export const SHOWN_LABEL_PLACES: ReadonlySet<NamePlace> = new Set<NamePlace>(["panel-tab", "card", "sortable"]);
+
 /** How many names a hint of each place holds at most: `{name}` … `{nameN}`. */
 const PLACE_NAMES: Readonly<Record<CodePlace, number>> = {
   thread: 1,

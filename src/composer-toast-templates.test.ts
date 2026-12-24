@@ -79,7 +79,7 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Choose at least 2 options.": "Выбери хотя бы 2 варианта.",
     "Choose at most 1 options.": "Выбери не больше 1 варианта.",
     "Enter at least 5 characters.": "Введи хотя бы 5 символов.",
-    "21 updates available": "Доступно 21 обновление",
+    "21 updates available": "Есть 21 обновление",
     "Freed 12 MB": "Освобождено 12 МБ",
     "Updates once no thread has run for 5 minutes (1 running)": "Обновление, когда ни один тред не будет выполняться в течение 5 мин (выполняется: 1)",
   },
@@ -89,7 +89,7 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Updates once no thread has run for 5 minutes (1 running)": "Update, sobald 5 Min. lang kein Thread gelaufen ist (1 läuft)",
   },
   uk: {
-    "22 updates available": "Доступні 22 оновлення",
+    "22 updates available": "Є 22 оновлення",
     "Enter at most 21 characters.": "Введи не більше ніж 21 символ.",
   },
   es: {
