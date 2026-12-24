@@ -5176,7 +5176,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "child thread": "子對話",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "先收集記錄、最近的部署和失敗的檢查，再提出最小的修正方案",
   "comma, separated": "work, test",
-  "connects Linear issues to the prompt box as searchable @-mentions": "把 Linear 問題以可搜尋的 @ 提及接入輸入框",
+  "connects Linear issues to the prompt box as searchable @-mentions": "把 Linear Issue 以可搜尋的 @ 提及接入輸入框",
   "detached HEAD": "分離的 HEAD",
   "details ↗": "詳細資訊 ↗",
   "e.g. Sonnet · high": "例如 Sonnet · high",

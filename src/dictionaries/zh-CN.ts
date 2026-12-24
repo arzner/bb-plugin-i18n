@@ -6408,7 +6408,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "chosen automatically so it cannot clash": "自动选择，不会冲突",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "先收集日志、最近的部署和失败的检查，再提出最小的修复方案",
   "comma, separated": "work, test",
-  "connects Linear issues to the prompt box as searchable @-mentions": "把 Linear 问题以可搜索的 @ 提及接入输入框",
+  "connects Linear issues to the prompt box as searchable @-mentions": "把 Linear Issue 以可搜索的 @ 提及接入输入框",
   "delisted": "已下架",
   "detached HEAD": "分离的 HEAD",
   "details ↗": "详情 ↗",

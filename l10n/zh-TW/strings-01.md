@@ -969,7 +969,7 @@
 | Connection lost during update | 更新期間連線中斷 | root-compose (interrupted) | `src/bb-0.51-02.json` |
 | Connection not secure | 連線不安全 | BrowserTabDeck (aria-label) | `src/bb-0.51-02.json` |
 | Connections | 連線 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
-| connects Linear issues to the prompt box as searchable @-mentions | 把 Linear 問題以可搜尋的 @ 提及接入輸入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | 把 Linear Issue 以可搜尋的 @ 提及接入輸入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | 上下文 | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
 | Context clear interrupted | 清除上下文被中斷 |  | `src/bb-0.52-05.json` |
 | Context cleared | 已清除上下文 |  | `src/bb-0.52-05.json` |

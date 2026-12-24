@@ -5237,7 +5237,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "child thread": "子スレッド",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "ログ、最近のデプロイ、失敗したチェックを集めてから、最小限の修正を提案します",
   "comma, separated": "カンマ区切り",
-  "connects Linear issues to the prompt box as searchable @-mentions": "Linear の issue を検索できる @ メンションとして入力欄につなぎます",
+  "connects Linear issues to the prompt box as searchable @-mentions": "Linear の Issue を検索できる @ メンションとして入力欄につなぎます",
   "detached HEAD": "切り離された HEAD",
   "details ↗": "詳細 ↗",
   "e.g. Sonnet · high": "例：Sonnet · high",

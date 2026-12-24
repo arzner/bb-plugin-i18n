@@ -81,7 +81,7 @@
  },
  {
   "en": "connects Linear issues to the prompt box as searchable @-mentions",
-  "ja": "Linear の issue を検索できる @ メンションとして入力欄につなぎます"
+  "ja": "Linear の Issue を検索できる @ メンションとして入力欄につなぎます"
  },
  {
   "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",

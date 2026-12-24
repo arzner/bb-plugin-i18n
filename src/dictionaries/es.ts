@@ -5122,7 +5122,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "child thread": "hilo hijo",
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "recoge registros, despliegues recientes y comprobaciones fallidas antes de proponer la corrección más pequeña",
   "comma, separated": "separadas, por, comas",
-  "connects Linear issues to the prompt box as searchable @-mentions": "conecta las issues de Linear al cuadro de mensaje como @menciones con búsqueda",
+  "connects Linear issues to the prompt box as searchable @-mentions": "conecta las incidencias de Linear al cuadro de mensaje como @menciones con búsqueda",
   "detached HEAD": "HEAD separado",
   "details ↗": "detalles ↗",
   "e.g. Sonnet · high": "p. ej., Sonnet · high",

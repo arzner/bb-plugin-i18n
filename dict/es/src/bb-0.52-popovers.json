@@ -81,7 +81,7 @@
  },
  {
   "en": "connects Linear issues to the prompt box as searchable @-mentions",
-  "es": "conecta las issues de Linear al cuadro de mensaje como @menciones con búsqueda"
+  "es": "conecta las incidencias de Linear al cuadro de mensaje como @menciones con búsqueda"
  },
  {
   "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",

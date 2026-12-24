@@ -1002,7 +1002,7 @@
 | Connection lost during update | アップデート中に接続が切れました | root-compose (interrupted) | `src/bb-0.51-01.json` |
 | Connection not secure | 接続が安全ではありません | BrowserTabDeck (aria-label) | `src/bb-0.51-01.json` |
 | Connections | 接続 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
-| connects Linear issues to the prompt box as searchable @-mentions | Linear の issue を検索できる @ メンションとして入力欄につなぎます | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | Linear の Issue を検索できる @ メンションとして入力欄につなぎます | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | コンテキスト | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-07.json` |
 | Context clear interrupted | コンテキストのクリアが中断されました |  | `src/bb-0.52-04.json` |
 | Context cleared | コンテキストをクリアしました |  | `src/bb-0.52-04.json` |

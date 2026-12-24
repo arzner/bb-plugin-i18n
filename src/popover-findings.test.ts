@@ -193,6 +193,41 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
       expect(title("other")).toBe("Ran git status --short");
     });
 
+    it("leaves a title with a piece longer than a reading takes as it is", () => {
+      const question = `${"Which colour do you like best? ".repeat(140)}Red or blue?`;
+      const english = `Answered ${question} — Yes`;
+      start(timelineRow("long", english, [["Answered", false], [question, true], ["— Yes", true]]));
+      expect(title("long")).toBe(english);
+    });
+
+    it("keeps an agent's piece whole, its blanks too", () => {
+      start(timelineRow("blank", "Ran echo hi  ", [["Ran", false], ["echo hi  ", true]]));
+      expect(title("blank")).toBe(`${byId("blank-0").textContent} echo hi  `);
+    });
+
+    it("gives the title its English back on revert, and a flush after it reads nothing", () => {
+      start(timelineRow("git", "Ran git status", [["Ran", false], ["git status", true]]));
+      expect(title("git")).not.toBe("Ran git status");
+      translator!.revert();
+      translator!.flush();
+      expect(title("git")).toBe("Ran git status");
+      expect(byId("git-0").textContent).toBe("Ran");
+    });
+
+    it("reads the title again when bb changes a piece after its title", async () => {
+      start(timelineRow("git", "Ran git status", [["Ran", false], ["git status", true]]));
+      const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        translator!.flush();
+      };
+      byId("git").setAttribute("title", "Ran git diff");
+      await settle();
+      byId("git-1").textContent = "git diff";
+      await settle();
+      expect(title("git")).toBe(shown("git"));
+      expect(title("git")).toContain("git diff");
+    });
+
     it("follows the row when bb changes a piece", async () => {
       start(timelineRow("git", "Ran git status", [["Ran", false], ["git status", true]]));
       byId("git-1").textContent = "git diff";
@@ -259,6 +294,25 @@ describe.each(REGISTRY)("what the popover pass found in %s (#451)", (locale) => 
       // A title that is not the open button's hint.
       start(machineRow("studio-mac") + drawer("studio-pc actions"));
       expect(byId("_r_2k_").textContent).toBe("studio-pc actions");
+    });
+
+    it("says what the button says for a machine named like a group of bb's", () => {
+      for (const name of ["Pinned", "Threads", "Personal"]) {
+        start(machineRow(name) + drawer(`${name} actions`));
+        expect(byId("_r_2k_").textContent, name).toBe(hint("machine-menu"));
+        expect(byId("_r_2k_").textContent, name).toContain(name);
+      }
+    });
+
+    it("reads the button first where the drawer comes before it, and when the menu opens later", async () => {
+      start(drawer("studio-mac actions") + machineRow("studio-mac"));
+      expect(byId("_r_2k_").textContent).toBe(hint("machine-menu"));
+      start(machineRow("studio-mac").replace('aria-expanded="true"', 'aria-expanded="false"') + drawer("studio-mac actions"));
+      expect(byId("_r_2k_").textContent).toBe("studio-mac actions");
+      byId("machine-menu").setAttribute("aria-expanded", "true");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      translator!.flush();
+      expect(byId("_r_2k_").textContent).toBe(hint("machine-menu"));
     });
 
     it("keeps bb's own titles of a drawer by their exact entry", () => {

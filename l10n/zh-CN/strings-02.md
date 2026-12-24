@@ -183,7 +183,7 @@
 | Connection not secure | 连接不安全 | BrowserTabDeck (aria-label) | `src/bb-0.51-05.json` |
 | Connections | 连接 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
 | Connections recover: | 连接可自动恢复： |  | `src/bb-0.51-01.json` |
-| connects Linear issues to the prompt box as searchable @-mentions | 把 Linear 问题以可搜索的 @ 提及接入输入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | 把 Linear Issue 以可搜索的 @ 提及接入输入框 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Consulted advisor | 已咨询 Advisor |  | `src/bb-0.51-01.json` |
 | Consulting advisor | 正在咨询 Advisor |  | `src/bb-0.51-01.json` |
 | Contact | 联系方式 |  | `src/bb-0.51-01.json` |

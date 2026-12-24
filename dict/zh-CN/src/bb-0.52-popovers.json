@@ -81,7 +81,7 @@
  },
  {
   "en": "connects Linear issues to the prompt box as searchable @-mentions",
-  "zh-CN": "把 Linear 问题以可搜索的 @ 提及接入输入框"
+  "zh-CN": "把 Linear Issue 以可搜索的 @ 提及接入输入框"
  },
  {
   "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",

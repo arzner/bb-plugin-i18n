@@ -972,7 +972,7 @@
 | Connection lost during update | Conexión perdida durante la actualización | root-compose (interrupted) | `src/bb-0.51-02.json` |
 | Connection not secure | Conexión no segura | BrowserTabDeck (aria-label) | `src/bb-0.51-02.json` |
 | Connections | Conexiones | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
-| connects Linear issues to the prompt box as searchable @-mentions | conecta las issues de Linear al cuadro de mensaje como @menciones con búsqueda | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | conecta las incidencias de Linear al cuadro de mensaje como @menciones con búsqueda | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | Contexto | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
 | Context clear interrupted | Limpieza del contexto interrumpida |  | `src/bb-0.52-05.json` |
 | Context cleared | Contexto limpiado |  | `src/bb-0.52-05.json` |

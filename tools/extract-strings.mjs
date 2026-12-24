@@ -906,20 +906,42 @@ const SHOWN_AS = new Set(["description", "label", "title"]);
  * the receiver of `map` itself or a name the bundle declares once with a
  * list; the callback's first parameter, a name; its result an object
  * literal, also behind parentheses or a `return`. Each list with what its
- * entries' properties are shown as: `brief` → `description`. A property
+ * entries' properties are shown as: `brief` → {`description`}. A name the
+ * bundle binds again anywhere (a parameter, a function, a destructured
+ * name) or assigns is no such list: the `map` may be of another value. A property
  * mapped to itself is no news, and one only passed on into the prompt
  * (`fu(e)`) is not shown.
  */
 export function shownAsProperties(file) {
-  const declared = new Map();
+  // A name bound once in the bundle (a variable, a parameter, a function, a
+  // class, a destructured name) and never assigned again: its list.
+  const bindings = new Map();
+  const initializers = new Map();
+  const bind = (name) => bindings.set(name, (bindings.get(name) ?? 0) + 1);
   const visitDeclarations = (node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
-      const name = node.name.text;
-      declared.set(name, declared.has(name) ? null : node.initializer ?? null);
+    if (
+      (ts.isVariableDeclaration(node) ||
+        ts.isParameter(node) ||
+        ts.isFunctionDeclaration(node) ||
+        ts.isFunctionExpression(node) ||
+        ts.isClassLike(node) ||
+        ts.isBindingElement(node)) &&
+      node.name
+    ) {
+      for (const name of bindingNames(node.name)) bind(name);
+      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) initializers.set(node.name.text, node.initializer ?? null);
+    } else if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment &&
+      ts.isIdentifier(node.left)
+    ) {
+      bind(node.left.text);
     }
     ts.forEachChild(node, visitDeclarations);
   };
   visitDeclarations(file);
+  const declared = (name) => (bindings.get(name) === 1 ? (initializers.get(name) ?? null) : null);
   const lists = new Map();
   const visit = (node) => {
     if (
@@ -930,7 +952,7 @@ export function shownAsProperties(file) {
     ) {
       let list = node.expression.expression;
       while (ts.isParenthesizedExpression(list)) list = list.expression;
-      if (ts.isIdentifier(list)) list = declared.get(list.text) ?? null;
+      if (ts.isIdentifier(list)) list = declared(list.text);
       const callback = node.arguments[0];
       const parameter = callback && (ts.isArrowFunction(callback) || ts.isFunctionExpression(callback)) ? callback.parameters[0] : undefined;
       if (list !== null && ts.isArrayLiteralExpression(list) && parameter !== undefined && ts.isIdentifier(parameter.name)) {
@@ -950,7 +972,9 @@ export function shownAsProperties(file) {
               value.name.text !== shown
             ) {
               const names = lists.get(list) ?? new Map();
-              names.set(value.name.text, shown);
+              const roles = names.get(value.name.text) ?? new Set();
+              roles.add(shown);
+              names.set(value.name.text, roles);
               lists.set(list, names);
             }
           }
@@ -965,15 +989,15 @@ export function shownAsProperties(file) {
 
 /**
  * What bb shows a literal as besides its own property (`shownAsProperties`):
- * the name of the item's property where the literal is the value of a
+ * the names of the items' properties where the literal is the value of a
  * property of an entry of such a list, the literal or a branch of it
- * (`heldBy`); `null` otherwise.
+ * (`heldBy`), every one a `map` gives it; none otherwise.
  */
 export function shownAs(node, lists) {
   const held = heldBy(node);
   const list = held?.object.parent;
-  if (held === null || list === undefined || !ts.isArrayLiteralExpression(list)) return null;
-  return lists.get(list)?.get(held.name) ?? null;
+  if (held === null || list === undefined || !ts.isArrayLiteralExpression(list)) return [];
+  return [...(lists.get(list)?.get(held.name) ?? [])];
 }
 
 /**
@@ -1465,8 +1489,7 @@ function extractFrom(bundle, found, templates) {
         if (accepts(kind, position, raw, besideElement(node))) {
           record(into, key, bundle.where, position);
           // Shown under another name too (`shownAs`): "brief" as a menu item's "description".
-          const shown = mapped === null || mapped.size === 0 ? null : shownAs(node, mapped);
-          if (shown !== null) record(into, key, bundle.where, shown);
+          if (mapped !== null && mapped.size > 0) for (const shown of shownAs(node, mapped)) record(into, key, bundle.where, shown);
         }
       }
     }
