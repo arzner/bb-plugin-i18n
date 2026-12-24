@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Only this connection's tools | この接続のツールのみ | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Only this project ID | このプロジェクト ID のみ | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Only threads in this project. | このプロジェクトのスレッドのみ。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Only threads whose title contains this text | タイトルにこのテキストを含むスレッドのみ | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Only whitespace changes. | 空白のみの変更です。 | plugin git (text) | `src/bb-0.52-03.json` |
+| OPEN | オープン | plugin github (open) | `src/bb-0.51-08.json` |
+| Open | 開く | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| Open | オープン<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | オープン<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
+| open | 開く<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
+| open | オープン<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
+| open | オープン<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | オープン<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
+| Open a GitHub issue to report a bug or request a feature. | GitHub で issue を作成して、バグの報告や機能のリクエストを行えます。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| Open a notes folder from this machine or a connected host. | このマシンまたは接続されたホストのメモフォルダーを開きます。 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Open a tab in the secondary panel. | サブパネルでタブを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open a task card from a message to view it here. | ここに表示するには、メッセージからタスクカードを開いてください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Open a terminal in the secondary panel. | サブパネルでターミナルを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open another bb desktop window. | bb のデスクトップウィンドウをもう1つ開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open bb settings. | bb の設定を開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open browser | ブラウザーを開く | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-04.json` |
 | Open data directory | データディレクトリを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -889,6 +908,7 @@
 | Running workflow | ワークフローを実行中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Running workflow: | ワークフローを実行中： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Runs | 実行履歴 | plugin automations (label) | `src/bb-0.52-03.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | 平日の毎朝実行し、メインブランチで失敗した CI を確認して、新しい失敗についてだけ修正用のスレッドを開きます | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 環境のマシンで Git を実行します。「差分」タブと同じように、ファイルを確認済みにします。 | plugin git (description) | `src/bb-0.51-10.json` |
 | Runs unavailable. | 実行履歴を利用できません。 | plugin automations (text) | `src/bb-0.52-03.json` |
 | Said | メッセージ | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -994,19 +1014,5 @@
 | Search the text shown in the current bb desktop window. | 現在の bb デスクトップウィンドウに表示されているテキストを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Search the thread's files in a new panel tab. | 新しいパネルタブでスレッドのファイルを検索します。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
 | Search this vault | この保管庫を検索 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
-| Search threads | スレッドを検索 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-05.json` |
-| Search threads in the quick palette. | クイックパレットでスレッドを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Search threads options | スレッド検索のオプション |  | `src/bb-0.52-templates.json` |
-| Search threads… | スレッドを検索… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-05.json` |
-| Search title, project, or message… | タイトル、プロジェクト、メッセージを検索… | CommandPaletteDialog (placeholder) | `src/bb-0.51-05.json` |
-| Search titles | タイトルを検索 | plugin storage-retention (placeholder) | `src/bb-0.51-09.json` |
-| Search workspace files in a new panel tab. | 新しいパネルタブでワークスペース内のファイルを検索します。 |  | `src/bb-0.51-05.json` |
-| Search worktrees | ワークツリーを検索 | plugin environment-git-worktree (ariaLabel, placeholder) | `src/bb-0.51-09.json` |
-| Searched | 検索しました | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-05.json` |
-| Searched bb tools | bb ツールを検索しました | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
-| Searched files | ファイルを検索しました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Searched MCP tools | MCP ツールを検索しました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| Searched the web | Web を検索しました | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Searched tools | ツールを検索しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

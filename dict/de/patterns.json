@@ -512,6 +512,7 @@
   { "en": "held by {name} · {name2}", "de": "{name} hält zurück · {name2}", "place": "queued-wait" },
   { "en": "{name} answer", "de": "Antwort auf Frage „{name}“", "place": "answer-field" },
   { "en": "Open in {name}", "de": "In {name} öffnen", "place": "menu-item" },
+  { "en": "Open in {name}", "de": "In {name} öffnen", "place": "open-in" },
   { "en": "Open with {name}", "de": "Mit {name} öffnen", "place": "menu-item" },
   { "en": "Switch to {name}", "de": "Zu {name} wechseln", "place": "menu-item" },
   { "en": "{name} disconnected", "de": "{name} getrennt", "place": "host-notice" },

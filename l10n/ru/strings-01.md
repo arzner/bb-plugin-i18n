@@ -179,6 +179,7 @@
 | Add folder (machine offline) | Добавить папку (машина не в сети) | ProjectDetailSettingsView (text) | `src/bb-0.51.json` |
 | Add image | Добавить образ | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Add integration tests | Добавить интеграционные тесты |  | `src/wave2-07.json` |
+| Add it to let devices on this network reach bb | Добавь этот маршрут, чтобы устройства в этой сети могли подключаться к bb | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | Добавить метку | plugin tasks (submitLabel) | `src/bb-0.50-plugins.json` |
 | Add label filters | Добавить фильтры по меткам |  | `src/wave2-04.json` |
 | Add labels… | Добавить метки… | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
@@ -223,6 +224,11 @@
 | Address and search bar | Адресная строка и поиск | BrowserTabDeck (text) | `src/wave2-02.json` |
 | Address copied | Адрес скопирован | AddMachineDialog (successMessage) | `src/bb-0.51.json` |
 | Address withheld | Адрес скрыт | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | добавляет фоновый сервис, который отправляет сбои тредов в вебхук Slack | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | добавляет команду bb CLI, которая разворачивает текущую ветку на стейджинг и сообщает статус | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | добавляет способ открытия файлов, который показывает CSV-файлы как таблицы с сортировкой и фильтрами | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | добавляет на главную страницу раздел со вчерашними влитыми PR и моей очередью на ревью | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | добавляет панель навигации со списком моих сохранённых промптов и по клику вставляет промпт в поле ввода | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | Добавляет страницу, которую плагин открывает сам, вне навигации. | ToolsView (text) | `src/bb-0.50.json` |
 | Adds a page to the app sidebar. | Добавляет страницу на боковую панель приложения. | ToolsView (text) | `src/wave2-04.json` |
 | Adds a row to the thread context card. | Добавляет строку в карточку контекста треда. | ToolsView (text) | `src/bb-0.50.json` |
@@ -840,6 +846,7 @@
 | Checkouts | Рабочие копии |  | `src/bb-0.50.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Рабочие копии тредов из архива, которые BB ещё не удалил. BB продолжает попытки и удаляет прерванные, как только в них ничего не выполняется и нет незакоммиченных изменений. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
 | Checks | Проверки | plugin github (text) | `src/bb-0.50-plugins.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | каждый день ищет устаревшие рабочие деревья и открывает треды на очистку, только когда они превышают срок хранения команды | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Проверяет каждый час и перезапускает bb в новой версии, когда ни один тред не выполнялся 15 минут. | SettingsView (description) | `src/bb-0.50.json` |
 | Checks failing | Проверки не пройдены | plugin github-pr-status (label) | `src/wave2-04.json` |
 | checks failing | проверки падают | plugin github-pr-status (failure) | `src/bb-0.50-plugins.json` |
@@ -849,7 +856,9 @@
 | Checks pending | Проверки выполняются |  | `src/wave2-01.json` |
 | Checks running | Идут проверки | plugin github-pr-status (label) | `src/bb-0.50-plugins.json` |
 | checks running | проверки идут | plugin github-pr-status (pending) | `src/bb-0.50-plugins.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | каждый час проверяет релизную ветку, сводит блокирующие проверки и оповещает, только когда статус меняется | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | Статус проверок неизвестен | plugin github-pr-status (text) | `src/wave2-04.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | раз в неделю ищет устаревшие зависимости и открывает тред с обновлением, когда риск невелик | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief | Руководитель |  | `src/wave2-04.json` |
 | Chief of staff | Помощник | thread-detail (title) | `core.json` |
 | child thread | дочерний тред | plugin composer (child) | `src/wave5.json` |
@@ -1005,14 +1014,5 @@
 | Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
 | Clear shortcut for Open settings | Очистить горячую клавишу для «Открыть настройки» |  | `src/wave2-05.json` |
 | Clear shortcut for Open terminal | Очистить горячую клавишу для «Открыть терминал» |  | `src/wave2-05.json` |
-| Clear shortcut for Previous thread | Очистить горячую клавишу для «Предыдущий тред» |  | `src/wave2-05.json` |
-| Clear shortcut for Quick open file | Очистить горячую клавишу для «Быстрое открытие файла» |  | `src/wave2-05.json` |
-| Clear shortcut for Reload page | Очистить горячую клавишу для «Перезагрузить страницу» |  | `src/wave2-05.json` |
-| Clear shortcut for Rename thread | Очистить горячую клавишу для «Переименовать тред» |  | `src/wave2-05.json` |
-| Clear shortcut for Search threads | Очистить горячую клавишу для «Поиск по тредам» |  | `src/wave2-05.json` |
-| Clear shortcut for Toggle diff | Очистить горячую клавишу для «Показать/скрыть дифф» |  | `src/wave2-05.json` |
-| Clear shortcut for Toggle focused chat pane size | Очистить горячую клавишу для «Развернуть/свернуть текущую область чата» |  | `src/wave2-05.json` |
-| Clear shortcut for Toggle model picker | Очистить горячую клавишу для «Показать/скрыть выбор модели» |  | `src/wave2-05.json` |
-| Clear shortcut for Toggle panel | Очистить горячую клавишу для «Показать/скрыть панель» |  | `src/wave2-05.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

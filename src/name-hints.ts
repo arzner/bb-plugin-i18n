@@ -242,7 +242,8 @@
  *   `bb-update`, `compose-blocked`, `diff-file`, `plugin-warning`,
  *   `thread-project`, `resource-search`, and of rarer plugins
  *   `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`,
- *   `acp-registry`, `storage`, `shared-ports`; `attachment-size` (#445).
+ *   `acp-registry`, `storage`, `shared-ports`; `attachment-size` (#445);
+ *   `open-in` (#451).
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -1407,6 +1408,18 @@ export const LABEL_PLACES = [
     shapes: ["In project {name}"],
     holds: ["aria-label"],
     element: "span[data-sidebar-thread-cross-project][aria-label]",
+  },
+  // A thread's header (thread-detail `I$`, #451): the split button that opens
+  // the thread's folder in an app, its main button (hint "Open folder in
+  // <app>", the app's icon) beside the button of its menu; the tooltip over
+  // the main button names the app as the menu's items do ("Open in <app>",
+  // `menu-item`), as written.
+  {
+    place: "open-in",
+    where: "a thread's header, the tooltip of the button that opens its folder in an app (the app's name)",
+    shapes: ["Open in {name}"],
+    holds: ["tooltip"],
+    element: 'div.inline-flex.items-center:has(> span.inline-flex > button[aria-haspopup="menu"]) > button.rounded-r-none[aria-label]:first-child',
   },
   // A resource list's search button while its field is folded (resource-list
   // `K`, also the automations and skills lists): the tooltip over it holds

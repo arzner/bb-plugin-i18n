@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy file name | 複製檔名 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
+| Copy file path | 複製檔案路徑 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
+| Copy filename | 複製檔名 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy HTML source | 複製 HTML 原始碼 | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy install link | 複製安裝連結 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Copy Link | 複製連結 | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
+| Copy link | 複製連結 | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
+| Copy Markdown | 複製 Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Copy markdown | 複製 Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy marketplace link | 複製外掛市集連結 | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | 複製 Mermaid 原始碼 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | 複製訊息 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
@@ -24,6 +34,7 @@
 | Could not change provider availability. | 無法變更提供者的可用狀態。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | 無法變更 bb 是否要求登入。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | 無法檢查已安裝的瀏覽器。 | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check machine access. Try again or check the provider's configuration. | 無法檢查機器存取。請重試，或檢查提供者的設定。 | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | 無法檢查工作副本是否存在 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 無法檢查需要重新輸入哪些金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | 無法複製開發資料路徑 |  | `src/bb-0.52-templates.json` |
@@ -318,6 +329,7 @@
 | Device authorization was denied. | 裝置授權遭拒。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | 裝置代碼登入（無介面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | 裝置 | OnboardingFirstRun, index (label) | `src/bb-0.51-02.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | 此網路中的裝置可以直接連到 bb。網路上的任何人都能使用 bb，因此只為你信任的網路開啟此項。 | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | 此網路中的裝置可以登入，但流量未加密。請只在你信任的網路中新增。 | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | 裝置會從上到下依次嘗試。拖曳以重新排序。 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51-02.json` |
@@ -1002,17 +1014,5 @@
 | Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | 無頭瀏覽器 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
-| Held | 已暫停 |  | `core.json` |
-| Help | 說明 | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | 說明與社群 | index (label) | `src/bb-0.52-01.json` |
-| Hibernate after idle (minutes) | 閒置後休眠（分鐘） | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
-| Hidden machines | 隱藏的機器 |  | `src/bb-0.52-templates.json` |
-| Hidden projects | 隱藏的專案 |  | `src/bb-0.52-templates.json` |
-| Hidden sections | 隱藏的區段 |  | `src/bb-0.52-templates.json` |
-| Hide | 隱藏 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
-| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 隱藏 Claude Code 原生的子代理程式工具，使代理程式透過 bb 進行委派。變更會在下一回合前重新啟動 Claude，並保留對話內容。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide Claude Code's native Workflow tool for bb threads. | 為 bb 對話隱藏 Claude Code 原生的 Workflow 工具。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Hide details | 隱藏詳細資訊 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
-| Hide files | 隱藏檔案 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

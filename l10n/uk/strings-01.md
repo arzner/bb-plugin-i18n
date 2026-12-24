@@ -133,6 +133,7 @@
 | Add folder | Додати теку | ProjectDetailSettingsView, ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add folder (machine offline) | Додати теку (машина не в мережі) | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
 | Add image | Додати образ | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Add it to let devices on this network reach bb | Додай цей маршрут, щоб пристрої в цій мережі могли звертатися до bb | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | Додати мітку | plugin tasks (submitLabel) | `src/bb-0.51-08.json` |
 | Add labels… | Додати мітки… | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Add local path | Додати локальний шлях | index (text) | `src/bb-0.51-01.json` |
@@ -165,6 +166,11 @@
 | Address and search bar | Рядок адреси й пошуку | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | Адресу скопійовано | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | Адресу приховано | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | додає фонову службу, яка надсилає збої тредів у вебхук Slack | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | додає команду bb CLI, яка розгортає поточну гілку на стейджинг і повідомляє статус | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | додає спосіб відкриття файлів, що показує CSV-файли як таблиці із сортуванням і фільтрами | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | додає на головну сторінку розділ з учорашніми злитими PR і моєю чергою на рев’ю | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | додає панель навігації зі списком моїх збережених промптів і за кліком вставляє промпт у поле введення | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | Додає сторінку, яку плагін відкриває сам, поза навігацією. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a page to the app sidebar. | Додає сторінку на бічну панель застосунку. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a row to the thread context card. | Додає рядок у картку контексту треду. | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -653,6 +659,7 @@
 | Checkout: | Перейти на: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Робочі копії архівованих тредів, які BB ще не видалив. BB повторює спроби й видаляє перервані, щойно в них нічого не виконується й немає незакомічених змін. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | Перевірки | plugin github (text) | `src/bb-0.51-08.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | щодня шукає застарілі робочі дерева й відкриває треди з очищенням, лише коли вони перевищують строк зберігання команди | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Перевіряє щогодини й перезапускає bb у новій версії, щойно жоден тред не працював 15 хвилин. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Checks failing | Перевірки не пройдено | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks failing | перевірки не пройдено | plugin github-pr-status (failure) | `src/bb-0.51-11.json` |
@@ -661,7 +668,9 @@
 | checks passing | перевірки пройдено | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
 | Checks running | Тривають перевірки | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks running | тривають перевірки | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | щогодини перевіряє релізну гілку, підсумовує блокувальні перевірки й сповіщає, лише коли змінюється статус | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | Статус перевірок невідомий | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | щотижня шукає застарілі залежності й відкриває тред з оновленням, коли ризик невеликий | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief of staff | Помічник | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | дочірній тред | plugin composer (child) | `src/bb-0.51-11.json` |
 | Child thread notifications | Сповіщення дочірніх тредів | plugin push-notifications (label) | `src/bb-0.51-11.json` |
@@ -963,6 +972,7 @@
 | Connection lost during update | З’єднання втрачено під час оновлення | root-compose (interrupted) | `src/bb-0.51-02.json` |
 | Connection not secure | Незахищене з’єднання | BrowserTabDeck (aria-label) | `src/bb-0.51-02.json` |
 | Connections | Підключення | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | під’єднує задачі Linear до поля введення як @-згадки з пошуком | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | Контекст | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
 | Context clear interrupted | Очищення контексту перервано |  | `src/bb-0.52-05.json` |
 | Context cleared | Контекст очищено |  | `src/bb-0.52-05.json` |
@@ -1009,15 +1019,5 @@
 | Copy file contents | Копіювати вміст файлу | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy file name | Копіювати назву файлу | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
 | Copy file path | Копіювати шлях до файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
-| Copy filename | Копіювати назву файлу | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy HTML source | Копіювати вихідний HTML | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy install link | Копіювати посилання на встановлення | plugin connect (text) | `src/bb-0.52-04.json` |
-| Copy Link | Копіювати посилання | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
-| Copy link | Копіювати посилання | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
-| Copy Markdown | Копіювати Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Copy markdown | Копіювати Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy marketplace link | Копіювати посилання на маркетплейс | ToolsView (label) | `src/bb-0.51-02.json` |
-| Copy Mermaid source | Копіювати вихідний код Mermaid | thread-detail (label) | `src/bb-0.51-02.json` |
-| Copy message | Копіювати повідомлення | thread-detail (label, title) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

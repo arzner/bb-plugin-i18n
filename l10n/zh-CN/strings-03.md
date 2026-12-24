@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy value | 无法复制值 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-09.json` |
+| Failed to create | 创建失败 |  | `core.json` |
+| Failed to create project. | 无法创建项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to create section. | 创建分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Failed to create thread | 无法创建对话 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to create thread. | 无法创建对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to delete | 删除失败 |  | `core.json` |
+| Failed to delete plugin | 无法删除插件 |  | `src/bb-0.51-02.json` |
+| Failed to delete queued message | 无法删除排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to delete queued message. | 无法删除排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to delete skill. | 无法删除技能。 | plugin skills (text) | `src/bb-0.51-14.json` |
+| Failed to delete thread. | 无法删除对话。 | index (errorMessage, text) | `src/bb-0.51-06.json` |
 | Failed to delete threads. | 无法删除对话。 | index (text) | `src/bb-0.51-06.json` |
 | Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 编辑失败 |  | `core.json` |
@@ -946,6 +958,7 @@
 | Local commits pending merge. | 本地提交待合并。 | plugin git (text) | `src/bb-0.51-03.json` |
 | Local editor integration | 本地编辑器集成 | SettingsView (label) | `src/bb-0.51-12.json` |
 | Local host daemon is unavailable. | 本地主机守护进程不可用。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Local network | 本地网络 | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | 包含完整建议 Markdown 的本地 UTF-8 文件 | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | 未找到登录会话，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Looked for MCP servers to import | 已查找可导入的 MCP 服务器 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -999,18 +1012,5 @@
 | Make bb yours | 打造属于你的 bb | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
 | Make default | 设为默认 | plugin bb-harness (text) | `src/bb-0.51-03.json` |
 | Make prompt box larger | 放大输入框 |  | `src/bb-0.51-03.json` |
-| Make prompt box smaller | 缩小输入框 |  | `src/bb-0.51-03.json` |
-| Make sure no agent is still working in them. This can’t be undone. | 请确保没有智能体仍在其中工作。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Make the selected BB guide skills available to agents. | 让所选的 BB guide 技能对智能体可用。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
-| Making a code… | 正在生成代码… | SettingsView (text) | `src/bb-0.52-01.json` |
-| Manage | 管理 | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-11.json` |
-| Manage bb and provider CLI updates across all machines. | 管理所有机器上的 bb 和提供商 CLI 更新。 |  | `src/bb-0.51-03.json` |
-| Manage bb cloud AI for titles, commit messages, and voice input | 管理用于标题、提交信息和语音输入的 bb cloud AI | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage Claude and Codex accounts and inspect the Account Pooler hub | 管理 Claude 和 Codex 账号并查看 Account Pooler 中心节点 | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage machines in bb | 在 bb 中管理机器 |  | `src/bb-0.51-03.json` |
-| Manage mobile, web, and desktop notifications | 管理移动端、网页和桌面端通知 | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage pending automatic provider retries | 管理待处理的提供商自动重试 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨项目和文件夹管理计划的 bb 工作。自动化无需手动输入提示词即可运行周期性或一次性任务。 | plugin automations (description) | `src/bb-0.51-03.json` |
-| Managed in | 管理于 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

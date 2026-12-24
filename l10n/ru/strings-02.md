@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clear shortcut for Previous thread | Очистить горячую клавишу для «Предыдущий тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Quick open file | Очистить горячую клавишу для «Быстрое открытие файла» |  | `src/wave2-05.json` |
+| Clear shortcut for Reload page | Очистить горячую клавишу для «Перезагрузить страницу» |  | `src/wave2-05.json` |
+| Clear shortcut for Rename thread | Очистить горячую клавишу для «Переименовать тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Search threads | Очистить горячую клавишу для «Поиск по тредам» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle diff | Очистить горячую клавишу для «Показать/скрыть дифф» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle focused chat pane size | Очистить горячую клавишу для «Развернуть/свернуть текущую область чата» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle model picker | Очистить горячую клавишу для «Показать/скрыть выбор модели» |  | `src/wave2-05.json` |
+| Clear shortcut for Toggle panel | Очистить горячую клавишу для «Показать/скрыть панель» |  | `src/wave2-05.json` |
 | Clear shortcut for Toggle sidebar | Очистить горячую клавишу для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
 | Clear sort | Сбросить сортировку | plugin automations, plugin skills, resource-list (text) | `src/bb-0.50.json` |
 | clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
@@ -238,6 +247,7 @@
 | Connection not secure | Незащищённое подключение | BrowserTabDeck (aria-label) | `core.json` |
 | Connections | Подключения | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
 | Connections recover: | Соединения восстанавливаются: |  | `src/wave5.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | подключает задачи Linear к полю ввода как @-упоминания с поиском | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | const cart = makeCart(\[item\]); | *same as English* |  | `src/wave2-12.json` |
 | Consulted advisor | Консультация с советником завершена |  | `src/wave2-05.json` |
 | Consulting advisor | Консультация с советником… |  | `src/wave2-05.json` |
@@ -325,6 +335,7 @@
 | Could not change provider availability. | Не удалось изменить доступность провайдера. | SettingsView (errorMessage) | `src/bb-0.50.json` |
 | Could not change whether bb requires sign-in. | Не удалось изменить, требует ли bb вход. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Не удалось проверить установленные браузеры. | SettingsView (message) | `src/bb-0.50.json` |
+| Could not check machine access. Try again or check the provider's configuration. | Не удалось проверить доступ машин. Попробуй ещё раз или проверь настройки провайдера. | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | Не удалось проверить, существует ли рабочая копия | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Could not check which keys to re-enter. | Не удалось проверить, какие ключи нужно ввести заново. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not claim that address. Try another. | Не удалось занять этот адрес. Попробуй другой. |  | `src/wave2-08.json` |
@@ -686,6 +697,7 @@
 | Device authorization was denied. | В авторизации устройства отказано. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | Вход по коду устройства (без интерфейса) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | Устройства | OnboardingFirstRun, index (label) | `src/bb-0.50.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | Устройства в этой сети подключаются к bb напрямую. Пользоваться bb может любой в этой сети, поэтому включай это только для сети, которой доверяешь. | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | Устройства в этой сети входят в bb, но трафик не шифруется. Добавляй её, только если доверяешь этой сети. | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | Устройства пробуют их сверху вниз. Перетаскивай, чтобы изменить порядок. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/wave2-02.json` |
@@ -1005,17 +1017,5 @@
 | Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
 | Expand context | Развернуть контекст | TimelineFileDiffBlock, plugin git (text) | `src/wave2-01.json` |
 | Expand Personal section | Развернуть раздел «Личное» |  | `core.json` |
-| Expand Pinned section | Развернуть раздел «Закреплённые» |  | `core.json` |
-| Expand queued messages | Развернуть сообщения в очереди |  | `src/wave2-01.json` |
-| Expand the right panel over the conversation, or restore the conversation. | Развернуть правую панель поверх переписки или вернуть переписку. | app-command-metadata (text) | `src/wave5.json` |
-| Expand Threads section | Развернуть раздел «Треды» |  | `core.json` |
-| Expanded image | Развёрнутое изображение | thread-detail (imageAlt) | `src/wave2-08.json` |
-| Expanded image preview | Развёрнутый просмотр изображения | thread-detail (title) | `src/batch3.json` |
-| Expanded Mermaid diagram preview with zoom and pan controls. | Развёрнутый просмотр диаграммы Mermaid с масштабированием и панорамированием. | thread-detail (text) | `src/batch3.json` |
-| Expected commit action response. | Ожидался ответ на действие коммита. |  | `src/wave2-08.json` |
-| Expected parsed prompt input | Ожидался разобранный ввод промпта |  | `src/wave2-08.json` |
-| Expected pull request draft action response. | Ожидался ответ на действие перевода пул-реквеста в черновик. |  | `src/wave2-08.json` |
-| Expected pull request merge action response. | Ожидался ответ на действие слияния пул-реквеста. |  | `src/wave2-08.json` |
-| Expected pull request ready action response. | Ожидался ответ на действие готовности пул-реквеста. |  | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

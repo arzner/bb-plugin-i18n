@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Understand or control token, context-window, and provider-quota use. | トークン、コンテキストウィンドウ、プロバイダーのクォータの使用状況を把握・管理します。 | index, marketplace (description) | `src/bb-0.51-06.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | bb とプラグインの表示領域を理解・調査・構築・デバッグします。 | index, marketplace (description) | `src/bb-0.51-06.json` |
+| Undo | 元に戻す | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.51-06.json` |
+| Unexpected cleanup result | 予期しないクリーンアップの結果 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Unexpected status payload. | 予期しないステータスのデータです。 | plugin connect, plugin tailscale (text) | `src/bb-0.51-09.json` |
+| Unidentified sources | 特定できないソース | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Unified | 統合 | plugin git (text) | `src/bb-0.52-03.json` |
+| Unified and split diffs from the bb code theme. | bb のコードテーマによる統合表示と分割表示の差分。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Uninstall | アンインストール | ToolsView (text) | `src/bb-0.51-06.json` |
+| Uninstall plugin? | プラグインをアンインストールしますか？ | ToolsView (title) | `src/bb-0.51-06.json` |
+| Unknown | 不明 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
+| Unknown (detected) | 不明（自動検出） |  | `src/bb-0.52-02.json` |
+| Unknown checkout | 不明な作業コピー | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| unknown checkout | 不明な作業コピー | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
+| Unknown error | 不明なエラー | SettingsView (text) | `src/bb-0.51-06.json` |
+| unknown error | 不明なエラー |  | `src/bb-0.52-notices.json` |
+| Unknown folder resolution failure | フォルダーの解決で不明なエラーが発生しました | plugin git (message) | `src/bb-0.52-02.json` |
+| Unknown machine | 不明なマシン | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Unknown machine — contains a thread open in split | 不明なマシン — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
+| Unknown project | 不明なプロジェクト | SettingsView, plugin storage-retention (text) | `src/bb-0.51-06.json` |
+| unknown reason | 不明な理由 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Unlimited | 無制限 | plugin concurrency-limit (placeholder) | `src/bb-0.51-09.json` |
 | Unlink | 関連付けを解除 | plugin tasks (text, noneLabel) | `src/bb-0.51-09.json` |
 | Unpaid Services terms | Unpaid Services の規約 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -125,6 +146,7 @@
 | Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | このツールは、本当にユーザーが下すべき判断でエージェントが行き詰まったときにだけ使います。つまり、依頼内容、コード、妥当なデフォルトのいずれからも決められない判断です。使い方のメモ： - ユーザーはいつでも「その他」を選んで自由に入力できます - multiSelect: true を指定すると、1つの質問で複数の回答を選べます - 特定の選択肢を勧める場合、エージェントはそれをリストの先頭に置き、ラベルの末尾に「(Recommended)」を付けます。これは、ユーザーの回答によってエージェントの次の行動が変わる判断のためのもので、一般的なデフォルトがある選択や、エージェントが自分でコードベースを確認できる事実のためのものではありません。そうした場合、エージェントは妥当な選択肢を選び、応答でそれに触れて先に進みます。プレビュー機能：ユーザーが見比べる必要がある具体的な成果物を示すときは、選択肢の省略可能な \`preview\` フィールドを使います： - UI のレイアウトやコンポーネントの ASCII モックアップ - 異なる実装を示すコードスニペット - 図のバリエーション - 設定の例。プレビューの内容は等幅のボックス内に Markdown として描画されます。改行を含む複数行のテキストに対応しています。プレビューは選択肢が選ばれるとその下に表示されます。ラベルと説明で十分な単純な好みの質問にはプレビューを使いません。注意：プレビューは単一選択の質問でのみ使えます（multiSelect では使えません）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {"value": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Use your own domain or network address. | 独自のドメインまたはネットワークアドレスを使います。 | server (description) | `src/bb-0.52-popovers.json` |
 | Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by | 利用範囲 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |

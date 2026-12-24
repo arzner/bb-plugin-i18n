@@ -134,6 +134,7 @@
 | Add folder | 폴더 추가 | ProjectDetailSettingsView, ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add folder (machine offline) | 폴더 추가(머신 오프라인) | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
 | Add image | 이미지 추가 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Add it to let devices on this network reach bb | 추가하면 이 네트워크의 기기가 bb에 접속할 수 있습니다 | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | 레이블 추가 | plugin tasks (submitLabel) | `src/bb-0.51-08.json` |
 | Add labels… | 레이블 추가… | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Add local path | 로컬 경로 추가 | index (text) | `src/bb-0.51-01.json` |
@@ -166,6 +167,11 @@
 | Address and search bar | 주소 및 검색 표시줄 | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | 주소 복사됨 | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | 주소 숨김 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | 스레드 실패를 Slack 웹훅으로 보내는 백그라운드 서비스를 추가합니다 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | 현재 브랜치를 스테이징에 배포하고 상태를 알려 주는 bb CLI 명령을 추가합니다 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | CSV 파일을 정렬하고 필터링할 수 있는 표로 보여 주는 파일 열기 도구를 추가합니다 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | 어제 병합된 PR과 내 리뷰 대기열을 보여 주는 홈페이지 섹션을 추가합니다 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | 저장한 프롬프트를 나열하고 클릭하면 입력창에 넣어 주는 탐색 패널을 추가합니다 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | 플러그인이 탐색 밖에서 직접 여는 페이지를 추가합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a page to the app sidebar. | 앱 사이드바에 페이지를 추가합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a row to the thread context card. | 스레드 컨텍스트 카드에 행을 추가합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -650,6 +656,7 @@
 | Checkout: | 체크아웃: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB가 아직 제거하지 않은 보관된 스레드의 작업 사본입니다. BB는 계속 다시 시도하며, 중단된 작업 사본은 그 안에서 실행 중인 것이 없고 커밋하지 않은 변경 사항이 없으면 제거합니다. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | 검사 | plugin github (text) | `src/bb-0.51-08.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | 매일 오래된 워크트리를 확인하고, 팀의 보존 기간을 넘긴 경우에만 정리 스레드를 엽니다 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | 1시간마다 확인하고, 15분 동안 실행된 스레드가 없으면 bb를 새 버전으로 다시 시작합니다. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Checks failing | 검사 실패 | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks failing | 검사 실패 | plugin github-pr-status (failure) | `src/bb-0.51-11.json` |
@@ -658,7 +665,9 @@
 | checks passing | 검사 통과 | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
 | Checks running | 검사 실행 중 | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks running | 검사 실행 중 | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | 매시간 릴리스 브랜치를 확인하고, 막고 있는 검사를 요약하며, 상태가 바뀔 때만 알립니다 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | 검사 상태 알 수 없음 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | 매주 오래된 의존성을 확인하고, 위험이 낮으면 업데이트 스레드를 엽니다 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief of staff | 비서실장 | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | 하위 스레드 | plugin composer (child) | `src/bb-0.51-11.json` |
 | Child thread notifications | 하위 스레드 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
@@ -960,6 +969,7 @@
 | Connection lost during update | 업데이트 중 연결 끊김 | root-compose (interrupted) | `src/bb-0.51-02.json` |
 | Connection not secure | 안전하지 않은 연결 | BrowserTabDeck (aria-label) | `src/bb-0.51-02.json` |
 | Connections | 연결 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | Linear 이슈를 검색 가능한 @멘션으로 입력창에 연결합니다 | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | 컨텍스트 | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
 | Context clear interrupted | 컨텍스트 지우기 중단됨 |  | `src/bb-0.52-04.json` |
 | Context cleared | 컨텍스트 지워짐 |  | `src/bb-0.52-04.json` |
@@ -1004,15 +1014,5 @@
 | Copy directory | 디렉터리 복사 | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | 가져올 수 있는 정의 모두 복사 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | 파일 내용 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy file name | 파일 이름 복사 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
-| Copy file path | 파일 경로 복사 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
-| Copy filename | 파일 이름 복사 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy HTML source | HTML 소스 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy install link | 설치 링크 복사 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Copy Link | 링크 복사 | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
-| Copy link | 링크 복사 | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
-| Copy Markdown | Markdown 복사 | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Copy markdown | Markdown 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy marketplace link | 마켓플레이스 링크 복사 | ToolsView (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -3,18 +3,24 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.124 (bb 0.52.0)
+## 0.12.125 (bb 0.52.0)
 
 - The live check counts a text the plugin translates in its place as
   translated, by the plugin's own engine (#452): the page runs
-  src/name-hints.ts and pairs bb's English with what the plugin wrote
-  over it by its `translate()` of every place's entries ("Install
-  «<plugin>»" on a plugin card's tooltip, "Fork «<skill>»", "Open in
-  <editor>", a queued message's notice and wait), a name in the language's
-  words by an exact entry; a text the page saw the plugin write so counts
-  as translated, a title tooltip too, and its English is recorded for the
-  clipped-label check. The hand-kept list of the queue's places is gone.
-  The modules inlined in the page leave out their comments.
+  src/name-hints.ts and src/queued-status.ts and pairs bb's English with
+  what the plugin wrote over it by its `translate()` of every place's
+  entries ("Install «<plugin>»" on a plugin card's tooltip, "Fork
+  «<skill>»", "Open in <editor>", a queued message's notice), and by the
+  plugin's own readers where it translates a text part by part (a warning's
+  or an error's row, a queued message's countdown and a retry's status,
+  now `translateCountdown` and `translateRetryStatus` of
+  src/queued-status.ts, which the translator calls too). A name stays as
+  bb wrote it but in the places that show it in the language's words
+  (`SHOWN_NAME_PLACES` of src/name-hints.ts, a built-in plugin's name). A
+  text the page saw the plugin write so counts as translated, a title
+  tooltip too, and its English is recorded for the clipped-label check.
+  The hand-kept list of the queue's places is gone. The modules inlined in
+  the page leave out their comments.
 - bb's English of a cut label is measured on its twin in a copy of the
   page's part around it, never in the page's own nodes (#356): the old
   swap made the plugin forget those nodes, and a restored translation
@@ -22,11 +28,54 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   became «Pendiente»). In the copy every text the plugin translated is
   bb's English, so a cut piece of a line is measured with its translated
   siblings in English too (#383, a timeline group's verb beside the
-  rest); labels and placeholders share one copy per root. Measured for
-  #367: the copy loads nothing the page did not (Chrome reuses an image
-  the page loaded, even a no-store one; a block the page skips out of
-  sight is skipped in the copy too), and bb 0.52's CSS has no rule that
-  sees it.
+  rest), with the row pieces the plugin empties or writes as a value
+  alone (ru " selected", ja "files in src"; recorded for the copy only);
+  an agent's words are no label of bb's in either layout. Labels and
+  placeholders share one copy per root. A label in the top layer has no
+  copy, and its cut translation counts. The copy loads nothing the page
+  did not (#367): Chrome reuses an image the page loaded, even a no-store
+  one, and a block the page may skip (`content-visibility`) is one box in
+  the copy where nothing in it is measured; bb 0.52's CSS has no rule
+  that sees the copy.
+- Shorter where the live check now sees them cut at 390 px (#459): the
+  «Early access» tag after a plugin's name in Settings' list (de „Beta“,
+  ru «Бета», as uk has it; the plugin's full name keeps „Vorabzugang“ and
+  «Бета-доступ»), and the skills registry card's byline 「提供 {name}」
+  (ja, was 「提供元：{name}」).
+
+## 0.12.124 (bb 0.52.0)
+
+- What the live check's popover pass found English (#451), in all nine
+  languages:
+  - The example briefs of the "New plugin" and "New automation" menus
+    are translated (bb builds the prompt from its own English apart, so
+    what the agent is sent does not change). They were in
+    `dict/source/not-ui.json`; the extractor now files a list's `brief`
+    that a menu shows as its items' `description` as `description` too,
+    and a test fails when `not-ui.json` holds a description only an app
+    shows. "New plugin options" reads «Параметры нового плагина» in
+    Russian.
+  - bb's own server access providers in Settings → Machines → "Add a
+    route" ("Local network", "Use your own domain or network address.",
+    the local network's description), the availabilities a route's row
+    shows ("Set a server URL reachable by machines", bb connect's "Turn on
+    remote access with bb connect on") and an environment's in the
+    composer's picker ("This project checkout has no usable git
+    branch."): the extractor reads them from bb's server now, and a test
+    requires each in every language.
+  - A timeline row's `title` says what the row shows ("Ran git status",
+    "Searched for Hello in README.md", "Waiting for permission to use
+    <tool>", "Waiting for answer <question>", bb's duration after them in
+    the language's parentheses), an agent's command, tool, question or
+    path as written; a path bb shows by its file's name stays whole there.
+    Before, a row with an agent's words kept its `title` English whole.
+    A `title` with a status or a badge after the pieces keeps its own
+    reading.
+  - The tooltip of a thread header's open-in button ("Open in TextMate",
+    the place `open-in`), the title of the drawer a menu opens in on a
+    phone ("Workflows actions", "<machine> actions": as the menu's
+    button says it) and the time at the end of a phone's recent thread
+    line ("<project> · <branch> · 11m ago"; the names as written).
 
 ## 0.12.123 (bb 0.52.0)
 

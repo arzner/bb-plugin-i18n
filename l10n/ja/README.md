@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5286 |
+| translated | 5308 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
-| hints with the name their place shows | 353 |
+| hints with the name their place shows | 354 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 136 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cool, muted arctic blues |
-| [2](strings-02.md) | Copied | Goal paused |
-| [3](strings-03.md) | Goal usage limited | Open another bb desktop window. |
-| [4](strings-04.md) | Open bb settings. | Searched tools |
-| [5](strings-05.md) | Searching | unknown reason |
-| [6](strings-06.md) | Unlimited | ⚡ agent |
+| [1](strings-01.md) | % left | Continue with Google in your browser. If… |
+| [2](strings-02.md) | Continued in | Global |
+| [3](strings-03.md) | Global variables are available to BB-man… | Only this computer can reach bb right no… |
+| [4](strings-04.md) | Only this connection's tools | Search this vault |
+| [5](strings-05.md) | Search threads | Uncommitted files |
+| [6](strings-06.md) | Understand or control token, context-win… | ⚡ agent |
 
 ## Templates
 
@@ -1065,6 +1065,7 @@ in its place, never for another label of the same shape.
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | `{name}` が保留中 · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 質問「`{name}`」への回答 |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` で開く |
+| Open in `{name}` | a thread's header, the tooltip of the button that opens its folder in an app (the app's name) | `{name}` で開く |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` で開く |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` に切り替え |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |

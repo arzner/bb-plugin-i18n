@@ -134,6 +134,7 @@
 | Add folder | フォルダーを追加 | ProjectDetailSettingsView, ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add folder (machine offline) | フォルダーを追加（マシンはオフライン） | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
 | Add image | イメージを追加 | plugin environment-modal-sandbox (text) | `src/bb-0.51-07.json` |
+| Add it to let devices on this network reach bb | 追加すると、このネットワーク上のデバイスが bb にアクセスできます | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | ラベルを追加 | plugin tasks (submitLabel) | `src/bb-0.51-07.json` |
 | Add labels… | ラベルを追加… | plugin tasks (placeholder) | `src/bb-0.51-07.json` |
 | Add local path | ローカルパスを追加 | index (text) | `src/bb-0.51-01.json` |
@@ -166,6 +167,11 @@
 | Address and search bar | アドレス・検索バー | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | アドレスをコピーしました | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | アドレス非表示 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | スレッドの失敗を Slack の Webhook に投稿するバックグラウンドサービスを追加します | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | 現在のブランチをステージングにデプロイしてステータスを報告する bb CLI コマンドを追加します | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | CSV ファイルを並べ替えと絞り込みができる表として表示するファイルオープナーを追加します | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | 昨日マージされた PR と自分のレビュー待ちを表示するホームページのセクションを追加します | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | 保存したプロンプトを一覧表示し、クリックで入力欄に挿入するナビゲーションパネルを追加します | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | ナビゲーションの外で、プラグイン自身が開くページを追加します。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a page to the app sidebar. | アプリのサイドバーにページを追加します。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a row to the thread context card. | スレッドのコンテキストカードに行を追加します。 | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -650,6 +656,7 @@
 | Checkout: | チェックアウト： | plugin environment-project-checkout (label, text) | `src/bb-0.51-07.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | BB がまだ削除していない、アーカイブ済みスレッドの作業コピーです。BB は再試行を続け、中断されたものは、中で何も実行されておらずコミットされていない変更がなくなった時点で削除します。 | plugin storage-retention (description) | `src/bb-0.51-07.json` |
 | Checks | チェック | plugin github (text) | `src/bb-0.51-07.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | 古いワークツリーを毎日確認し、チームの保持期間を超えたものについてだけクリーンアップ用のスレッドを開きます | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | 1時間ごとに確認し、15分間スレッドが実行されていなければ bb を新しいバージョンで再起動します。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Checks failing | チェック失敗 | plugin github-pr-status (label) | `src/bb-0.51-07.json` |
 | checks failing | チェック失敗 | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
@@ -658,7 +665,9 @@
 | checks passing | チェック成功 | plugin github-pr-status (success) | `src/bb-0.51-09.json` |
 | Checks running | チェック中 | plugin github-pr-status (label) | `src/bb-0.51-07.json` |
 | checks running | チェック中 | plugin github-pr-status (pending) | `src/bb-0.51-09.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | リリースブランチを毎時確認し、ブロックしているチェックをまとめて、ステータスが変わったときだけ通知します | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | チェック状態不明 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | 古くなった依存関係を毎週確認し、リスクが低いときに更新用のスレッドを開きます | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief of staff | チーフオブスタッフ | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | 子スレッド | plugin composer (child) | `src/bb-0.51-09.json` |
 | Child thread notifications | 子スレッドの通知 | plugin push-notifications (label) | `src/bb-0.51-09.json` |
@@ -993,6 +1002,7 @@
 | Connection lost during update | アップデート中に接続が切れました | root-compose (interrupted) | `src/bb-0.51-01.json` |
 | Connection not secure | 接続が安全ではありません | BrowserTabDeck (aria-label) | `src/bb-0.51-01.json` |
 | Connections | 接続 | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | Linear の Issue を検索できる @ メンションとして入力欄につなぎます | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | コンテキスト | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-07.json` |
 | Context clear interrupted | コンテキストのクリアが中断されました |  | `src/bb-0.52-04.json` |
 | Context cleared | コンテキストをクリアしました |  | `src/bb-0.52-04.json` |
@@ -1004,15 +1014,5 @@
 | Context window exceeded | コンテキストウィンドウの上限を超えました |  | `src/bb-0.52-04.json` |
 | Continue | 続行 | OnboardingFirstRun, plugin bb-harness, thread-detail (text, primaryLabel) | `src/bb-0.51-01.json` |
 | Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Continued in | 続行先： | thread-detail (text) | `src/bb-0.51-01.json` |
-| Control bb from ChatGPT, Claude and other MCP clients. | ChatGPT、Claude などの MCP クライアントから bb を操作します。 | marketplace, plugin mcp (description, manifest.description) | `src/bb-0.51-07.json` |
-| Control durable knowledge or standing context available to agents. | エージェントが使える永続的な知識や常設のコンテキストを管理します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
-| Control for next key | 次のキーに Ctrl を付ける | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
-| Control the BB introduction and bundled agent skills. | BB の紹介と同梱のエージェントスキルを管理します。 | marketplace, plugin bb-guide (description, manifest.description) | `src/bb-0.51-07.json` |
-| Control the number of concurrent threads that are running in bb | bb で同時に実行するスレッドの数を制御します | marketplace, plugin concurrency-limit (description, manifest.description) | `src/bb-0.51-07.json` |
-| Convert the environment's open pull request back to a draft. | 環境の開いているプルリクエストを下書きに戻します。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-01.json` |
-| Convert to draft | 下書きに変換 | plugin github-pr-status (text, textValue) | `src/bb-0.51-07.json` |
-| Converting pull request to draft | プルリクエストを下書きに変換しています | plugin github-pr-status (loading) | `src/bb-0.51-07.json` |
-| Cool, muted arctic blues | 落ち着いた寒色系のアークティックブルー | index (description) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -286,12 +286,15 @@ describe.each(REGISTRY)("an agent's words outside its cards in %s (#179)", (loca
       expect(byId("other-1").textContent).toBe(bbLabel("Settings"));
     });
 
-    it("keeps the row's hint as bb wrote it where the row shows a question, which no template reads apart", () => {
+    it("reads the row's hint as the row shows it where the row shows a question, the question as written, which no template reads apart (#451)", () => {
       // "{name} thread limit" would take "Waiting for answer QA" for a name.
       start(timelineRow("pending", ["Waiting for answer", "QA thread limit"]) + timelineRow("answered", ["Answered", "Settings", "— Yes"]));
-      expect(byId("pending-0").parentElement!.getAttribute("title")).toBe("Waiting for answer QA thread limit");
+      const shown = (id: string) => byId(`${id}-0`).parentElement!.textContent!.replace(/\s+/g, " ").trim();
+      expect(byId("pending-0").parentElement!.getAttribute("title")).toBe(shown("pending"));
+      expect(byId("pending-0").parentElement!.getAttribute("title")).toMatch(/QA thread limit$/);
       expect(byId("pending-1").textContent).toBe("QA thread limit");
-      expect(byId("answered-0").parentElement!.getAttribute("title")).toBe("Answered Settings — Yes");
+      expect(byId("answered-0").parentElement!.getAttribute("title")).toBe(shown("answered"));
+      expect(byId("answered-0").parentElement!.getAttribute("title")).toMatch(/Settings — Yes$/);
     });
 
     it("gives a question its English back when bb writes a question's lead before it", async () => {

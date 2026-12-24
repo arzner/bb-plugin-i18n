@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Posting… | 正在发布… | plugin github (text) | `src/bb-0.51-09.json` |
+| PR review | PR 审阅 | plugin skills (label) | `src/bb-0.51-14.json` |
+| PR unavailable | PR 不可用 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | 优先使用低于此配额比例的账号。高于此比例的账号在提供商接受时仍会继续使用。 |  | `src/bb-0.51-03.json` |
+| Preferences and drafts | 偏好设置和草稿 |  | `src/bb-0.51-03.json` |
+| Preferred microphone (unavailable) | 首选麦克风（不可用） | MicrophonePreferences (label) | `src/bb-0.51-07.json` |
+| Preferred microphone is disconnected. Using another input until it reconnects. | 首选麦克风已断开连接。在其重新连接前使用其他输入设备。 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Preferred microphone unavailable. Using another input until it returns. | 首选麦克风不可用。在其恢复之前将使用其他输入设备。 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
+| Prefix | 前缀 | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Prefix must start a valid git branch name | 前缀必须是有效 Git 分支名称的开头 | index (message) | `src/bb-0.51-06.json` |
+| Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | 在请求发布或提交市场 PR 时，准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
+| Prepare and submit a BB plugin to the Community marketplace. | 准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
+| Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing environment | 正在准备环境 |  | `src/bb-0.52-setup.json` |
@@ -750,6 +763,7 @@
 | Running workflow | 正在运行工作流 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Running workflow: | 正在运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Runs | 运行记录 | plugin automations (label) | `src/bb-0.51-04.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | 每个工作日早上运行，检查主分支上失败的 CI，并且只为新的失败打开修复对话 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 在环境所在的机器上运行 git。像“差异”标签页那样将文件标记为已查看。 | plugin git (description) | `src/bb-0.51-09.json` |
 | Runs unavailable. | 运行记录不可用。 | plugin automations (text) | `src/bb-0.51-04.json` |
 | Safer files and updates: | 更安全的文件和更新： |  | `src/bb-0.51-04.json` |
@@ -992,19 +1006,5 @@
 | Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Server not reachable | 无法访问服务器 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Server performance diagnostics | 服务器性能诊断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
-| Server profiles | 服务器配置 |  | `src/bb-0.51-04.json` |
-| Server Switcher | 服务器切换器 |  | `src/bb-0.51-04.json` |
-| Server switcher | 服务器切换器 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Servers | 服务器 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-05.json` |
-| Service | 服务 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Service URL | 服务 URL |  | `src/bb-0.51-04.json` |
-| Session cost | 会话费用 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Session grant | 会话授权 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Session grant: Network access | 会话授权：网络访问 |  | `core.json` |
-| Session Mode: Build | 会话模式：构建 |  | `core.json` |
-| Session Mode: build | 会话模式：build |  | `src/bb-0.51-04.json` |
-| Session Mode: Bypass Permissions | 会话模式：绕过权限 |  | `src/bb-0.51-04.json` |
-| Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

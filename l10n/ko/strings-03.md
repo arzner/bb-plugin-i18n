@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Held | 보류됨 |  | `core.json` |
+| Help | 도움말 | SettingsView (title) | `src/bb-0.52-01.json` |
+| Help \& community | 도움말 및 커뮤니티 | index (label) | `src/bb-0.52-01.json` |
+| Hibernate after idle (minutes) | 유휴 후 최대 절전(분) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | 숨긴 머신 |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 숨긴 프로젝트 |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 숨긴 섹션 |  | `src/bb-0.52-templates.json` |
+| Hide | 숨기기 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
+| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 에이전트가 bb로 위임하도록 Claude Code 자체 하위 에이전트 도구를 숨깁니다. 변경하면 다음 턴 전에 대화를 유지한 채 Claude를 다시 시작합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide Claude Code's native Workflow tool for bb threads. | bb 스레드에서 Claude Code 자체 Workflow 도구를 숨깁니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide details | 세부 정보 숨기기 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
+| Hide files | 파일 숨기기 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | 바닥글 숨기기 | index (text) | `src/bb-0.51-03.json` |
 | Hide from | 숨길 위치: | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
@@ -401,6 +413,7 @@
 | Local commits pending merge. | 병합 대기 중인 로컬 커밋이 있습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | Local editor integration | 로컬 편집기 연동 | SettingsView (label) | `src/bb-0.51-04.json` |
 | Local host daemon is unavailable. | 로컬 호스트 데몬을 사용할 수 없습니다. | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Local network | 로컬 네트워크 | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | 제안할 전체 Markdown이 담긴 로컬 UTF-8 파일 | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | 로그인 세션을 찾을 수 없습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Looked for MCP servers to import | 가져올 MCP 서버 찾음 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -458,7 +471,7 @@
 | Manage pending automatic provider retries | 대기 중인 공급자 자동 재시도 관리 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 프로젝트와 폴더 전반에서 예약된 bb 작업을 관리합니다. 자동화는 직접 프롬프트를 보내지 않아도 반복 또는 일회성 작업을 실행합니다. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 관리 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Manual | 수동 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual | 수동 | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-04.json` |
 | Manual compact buffer | 수동 압축 버퍼 |  | `src/claude-code-context.json` |
 | Manual install | 수동 설치 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | files가 반환한 리비전에서 파일을 확인함으로 표시합니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -1005,18 +1018,5 @@
 | Open in external browser | 외부 브라우저에서 열기 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 기본 설정 앱에서 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open in right panel | 오른쪽 패널에서 열기 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Open in sidebar | 사이드바에서 열기 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Open in split | 분할 창에서 열기 | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
-| Open in tab | 탭에서 열기 | plugin docs (label) | `src/bb-0.51-09.json` |
-| Open Link | 링크 열기 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open link again | 링크 다시 열기 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Open links in the in-app browser | 앱 내 브라우저에서 링크 열기 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Open local desktop, server, and host daemon logs. | 로컬 데스크톱, 서버, 호스트 데몬 로그를 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open local logs | 로컬 로그 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open machine | 머신 열기 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Open machines | 머신 열기 | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Open Mermaid diagram | Mermaid 다이어그램 열기 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Open new tab | 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open new tab in this pane | 이 창에서 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
