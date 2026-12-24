@@ -14,11 +14,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   plugin's own readers where it translates a text part by part (a warning's
   or an error's row, a queued message's countdown and a retry's status,
   now `translateCountdown` and `translateRetryStatus` of
-  src/queued-status.ts, which the translator calls too). A name stays as
-  bb wrote it but in the places that show it in the language's words
-  (`SHOWN_NAME_PLACES` of src/name-hints.ts, a built-in plugin's name). A
-  text the page saw the plugin write so counts as translated, a title
-  tooltip too, and its English is recorded for the clipped-label check.
+  src/queued-status.ts, which the translator calls too). The translation
+  is written forward from bb's English, as the plugin writes it: a name
+  as bb wrote it but in the places that show it in the language's words,
+  by its exact entry (`SHOWN_NAME_PLACES` of src/name-hints.ts, a table
+  row with `shown`), a label as written or piece by piece as the plugin
+  translates it there. A text the page saw the plugin write so counts as
+  translated, a title tooltip too, and its English is recorded for the
+  clipped-label check. Not read yet: a row's title with bb's status after
+  it (#464).
   The hand-kept list of the queue's places is gone. The modules inlined in
   the page leave out their comments.
 - bb's English of a cut label is measured on its twin in a copy of the
@@ -29,14 +33,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   bb's English, so a cut piece of a line is measured with its translated
   siblings in English too (#383, a timeline group's verb beside the
   rest), with the row pieces the plugin empties or writes as a value
-  alone (ru " selected", ja "files in src"; recorded for the copy only);
+  alone (ru " selected", ja "files in src"; recorded for the copy only,
+  beside a translation of the same write);
   an agent's words are no label of bb's in either layout. Labels and
   placeholders share one copy per root. A label in the top layer has no
   copy, and its cut translation counts. The copy loads nothing the page
   did not (#367): Chrome reuses an image the page loaded, even a no-store
-  one, and a block the page may skip (`content-visibility`) is one box in
-  the copy where nothing in it is measured; bb 0.52's CSS has no rule
-  that sees the copy.
+  one, and a block whose content the page skips (`content-visibility`,
+  out of sight) is one box in the copy where nothing in it is measured;
+  bb 0.52's CSS has no rule that sees the copy.
 - Shorter where the live check now sees them cut at 390 px (#459): the
   «Early access» tag after a plugin's name in Settings' list (de „Beta“,
   ru «Бета», as uk has it; the plugin's full name keeps „Vorabzugang“ and

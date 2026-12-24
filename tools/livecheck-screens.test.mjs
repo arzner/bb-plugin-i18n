@@ -405,15 +405,24 @@ describe("rowLayoutEntries and layoutMatcher (#383, review of #458)", () => {
     expect(isPiece("files in src", "lib")).toBe(false);
     expect(isPiece("3 files", "3")).toBe(true);
     expect(isPiece("3 files", "4")).toBe(false);
+    // A count grouped as the browser writes it (the squeezed no-break space, an apostrophe).
+    expect(isPiece("1 000 files", "1 000")).toBe(true);
+    expect(isPiece("1’000 files", "1’000")).toBe(true);
     expect(isPiece("Settings", "")).toBe(false);
   });
 
-  it("are recorded for the copy apart from the translations", async () => {
-    const { document } = new JSDOM("<!doctype html><body><p><span>Listed</span> <span>files in src</span> <span>later</span></p></body>").window;
+  it("are recorded for the copy apart from the translations, beside a translation of the same write only", async () => {
+    const { document } = new JSDOM(
+      "<!doctype html><body><p><span>Listed</span> <span>files in src</span> <span>later</span></p><div>Archive<span> found</span></div></body>",
+    ).window;
     const record = runInNewContext(`(${recordLayoutOriginals})`, { document, MutationObserver: document.defaultView.MutationObserver, WeakMap });
-    const layout = record(layoutMatcher([{ en: "files in {name}", text: "{name}" }]));
-    const [, space, rest, , other] = document.querySelector("p").childNodes;
+    const isTranslation = (before, after) =>
+      (before === "Listed" && after === "ファイル一覧を取得しました：") || (before === "Archive" && after === "Archivieren");
+    const layout = record(layoutMatcher([{ en: "files in {name}", text: "{name}" }, { en: "found", text: "" }]), isTranslation);
+    const [lead, space, rest, , other] = document.querySelector("p").childNodes;
     const later = other.firstChild;
+    // The plugin's write of the row: its pieces at once.
+    lead.firstChild.data = "ファイル一覧を取得しました：";
     rest.firstChild.data = "src";
     space.data = "";
     later.data = "sooner";
@@ -421,6 +430,14 @@ describe("rowLayoutEntries and layoutMatcher (#383, review of #458)", () => {
     expect(layout.get(rest.firstChild)).toEqual({ original: "files in src", written: "src" });
     expect(layout.get(space)).toEqual({ original: " ", written: "" });
     expect(layout.get(later)).toBeUndefined();
+    // bb empties a text of its own after the plugin translated the one beside it (review of #458).
+    const archive = document.querySelector("div").firstChild;
+    const found = document.querySelector("div span").firstChild;
+    archive.data = "Archivieren";
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    found.data = "";
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(layout.get(found)).toBeUndefined();
   });
 });
 
@@ -1754,11 +1771,13 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
       engine: ENGINE_SOURCE,
     });
     const names = nameHintMatcher(ENGINE, inputs.names);
+    // The dictionary's own translation of a text, as translationMatcher gives it.
+    const own = new Map();
+    for (const [english, text] of inputs.entries) if (!own.has(english)) own.set(english, text);
     return {
       inputs,
       isTranslation: translationMatcher({ ...inputs, summary: summaryMatcher(ENGINE, inputs.summary), placed: names }),
-      // The pairs a place's shown names and its labels take: the dictionary's and the templates'.
-      placed: names(translationMatcher({ ...inputs, summary: null })),
+      placed: names((english) => own.get(english)),
     };
   };
 
@@ -1773,13 +1792,15 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
         .map((piece) => translateValue(dictionary, piece, templates) ?? piece)
         .join(" · ");
     const places = [...new Set(NAME_HINTS[locale].map(({ place }) => place))];
+    // Read by code of their own (`TEXT_NAMES`), with values of their shapes: tested below.
+    const byEntries = places.filter((place) => place === "queued-notice" || !namesModule.TEXT_NAMES.has(place));
 
     it("has every place of the language", () => {
       expect(places.length).toBeGreaterThan(60);
       expect(places).toEqual(expect.arrayContaining(["plugin", "skill", "queued-notice", "queued-wait", "menu-item"]));
     });
 
-    it.each(places)("pairs what the plugin writes in the place %s with bb's English, and only with it", (place) => {
+    it.each(byEntries)("pairs what the plugin writes in the place %s with bb's English, and only with it", (place) => {
       const entries = NAME_HINTS[locale].filter((entry) => entry.place === place);
       let written = 0;
       let kept = 0;
@@ -1791,8 +1812,8 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
         }
         const own = namesFor(slots(en));
         const english = fill(en, own);
-        // As the translator writes it there: the names as bb wrote them, the label piece by piece.
-        const output = hints.translate(place, english, own, own, labelValue);
+        // As the translator writes it there: the names and the label as bb wrote them.
+        const output = hints.translate(place, english, own, own);
         if (output === null || output === english) {
           // Only where another entry of the place reads the same hint too
           // ("Install {name}" before "Install {name} — {label}").
@@ -1830,17 +1851,35 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
         // Another attempt's is not its translation.
         expect(placed(english.replace(/attempt \d$/, "attempt 7"), output), output).toBe(false);
       }
+      // Not the plugin's: bb's words of no attempt, an attempt left English.
+      const attempt = words("attempt 2", "2");
+      expect(placed("attempt soon", attempt.replace("2", "soon"))).not.toBe(true);
+      const resuming = queuedModule.translateRetryStatus(queuedModule.readRetryStatus("resuming at 5:30 PM · attempt 1", true), words);
+      expect(placed("resuming at 5:30 PM · attempt 1", resuming.replace(words("attempt 1", "1"), "attempt 1"))).not.toBe(true);
       const countdown = queuedModule.translateCountdown("· in 5m", words);
       expect(placed("· in 5m", countdown), countdown).toBe(true);
       expect(placed("· in 7m", countdown), countdown).toBe(false);
     });
 
-    it("pairs a warning's or an error's row as the plugin reads it", () => {
-      const reading = namesModule.readNotice(NAME_HINTS[locale], "Reconnecting... 2/5", "error");
-      if (reading === null) return;
-      const output = namesModule.translateNotice(hints, NAME_HINTS[locale], reading);
-      expect(placed("Reconnecting... 2/5", output), output).toBe(true);
-      expect(placed("Reconnecting... 3/5", output), output).toBe(false);
+    it("pairs a warning's or an error's row as the plugin reads it, and only so (review of #458)", () => {
+      for (const english of ["Reconnecting... 2/5", "Claude Code API retry 1/5 after 250ms: Timeout"]) {
+        const reading = namesModule.readNotice(NAME_HINTS[locale], english, "error");
+        if (reading === null) continue;
+        const output = namesModule.translateNotice(hints, NAME_HINTS[locale], reading);
+        expect(placed(english, output), output).toBe(true);
+        expect(placed(english.replace("1/5", "3/5").replace("2/5", "3/5"), output), output).not.toBe(true);
+      }
+      // Not a reconnect's progress: the plugin leaves it as bb wrote it.
+      const entry = NAME_HINTS[locale].find(({ en, place }) => place === "notice-row" && en === namesModule.RECONNECT_ENTRY);
+      if (entry) expect(placed("Reconnecting... a/b", entry.text.replace("{name}", "a").replace("{name2}", "b"))).not.toBe(true);
+    });
+
+    it("pairs a label of a place piece by piece as the plugin translates it there", () => {
+      const english = "Install Modal Sandbox [Experimental] — Built in · 41 installs";
+      const name = "Modal Sandbox [Experimental]";
+      const output = hints.translate("plugin", english, name, DICTIONARIES[locale][name], labelValue);
+      if (output === null) return;
+      expect(placed(english, output), output).toBe(true);
     });
 
     it("is what the page script installs", () => {
@@ -1854,8 +1893,21 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
     });
   });
 
-  it("takes a name in the language's words only where the plugin shows it so (review of #458)", () => {
+  it("takes a name in the language's words only where the plugin shows it so, by its exact entry (review of #458)", () => {
     const { placed, isTranslation } = pageOf("de");
+    // A plugin page's table: "View all" shows bb's label in the language's words, its screenshots and update keep the name.
+    expect(placed("View all Settings", "Alle anzeigen: Einstellungen")).toBe(true);
+    expect(placed("Settings screenshots", "Settings: Screenshots")).toBe(true);
+    expect(placed("Settings screenshots", "Einstellungen: Screenshots")).toBe(false);
+    expect(isTranslation("Settings screenshots", "Einstellungen: Screenshots")).toBe(false);
+    expect(placed("Update Settings to 1.4.0", "Einstellungen auf 1.4.0 aktualisieren")).toBe(false);
+    // A built-in plugin's install dialog: its name by its exact entry, never another name or a template's.
+    expect(placed("Install Ran Bash?", "Plugin „Ran Bash“ installieren?")).toBe(true);
+    expect(placed("Install Ran Bash?", "Plugin „Zsh ausgeführt“ installieren?")).toBe(false);
+    expect(placed("Install 2 projects?", "Plugin „2 Projekte“ installieren?")).toBe(false);
+    // A skill's badge keeps its providers as bb wrote them.
+    expect(placed("Quill is shared by Settings", "Skill „Quill“ wird von Settings geteilt")).toBe(true);
+    expect(placed("Quill is shared by Settings", "Skill „Quill“ wird von Einstellungen geteilt")).toBe(false);
     // A built-in plugin's name on its card: the name as the language writes it.
     expect(placed("Install Modal Sandbox [Experimental]", "Plugin „Modal Sandbox [Experimentell]“ installieren")).toBe(true);
     // A menu's editor and an attachment's file keep their names as bb wrote them.
@@ -1873,13 +1925,17 @@ describe("nameHintMatcher: the texts of a place on the page of the shipped dicti
     expect(placed(`Home ${provider} usage`, output)).toBe(true);
   });
 
-  it("does not read back a translation with two names side by side, and still pairs it", () => {
-    // A valid entry: the translation joins the two names without a word between.
-    const placed = nameHintMatcher(ENGINE, { entries: [{ en: "{name} {name2} usage", text: "使用量：{name}{name2}", place: "usage-machine" }] })(
-      () => false,
-    );
+  it("pairs a translation with two slots side by side, never reading it back", () => {
+    // Valid entries: the translation joins two names, or a name and a label, without a word between.
+    const placed = nameHintMatcher(ENGINE, {
+      entries: [
+        { en: "{name} {name2} usage", text: "使用量：{name}{name2}", place: "usage-machine" },
+        { en: "Open {name} — {label}", text: "開く：{name}{label}", place: "thread" },
+      ],
+    })(() => undefined);
     expect(placed("Home Codex usage", "使用量：HomeCodex")).toBe(true);
     expect(placed("Home Codex usage", "使用量：HomeClaude")).toBe(false);
+    expect(placed("Open Quill — Orbit", "開く：QuillOrbit")).toBe(true);
   });
 
   it("keeps the verdicts of two pairs apart whatever their texts hold", () => {

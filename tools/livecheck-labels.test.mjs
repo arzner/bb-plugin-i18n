@@ -363,6 +363,39 @@ describe("scanPage measures a cut piece of a line with its translated siblings i
   });
 });
 
+describe("a block the page renders keeps its English in the copy, though its content may be skipped (review of #458)", () => {
+  it("measures a label in a block of `content-visibility: auto` in sight like any other", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        `<!doctype html><html><body><main>` +
+          `<div id="cut" style="${TRUNCATE}; width: 60px"><span style="display: inline-block; content-visibility: auto">Archive</span></div>` +
+          `</main></body></html>`,
+      );
+      const pairs = [["Archive", "Archivieren"]];
+      await page.addScriptTag({
+        content: pageScript({
+          list: ["Archivieren"],
+          punctuation: TRAILING_PUNCTUATION.source,
+          sources: [],
+          entries: pairs,
+          protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+          dom: domSource(root),
+        }),
+      });
+      await page.evaluate(() => {
+        document.querySelector("#cut span").firstChild.data = "Archivieren";
+      });
+      await page.waitForTimeout(100);
+      const { nested } = await page.evaluate(scanPage, SCAN);
+      expect(nested.map(({ text }) => text)).toEqual(["Archivieren"]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
 describe("the copy loads nothing the page did not (#367)", () => {
   /**
    * The page at http://livecheck.test/ with `main`, its requests in
