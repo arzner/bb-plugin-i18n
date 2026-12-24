@@ -230,3 +230,79 @@ describe("scanPage measures a cut piece of a line with its translated siblings i
     }
   });
 });
+
+describe("the copy loads nothing the page did not (#367)", () => {
+  /**
+   * The page at http://livecheck.test/ with `main`, its requests in
+   * `requests`; a logo (bb's provider logos are mask images in an inline
+   * style) that must not be stored.
+   */
+  async function served(page, main, requests) {
+    const logo = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>';
+    await page.route("http://livecheck.test/**", (route) => {
+      const url = route.request().url();
+      requests.push(new URL(url).pathname);
+      if (url.endsWith("/logo.svg")) return route.fulfill({ contentType: "image/svg+xml", headers: { "Cache-Control": "no-store" }, body: logo });
+      return route.fulfill({ contentType: "text/html", body: `<!doctype html><html><body style="margin: 0">${main}</body></html>` });
+    });
+    await page.goto("http://livecheck.test/");
+    await page.addScriptTag({ content: scriptFor("de") });
+  }
+  const LOGO =
+    '<span data-provider-logo style="display: inline-block; width: 16px; height: 16px; background-color: currentColor; ' +
+    'mask-image: url(&quot;/logo.svg&quot;)"></span>';
+
+  it("does not load again a logo of an inline style the page loaded, even one not to be stored", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    const requests = [];
+    try {
+      await served(page, `<main><div style="display: flex; width: 200px">${LOGO}<span id="label" style="${TRUNCATE}; width: 60px">Archive</span></div></main>`, requests);
+      await page.evaluate(() => {
+        document.getElementById("label").firstChild.data = "Archivieren";
+      });
+      await page.waitForTimeout(300);
+      expect(requests).toEqual(["/", "/logo.svg"]);
+      // Measured on its twin, beside the logo's twin.
+      const { clipped } = await page.evaluate(scanPage, SCAN);
+      expect(clipped.map(({ text }) => text)).toEqual(["Archivieren"]);
+      await page.waitForTimeout(300);
+      expect(requests).toEqual(["/", "/logo.svg"]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("does not load a logo in a block the page skipped out of sight, though the copy's scroller is at its top", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    const requests = [];
+    try {
+      // A plugin's details beside a scroller, scanned alone (a scope): the
+      // scan reads nothing of the scroller.
+      await served(
+        page,
+        `<main style="display: flex"><div id="scroller" style="height: 300px; width: 300px; overflow: auto"><div style="height: 3000px"></div><p>End</p></div>` +
+          `<aside id="details"><span id="label" style="${TRUNCATE}; width: 60px">Archive</span></aside></main>`,
+        requests,
+      );
+      await page.evaluate((logo) => {
+        const scroller = document.getElementById("scroller");
+        scroller.scrollTop = scroller.scrollHeight;
+        // Older entries come in at the top, out of sight: the page does not
+        // render them (bb's file diffs in a timeline).
+        scroller.insertAdjacentHTML("afterbegin", `<div style="content-visibility: auto; contain-intrinsic-size: auto 100px">${logo}</div>`);
+        scroller.scrollTop = scroller.scrollHeight;
+        document.getElementById("label").firstChild.data = "Archivieren";
+      }, LOGO);
+      await page.waitForTimeout(300);
+      expect(requests).toEqual(["/"]);
+      const { clipped } = await page.evaluate(scanPage, [...SCAN.slice(0, 4), "#details", ...SCAN.slice(5)]);
+      expect(clipped.map(({ text }) => text)).toEqual(["Archivieren"]);
+      await page.waitForTimeout(300);
+      expect(requests).toEqual(["/"]);
+    } finally {
+      await page.close();
+    }
+  });
+});

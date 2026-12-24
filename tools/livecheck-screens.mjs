@@ -1417,10 +1417,12 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * the plugin and bb watch, stays as it was: nothing in it changes, it stays
  * the last child of `<html>` and its only `<body>`, and the box takes no
  * room beside it and adds none to the page's (`overflow: clip`). A rule
- * that looks at the whole page can still see the copy for that step: one
+ * that looks at the whole page could still see the copy for that step: one
  * for the body's index among `<html>`'s children (`body:nth-child(2)`), or
  * one on `<html>` that looks into it (`:root:has(…)`), where the copy's
- * state (no focus) differs from the page's.
+ * state (no focus) differs from the page's. bb 0.52's CSS has none: each
+ * of its `:has()` rules is anchored on an element of bb's own, and no
+ * rule picks the body by its place (#367).
  *
  * It is built for bb's own pages, not for markup made to break it, and the
  * English layout is an approximation: translated attributes other than
@@ -1442,11 +1444,14 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * a custom element, a prototype that is not its tag's: a built-in it
  * customizes) and an element with an open shadow root become empty boxes
  * of their size; nothing of these is read but their box. An element in one
- * of these, a root that is one, or a body that is one has no twin. What still
- * can: a `url()` in a style of the copy (inline or a rule) loads again
- * where the resource is not cached, a closed shadow root of a plain
- * element is not seen, `id`s are there twice for the moment (a form of the
- * copy has none: the page's fields with `form="…"` keep theirs). The DOM
+ * of these, a root that is one, or a body that is one has no twin. The
+ * copy loads nothing the page did not (#367, tested): Chrome reuses an
+ * image the page loaded, even one not to be stored, and a block the page
+ * skips out of sight (`content-visibility: auto`) the copy skips too in
+ * that step. A closed shadow root of a plain element is not seen, and
+ * `id`s are there twice for that step, in which nothing of the page runs
+ * to look one up (a form of the copy has none: the page's fields with
+ * `form="…"` keep theirs). The DOM
  * is read from the prototypes (a form's named fields
  * cover its members, `<input name="localName">`), only the HTML members of
  * HTML elements. Uses nothing outside its arguments.
