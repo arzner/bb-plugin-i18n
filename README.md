@@ -2823,9 +2823,23 @@ throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
 threads, and reports per language the coverage of visible labels, the English
 strings left and the translated labels that get clipped where the English
-text would have fitted, with screenshots: a label by the element whose own
-text it is, and a label whose words sit in a child element (a clamped
-`<p>` around a `<span>`) by the element that cuts it, listed apart (#72).
+text would have fitted, with screenshots. A label counts as translated where
+it is a translation of the dictionary or a template, or where the plugin
+wrote it over bb's English and the plugin's own engine, run in the page,
+writes it so: a work summary (#280), a text of a place, which the plugin
+translates by the place's name hints around a name the page shows ("Install
+«<plugin>»", "Open in <editor>", a queued message's notice, a retry's status
+part by part, `nameHintMatcher` in `tools/livecheck-screens.mjs`, #452), also
+a title tooltip. It measures
+a label by the element whose own text it is, and a label whose words sit in
+a child element (a clamped `<p>` around a `<span>`) by the element that cuts
+it, listed apart (#72); bb's English of a cut label is laid out on the
+label's twin in a copy of the page's part around it, with bb's English in
+every text the plugin translated there (the translated pieces of a line
+beside it give it its room, #383; also the row pieces it emptied), never in
+the page's own nodes, whose every change the plugin would take for bb's
+(#356); a label in the top layer has no copy, and its cut translation
+counts.
 Every description of the plugin catalog is measured that way on the
 Plugins page, in a hidden copy of a card's description at each card width
 the page shows, also those on cards no screen shows (#448, the screens
@@ -3001,10 +3015,10 @@ trigger's label where that is one of bb's strings, else numbered; an
 English text left is listed as one of bb's strings or as the template it
 is an instance of ("{name} actions"), else as "none of bb's strings", and
 a clipped label by its text only where that is a translation of the
-dictionary. The gate counts none of it yet: the pull request comment
-shows its table against main and notes its clipped labels;
-`--fail-on-popovers` of `tools/livecheck-gate.mjs` makes them fail like a
-screen's. A toast is not opened: bb shows one after an action (#453).
+dictionary. CI's gate fails on its clipped labels like on a screen's
+(`--fail-on-popovers` of `tools/livecheck-gate.mjs`, on since #458); its
+coverage and English strings left are not gated: the pull request comment
+shows its table against main. A toast is not opened: bb shows one after an action (#453).
 
 On its throwaway bb the check also turns the plugin's own collection of
 untranslated strings on before the first screen (#133, `bb plugin config

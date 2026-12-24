@@ -20,7 +20,7 @@ import {
   TRANSLATE_YES,
   USER_CONTENT_SELECTOR,
 } from "../src/translate.ts";
-import { domSource, queuedSource } from "./livecheck-engine.mjs";
+import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 import {
   PLACEHOLDER_FIELDS,
   USAGE_PANEL,
@@ -123,6 +123,68 @@ describe("scanPage over a form whose named fields cover its members (#361)", () 
     expect(covered).toEqual(await scanned(null, false));
     // A queued message's wait above the queue that is such a form too (src/queued-status.ts).
     expect(covered).toMatchObject({ translated: 4, left: ["Archive", "Settings"] });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The texts of a place, by the plugin's own engine (#452)
+// ---------------------------------------------------------------------------
+
+/** A place's entries, as src/dictionaries/de.ts has them. */
+const PLACE_ENTRIES = [
+  { en: "Install {name}", text: "Plugin „{name}“ installieren", place: "plugin" },
+  { en: "Open in {name}", text: "In {name} öffnen", place: "menu-item" },
+];
+
+const placeScript = pageScript({
+  list: ["Einstellungen"],
+  punctuation: TRAILING_PUNCTUATION.source,
+  sources: [],
+  entries: [["Settings", "Einstellungen"]],
+  names: { engine: engineSource(root), entries: PLACE_ENTRIES },
+  protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+  dom: domSource(root),
+});
+
+describe("scanPage: the texts the plugin translates by their place (#452)", () => {
+  it("counts what the plugin wrote over bb's English as translated, by its engine of name hints", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(`<!doctype html><html><body><main>
+        <p id="install">Install Quill</p><p id="open">Open in Vim</p><p id="other">Open in Vim</p>
+        <p id="never">Plugin „Quill“ installieren</p><p id="bb">Install Quill</p><p>Settings</p>
+      </main></body></html>`);
+      await page.addScriptTag({ content: placeScript });
+      await page.evaluate(() => {
+        const text = (id) => document.getElementById(id).firstChild;
+        // The plugin's writes, in the places of their entries.
+        text("install").data = "Plugin „Quill“ installieren";
+        text("open").data = "In Vim öffnen";
+        // Not the translation of this English (another name), and bb writing English over English.
+        text("other").data = "In Emacs öffnen";
+        text("bb").data = "Install Vim";
+      });
+      await page.waitForTimeout(50);
+      const { translated, left } = await page.evaluate(scanPage, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        null,
+        null,
+        PLACEHOLDER_FIELDS,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      // Before #452 both places' texts were English left (their Latin names).
+      expect(translated).toBe(2);
+      expect(left).toEqual(["In Emacs öffnen", "Plugin „Quill“ installieren", "Install Vim", "Settings"]);
+      // Their English is recorded, so the clipped-label check measures them.
+      expect(
+        await page.evaluate(() => window.__i18nOriginals.get(document.getElementById("install").firstChild)?.original),
+      ).toBe("Install Quill");
+    } finally {
+      await page.close();
+    }
   });
 });
 

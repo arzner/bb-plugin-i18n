@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.126 (bb 0.52.0)
+## 0.12.127 (bb 0.52.0)
 
 - A page in bb with a form or an image named like a member of the
   document (`<form name="createTreeWalker">`, `<img name="body">`, a
@@ -18,6 +18,60 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   checker over the sources and fails on a new direct read. bb's own pages
   read as before: the same page after every step of every test, the same
   cost in Chrome.
+
+## 0.12.126 (bb 0.52.0)
+
+- The live check counts a text the plugin translates in its place as
+  translated, by the plugin's own engine (#452): the page runs
+  src/name-hints.ts and src/queued-status.ts and pairs bb's English with
+  what the plugin wrote over it by its `translate()` of every place's
+  entries ("Install «<plugin>»" on a plugin card's tooltip, "Fork
+  «<skill>»", "Open in <editor>", a queued message's notice), and by the
+  plugin's own readers where it translates a text part by part (a warning's
+  or an error's row, a queued message's countdown and a retry's status,
+  now `translateCountdown` and `translateRetryStatus` of
+  src/queued-status.ts, which the translator calls too). The translation
+  is written forward from bb's English, as the plugin writes it: a name
+  as bb wrote it but in the places that show it in the language's words,
+  by its exact entry, bb's label in a card, a tab or a sortable row also
+  by a template (`SHOWN_NAME_PLACES`, `SHOWN_LABEL_PLACES` of
+  src/name-hints.ts, a table row with `shown`), never by a context entry,
+  and a label as written or piece by piece as the plugin translates it
+  there. A text the page saw the plugin write so counts as
+  translated, a title tooltip too, and its English is recorded for the
+  clipped-label check. Not read yet: a row's title with bb's status after
+  it (#464).
+  The hand-kept list of the queue's places is gone. The modules inlined in
+  the page leave out their comments.
+- bb's English of a cut label is measured on its twin in a copy of the
+  page's part around it, never in the page's own nodes (#356): the old
+  swap made the plugin forget those nodes, and a restored translation
+  that is itself an English key of bb's was translated again (es «Todo»
+  became «Pendiente»). In the copy every text the plugin translated is
+  bb's English, so a cut piece of a line is measured with its translated
+  siblings in English too (#383, a timeline group's verb beside the
+  rest), with the row pieces the plugin empties or writes as a value
+  alone (ru " selected", ja "files in src"; recorded for the copy only,
+  beside a translation of the same write);
+  an agent's words are no label of bb's in either layout. Labels and
+  placeholders share one copy per root. A label in the top layer has no
+  copy, and its cut translation counts. The copy loads nothing the page
+  did not (#367): Chrome reuses an image the page loaded, even a no-store
+  one, and of an image or a frame in content the page skips
+  (`content-visibility`, out of sight) the copy reads nothing; bb 0.52's
+  CSS has no rule that sees the copy.
+- Shorter where the live check now sees them cut at 390 px (#459): the
+  «Early access» tag after a plugin's name in Settings' list (de „Beta“,
+  ru «Бета», as uk has it; the plugin's full name keeps „Vorabzugang“ and
+  «Бета-доступ»), and the skills registry card's byline 「提供 {name}」
+  (ja, was 「提供元：{name}」).
+- Shorter title of the updates sheet ("1 update available", the phone's
+  drawer at 390 px, found by the run with agent threads, where the host
+  has a CLI update): ru «Есть 1 обновление», uk «Є 1 оновлення» and their
+  plural templates.
+- CI's gate fails on a clipped label in the popover pass too (`--fail-on-popovers`
+  of tools/livecheck-gate.mjs in the job `livecheck`): 0 in all nine languages
+  and both layouts since #456, #461 and this change.
 
 ## 0.12.125 (bb 0.52.0)
 

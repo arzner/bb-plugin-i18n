@@ -683,7 +683,7 @@ examples of the numbers it is used for.
 | Enter a value of at least `{n}`. | Введи значення не менше ніж `{n}`. |
 | Enter a value of at most `{n}`. | Введи значення не більше ніж `{n}`. |
 | Source: `{n}` selected | Джерело: вибрано `{n}` |
-| `{n}` updates available | **1, 21, 31:** Доступне `{n}` оновлення<br>**2, 3, 4:** Доступні `{n}` оновлення<br>**0, 5, 6, 0.5:** Доступно `{n}` оновлень |
+| `{n}` updates available | **1, 21, 31:** Є `{n}` оновлення<br>**2, 3, 4:** Є `{n}` оновлення<br>**0, 5, 6, 0.5:** Є `{n}` оновлень |
 | Enter a value of at least -`{n}`. | Введи значення не менше ніж -`{n}`. |
 | Enter a value of at most -`{n}`. | Введи значення не більше ніж -`{n}`. |
 | Last used `{n}`m ago | Востаннє використано `{n}` хв тому |

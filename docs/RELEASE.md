@@ -815,7 +815,13 @@ have the usage panel on the home screen, `home-usage`, #206). Both follow
 the same rules:
 
 - **Clipped labels**: shorten the translation and run the check again. A
-  label counts as clipped only where its English text would have fitted. The
+  label counts as clipped only where its English text would have fitted,
+  measured on a copy of the page's part around it with bb's English in
+  every text the plugin translated, the pieces of a line beside it too
+  (#356, #383; the page itself is never written, the plugin keeps its
+  translations). A label in the top layer (a modal `<dialog>`, an open
+  popover) has no copy and its cut translation counts; bb 0.52 has none
+  there. The
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
   of a plugin's details: its panel tab's title (whole in its tooltip) and
@@ -842,8 +848,8 @@ the same rules:
   sit in a child element of the element that cuts it (#72): a plugin
   card's description `<p class="line-clamp-2"><span>…</span></p>`, a
   `truncate` button around a `<span>`. The element that cuts it is
-  measured with bb's English back in the label's texts, where it holds at
-  most three (a container that clips a list is no label), and not where
+  measured the same way, where it holds at most three texts (a container
+  that clips a list is no label), and not where
   all its translations lie in elements inside it measured already. Listed
   apart in report.md and `clippedNested` of report.json; CI fails on them
   like on clipped labels (`--fail-on-nested`, #442). Every description of
@@ -870,7 +876,9 @@ the same rules:
   them yet (#336), but fix them like clipped labels; where no shorter
   wording fits, say so in the pull request.
 - **English strings left**: translate what is a whole interface string in the
-  snapshot. A label with a number or a name ("2 files") gets a template
+  snapshot. A text the plugin translates in its place by a name hint counts
+  as translated wherever it shows, by the plugin's own engine (#452): one
+  listed here has no entry of its place, or its place was not found. A label with a number or a name ("2 files") gets a template
   (`patterns.json`), a sentence bb splits into several text nodes a row
   (`rows.json`), as in step 2. What neither can express (a piece of a
   sentence that no row holds) cannot be fixed in a dictionary: list it in
@@ -939,8 +947,9 @@ there, at desktop width also the context menus, their submenus, the
 tooltips and the title tooltips, scores each inside itself and closes it
 (README, "Development"). `report.md` lists it in its own section,
 "Popovers": its coverage, the English strings left and the clipped
-labels are not part of the coverage above, and CI's gate does not fail on
-them yet; the pull request comment compares the pass with main. Fix a
+labels are not part of the coverage above; CI's gate fails on its clipped
+labels like on a screen's (`--fail-on-popovers`), and the pull request
+comment compares the pass with main. Fix a
 clipped label there like any other, and translate what is a whole string
 of bb's, as on the screens (the names of models, themes and providers
 stay English); the report lists a text left as bb's string or as its
