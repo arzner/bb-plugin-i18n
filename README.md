@@ -2802,18 +2802,29 @@ form (`<form><input name="matches"></form>`: `form.matches` is the input;
 `name="parentElement"` turns a climb up the page into a cycle), and a
 page's named forms and images hide the document's
 (`<img name="createTreeWalker">`, `<form name="body">`). So the plugin's
-modules read every member of a node or a document through `src/dom.ts`,
+modules read the members of a node or a document through `src/dom.ts`,
 the prototypes' members (#414, #436, #433): `dom.closest(element, s)`,
 not `element.closest(s)`; `dom.maybe.attribute(row, "id")` for
-`row?.getAttribute("id")`; `dom.getElementById(document, id)`. Only a
-value typed as something that is never a form nor a document is read
-directly: a text, an element of another kind (an input, an `h1` a query
-by tag gave), a window. `src/dom-reads.test.ts` runs TypeScript's checker
-over the sources and fails on any other direct read; it names the files
-it leaves out (`src/dom.ts`, the plugin's own React panel). jsdom has no
-named properties: `src/form-controls.test.ts` stands in with own getters,
-`src/form-controls-chrome.test.ts` and
-`src/document-names-chrome.test.ts` check every member in Chrome. A test
+`row?.getAttribute("id")`; `dom.getElementById(document, id)`. A value
+typed as something that is never a form nor a document is read directly:
+a text, an element of another kind (an input, an `h1` a query by tag
+gave), a window, a record of the plugin's. `src/dom-reads.test.ts` runs
+TypeScript's checker over the project's modules and fails on a direct
+read of a value whose type may be a form or a document: an interface of
+lib.dom on the form's or the document's prototype chain (`Element`,
+`ChildNode`, `HTMLDocument`, …), also as a type parameter's constraint,
+in a union or an intersection, or a type built from lib.dom's members
+that one fits (`Pick<Document, "body">`). A read there is a property
+access, an index, a destructuring, an `in` or a reflective read
+(`Reflect.get`, `Object.hasOwn`, …). The lint goes by the types: a value
+typed `any`, or by a type of the plugin's own that a form happens to fit,
+is not seen. It names the files it leaves out (`src/dom.ts`, the plugin's
+own React panel). jsdom has no named properties:
+`src/form-controls.test.ts` stands in with own getters. In Chrome,
+`src/form-controls-chrome.test.ts` names a form's controls and
+`src/document-names-chrome.test.ts` a page's images after every member,
+and both check what their pages go through: walks, climbs, queries, a
+dialog's title found by id, the window title, the stylesheets. A test
 that counts or replaces a member does so on the prototype
 (`Document.prototype.createTreeWalker`), where `src/dom.ts` reads it. The
 live check's scan reads the page the same way (#361).
@@ -3226,11 +3237,14 @@ section.
 - A form whose controls are named like a member of a form (`id`,
   `title`, `children`, `matches`: a plugin's form inside bb) and a page
   whose forms or images are named like a member of the document
-  (`createTreeWalker`, `body`) are read as any other: every read goes
-  through the prototypes (#414, #436, #433). Should a read still fail on
-  a page with such a form, that text, hint or row is left as bb wrote it
-  and the error goes to the console (`reportError`); the rest of the form
-  and of the page is translated.
+  (`createTreeWalker`, `body`) are read as any other: the plugin reads
+  their members through the prototypes (#414, #436, #433), as far as the
+  [lint](#development) sees its reads. Should a read still fail near a
+  form whose controls hide one of its members, that text, hint or row is
+  left as bb wrote it and the error goes to the console (`reportError`);
+  the rest of the form and of the page is translated. An error with no
+  such form near, also one a named image of the document would cause,
+  ends the work in progress as any other error of the plugin.
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
