@@ -2799,15 +2799,24 @@ CI.
 
 A form's controls named like one of its members hide that member on the
 form (`<form><input name="matches"></form>`: `form.matches` is the input;
-`name="parentElement"` turns a climb up the page into a cycle). So the
-translator reads a node that may be any element through `src/dom.ts`, the
-prototypes' members (#414): the nodes of a walk, bb's changes, a text's
-parent and every element a climb or a loop over children or siblings
-reaches. Code that reads an element a selector of bb's markup found reads
-it directly. jsdom has no named properties: `src/form-controls.test.ts`
-stands in with own getters, `src/form-controls-chrome.test.ts` checks
-every member in Chrome. The live check's scan reads the page the same way
-(#361).
+`name="parentElement"` turns a climb up the page into a cycle), and a
+page's named forms and images hide the document's
+(`<img name="createTreeWalker">`, `<form name="body">`). So the plugin's
+modules read every member of a node or a document through `src/dom.ts`,
+the prototypes' members (#414, #436, #433): `dom.closest(element, s)`,
+not `element.closest(s)`; `dom.maybe.attribute(row, "id")` for
+`row?.getAttribute("id")`; `dom.getElementById(document, id)`. Only a
+value typed as something that is never a form nor a document is read
+directly: a text, an element of another kind (an input, an `h1` a query
+by tag gave), a window. `src/dom-reads.test.ts` runs TypeScript's checker
+over the sources and fails on any other direct read; it names the files
+it leaves out (`src/dom.ts`, the plugin's own React panel). jsdom has no
+named properties: `src/form-controls.test.ts` stands in with own getters,
+`src/form-controls-chrome.test.ts` and
+`src/document-names-chrome.test.ts` check every member in Chrome. A test
+that counts or replaces a member does so on the prototype
+(`Document.prototype.createTreeWalker`), where `src/dom.ts` reads it. The
+live check's scan reads the page the same way (#361).
 
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
@@ -3200,11 +3209,14 @@ section.
 
 ## Known limitations
 
-- In a form whose controls are named like a member of a form (`id`,
-  `title`, `children`, `matches`: a plugin's form inside bb), where code
-  of bb's markup still reads the form directly, that text, hint or row is
-  left as bb wrote it and the error goes to the console (`reportError`);
-  the rest of the form and of the page is translated (#414).
+- A form whose controls are named like a member of a form (`id`,
+  `title`, `children`, `matches`: a plugin's form inside bb) and a page
+  whose forms or images are named like a member of the document
+  (`createTreeWalker`, `body`) are read as any other: every read goes
+  through the prototypes (#414, #436, #433). Should a read still fail on
+  a page with such a form, that text, hint or row is left as bb wrote it
+  and the error goes to the console (`reportError`); the rest of the form
+  and of the page is translated.
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
