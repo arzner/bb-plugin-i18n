@@ -191,8 +191,11 @@ export const ROUTE_STEPS = Object.freeze({
     shows: Object.freeze(["Capabilities", "Connect MCP servers to bb once and use them from every agent"]),
   }),
   // Every description of the catalog, measured in a card of each width
-  // the screen shows (#448, `catalogDescriptionClips`).
-  "/extensions/plugins": Object.freeze({ descriptions: true }),
+  // the screen shows (#448, `catalogDescriptionClips`). The catalog's
+  // shelves first: bb shows their cards as placeholders until it has the
+  // catalog, which may take a while (a Windows runner, #482), and a shelf's
+  // "View all" comes with its cards.
+  "/extensions/plugins": Object.freeze({ descriptions: true, shows: Object.freeze(["View all"]) }),
   "/extensions/plugins?view=installed": Object.freeze({ descriptions: true }),
   // The GitHub plugin's screens (#255, GITHUB_ROUTES of
   // livecheck-github.mjs), from the check's stand-in for gh: the list's

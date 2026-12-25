@@ -93,3 +93,30 @@ jobs:
           name: screens-${{ runner.os }}-${{ matrix.locale }}
           path: windows-check/
           if-no-files-found: ignore
+
+  # Windows against Linux, in the run's summary.
+  compare:
+    needs: screens
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: screens-*
+          path: reports
+      - run: node tools/windows-check-compare.mjs --reports reports --out compare.md
+      - if: always()
+        run: cat compare.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compare
+          path: compare.md
+          if-no-files-found: ignore
