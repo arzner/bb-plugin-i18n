@@ -510,7 +510,7 @@ describe("sweepSessions", () => {
     });
     expect(result.removed).toEqual([]);
     expect(lines.join("\n")).toMatch(/cannot be listed/);
-    expect(sweepSessions({ roots: null, log: (line) => lines.push(line) })).toEqual({ removed: [], kept: [] });
+    expect(sweepSessions({ ...quiet, roots: null, home: f.home, env: f.env, log: (line) => lines.push(line) })).toEqual({ removed: [], kept: [] });
     expect(lines.at(-1)).toMatch(/^no sweep of earlier runs' agent sessions/);
   });
 });
