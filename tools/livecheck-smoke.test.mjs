@@ -22,6 +22,7 @@ import {
   REDIRECTS,
   SCORED,
   SCREEN,
+  SESSIONS,
   SILENT_PORT,
   TOAST_SCREEN,
   WIDTHS,
@@ -34,6 +35,7 @@ import {
   portTakenErrors,
   TOOLCHAIN_INSTALL,
   screenErrors,
+  sessionErrors,
   shapeErrors,
 } from "./livecheck-smoke.mjs";
 
@@ -608,6 +610,34 @@ describe("leftovers of the check", () => {
     const earlier = "/tmp/bb-livecheck-Old001";
     expect(cleanupErrors({ left: [earlier, own], before: [earlier] })).toEqual([`the check left ${own} behind`]);
     expect(cleanupErrors({ left: [...stays, own], planted })).toEqual([`the check left ${own} behind`]);
+  });
+});
+
+describe("agent sessions of the check (#341)", () => {
+  const planted = Object.fromEntries(Object.keys(SESSIONS).map((name) => [name, [`/c/${name}`, `/x/${name}.jsonl`]]));
+  const there = (removed) => (path) => !removed.some((name) => planted[name].includes(path));
+
+  it("plants what the run must remove and what it must leave", () => {
+    // Removed: a gone run's, one of them of a leftover the same run sweeps.
+    expect(Object.entries(SESSIONS).filter(([, { removed }]) => removed).map(([name]) => name)).toEqual(["swept", "gone"]);
+    expect(LEFTOVERS[SESSIONS.swept.of].removed).toBe(true);
+    expect(LEFTOVERS[SESSIONS.kept.of].removed).toBe(false);
+    expect(SESSIONS.young.age).toBeLessThan(STALE_MS);
+    for (const { age, removed, mentions } of Object.values(SESSIONS)) {
+      if (removed) expect(age >= STALE_MS && !mentions).toBe(true);
+    }
+  });
+
+  it("passes when exactly those went, and names each that went wrong", () => {
+    expect(sessionErrors(planted, there(["swept", "gone"]))).toEqual([]);
+    expect(sessionErrors(planted, there(["swept", "gone", "worker"]))).toEqual([
+      'the planted agent session "worker" was removed: /c/worker',
+      'the planted agent session "worker" was removed: /x/worker.jsonl',
+    ]);
+    expect(sessionErrors(planted, there(["swept"]))).toEqual([
+      'the planted agent session "gone" was not removed: /c/gone',
+      'the planted agent session "gone" was not removed: /x/gone.jsonl',
+    ]);
   });
 });
 

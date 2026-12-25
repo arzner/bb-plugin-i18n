@@ -136,6 +136,16 @@
  * With --base the demo repository of the agent threads stays: that bb's
  * project "demo" points there.
  *
+ * The demo agents keep their sessions in the home directory (Claude Code in
+ * ~/.claude/projects, Codex in ~/.codex/sessions; CLAUDE_CONFIG_DIR and
+ * CODEX_HOME move them). Once the run's directory is gone, those of exactly
+ * its demo repository go too; before a run, those of earlier runs whose
+ * directory is gone, that nothing uses and that are unchanged for a day.
+ * Only a session whose every recorded working directory is a run's demo
+ * repository goes. Before a run, the bb-app caches of versions that no
+ * worktree of this repository checks, unused for a day, go as well
+ * (tools/livecheck-home.mjs).
+ *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
  * <locale>/*.png screenshots (phone screens as <screen>@390.png). The
@@ -171,10 +181,11 @@ import {
   mkdtempSync,
   openSync,
   readFileSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
-import { homedir, tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -328,6 +339,15 @@ import {
   standInEnv,
   verifyStandIns,
 } from "./livecheck-github.mjs";
+import {
+  appCache,
+  demoDirs,
+  metaVersions,
+  parseWorktrees,
+  pruneBbApps,
+  removeRunSessions,
+  sweepSessions,
+} from "./livecheck-home.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
@@ -585,8 +605,7 @@ function findBbApp(version) {
       return global;
     }
   } catch {}
-  const cache = join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "bb-plugin-i18n");
-  const dir = join(cache, `bb-app-${version}`);
+  const dir = join(appCache(), `bb-app-${version}`);
   const pkg = join(dir, "node_modules", "bb-app");
   if (!existsSync(join(pkg, "package.json"))) {
     log(`installing bb-app@${version} into ${dir}`);
@@ -598,7 +617,31 @@ function findBbApp(version) {
       { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
     );
   }
+  // Used now: a later run keeps it for a day, whichever version its checkout is on (#341).
+  try {
+    utimesSync(dir, new Date(), new Date());
+  } catch {}
   return pkg;
+}
+
+/**
+ * The bb versions of dict/source/meta.json in every worktree of this
+ * repository (a release thread's is on the next bb), this checkout's
+ * included; null when they cannot be listed (no git, a copy of the
+ * checkout): then no bb-app cache goes (#341).
+ */
+function worktreeVersions() {
+  try {
+    const output = execFileSync("git", ["worktree", "list", "--porcelain", "-z"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    const paths = parseWorktrees(output);
+    return paths.length ? metaVersions([root, ...paths]) : null;
+  } catch {
+    return null;
+  }
 }
 
 let bb = null;
@@ -624,6 +667,8 @@ let toolchain = null;
 let work = null;
 /** `dirId` of `work` when it was made: what is removed at the end must still be that directory. */
 let workId = null;
+/** The demo repository of `work` by each of its names: what the agents record as their working directory (#341). */
+let workDemos = [];
 /** What the MARKER of this run's directory says about the run itself. */
 const thisRun = { pid: process.pid, pidStart: startOf(process.pid), started: new Date().toISOString() };
 
@@ -631,6 +676,7 @@ const thisRun = { pid: process.pid, pidStart: startOf(process.pid), started: new
 function makeWork(extra) {
   work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
   workId = dirId(work);
+  workDemos = demoDirs(work);
   return writeMarker(work, { ...thisRun, ...extra });
 }
 
@@ -926,6 +972,13 @@ function finish() {
       }
       removeDir(work);
       log(`removed ${work}`);
+      // What its demo agents left in the home directory (#341): their
+      // sessions of exactly its demo repository. Never throws.
+      removeRunSessions(work, workDemos, {
+        since: Date.parse(thisRun.started),
+        expect: demoAsked && !values["no-threads"],
+        log,
+      });
     } catch (error) {
       log(`${work ?? "the throwaway bb"} not cleaned up: ${String(error?.message ?? error).split("\n")[0]}`);
     }
@@ -3099,6 +3152,18 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
 
 // What earlier runs left in the temp directory (killed, or kept with --keep).
 await sweep({ prefix: WORK_PREFIX, log }).catch((error) => log(`no sweep of earlier runs: ${error}`));
+// And in the home directory (#341): the sessions their demo agents left once
+// their directory is gone, and the bb-app caches no worktree checks any
+// more. Neither ever throws.
+sweepSessions({ log });
+pruneBbApps({
+  keep: (() => {
+    const versions = worktreeVersions();
+    return versions && new Set([...versions, bbVersion]);
+  })(),
+  keepPaths: values["bb-app"] ? [resolve(values["bb-app"])] : [],
+  log,
+});
 
 let browser;
 let failed = false;

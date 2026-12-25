@@ -3325,6 +3325,37 @@ since that bb's project points there; a later run removes it once that bb is
 gone. A `--base` run that fails before it asks for the project removes it at
 once.
 
+The demo agent threads leave their sessions in the home directory, among
+the user's own (#341): Claude Code a project directory per working
+directory (`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo`, some 600 KB),
+Codex a rollout per session (`~/.codex/sessions/YYYY/MM/DD/`);
+`CLAUDE_CONFIG_DIR` and `CODEX_HOME` move them. Once a run's directory is
+gone, the sessions of exactly its demo repository go too; not with `--keep`,
+nor while the directory stays. Before a run, those of earlier runs go once
+their run's directory is gone, nothing uses it (no process names it, works
+in it or carries the run's mark) and they are unchanged for a day
+(`tools/livecheck-home.mjs`). A session goes only when every working
+directory it records (Claude Code: each entry's `cwd`; Codex: its
+`session_meta` and each `turn_context`) is one run's demo repository; the
+directory name alone tells nothing, and a worker's or a reviewer's session
+that only mentions such a path stays. Whatever cannot be read, is a link or
+another user's, or holds something else (a line that is no JSON, an entry
+Claude Code does not make) stays too, and each file goes only while it is
+still the one that was read. The CLIs' shared files are not edited: Claude
+Code's `session-env/<uuid>/` and `file-history/<uuid>/` (a few bytes each),
+Codex's `session_index.jsonl`, its databases (`state_5.sqlite` keeps a row
+per thread with the rollout's path) and its emptied day directories stay.
+
+`findBbApp` installs each bb version it checks into
+`~/.cache/bb-plugin-i18n/bb-app-<version>` (some 240 MB, `XDG_CACHE_HOME`
+moves it) and marks it as used on each run. Before a run, the caches go
+whose version is in no worktree's `dict/source/meta.json` (a release thread
+on the next bb keeps its own) and is not the one the run checks, that no
+process uses and nothing used or changed for a day. When the worktrees
+cannot be listed (no git), all stay; so does everything else in the cache,
+`toolchain-*` included. None of these cleanups ever fails the run: one that
+cannot do its work logs a line.
+
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
 Chrome, the CJK font CI installs (the same pinned `fonts-noto-cjk` of Ubuntu

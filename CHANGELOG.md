@@ -3,6 +3,31 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.135 (bb 0.52.0)
+
+- The live check cleans up what its demo agent threads leave in the home
+  directory (#341). Claude Code keeps a project directory per working
+  directory (`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo`) and Codex
+  a rollout per session (`~/.codex/sessions/YYYY/MM/DD/`), some 230 MB on
+  the dev host after a few hundred runs. Once a run's directory is gone,
+  the sessions of exactly its demo repository go; before a run, those of
+  earlier runs whose directory is gone, that nothing uses and that are
+  unchanged for a day. A session goes only when every working directory it
+  records (each entry's `cwd`; Codex's `session_meta` and `turn_context`)
+  is that one demo repository: a worker's or a reviewer's session that
+  only names one stays, and so does anything unreadable, a link, another
+  user's file, or a directory with an entry Claude Code does not make.
+  `CLAUDE_CONFIG_DIR` and `CODEX_HOME` are followed; the CLIs' shared files
+  and databases are not edited (`tools/livecheck-home.mjs`).
+- The bb-app caches of old bb versions go too: a run removes
+  `~/.cache/bb-plugin-i18n/bb-app-<version>` (some 240 MB each) unless a
+  worktree of the repository is on that version (`dict/source/meta.json`),
+  the run checks it, a process uses it, or a run used it in the last day.
+  Without git all stay, and `toolchain-*` always does.
+- `npm run livecheck:smoke` plants agent sessions for its `screen` run in
+  a Claude Code and a Codex directory of its own: the two of gone runs must
+  go, the three others stay.
+
 ## 0.12.134 (bb 0.52.0)
 
 - No template reads a fragment of `dict/exclude.json`, as no exact entry

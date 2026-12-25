@@ -50,7 +50,11 @@
  * No scenario may leave a temp directory of the check behind
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
  * directories of LEFTOVERS next to it; its run must sweep the two that may
- * go and leave the four that may not.
+ * go and leave the four that may not. It also plants the agent sessions of
+ * SESSIONS in a Claude Code and a Codex directory of its own
+ * (CLAUDE_CONFIG_DIR, CODEX_HOME of that run, tools/livecheck-home.mjs):
+ * the run must remove the two of runs whose directory is gone (one of them
+ * swept in the same run) and leave the three that may not go.
  *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
@@ -70,7 +74,18 @@
  * part of `npm test`: it downloads the image's parts and bb-app.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
@@ -79,6 +94,7 @@ import { parseArgs } from "node:util";
 
 import { STALE_MS, WORK_PREFIX, madeBy, removeDir, writeMarker } from "./livecheck-cleanup.mjs";
 import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
+import { claudeProject } from "./livecheck-home.mjs";
 import { LAYOUTS, PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,6 +156,42 @@ export const LEFTOVERS = {
   answering: { age: 2 * STALE_MS, marker: "answering", removed: false },
   foreign: { age: 2 * STALE_MS, foreign: true, removed: false },
 };
+
+/**
+ * Agent sessions the smoke plants for `screen` (#341), each a Claude Code
+ * project directory and a Codex rollout, and whether that run removes them.
+ * `of`: the planted leftover of LEFTOVERS whose demo repository they record
+ * (`stale` is swept in the same run, `fresh` stays), or none: a run's
+ * directory that is not there; `age`: how long ago they last changed;
+ * `mentions`: sessions of the checkout that only name such a demo
+ * repository in their text, as a worker's or a reviewer's do.
+ */
+export const SESSIONS = {
+  swept: { of: "stale", age: 2 * STALE_MS, removed: true },
+  gone: { age: 2 * STALE_MS, removed: true },
+  kept: { of: "fresh", age: 2 * STALE_MS, removed: false },
+  young: { age: STALE_MS / 24, removed: false },
+  worker: { age: 2 * STALE_MS, mentions: true, removed: false },
+};
+
+/**
+ * What is wrong with the planted SESSIONS after `screen`: `planted` their
+ * paths by name (a Claude Code project directory and a Codex rollout each),
+ * `exists` whether a path is still there.
+ */
+export function sessionErrors(planted, exists = existsSync) {
+  const errors = [];
+  for (const [name, paths] of Object.entries(planted)) {
+    for (const path of paths) {
+      const removed = !exists(path);
+      if (removed !== SESSIONS[name].removed) {
+        errors.push(`the planted agent session "${name}" was ${removed ? "removed" : "not removed"}: ${path}`);
+      }
+    }
+  }
+  return errors;
+}
+
 export const ANSWERING_PORT = 39892;
 export const SILENT_PORT = 39893;
 /** A pid no process has: above the kernel's limit (2^22). */
@@ -848,6 +900,55 @@ async function plantLeftovers() {
   return { planted, remove };
 }
 
+/** Six letters or digits, as mkdtemp names a directory. */
+const suffix = () => randomBytes(12).toString("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 6).padEnd(6, "0");
+
+/**
+ * Plants SESSIONS into a directory of its own (`env`: CLAUDE_CONFIG_DIR and
+ * CODEX_HOME for the run), as Claude Code and Codex write them: a
+ * transcript whose entries record the working directory, a rollout whose
+ * session_meta and turn do. `leftovers`: the paths of LEFTOVERS by name.
+ * Returns their paths by name, the environment and a function that takes
+ * them away again.
+ */
+function plantSessions(leftovers) {
+  const home = mkdtempSync(join(tmpdir(), "smoke-sessions-"));
+  const env = { CLAUDE_CONFIG_DIR: join(home, "claude"), CODEX_HOME: join(home, "codex") };
+  const planted = {};
+  const remove = () => rmSync(home, { recursive: true, force: true });
+  try {
+    for (const [name, { of, age, mentions }] of Object.entries(SESSIONS)) {
+      const demo = join(of ? leftovers[of] : join(tmpdir(), `${WORK_PREFIX}${suffix()}`), "demo");
+      const cwd = mentions ? root : demo;
+      const id = randomBytes(16).toString("hex").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+      const line = (entry) => `${JSON.stringify(entry)}\n`;
+      const project = join(env.CLAUDE_CONFIG_DIR, "projects", claudeProject(cwd));
+      mkdirSync(join(project, "memory"), { recursive: true });
+      writeFileSync(
+        join(project, `${id}.jsonl`),
+        line({ type: "user", cwd, sessionId: id, message: { content: `Look at ${demo}` } }) +
+          line({ type: "assistant", cwd, sessionId: id, message: { content: "Done." } }),
+      );
+      const day = join(env.CODEX_HOME, "sessions", "2026", "12", "20");
+      mkdirSync(day, { recursive: true });
+      const rollout = join(day, `rollout-2026-12-20T10-00-00-${id}.jsonl`);
+      writeFileSync(
+        rollout,
+        line({ type: "session_meta", payload: { id, cwd, originator: "smoke" } }) +
+          line({ type: "turn_context", payload: { cwd } }) +
+          line({ type: "response_item", payload: { type: "message", content: [{ type: "input_text", text: `Look at ${demo}` }] } }),
+      );
+      const time = new Date(Date.now() - age);
+      for (const path of [join(project, "memory"), join(project, `${id}.jsonl`), project, rollout]) utimesSync(path, time, time);
+      planted[name] = [project, rollout];
+    }
+  } catch (error) {
+    remove();
+    throw error;
+  }
+  return { planted, env, remove };
+}
+
 async function inContainer(values) {
   const { locale } = values;
   // A new directory per run: nothing that is already in --out is touched.
@@ -971,11 +1072,15 @@ async function inContainer(values) {
       name: "screen",
       async run() {
         const { planted, remove } = await plantLeftovers();
+        let sessions = null;
         try {
-          const run = await runCheck(out, "screen", [...common, SCREEN], 600000);
+          sessions = plantSessions(planted);
+          const run = await runCheck(out, "screen", [...common, SCREEN], 600000, sessions.env);
           // `left` before the planted directories go again.
-          return { run, errors: screenErrors(run, { locale, bbApp }), planted, left: workDirs() };
+          const errors = [...screenErrors(run, { locale, bbApp }), ...sessionErrors(sessions.planted)];
+          return { run, errors, planted, left: workDirs() };
         } finally {
+          sessions?.remove();
           await remove();
         }
       },
