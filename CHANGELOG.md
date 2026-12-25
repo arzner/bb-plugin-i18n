@@ -14,8 +14,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   `--values` it reads the paths, the project's folder, the folder's and
   the machine's names, shells and shortcuts on the screens that show them,
   in a language and in English (`tools/windows-check-values.mjs`), with a
-  project in a folder named by bb's words (`…\Settings\General\Notes`),
-  and fails when the English screens do not show them; with `--screens` it
+  project in a folder named by bb's words (`…\Settings\General\Notes`);
+  the English screens must show the project's folder, its name and the
+  machine's name; with `--screens` it
   runs `tools/livecheck.mjs --base` on that bb. Every pull request gets a
   short run in Japanese (about five minutes, not a required check); by
   hand, the update and every route in six languages on Windows and on

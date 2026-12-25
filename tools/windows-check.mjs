@@ -51,8 +51,7 @@
  * Exit code 0 when every step passed, 1 when one failed (summary.json says
  * which), 2 for a wrong option. The throwaway bb is stopped at the end,
  * also on a signal, and the run's directory goes with it once bb's ports
- * are free (on Windows its launcher's process tree is ended, then what
- * still listens on its ports).
+ * are free (on Windows its launcher's process tree is ended).
  *
  * Needs the network (bb clones the plugin and downloads its toolchain);
  * --values and --screens need playwright-core (npm ci) and Google Chrome.
@@ -127,7 +126,10 @@ const env = { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1 }), B
 
 /** Every step, in order: `{ name, ok, seconds, detail }`. */
 const steps = [];
+/** The signal the run got: no step starts after it. */
+let signalled = null;
 async function step(name, body) {
+  if (signalled) return false;
   const begun = Date.now();
   log(`${name}…`);
   try {
@@ -222,28 +224,15 @@ async function portsFreeWithin(ms) {
   return portsFree();
 }
 
-/**
- * The pids that listen on the throwaway bb's ports (Windows, `netstat
- * -ano`): what is left of it once its launcher is gone. The ports were
- * free before it started.
- */
-function listeners() {
-  const result = spawnSync("netstat", ["-ano", "-p", "TCP"], { encoding: "utf8", windowsHide: true });
-  const pids = new Set();
-  for (const line of (result.stdout ?? "").split(/\r?\n/)) {
-    const [, local, , state, pid] = line.trim().split(/\s+/);
-    if (state === "LISTENING" && [port, port + 1].some((own) => local?.endsWith(`:${own}`)) && Number(pid) > 0) pids.add(pid);
-  }
-  return [...pids];
-}
-
 let stopping = null;
 /**
  * Stops the throwaway bb, once; resolves with whether its ports are free.
  * Off Windows bb's own stop, then its process group (the launcher leads
- * one). On Windows its launcher's process tree at once (bb-app's stop
- * there ends the launcher without its own handler, which would stop the
- * server and the host daemon), then whatever still listens on its ports.
+ * one). On Windows its launcher's process tree at once, while the
+ * launcher still runs (bb-app's stop there ends the launcher without its
+ * own handler, which would stop the server and the host daemon). Nothing
+ * else is stopped: a port that still answers may be another program's, so
+ * the run then fails and leaves its directory.
  */
 function stopBb() {
   if (!child) return Promise.resolve(true);
@@ -261,14 +250,7 @@ function stopBb() {
         } catch {}
       }
     }
-    if (await portsFreeWithin(10000)) return true;
-    if (process.platform === "win32") {
-      for (const pid of listeners()) {
-        log(`pid ${pid} still listens on a port of the throwaway bb: stopping it`);
-        tree(pid);
-      }
-    }
-    return portsFreeWithin(10000);
+    return portsFreeWithin(20000);
   })();
   return stopping;
 }
@@ -434,6 +416,10 @@ async function checkValues(code, host, project) {
   const browser = await chromium.launch({
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
     args: browserArgs(),
+    // Playwright's own handlers would exit before the run's end is done.
+    handleSIGINT: false,
+    handleSIGTERM: false,
+    handleSIGHUP: false,
   });
   // The project's folder as a whole too: a path with a space in it is
   // found by the patterns only up to the space (#482).
@@ -565,6 +551,8 @@ function finish() {
 
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
+    if (signalled) return;
+    signalled = signal;
     log(`${signal}: stopping the throwaway bb`);
     steps.push({ name: signal, ok: false, seconds: 0, detail: "the run was stopped" });
     finish().finally(() => process.exit(1));
