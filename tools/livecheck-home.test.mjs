@@ -534,7 +534,7 @@ function bbApp(cache, version, ms = LONG_AGO, { pkg = { name: "bb-app", version 
 
 /** A lock file of `withAppLock` held by `pid`. */
 const lockOf = (cache, version, pid, start = null) =>
-  put(join(cache, `.bb-app-${version}.lock`), `${JSON.stringify({ tool: TOOL, pid, start, token: "t" })}\n`);
+  put(join(cache, `.bb-app-${version}.lock`), `${JSON.stringify({ tool: TOOL, pid, start, token: "0123456789abcdef" })}\n`);
 
 posix("withAppLock", () => {
   it("holds a lock of its own while its action runs, and lets it go", async () => {

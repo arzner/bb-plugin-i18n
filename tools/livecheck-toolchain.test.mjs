@@ -388,7 +388,7 @@ describe("prepare, verify and seed", () => {
   }, 30000);
 
   /** A lock file of the check's at `.<name>.lock` in `cache`, held by `pid`. */
-  const lockOf = (cache, pid, token = "gone") => {
+  const lockOf = (cache, pid, token = "0000000000000001") => {
     mkdirSync(cache, { recursive: true });
     const lock = join(cache, `.${spec.name}.lock`);
     writeFileSync(lock, `${JSON.stringify({ tool: TOOL, pid, start: null, token })}\n`);
@@ -417,7 +417,7 @@ describe("prepare, verify and seed", () => {
     expect(overlap).toBe(false);
     expect(readdirSync(cache)).toEqual([]);
     // A lock another run holds now stays when this one's action ends.
-    const other = `${JSON.stringify({ tool: TOOL, pid: process.pid, start: null, token: "someone-else" })}\n`;
+    const other = `${JSON.stringify({ tool: TOOL, pid: process.pid, start: null, token: "0000000000000002" })}\n`;
     await withLock(cache, spec.name, deadline, async () => {
       rmSync(lock);
       writeFileSync(lock, other);
@@ -434,13 +434,13 @@ describe("prepare, verify and seed", () => {
 
   it("waits for a holder that runs, however old its lock, and then says who holds it", async () => {
     const cache = join(work, "cache");
-    const lock = lockOf(cache, process.pid, "mine");
+    const lock = lockOf(cache, process.pid, "0000000000000003");
     age(lock, 24 * 60 * 60 * 1000);
     await expect(withLock(cache, spec.name, Date.now() + 600, async () => "ran")).rejects.toMatchObject({
       code: "EHELD",
       message: `another run holds ${lock} (pid ${process.pid})`,
     });
-    expect(JSON.parse(readFileSync(lock, "utf8")).token).toBe("mine");
+    expect(JSON.parse(readFileSync(lock, "utf8")).token).toBe("0000000000000003");
   });
 
   // #487: a dangling link made the old lock (a directory) spin at full CPU.
@@ -486,7 +486,7 @@ describe("prepare, verify and seed", () => {
     expect(triesMade()).toBe(0);
     // Another file, a holder of another tool's, a takeover left behind: each stays.
     rmSync(lock, { recursive: true });
-    for (const text of ["notes\n", `${JSON.stringify({ tool: "another tool", pid: 2 ** 30, token: "t" })}\n`]) {
+    for (const text of ["notes\n", `${JSON.stringify({ tool: "another tool", pid: 2 ** 30, token: "0000000000000004" })}\n`]) {
       writeFileSync(lock, text);
       age(lock, 24 * 60 * 60 * 1000);
       await expect(withLock(cache, spec.name, Date.now(), async () => "ran")).rejects.toMatchObject({ code: "EHELD" });
@@ -504,7 +504,7 @@ describe("prepare, verify and seed", () => {
 
   it("stops waiting when the run ends", async () => {
     const cache = join(work, "cache");
-    const lock = lockOf(cache, process.pid, "mine");
+    const lock = lockOf(cache, process.pid, "0000000000000003");
     const abort = new AbortController();
     setTimeout(() => abort.abort(), 200);
     const started = Date.now();
