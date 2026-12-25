@@ -1,0 +1,45 @@
+name: Windows
+
+on:
+  push:
+    branches: [feat/windows-check]
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install bb-app
+        id: bb
+        shell: bash
+        run: |
+          version=$(node -p "require('./dict/source/meta.json').bbApp")
+          prefix="$RUNNER_TEMP/bb-app"
+          start=$(date +%s)
+          npm install -g --prefix "$prefix" "bb-app@$version" --no-audit --no-fund
+          echo "installed in $(( $(date +%s) - start )) s"
+          ls "$prefix" "$prefix/node_modules/bb-app"
+          echo "dir=$prefix/node_modules/bb-app" >> "$GITHUB_OUTPUT"
+      - name: Check on native Windows
+        shell: bash
+        env:
+          BB_APP: ${{ steps.bb.outputs.dir }}
+          SOURCE: git:https://github.com/${{ github.repository }}.git@${{ github.sha }}
+        run: node tools/windows-check.mjs --bb-app "$BB_APP" --source "$SOURCE" --out windows-check --work "$RUNNER_TEMP/bb-check"
+      - if: always()
+        shell: bash
+        run: cat windows-check/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-probe
+          path: |
+            windows-check/
+            ${{ runner.temp }}/bb-check/data/logs/
+          if-no-files-found: ignore
