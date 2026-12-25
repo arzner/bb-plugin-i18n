@@ -3801,9 +3801,10 @@ export class Translator {
     if (rules === null || resolution.output === null) return false;
     const described =
       (resolution.via === "template" || resolution.via === "punctuation") && rules.describes(resolution.key);
-    if (!described && (rules.size === 0 || !rules.has(resolution.key))) return false;
+    const plugin = described || rules.size === 0 ? undefined : rules.get(resolution.key);
+    if (!described && plugin === undefined) return false;
     if (rules.userEntry(resolution.entry)) return false;
-    return described || this.showsPlugin(resolution.key, self, element);
+    return described || this.showsPlugin(resolution.key, self, element, plugin);
   }
 
   /**
@@ -9106,8 +9107,12 @@ export class Translator {
    *
    * The DOM is read only for a key that is a discovered name.
    */
-  private showsPlugin(key: string, self: Node, element: Element | null): boolean {
-    const plugin = this.pluginNames?.get(key);
+  private showsPlugin(
+    key: string,
+    self: Node,
+    element: Element | null,
+    plugin: PluginIdentity | undefined = this.pluginNames?.get(key),
+  ): boolean {
     if (plugin === undefined || element === null) return false;
     const chain: Element[] = [];
     for (
