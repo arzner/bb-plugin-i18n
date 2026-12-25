@@ -4,8 +4,13 @@ on:
   push:
     branches: [feat/windows-check]
 
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: 3
+
 jobs:
-  probe:
+  # The update of a running plugin on Windows: an older release first, then
+  # `bb plugin update` to the newest one.
+  update:
     runs-on: windows-latest
     timeout-minutes: 30
     permissions:
@@ -21,25 +26,70 @@ jobs:
         run: |
           version=$(node -p "require('./dict/source/meta.json').bbApp")
           prefix="$RUNNER_TEMP/bb-app"
-          start=$(date +%s)
           npm install -g --prefix "$prefix" "bb-app@$version" --no-audit --no-fund
-          echo "installed in $(( $(date +%s) - start )) s"
-          ls "$prefix" "$prefix/node_modules/bb-app"
           echo "dir=$prefix/node_modules/bb-app" >> "$GITHUB_OUTPUT"
-      - name: Check on native Windows
+      - name: Update the running plugin
         shell: bash
         env:
           BB_APP: ${{ steps.bb.outputs.dir }}
-          SOURCE: git:https://github.com/${{ github.repository }}.git@${{ github.sha }}
-        run: node tools/windows-check.mjs --bb-app "$BB_APP" --source "$SOURCE" --out windows-check --work "$RUNNER_TEMP/bb-check"
+          SOURCE: git:https://github.com/${{ github.repository }}.git@semver:0.12.133
+        run: node tools/windows-check.mjs --bb-app "$BB_APP" --source "$SOURCE" --update-range ">=0.2.0" --out windows-check --work "$RUNNER_TEMP/bb-check"
       - if: always()
         shell: bash
         run: cat windows-check/summary.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: windows-probe
-          path: |
-            windows-check/
-            ${{ runner.temp }}/bb-check/data/logs/
+          name: windows-update
+          path: windows-check/
+          if-no-files-found: ignore
+
+  # The live check's screens and the machine's values, the same on Windows
+  # and on Linux, to compare.
+  screens:
+    name: screens (${{ matrix.os }}, ${{ matrix.locale }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        locale: [ru, de, ja, ko, zh-CN, zh-TW]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install the CJK font
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/cjk-font
+      - name: Install bb-app
+        id: bb
+        shell: bash
+        run: |
+          version=$(node -p "require('./dict/source/meta.json').bbApp")
+          prefix="$RUNNER_TEMP/bb-app"
+          npm install -g --prefix "$prefix" "bb-app@$version" --no-audit --no-fund
+          dir="$prefix/node_modules/bb-app"
+          [ -d "$dir" ] || dir="$prefix/lib/node_modules/bb-app"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+      - name: Screens and values
+        shell: bash
+        env:
+          BB_APP: ${{ steps.bb.outputs.dir }}
+          SOURCE: git:https://github.com/${{ github.repository }}.git@${{ github.sha }}
+          LOCALE: ${{ matrix.locale }}
+        run: node tools/windows-check.mjs --bb-app "$BB_APP" --source "$SOURCE" --locale "$LOCALE" --values --screens --out windows-check --work "$RUNNER_TEMP/bb-check"
+      - if: always()
+        shell: bash
+        run: cat windows-check/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-${{ runner.os }}-${{ matrix.locale }}
+          path: windows-check/
           if-no-files-found: ignore
