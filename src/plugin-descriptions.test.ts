@@ -167,6 +167,27 @@ describe.each(REGISTRY)("a third-party plugin's description in %s (#391)", (loca
     expect(hint("other", "title")).toBe(translated(OTHER));
   });
 
+  it("keeps a short description as written too: a catalog description may be a few words", () => {
+    // 15 and 14 characters, below the length that tells a plugin by its
+    // description (`MIN_DESCRIPTION_LENGTH`); a template and the entry
+    // without the mark read them in every language.
+    const SHORT_TEMPLATE = "Sign in to ACME";
+    const SHORT_MARK = "Open settings!";
+    expect(SHORT_TEMPLATE.length).toBeLessThan(MIN_DESCRIPTION_LENGTH);
+    expect(translated(SHORT_TEMPLATE)).not.toBeNull();
+    expect(translated(SHORT_MARK)).not.toBeNull();
+    start(
+      card("template", NAME, SHORT_TEMPLATE) +
+        card("mark", NAME, SHORT_MARK) +
+        `<p data-plugin-summary id="summary" title="${escape(SHORT_TEMPLATE)}">${escape(SHORT_MARK)}</p>`,
+      [SHORT_TEMPLATE, SHORT_MARK],
+    );
+    expect(text("template-description")).toBe(SHORT_TEMPLATE);
+    expect(text("mark-description")).toBe(SHORT_MARK);
+    expect(text("summary")).toBe(SHORT_MARK);
+    expect(hint("summary", "title")).toBe(SHORT_TEMPLATE);
+  });
+
   it("lets the user's own entry of the whole description win", () => {
     start(card("card", NAME, READ_IN_PART), DESCRIPTIONS, { [READ_IN_PART]: "Mine" });
     expect(text("card-description")).toBe("Mine");
@@ -191,10 +212,11 @@ describe.each(REGISTRY)("a third-party plugin's description in %s (#391)", (loca
 });
 
 describe("compilePluginNames with descriptions (#391)", () => {
-  it("knows the descriptions it was given, normalized, and none too short to be one", () => {
-    const rules = compilePluginNames([], undefined, [`  ${READ_IN_PART.replace(" ", "\u00a0 ")}`, "Too short."]);
+  it("knows the descriptions it was given, normalized, however short, and no empty one", () => {
+    const rules = compilePluginNames([], undefined, [`  ${READ_IN_PART.replace(" ", "\u00a0 ")}`, "Short one.", " "]);
     expect(rules?.describes(READ_IN_PART)).toBe(true);
-    expect(rules?.describes("Too short.")).toBe(false);
+    expect(rules?.describes("Short one.")).toBe(true);
+    expect(rules?.describes("")).toBe(false);
     expect(rules?.size).toBe(0);
     expect(rules?.has(READ_IN_PART)).toBe(false);
   });

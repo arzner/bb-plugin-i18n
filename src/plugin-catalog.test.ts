@@ -235,10 +235,27 @@ describe("third-party descriptions (#391)", () => {
           listed({ pluginId: "again", displayName: "Again", description: READ_IN_PART }),
           listed({ pluginId: "memory", displayName: "Memory", description: "Durable memory for agents.", marketplace: BB_MARKETPLACE }),
           listed({ pluginId: "tasks", displayName: "Tasks", description: "Plan and track work in BB.", source: "builtin:tasks" }),
-          listed({ pluginId: "short", displayName: "Short", description: "Too short." }),
+          listed({ pluginId: "short", displayName: "Short", description: "Short one." }),
+          listed({ pluginId: "blank", displayName: "Blank", description: "  " }),
         ],
       ),
-    ).toEqual([DESCRIPTION, READ_IN_PART]);
+    ).toEqual([DESCRIPTION, "Short one.", READ_IN_PART]);
+  });
+
+  it("leave out one of bb's strings: bb's own label of the same words stays bb's", () => {
+    // Codex's sign-in button and a sign-in error are bb's strings that a
+    // template or the entry without the mark reads in some languages.
+    const bb = new Set(["Sign in to Codex", "The sign-in did not finish."]);
+    expect(
+      thirdPartyDescriptions(
+        [installed({ id: "codex-login", description: "Sign in  to Codex" })],
+        [
+          listed({ pluginId: "sign-in", displayName: "Sign-in", description: "The sign-in did not finish." }),
+          listed({ pluginId: "acme", displayName: "ACME", description: "Sign in to ACME" }),
+        ],
+        bb,
+      ),
+    ).toEqual(["Sign in to ACME"]);
   });
 
   it("leave out what one of bb's own plugins says too: a copy of its description is bb's words", () => {
@@ -305,6 +322,28 @@ describe("the catalog of names", () => {
     const texts = await catalog.texts();
     expect(texts.descriptions).toEqual([READ_IN_PART]);
     expect(texts.names.map(({ name }) => name)).toEqual([label]);
+  });
+
+  it("sends none of bb's strings: a description that is one stays translated where bb shows it", async () => {
+    const source = fakeSource();
+    source.catalog = [
+      listed({ pluginId: "codex-login", displayName: "Codex Login", description: "Sign in to Codex" }),
+      listed({ pluginId: "sign-in", displayName: "Sign-in", description: "The sign-in did not finish." }),
+      listed({ pluginId: "acme-login", displayName: "ACME Login", description: "Sign in to ACME" }),
+    ];
+    const catalog = new PluginNameCatalog(source);
+    expect((await catalog.texts()).descriptions).toEqual(["Sign in to ACME"]);
+  });
+
+  it("reads a stale list once for calls that come together", async () => {
+    const source = fakeSource();
+    let now = 0;
+    const catalog = new PluginNameCatalog(source, { maxAgeMs: 1000, now: () => now });
+    await catalog.texts();
+    expect(source.reads).toBe(1);
+    now = 1001;
+    await Promise.all([catalog.texts(), catalog.texts(), catalog.names()]);
+    expect(source.reads).toBe(2);
   });
 
   it("keeps a changed list when announcing it fails, and says so", async () => {

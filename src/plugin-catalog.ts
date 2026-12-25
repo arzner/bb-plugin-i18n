@@ -18,7 +18,7 @@
  * Server only.
  */
 
-import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
+import { bbStrings, contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import {
   MAX_DESCRIPTION_LENGTH,
   MAX_DESCRIPTIONS_PER_NAME,
@@ -152,6 +152,14 @@ export function translatableDescriptions(descriptions: readonly string[]): strin
     .slice(0, MAX_PLUGIN_DESCRIPTIONS);
 }
 
+let bbKeys: ReadonlySet<string> | null = null;
+
+/** bb's strings normalized like keys: a description that is one stays bb's (#391). */
+function bbStringKeys(): ReadonlySet<string> {
+  bbKeys ??= new Set([...bbStrings()].map(normalizeKey));
+  return bbKeys;
+}
+
 /** The names and descriptions the window keeps as written. */
 export interface ThirdPartyTexts {
   readonly names: readonly PluginNameEntry[];
@@ -214,7 +222,9 @@ export class PluginNameCatalog {
   /** The names with the descriptions (`translatableDescriptions`), read as `names` reads them. */
   async texts(): Promise<ThirdPartyTexts> {
     const now = this.options.now ?? Date.now;
-    if (now() > this.staleAt) await this.refresh();
+    // A read already under way answers this call too: concurrent calls on a
+    // stale list cost one read, not one more after it.
+    if (now() > this.staleAt) await (this.running ?? this.refresh());
     if (this.installed === null && this.catalog === null) throw new Error("bb has not listed its plugins yet");
     return this.current ?? { names: [], descriptions: [] };
   }
@@ -264,7 +274,7 @@ export class PluginNameCatalog {
     const entries = this.catalog ?? [];
     const next: ThirdPartyTexts = {
       names: translatableNames(collectPluginNames(plugins, entries)),
-      descriptions: translatableDescriptions(thirdPartyDescriptions(plugins, entries)),
+      descriptions: translatableDescriptions(thirdPartyDescriptions(plugins, entries, bbStringKeys())),
     };
     const serialized = JSON.stringify(next);
     const first = this.current === null;

@@ -1428,9 +1428,20 @@ let bbAppStrings = null;
 
 function readThirdParty() {
   if (!bb) return;
+  bbAppStrings ??= new Set(
+    readFileSync(join(root, "dict", "source", "bb-app.jsonl"), "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line).en.replace(/\s+/g, " ").trim()),
+  );
   let texts;
   try {
-    texts = thirdPartyTexts(bbJson(["plugin", "list"]), bbJson(["plugin", "search", ""]), thirdPartyDescriptions);
+    texts = thirdPartyTexts(
+      bbJson(["plugin", "list"]),
+      bbJson(["plugin", "search", ""]),
+      thirdPartyDescriptions,
+      bbAppStrings,
+    );
   } catch (error) {
     problem(`third-party plugins' descriptions not read, they count on the screens: ${failureOf(error)}`);
     return;
@@ -1439,12 +1450,6 @@ function readThirdParty() {
   for (const text of texts) thirdParty.add(text);
   if (thirdParty.size !== before) log(`third-party plugins' descriptions not counted: ${thirdParty.size}`);
   // A dictionary entry for one of them came back (#391, docs/RELEASE.md).
-  bbAppStrings ??= new Set(
-    readFileSync(join(root, "dict", "source", "bb-app.jsonl"), "utf8")
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => JSON.parse(line).en.replace(/\s+/g, " ").trim()),
-  );
   for (const { code, text } of strayDescriptions(dictionaries, [...thirdParty], bbAppStrings)) {
     if (straysReported.has(`${code}\n${text}`)) continue;
     straysReported.add(`${code}\n${text}`);

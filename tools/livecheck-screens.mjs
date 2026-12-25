@@ -2416,16 +2416,18 @@ export const OWN_PLUGIN_ID = "i18n";
  * that holds one.
  * `thirdPartyDescriptions` is src/plugin-names.ts's, the plugin's own rule
  * of what is bb's and what is a third party's. The plugin's own
- * description is left out: its dictionaries translate it on purpose.
+ * description is left out: its dictionaries translate it on purpose. So is
+ * one of bb's strings (`bbStrings`, normalized): bb's own label of the same
+ * words still counts.
  */
-export function thirdPartyTexts(installed, catalog, thirdPartyDescriptions) {
+export function thirdPartyTexts(installed, catalog, thirdPartyDescriptions, bbStrings = new Set()) {
   const listOf = (value, key) => (Array.isArray(value) ? value : Array.isArray(value?.[key]) ? value[key] : []);
   const plugins = listOf(installed, "plugins").filter((plugin) => plugin?.id !== OWN_PLUGIN_ID);
   const entries = listOf(catalog, "results")
     .filter((entry) => entry !== null && typeof entry === "object")
     .map((entry) => ({ ...entry, pluginId: entry.pluginId ?? entry.id }))
     .filter((entry) => entry.pluginId !== OWN_PLUGIN_ID);
-  return thirdPartyDescriptions(plugins, entries);
+  return thirdPartyDescriptions(plugins, entries, bbStrings);
 }
 
 /**

@@ -857,8 +857,11 @@ card, row and page), but the catalog does, and a whole sentence of an
 author's is no label of bb's. Two kinds of descriptions stay translated,
 because a dictionary holds them whole: one of bb's own strings (a third
 party may copy the description of the bb plugin it builds on, as a copy of
-bb's GitHub plugin does), and this plugin's own description. Your own
-entry for a description wins, as always.
+bb's GitHub plugin does), and this plugin's own description. A
+description that is one of bb's strings word for word ("Sign in to
+Codex") is not sent either, so bb's own label of those words stays
+translated. A description counts however short it is. Your own entry for
+a description wins, as always.
 
 The [live check](docs/RELEASE.md) reads the third-party descriptions from
 its bb's catalog and does not count them, so the coverage of the plugin
@@ -3602,7 +3605,9 @@ section.
   window that has no list cached yet, a template of bb's may read it as
   before. A third-party description that is also one of bb's own strings,
   word for word, is translated, also on its own card (see [A third-party
-  plugin's description](#a-third-party-plugins-description)).
+  plugin's description](#a-third-party-plugins-description)). One that is
+  word for word a label bb composes from a template rather than one of the
+  strings of its snapshot keeps that label English wherever bb shows it.
 - A machine's lifecycle message with a value in it (`Machine resume
   failed: <error>`, `Needs recovery: <error>`, the machine provider's
   failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,

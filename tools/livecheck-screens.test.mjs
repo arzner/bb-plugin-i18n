@@ -2315,6 +2315,12 @@ describe("third-party plugins' descriptions on the check's bb (#391)", () => {
     ]);
   });
 
+  it("leave out one of bb's strings, so bb's own label of those words still counts", () => {
+    const codex = { results: [{ pluginId: "codex-login", displayName: "Codex Login", description: "Sign in to Codex", marketplace: "bb-community" }] };
+    expect(thirdPartyTexts([], codex, thirdPartyDescriptions)).toEqual(["Sign in to Codex"]);
+    expect(thirdPartyTexts([], codex, thirdPartyDescriptions, new Set(["Sign in to Codex"]))).toEqual([]);
+  });
+
   it("read bare lists too, and nothing from what holds none", () => {
     expect(thirdPartyTexts(installed.plugins, catalog.results, thirdPartyDescriptions)).toHaveLength(3);
     expect(thirdPartyTexts(null, { error: "down" }, thirdPartyDescriptions)).toEqual([]);

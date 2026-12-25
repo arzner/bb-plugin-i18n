@@ -21,9 +21,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   catalog, as it finds the plugin names, and sends them with the names
   (`pluginNames`, cached like them); the window keeps a whole text or hint
   that is one of them as written, where a template or the entry of the
-  text without its trailing mark would read it. bb's markup does not tell
-  a third party's card from one of bb's plugins; the catalog does. `bb
-  i18n translate` says so ("plugin description:").
+  text without its trailing mark would read it, however short. None that
+  is one of bb's strings is sent: a plugin described as "Sign in to Codex"
+  leaves bb's own button translated. bb's markup does not tell a third
+  party's card from one of bb's plugins; the catalog does. `bb i18n
+  translate` says so ("plugin description:").
 - The live check reads the third-party descriptions from its bb's catalog
   and does not count them, as it does a plugin's overview, and reports a
   dictionary entry for one as a problem. The glossaries and

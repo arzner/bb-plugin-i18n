@@ -158,14 +158,17 @@ export function isBbListing(entry: CatalogEntry): boolean {
 
 /**
  * The descriptions of the third-party plugins among `installed` and
- * `catalog`, normalized and sorted: those long enough to be a plugin's own
- * words (`MIN_DESCRIPTION_LENGTH`), and none that one of bb's own plugins
- * has too (a third-party plugin may copy the description of the bb plugin it
- * extends; those words are bb's).
+ * `catalog`, normalized and sorted, however short (a catalog description
+ * may be one word). None that one of bb's own plugins has too (a
+ * third-party plugin may copy the description of the bb plugin it extends;
+ * those words are bb's), and none that is one of bb's strings
+ * (`bbStrings`, normalized like keys): "Sign in to Codex" as a plugin's
+ * description must not keep bb's own button English.
  */
 export function thirdPartyDescriptions(
   installed: readonly InstalledPlugin[],
   catalog: readonly CatalogEntry[],
+  bbStrings: ReadonlySet<string> = new Set(),
 ): string[] {
   const bbs = new Set<string>();
   const theirs = new Set<string>();
@@ -175,7 +178,7 @@ export function thirdPartyDescriptions(
   for (const plugin of installed) add(isBbPlugin(plugin) ? bbs : theirs, plugin.description);
   for (const entry of catalog) add(isBbListing(entry) ? bbs : theirs, entry.description);
   return [...theirs]
-    .filter((text) => text.length >= MIN_DESCRIPTION_LENGTH && text.length <= MAX_DESCRIPTION_LENGTH && !bbs.has(text))
+    .filter((text) => text.length > 0 && text.length <= MAX_DESCRIPTION_LENGTH && !bbs.has(text) && !bbStrings.has(text))
     .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
 }
 
@@ -237,7 +240,7 @@ export function compilePluginNames(
   const described = new Set<string>();
   for (const description of descriptions) {
     const text = normalizeKey(description);
-    if (text.length >= MIN_DESCRIPTION_LENGTH) described.add(text);
+    if (text.length > 0) described.add(text);
   }
   if (byName.size === 0 && described.size === 0) return null;
   return {

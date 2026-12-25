@@ -254,7 +254,7 @@ export function explain(
   const names = compilePluginNames(pluginNames, overrides, pluginDescriptions);
   const read = resolveValue(dictionary, text, templates);
   // A third-party plugin's description that a template or the entry without
-  // its mark would read stays as written (the translator's `keepsDescription`).
+  // its mark would read stays as written (the translator's `keptThirdParty`).
   const described =
     read.output !== null &&
     (read.via === "template" || read.via === "punctuation") &&
@@ -340,8 +340,9 @@ export function explain(
   };
   if (resolution.via === undefined) return { ...base, source: null, keptEnglish: false };
 
-  // An entry that maps a label to itself (or to nothing) keeps it English.
-  const keptEnglish = resolution.output === null;
+  // An entry that maps a label to itself (or to nothing) keeps it English;
+  // a kept description (`pluginDescription`) has a translation, held back.
+  const keptEnglish = read.output === null;
 
   if (resolution.via === "template") {
     return {
@@ -689,6 +690,8 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
     lines.push(`translation: no entry outside the places under ${places}, bb shows the text unchanged`);
   } else if (explanation.source === null) {
     lines.push("translation: no entry, bb shows the text unchanged");
+  } else if (explanation.pluginDescription === true) {
+    lines.push("translation: none, a third-party plugin's description reads as written");
   } else if (explanation.keptEnglish) {
     lines.push("translation: none, the entry keeps it English (value equals key)");
   } else {

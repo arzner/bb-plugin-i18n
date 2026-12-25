@@ -897,8 +897,11 @@ describe("descriptions of third-party plugins (#391)", () => {
     const { harness } = await loadWithPlugins({ installed: [], catalog });
     const text = await harness.behavior.runCli(["translate", "--locale", locale, READ_IN_PART]);
     expect(text.stdout).toContain("plugin description: a third-party plugin's description, shown as its author wrote it");
+    expect(text.stdout).toContain("translation: none, a third-party plugin's description reads as written");
+    // The template's value is not its key: nothing "keeps it English" but the rule.
+    expect(text.stdout).not.toContain("value equals key");
     const json = JSON.parse((await harness.behavior.runCli(["translate", "--locale", locale, READ_IN_PART, "--json"])).stdout ?? "");
-    expect(json).toMatchObject({ translation: null, pluginDescription: true });
+    expect(json).toMatchObject({ translation: null, pluginDescription: true, keptEnglish: false });
     const words = JSON.parse((await harness.behavior.runCli(["translate", "--locale", locale, BB_WORDS, "--json"])).stdout ?? "");
     expect(words.translation).not.toBeNull();
     expect(words).not.toHaveProperty("pluginDescription");
