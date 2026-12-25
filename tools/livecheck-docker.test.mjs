@@ -190,7 +190,7 @@ describe("bb's plugin build toolchain in the image (#425)", () => {
   it("is installed by tools/livecheck-toolchain.mjs into LIVECHECK_TOOLCHAINS, after bb-app and before the plugin's dependencies", () => {
     const at = (text) => dockerfile.indexOf(text);
     expect(dockerfile).toContain("ENV LIVECHECK_TOOLCHAINS=/opt/livecheck/toolchains");
-    expect(dockerfile).toContain("COPY tools/livecheck-toolchain.mjs /opt/livecheck/tools/livecheck-toolchain.mjs");
+    expect(dockerfile).toContain("COPY tools/livecheck-toolchain.mjs tools/livecheck-lock.mjs /opt/livecheck/tools/");
     expect(dockerfile).toMatch(/node \/opt\/livecheck\/tools\/livecheck-toolchain\.mjs --bb-app "\$\(npm root -g\)\/bb-app" \|\| status=\$\?/);
     // A bb the seed does not know (exit code 3) still builds; a failed install does not.
     expect(dockerfile).toContain('[ "$status" = 0 ] || [ "$status" = 3 ]');
@@ -208,10 +208,16 @@ describe("bb's plugin build toolchain in the image (#425)", () => {
     expect(dockerfile).toMatch(/bash \/opt\/livecheck\/retry\.sh \d+ npm ci /);
   });
 
-  it("needs nothing but Node's own modules, as the image runs it before npm ci", () => {
-    const source = read("tools/livecheck-toolchain.mjs");
-    const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]);
+  it("needs nothing but Node's own modules and its lock, as the image runs it before npm ci", () => {
+    const importsOf = (path) => [...read(path).matchAll(/^import [^;]* from "([^"]+)";$/gm)].map((match) => match[1]);
+    const imports = importsOf("tools/livecheck-toolchain.mjs");
     expect(imports.length).toBeGreaterThan(0);
-    for (const name of imports) expect(name).toMatch(/^node:/);
+    expect(imports.filter((name) => !name.startsWith("node:"))).toEqual(["./livecheck-lock.mjs"]);
+    const lock = importsOf("tools/livecheck-lock.mjs");
+    expect(lock.length).toBeGreaterThan(0);
+    for (const name of lock) expect(name).toMatch(/^node:/);
+    // The image copies both, and the build context lets both in.
+    expect(dockerfile).toContain("COPY tools/livecheck-toolchain.mjs tools/livecheck-lock.mjs /opt/livecheck/tools/");
+    expect(read("docker/livecheck/Dockerfile.dockerignore").split("\n")).toContain("!tools/livecheck-lock.mjs");
   });
 });

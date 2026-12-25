@@ -3,7 +3,8 @@
 #
 # Build context: the repository root; Dockerfile.dockerignore next to this file
 # limits it to package.json, package-lock.json, the CJK font's pin, CI's
-# retry script, tools/livecheck-toolchain.mjs and the entrypoint.
+# retry script, tools/livecheck-toolchain.mjs with its lock (tools/livecheck-lock.mjs)
+# and the entrypoint.
 #
 # Layers, from the one that changes least:
 #   1. Debian and Google Chrome (shared by every tag);
@@ -92,7 +93,7 @@ RUN set -eux; \
 # while the check runs. A bb whose toolchain code the script was not checked
 # against gets none (exit code 3); its runs download the toolchain as before.
 ENV LIVECHECK_TOOLCHAINS=/opt/livecheck/toolchains
-COPY tools/livecheck-toolchain.mjs /opt/livecheck/tools/livecheck-toolchain.mjs
+COPY tools/livecheck-toolchain.mjs tools/livecheck-lock.mjs /opt/livecheck/tools/
 RUN set -eux; \
     status=0; \
     node /opt/livecheck/tools/livecheck-toolchain.mjs --bb-app "$(npm root -g)/bb-app" || status=$?; \

@@ -39,8 +39,8 @@
  *   pinned package lies in the toolchain itself and loads, its native binary
  *   for this platform included, and esbuild's binary runs (an npm that lost
  *   an optional platform package exits 0, #347). One in the cache that
- *   fails is installed again, under a lock of its own (two runs never
- *   repair one at once); the copy in the data directory is checked again,
+ *   fails is installed again, under a lock of its own (`withLock`: two
+ *   runs never repair one at once); the copy in the data directory is checked again,
  *   where bb will read it, and taken away when it fails.
  * - The install is npm's, with a time limit per try, three tries and a time
  *   for all of them (`EAI_AGAIN` is no error npm retries itself), into a
@@ -66,8 +66,9 @@
  * `LIVECHECK_TOOLCHAIN_SEED=off` turns the seed off for a live check (CI's
  * action sets it after an install that failed: the run does not try again).
  *
- * Node's built-in modules only: the Docker image runs it before the
- * plugin's dependencies are installed.
+ * Node's built-in modules only, and tools/livecheck-lock.mjs (which has
+ * only those too; the image copies both): the Docker image runs it before
+ * the plugin's dependencies are installed.
  */
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
@@ -86,6 +87,8 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+
+import { withFileLock } from "./livecheck-lock.mjs";
 
 /** bb-app's server bundle, which builds the plugins it installs. */
 export const SERVER_BUNDLE = join("server", "dist", "start-server.js");
@@ -492,111 +495,21 @@ const sleep = (ms, abort = null) =>
     abort?.addEventListener("abort", onAbort, { once: true });
   });
 
-/** Whether the process `pid` is gone. */
-function gone(pid) {
-  try {
-    process.kill(pid, 0);
-    return false;
-  } catch (error) {
-    return error.code === "ESRCH";
-  }
-}
-
-/** How long a lock is held at most before it counts as left by a killed run. */
-const LOCK_STALE_MS = 30 * 60000;
-
-/** The holder of a lock directory: `{ token, pid }`, null without one (yet). */
-function holderOf(lock) {
-  try {
-    const token = readFileSync(join(lock, "owner"), "utf8").trim();
-    return { token, pid: Number(token.split(" ")[0]) };
-  } catch {
-    return null;
-  }
-}
-
-/** How long ago `path` changed, ms; Infinity when it is gone. */
-function ageOf(path) {
-  try {
-    return Date.now() - statSync(path).mtimeMs;
-  } catch {
-    return Infinity;
-  }
-}
-
 /**
- * Runs `action` holding the lock of the toolchain `name` in `root` (the
- * directory `.<name>.lock`, made atomically, its `owner` the holder's pid
- * and a token of its own): two runs never repair or install one toolchain
- * at once. Waits until `deadline` (ms since the epoch), or until `abort`
- * fires. A lock whose holder is gone, one older than LOCK_STALE_MS, or one
- * without a holder after a minute is taken over, under a second lock
- * (`.<name>.lock.takeover`) and only while it is still the one found
- * stale: two runs never both take one over. Only its own holder removes a
- * lock.
+ * Runs `action` holding the lock of the toolchain `name` in `root`: the
+ * file `.<name>.lock` (`withFileLock` of tools/livecheck-lock.mjs), so
+ * that two runs never repair or install one toolchain at once. Waits until
+ * `deadline` (ms since the epoch), or until `abort` fires. Takes a lock
+ * over only from a run of the check whose process is gone; anything else
+ * at its path (a link, a directory: a lock of the check before #487 was
+ * one) is never removed and keeps it held until the deadline, which ends
+ * in an error that names it (the run then downloads its toolchain as
+ * before). Only its own holder lets a lock go.
  */
-export async function withLock(root, name, deadline, action, { abort = null } = {}) {
-  const lock = join(root, `.${name}.lock`);
-  const takeover = `${lock}.takeover`;
-  const token = `${process.pid} ${randomUUID()}`;
+export async function withLock(root, name, deadline, action, { abort = null, runs } = {}) {
+  if (abort?.aborted) throw aborted();
   mkdirSync(root, { recursive: true });
-  const take = () => {
-    try {
-      mkdirSync(lock);
-    } catch (error) {
-      if (error.code === "EEXIST") return false;
-      throw error;
-    }
-    writeFileSync(join(lock, "owner"), `${token}\n`);
-    return true;
-  };
-  for (;;) {
-    if (abort?.aborted) throw aborted();
-    if (take()) break;
-    const seen = holderOf(lock);
-    // Gone in between (its holder let it go): take it the usual way.
-    if (!existsSync(lock)) continue;
-    // A holder that is gone, a lock older than any run holds one, or one
-    // whose holder never wrote itself in (killed in between).
-    const staleNow = (holder) =>
-      holder
-        ? ageOf(lock) > LOCK_STALE_MS || (Number.isInteger(holder.pid) && holder.pid > 0 && gone(holder.pid))
-        : existsSync(lock) && ageOf(lock) > 60000;
-    const stale = staleNow(seen);
-    if (stale) {
-      let mine = false;
-      try {
-        mkdirSync(takeover);
-        mine = true;
-      } catch (error) {
-        if (error.code !== "EEXIST") throw error;
-        // One left by a run killed in its moment there.
-        if (ageOf(takeover) > 10000) rmSync(takeover, { recursive: true, force: true });
-      }
-      if (mine) {
-        try {
-          // Still the lock found stale: the same holder, stale still (a
-          // lock just taken anew has no holder yet and is not old).
-          const now = holderOf(lock);
-          if ((now?.token ?? null) === (seen?.token ?? null) && staleNow(now)) {
-            rmSync(lock, { recursive: true, force: true });
-            if (take()) break;
-          }
-        } finally {
-          rmSync(takeover, { recursive: true, force: true });
-        }
-      }
-      await sleep(100, abort);
-      continue;
-    }
-    if (Date.now() > deadline) throw new Error(`another run holds ${lock}`);
-    await sleep(500, abort);
-  }
-  try {
-    return await action();
-  } finally {
-    if (holderOf(lock)?.token === token) rmSync(lock, { recursive: true, force: true });
-  }
+  return withFileLock(join(root, `.${name}.lock`), deadline, action, { runs, wait: (ms) => sleep(ms, abort) });
 }
 
 /**

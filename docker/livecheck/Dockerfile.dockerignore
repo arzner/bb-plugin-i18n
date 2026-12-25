@@ -6,4 +6,5 @@
 !.github/actions/cjk-font/fonts-noto-cjk.env
 !.github/scripts/retry.sh
 !tools/livecheck-toolchain.mjs
+!tools/livecheck-lock.mjs
 !docker/livecheck/entrypoint.sh

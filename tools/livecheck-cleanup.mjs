@@ -68,7 +68,11 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { TOOL, alive, parseStat, procStat, runs, startOf } from "./livecheck-lock.mjs";
 import { LIVE_PORTS } from "./livecheck-report.mjs";
+
+/** What a MARKER names as its maker (TOOL): a file of that name made by anything else is no marker. */
+export { TOOL, alive, parseStat, procStat, runs, startOf };
 
 /** The temp directory of a bare-host run. */
 export const WORK_PREFIX = "bb-livecheck-";
@@ -76,8 +80,6 @@ export const WORK_PREFIX = "bb-livecheck-";
 export const BUILD_PREFIX = "livecheck-docker-";
 /** The file in a run's directory that says which run made it. */
 export const MARKER = "livecheck.json";
-/** What a MARKER names as its maker: a file of that name made by anything else is no marker. */
-export const TOOL = "bb-plugin-i18n live check";
 /** Set in the throwaway bb's environment to its run's directory: its processes inherit it. */
 export const RUN_ENV = "LIVECHECK_RUN";
 /** How long a leftover stays untouched before it may go: a day. */
@@ -196,41 +198,6 @@ export function parsePs(output) {
   return processes;
 }
 
-/**
- * The fields of /proc/<pid>/stat this needs: parent, process group, start
- * time (clock ticks after boot: with the pid, which process it is) and
- * state. The command name in it may hold spaces and parentheses.
- */
-export function parseStat(text) {
-  const fields = text.slice(text.lastIndexOf(")") + 2).split(" ");
-  return { state: fields[0], ppid: Number(fields[1]), pgrp: Number(fields[2]), start: fields[19] ?? null };
-}
-
-/**
- * /proc/<pid>/stat of a process; null when it is gone or a zombie. Throws
- * when it is there but cannot be read: whether it runs is then unknown.
- */
-export function procStat(pid, proc = "/proc") {
-  let text;
-  try {
-    text = readFileSync(join(proc, String(pid), "stat"), "utf8");
-  } catch (error) {
-    if (gone(error)) return null;
-    throw error;
-  }
-  const stat = parseStat(text);
-  return stat.state === "Z" ? null : stat;
-}
-
-/** The start time of a process (/proc), so that a reused pid is told apart; null when unknown. */
-export function startOf(pid, proc = "/proc") {
-  try {
-    return procStat(pid, proc)?.start ?? null;
-  } catch {
-    return null;
-  }
-}
-
 /** Whether `/proc/<name>` belongs to another user: what of it cannot be read is then no surprise. */
 function othersProcess(proc, name) {
   try {
@@ -337,35 +304,6 @@ export function familyOf(processes, leader, start = null) {
  * callback (one turn would only reach that turn's check phase).
  */
 export const signalsHandled = () => new Promise((resolve) => setImmediate(() => setImmediate(resolve)));
-
-/** Whether a process with this pid exists (one of another user counts too). */
-export function alive(pid) {
-  if (!Number.isInteger(pid) || pid <= 0) return false;
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error.code === "EPERM";
-  }
-}
-
-/**
- * Whether the process `pid` still runs: not a zombie, and (when `start` is
- * known) not another process with its pid. Where /proc cannot tell (not
- * Linux), whether the pid exists; where it cannot be read, it counts as
- * running.
- */
-export function runs(pid, start = null, { proc = "/proc", platform = process.platform } = {}) {
-  if (!Number.isInteger(pid) || pid <= 0) return false;
-  if (platform !== "linux") return alive(pid);
-  let stat;
-  try {
-    stat = procStat(pid, proc);
-  } catch {
-    return true;
-  }
-  return Boolean(stat) && (start === null || start === undefined || stat.start === String(start));
-}
 
 /**
  * Whether any process is left in the process group `pgid`, its leader gone

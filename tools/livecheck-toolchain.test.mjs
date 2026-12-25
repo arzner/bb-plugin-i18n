@@ -11,6 +11,8 @@ import {
   renameSync,
   rmSync,
   statSync,
+  symlinkSync,
+  lutimesSync,
   utimesSync,
   writeFileSync,
 } from "node:fs";
@@ -41,6 +43,7 @@ import {
   toolchainSpec,
   verify,
 } from "./livecheck-toolchain.mjs";
+import { TOOL } from "./livecheck-lock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = join(root, "tools", "livecheck-toolchain.mjs");
@@ -384,11 +387,22 @@ describe("prepare, verify and seed", () => {
     expect(readdirSync(cache)).toEqual([spec.name]);
   }, 30000);
 
+  /** A lock file of the check's at `.<name>.lock` in `cache`, held by `pid`. */
+  const lockOf = (cache, pid, token = "0000000000000001") => {
+    mkdirSync(cache, { recursive: true });
+    const lock = join(cache, `.${spec.name}.lock`);
+    writeFileSync(lock, `${JSON.stringify({ tool: TOOL, pid, start: null, token })}\n`);
+    return lock;
+  };
+  /** Sets the time of `path` (not followed) to `ms` ago. */
+  const age = (path, ms) => {
+    const then = new Date(Date.now() - ms);
+    lutimesSync(path, then, then);
+  };
+
   it("lets one run take over a stale lock while another waits, and each removes only its own", async () => {
     const cache = join(work, "cache");
-    const lock = join(cache, `.${spec.name}.lock`);
-    mkdirSync(lock, { recursive: true });
-    writeFileSync(join(lock, "owner"), `${2 ** 30} gone\n`);
+    const lock = lockOf(cache, 2 ** 30);
     const inside = [];
     let overlap = false;
     const hold = (label) => async () => {
@@ -403,20 +417,101 @@ describe("prepare, verify and seed", () => {
     expect(overlap).toBe(false);
     expect(readdirSync(cache)).toEqual([]);
     // A lock another run holds now stays when this one's action ends.
-    const other = join(lock, "owner");
+    const other = `${JSON.stringify({ tool: TOOL, pid: process.pid, start: null, token: "0000000000000002" })}\n`;
     await withLock(cache, spec.name, deadline, async () => {
-      writeFileSync(other, `${process.pid} someone-else\n`);
+      rmSync(lock);
+      writeFileSync(lock, other);
     });
-    expect(readFileSync(other, "utf8")).toBe(`${process.pid} someone-else\n`);
+    expect(readFileSync(lock, "utf8")).toBe(other);
   }, 20000);
 
   it("takes over the lock of a run that is gone", async () => {
     const cache = join(work, "cache");
-    mkdirSync(join(cache, `.${spec.name}.lock`), { recursive: true });
-    writeFileSync(join(cache, `.${spec.name}.lock`, "owner"), `${2 ** 30}\n`);
+    const lock = lockOf(cache, 2 ** 30);
     expect(await prepare(spec, cache, options())).toBe(join(cache, spec.name));
-    expect(existsSync(join(cache, `.${spec.name}.lock`))).toBe(false);
+    expect(existsSync(lock)).toBe(false);
   }, 20000);
+
+  it("waits for a holder that runs, however old its lock, and then says who holds it", async () => {
+    const cache = join(work, "cache");
+    const lock = lockOf(cache, process.pid, "0000000000000003");
+    age(lock, 24 * 60 * 60 * 1000);
+    await expect(withLock(cache, spec.name, Date.now() + 600, async () => "ran")).rejects.toMatchObject({
+      code: "EHELD",
+      message: `another run holds ${lock} (pid ${process.pid})`,
+    });
+    expect(JSON.parse(readFileSync(lock, "utf8")).token).toBe("0000000000000003");
+  });
+
+  // #487: a dangling link made the old lock (a directory) spin at full CPU.
+  it("waits at a dangling link at its path until the deadline, without spinning, and leaves it", async () => {
+    const cache = join(work, "cache");
+    mkdirSync(cache, { recursive: true });
+    const lock = join(cache, `.${spec.name}.lock`);
+    symlinkSync(join(cache, "nowhere"), lock);
+    age(lock, 24 * 60 * 60 * 1000);
+    let turns = 0;
+    const started = Date.now();
+    await expect(
+      withLock(cache, spec.name, started + 1200, async () => "ran", {
+        runs: () => {
+          turns += 1;
+          return false;
+        },
+      }),
+    ).rejects.toMatchObject({ code: "EHELD", message: expect.stringContaining(`${lock} is a link, not a lock of the live check`) });
+    expect(Date.now() - started).toBeGreaterThanOrEqual(1000);
+    // No holder to ask about: it never got as far as a takeover.
+    expect(turns).toBe(0);
+    expect(readlinkSync(lock)).toBe(join(cache, "nowhere"));
+    expect(readdirSync(cache)).toEqual([`.${spec.name}.lock`]);
+  });
+
+  // #487: the old lock removed whatever it found stale at its path, recursively.
+  it("never removes a directory at its path, an old lock of the check's of a run that is gone or anything else", async () => {
+    const cache = join(work, "cache");
+    const lock = join(cache, `.${spec.name}.lock`);
+    mkdirSync(lock, { recursive: true });
+    writeFileSync(join(lock, "owner"), `${2 ** 30} gone\n`);
+    writeFileSync(join(lock, "notes.txt"), "mine");
+    for (const path of [join(lock, "owner"), join(lock, "notes.txt"), lock]) age(path, 24 * 60 * 60 * 1000);
+    await expect(withLock(cache, spec.name, Date.now() + 600, async () => "ran")).rejects.toMatchObject({
+      code: "EHELD",
+      message: `${lock} is a directory, not a lock of the live check: it stays; remove it by hand once nothing uses it`,
+    });
+    expect(readFileSync(join(lock, "notes.txt"), "utf8")).toBe("mine");
+    expect(readFileSync(join(lock, "owner"), "utf8")).toBe(`${2 ** 30} gone\n`);
+    // prepare gives up the same way: the run downloads its toolchain as before.
+    await expect(prepare(spec, cache, { ...options(), budgetMs: 1000 })).rejects.toThrow(/is a directory, not a lock of the live check/);
+    expect(triesMade()).toBe(0);
+    // Another file, a holder of another tool's, a takeover left behind: each stays.
+    rmSync(lock, { recursive: true });
+    for (const text of ["notes\n", `${JSON.stringify({ tool: "another tool", pid: 2 ** 30, token: "0000000000000004" })}\n`]) {
+      writeFileSync(lock, text);
+      age(lock, 24 * 60 * 60 * 1000);
+      await expect(withLock(cache, spec.name, Date.now(), async () => "ran")).rejects.toMatchObject({ code: "EHELD" });
+      expect(readFileSync(lock, "utf8")).toBe(text);
+    }
+    lockOf(cache, 2 ** 30);
+    writeFileSync(`${lock}.takeover`, "1\n");
+    age(`${lock}.takeover`, 24 * 60 * 60 * 1000);
+    await expect(withLock(cache, spec.name, Date.now() + 600, async () => "ran")).rejects.toMatchObject({
+      code: "EHELD",
+      message: expect.stringContaining(`${lock}.takeover is there`),
+    });
+    expect(readdirSync(cache).sort()).toEqual([`.${spec.name}.lock`, `.${spec.name}.lock.takeover`]);
+  });
+
+  it("stops waiting when the run ends", async () => {
+    const cache = join(work, "cache");
+    const lock = lockOf(cache, process.pid, "0000000000000003");
+    const abort = new AbortController();
+    setTimeout(() => abort.abort(), 200);
+    const started = Date.now();
+    await expect(withLock(cache, spec.name, Date.now() + 60000, async () => "ran", { abort: abort.signal })).rejects.toMatchObject({ aborted: true });
+    expect(Date.now() - started).toBeLessThan(5000);
+    expect(existsSync(lock)).toBe(true);
+  });
 
   it("keeps all its tries within its time, and gives up when it runs out", async () => {
     const started = Date.now();
