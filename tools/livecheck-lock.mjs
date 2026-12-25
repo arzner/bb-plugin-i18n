@@ -119,7 +119,7 @@ const TOKEN = /^[0-9a-f]{16}$/;
  * The holder a lock file names: `{ tool, host, pid, start, token }`, null
  * when the path is no plain file of this user (a link is not followed), or
  * its text names no holder of this tool as `tryLock` writes one (a start
- * time of digits or none, a token of 16 hex digits, a host name or none:
+ * time of digits or null, a token of 16 hex digits, a host name or none:
  * the locks of 0.12.137 have none).
  */
 export function holderOf(path) {
@@ -138,7 +138,7 @@ export function holderOf(path) {
       holder?.tool === TOOL &&
       Number.isInteger(holder.pid) &&
       holder.pid > 0 &&
-      (holder.start === null || holder.start === undefined || (typeof holder.start === "string" && /^\d+$/.test(holder.start))) &&
+      (holder.start === null || (typeof holder.start === "string" && /^\d+$/.test(holder.start))) &&
       (holder.host === undefined || (typeof holder.host === "string" && holder.host !== "")) &&
       typeof holder.token === "string" &&
       TOKEN.test(holder.token);
@@ -199,7 +199,9 @@ function heldBy(lock, takeover, running, failed) {
     if (kindOf(takeover)) {
       return `${takeover} is there (a takeover of ${lock} that did not finish): it stays; remove both by hand once no run of the live check runs`;
     }
-    if (failed) return `the run that held ${lock} (pid ${holder.pid}) is gone, but its lock could not be taken over (${failed})`;
+    if (failed?.token === holder.token) {
+      return `the run that held ${lock} (pid ${holder.pid}) is gone, but its lock could not be taken over (${failed.reason})`;
+    }
   }
   if (holder) return `another run holds ${lock} (pid ${holder.pid}${holder.host && holder.host !== hostname() ? ` on ${holder.host}` : ""})`;
   const kind = kindOf(lock);
@@ -210,7 +212,7 @@ function heldBy(lock, takeover, running, failed) {
 /**
  * Takes over `lock` from `holder`, whose process is gone, under the lock
  * `takeover`: true when the stale lock was removed. `failed(reason)` hears
- * why one that was found stale could not be removed.
+ * why the one found stale (`holder`) could not be removed.
  */
 function takeOver(lock, takeover, holder, failed) {
   const mine = tryLock(takeover);
@@ -249,7 +251,7 @@ export async function withFileLock(lock, deadline, action, { runs: running = run
     token = tryLock(lock);
     if (token) break;
     const holder = holderOf(lock);
-    if (holder && goneHolder(holder, running) && takeOver(lock, takeover, holder, (reason) => (failed = reason))) {
+    if (holder && goneHolder(holder, running) && takeOver(lock, takeover, holder, (reason) => (failed = { token: holder.token, reason }))) {
       token = tryLock(lock);
       if (token) break;
     }

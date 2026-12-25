@@ -2,7 +2,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { hostname, tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TOOL, holderOf, runs, startOf, tryLock, unlock, withFileLock } from "./livecheck-lock.mjs";
 
@@ -17,6 +17,7 @@ beforeEach(() => {
   lock = join(work, ".x.lock");
 });
 afterEach(() => {
+  vi.restoreAllMocks();
   chmodSync(work, 0o700);
   rmSync(work, { recursive: true, force: true });
 });
@@ -26,6 +27,18 @@ const plant = (path, holder = {}) => {
   const text = `${JSON.stringify({ tool: TOOL, pid: GONE_PID, start: null, token: TOKEN, ...holder })}\n`;
   writeFileSync(path, text);
   return text;
+};
+
+/** Date.now as a clock of the test's own, which only `advance` moves. */
+const useClock = () => {
+  const clock = {
+    now: Date.now(),
+    advance(ms) {
+      clock.now += ms;
+    },
+  };
+  vi.spyOn(Date, "now").mockImplementation(() => clock.now);
+  return clock;
 };
 
 /** A `wait` that only counts its turns, ending the wait after `max` of them. */
@@ -58,25 +71,26 @@ posix("withFileLock", () => {
     await expect(withFileLock(lock, Date.now() + 60000, async () => "ran", { runs: running, wait })).rejects.toMatchObject({ stop: true });
     expect(waits).toEqual(Array(50).fill(500));
     expect(turns).toEqual([]);
-    // A deadline that passes: the wait in between, then the error.
+    // A deadline that passes: each wait moves the clock 500 ms, so the
+    // third turn finds it passed (a clock of the test's own).
     const passing = counted();
-    const deadline = Date.now() + 30;
+    const clock = useClock();
     await expect(
-      withFileLock(lock, deadline, async () => "ran", { wait: async (ms) => (passing.waits.push(ms), new Promise((done) => setTimeout(done, 20))) }),
+      withFileLock(lock, clock.now + 1000, async () => "ran", { wait: async (ms) => (passing.waits.push(ms), clock.advance(ms)) }),
     ).rejects.toMatchObject({ code: "EHELD", message: `${lock} is a link, not a lock of the live check: it stays; remove it by hand once nothing uses it` });
-    expect(passing.waits.length).toBeGreaterThan(0);
-    expect(passing.waits.length).toBeLessThan(5);
+    expect(passing.waits).toEqual([500, 500]);
     expect(readdirSync(work)).toEqual([".x.lock"]);
   });
 
   it("never runs its action after the deadline, also when the lock comes free during the last wait", async () => {
     plant(lock, { pid: process.pid, start: startOf(process.pid) });
     let ran = false;
-    const wait = async () => {
-      await new Promise((done) => setTimeout(done, 30));
+    const clock = useClock();
+    const wait = async (ms) => {
+      clock.advance(ms);
       rmSync(lock);
     };
-    await expect(withFileLock(lock, Date.now() + 10, async () => (ran = true), { wait })).rejects.toMatchObject({
+    await expect(withFileLock(lock, clock.now + 10, async () => (ran = true), { wait })).rejects.toMatchObject({
       code: "EHELD",
       message: `${lock} was not free before the deadline`,
     });
@@ -92,7 +106,7 @@ posix("withFileLock", () => {
   });
 
   it("never takes over a holder of another host, nor one whose start or token is not one it writes", async () => {
-    for (const holder of [{ host: "elsewhere" }, { start: "unknown" }, { token: "" }, { token: "t" }, { host: "" }, { pid: 0 }, { tool: "another tool" }]) {
+    for (const holder of [{ host: "elsewhere" }, { start: "unknown" }, { token: "" }, { token: "t" }, { host: "" }, { start: undefined }, { pid: 0 }, { tool: "another tool" }]) {
       const text = plant(lock, holder);
       await expect(withFileLock(lock, Date.now(), async () => "ran"), JSON.stringify(holder)).rejects.toMatchObject({ code: "EHELD" });
       expect(readFileSync(lock, "utf8")).toBe(text);
