@@ -3084,7 +3084,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Pinned — contains a thread open in split": "고정됨 — 분할 창에서 열린 스레드 있음",
   "Plan": "계획",
   "Plan Mode": "계획 모드",
-  "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.": "BB에서 작업을 계획하고 추적하며, 에이전트에게 작업을 맡기고, 작업 컨텍스트를 작업 스레드와 연결해 둡니다.",
+  "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.": "BB에서 작업을 계획·추적하고 에이전트에게 맡기며, 컨텍스트를 작업 스레드와 연결합니다.",
   "Plan mode active": "계획 모드 활성",
   "Plan ready for review": "계획 검토 준비됨",
   "Plan review": "계획 검토",
