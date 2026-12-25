@@ -1,70 +1,70 @@
 {
  "schema": 1,
- "commit": "f6a6a45d21172c3f2192c684c71b9b882adb1a70",
- "run": 51711058369,
- "date": "2026-12-25T02:59:38.064Z",
+ "commit": "86d726e760d24455f59045affa2c887d7b5aa056",
+ "run": 51716932872,
+ "date": "2026-12-25T03:47:24.229Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 73.4,
-   "translatedNodes": 1612,
-   "englishNodes": 584,
+   "coverage": 75,
+   "translatedNodes": 1608,
+   "englishNodes": 535,
    "screens": 35,
    "clipped": 0
   },
   "es": {
-   "coverage": 75.8,
-   "translatedNodes": 1664,
-   "englishNodes": 532,
+   "coverage": 77.5,
+   "translatedNodes": 1660,
+   "englishNodes": 483,
    "screens": 35,
    "clipped": 0
   },
   "ja": {
-   "coverage": 79.7,
-   "translatedNodes": 1751,
-   "englishNodes": 446,
+   "coverage": 81.5,
+   "translatedNodes": 1747,
+   "englishNodes": 397,
    "screens": 35,
    "clipped": 0
   },
   "ko": {
-   "coverage": 80.6,
-   "translatedNodes": 1770,
-   "englishNodes": 427,
+   "coverage": 82.4,
+   "translatedNodes": 1766,
+   "englishNodes": 378,
    "screens": 35,
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 74.8,
-   "translatedNodes": 1642,
-   "englishNodes": 554,
+   "coverage": 76.4,
+   "translatedNodes": 1638,
+   "englishNodes": 505,
    "screens": 35,
    "clipped": 0
   },
   "ru": {
-   "coverage": 80.8,
-   "translatedNodes": 1774,
-   "englishNodes": 422,
+   "coverage": 82.5,
+   "translatedNodes": 1769,
+   "englishNodes": 374,
    "screens": 35,
    "clipped": 0
   },
   "uk": {
-   "coverage": 79.6,
-   "translatedNodes": 1749,
-   "englishNodes": 447,
+   "coverage": 81.4,
+   "translatedNodes": 1745,
+   "englishNodes": 398,
    "screens": 35,
    "clipped": 0
   },
   "zh-CN": {
-   "coverage": 80.6,
-   "translatedNodes": 1770,
-   "englishNodes": 426,
+   "coverage": 82.4,
+   "translatedNodes": 1766,
+   "englishNodes": 377,
    "screens": 35,
    "clipped": 0
   },
   "zh-TW": {
-   "coverage": 80.5,
-   "translatedNodes": 1767,
-   "englishNodes": 429,
+   "coverage": 82.3,
+   "translatedNodes": 1763,
+   "englishNodes": 380,
    "screens": 35,
    "clipped": 0
   }
@@ -73,65 +73,65 @@
   "width": 390,
   "locales": {
    "de": {
-    "coverage": 77.4,
+    "coverage": 77.8,
     "translatedNodes": 1489,
-    "englishNodes": 435,
+    "englishNodes": 426,
     "screens": 37,
     "clipped": 0
    },
    "es": {
-    "coverage": 80,
+    "coverage": 80.4,
     "translatedNodes": 1539,
-    "englishNodes": 385,
+    "englishNodes": 376,
     "screens": 37,
     "clipped": 0
    },
    "ja": {
-    "coverage": 84.4,
+    "coverage": 84.8,
     "translatedNodes": 1624,
-    "englishNodes": 301,
+    "englishNodes": 292,
     "screens": 37,
     "clipped": 0
    },
    "ko": {
-    "coverage": 85.4,
+    "coverage": 85.8,
     "translatedNodes": 1643,
-    "englishNodes": 282,
+    "englishNodes": 273,
     "screens": 37,
     "clipped": 0
    },
    "pt-BR": {
-    "coverage": 78.8,
+    "coverage": 79.2,
     "translatedNodes": 1517,
-    "englishNodes": 407,
+    "englishNodes": 398,
     "screens": 37,
     "clipped": 0
    },
    "ru": {
-    "coverage": 85.5,
-    "translatedNodes": 1635,
-    "englishNodes": 278,
+    "coverage": 85.9,
+    "translatedNodes": 1645,
+    "englishNodes": 270,
     "screens": 37,
     "clipped": 0
    },
    "uk": {
-    "coverage": 84.3,
+    "coverage": 84.7,
     "translatedNodes": 1622,
-    "englishNodes": 302,
+    "englishNodes": 293,
     "screens": 37,
     "clipped": 0
    },
    "zh-CN": {
-    "coverage": 85.4,
+    "coverage": 85.8,
     "translatedNodes": 1644,
-    "englishNodes": 281,
+    "englishNodes": 272,
     "screens": 37,
     "clipped": 0
    },
    "zh-TW": {
-    "coverage": 85.2,
+    "coverage": 85.6,
     "translatedNodes": 1640,
-    "englishNodes": 284,
+    "englishNodes": 275,
     "screens": 37,
     "clipped": 0
    }
@@ -300,9 +300,9 @@
    "Account Pooler",
    "bb account",
    "BB guide",
+   "Git",
    "bb connect",
    "bb harness",
-   "Git",
    "Workflows",
    "Worktree",
    "Browser",
@@ -328,9 +328,9 @@
   ],
   "es": [
    "GitHub",
-   "Plugins",
    "Account Pooler",
    "Experimental",
+   "Plugins",
    "bb account",
    "BB guide",
    "bb connect",
@@ -370,13 +370,14 @@
    "Account Pooler",
    "bb account",
    "BB guide",
-   "Git",
    "bb connect",
    "bb harness",
+   "Git",
    "BB Official",
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
+   "Listed",
    "Claude Code",
    "Codex"
   ],
@@ -397,6 +398,7 @@
    "Open {name}",
    "Plugin Guide",
    "Auto",
+   "GitHub Copilot",
    "Listed",
    "Plugin",
    "Claude Code",
@@ -416,7 +418,8 @@
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "GitHub Copilot"
   ],
   "uk": [
    "GitHub",
@@ -430,9 +433,9 @@
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
+   "Listed",
    "Claude Code",
-   "Codex",
-   "Listed"
+   "Codex"
   ],
   "zh-CN": [
    "GitHub",
@@ -452,18 +455,18 @@
   "zh-TW": [
    "GitHub",
    "Account Pooler",
-   "bb account",
    "BB guide",
+   "bb account",
    "bb connect",
    "bb harness",
    "Git",
-   "BB Official",
    "bb cloud AI",
-   "Open {name}",
+   "BB Official",
    "Plugin Guide",
-   "Listed",
+   "Open {name}",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "Listed"
   ]
  }
 }
