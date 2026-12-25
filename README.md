@@ -107,6 +107,23 @@ bb plugin install i18n@bb-community
 untranslated strings. The language choice is kept: it is stored in the
 browser.
 
+### Windows
+
+The plugin works on native bb for Windows (#482). Checked on GitHub's
+Windows Server 2025 runner with bb 0.52.0 (`bb-app` from npm, Node 24) and
+headless Chrome: bb installs it from git, downloads its build toolchain and
+builds it there; the plugin runs and its CLI answers; `bb plugin update`
+replaces a running 0.12.133 with 0.12.134 and removes the old files. Every
+screen of the live check, without agent threads, in Russian, German,
+Japanese, Korean and both Chinese, at desktop and phone widths, has the
+same coverage as on Linux, and no label is clipped only with Windows'
+fonts. A project's path (`D:\…\Settings\General\Notes`, bb's words in it on
+purpose), the folder's name, the machine's name, shells and shortcuts read
+as in English. Not checked: the desktop app itself (its installer, native
+menus and window), agent threads, Windows on Arm and WSL machines. The
+workflow `Windows` (`tools/windows-check.mjs`) repeats a short check on
+every pull request; run it by hand for the full comparison with Linux.
+
 ## Screenshots
 
 One screen of bb per language, taken on a throwaway bb with synthetic data.

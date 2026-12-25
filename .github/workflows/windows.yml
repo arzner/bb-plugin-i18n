@@ -1,16 +1,79 @@
 name: Windows
 
+# The plugin on native bb for Windows (#482, tools/windows-check.mjs): bb
+# installs it from git, clones it, downloads its own build toolchain and
+# builds it on the runner, as for a user. Not a required check.
+#
+# - `smoke`, on every pull request and on main: the install, the plugin
+#   runs and its CLI answers, the machine's values (a project's Windows
+#   path with bb's words in it) in Japanese against English, and three
+#   routes of the live check in Japanese (Windows' own CJK fonts).
+# - By hand (Run workflow): the update of a running plugin, and every
+#   route of the live check with the values in six languages on Windows
+#   and on Linux, compared in the run's summary.
+
 on:
+  pull_request:
   push:
-    branches: [feat/windows-check]
+    branches: [main]
+  workflow_dispatch:
 
 env:
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 3
 
 jobs:
-  # The update of a running plugin on Windows: an older release first, then
-  # `bb plugin update` to the newest one.
+  smoke:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+      - uses: actions/setup-node@v4
+        timeout-minutes: 5
+        with:
+          node-version: 24
+          cache: npm
+      - name: npm ci
+        timeout-minutes: 8
+        shell: bash
+        run: npm ci --no-audit --no-fund
+      - name: Install bb-app
+        id: bb
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          version=$(node -p "require('./dict/source/meta.json').bbApp")
+          prefix="$RUNNER_TEMP/bb-app"
+          npm install -g --prefix "$prefix" "bb-app@$version" --no-audit --no-fund
+          echo "dir=$prefix/node_modules/bb-app" >> "$GITHUB_OUTPUT"
+      # The commit itself (a pull request's head, from its repository), not
+      # the merge commit of the pull request.
+      - name: Smoke test on native Windows
+        timeout-minutes: 15
+        shell: bash
+        env:
+          BB_APP: ${{ steps.bb.outputs.dir }}
+          SOURCE: git:${{ github.event.pull_request.head.repo.clone_url || format('https://github.com/{0}.git', github.repository) }}@${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node tools/windows-check.mjs --bb-app "$BB_APP" --source "$SOURCE" --locale ja --values --screens \
+            --out windows-check --work "$RUNNER_TEMP/bb-check" /settings /settings/keyboard /settings/plugins/i18n
+      - if: always()
+        shell: bash
+        run: cat windows-check/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-smoke
+          path: windows-check/
+          if-no-files-found: ignore
+
+  # The update of a running plugin on Windows (files in use): an older
+  # release first, then `bb plugin update` to the newest one.
   update:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     timeout-minutes: 30
     permissions:
@@ -32,8 +95,12 @@ jobs:
         shell: bash
         env:
           BB_APP: ${{ steps.bb.outputs.dir }}
-          SOURCE: git:https://github.com/${{ github.repository }}.git@semver:0.12.133
-        run: node tools/windows-check.mjs --bb-app "$BB_APP" --source "$SOURCE" --update-range ">=0.2.0" --out windows-check --work "$RUNNER_TEMP/bb-check"
+          REPOSITORY: https://github.com/${{ github.repository }}.git
+        run: |
+          # The release before the newest one.
+          previous=$(git ls-remote --tags --refs "$REPOSITORY" 'v*' | sed 's|.*refs/tags/v||' | sort -V | tail -n 2 | head -n 1)
+          node tools/windows-check.mjs --bb-app "$BB_APP" --source "git:$REPOSITORY@semver:$previous" --update-range ">=0.2.0" \
+            --out windows-check --work "$RUNNER_TEMP/bb-check"
       - if: always()
         shell: bash
         run: cat windows-check/summary.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -44,9 +111,10 @@ jobs:
           path: windows-check/
           if-no-files-found: ignore
 
-  # The live check's screens and the machine's values, the same on Windows
-  # and on Linux, to compare.
+  # Every route of the live check and the machine's values, the same on
+  # Windows and on Linux, to compare (`compare` below).
   screens:
+    if: github.event_name == 'workflow_dispatch'
     name: screens (${{ matrix.os }}, ${{ matrix.locale }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
@@ -97,7 +165,7 @@ jobs:
   # Windows against Linux, in the run's summary.
   compare:
     needs: screens
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
