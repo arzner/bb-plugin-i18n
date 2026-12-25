@@ -55,6 +55,9 @@ jobs:
         timeout-minutes: 15
         shell: bash
         env:
+          # Git Bash would pass the routes on as Windows paths ("/settings"
+          # as "C:/Program Files/Git/settings").
+          MSYS_NO_PATHCONV: "1"
           BB_APP: ${{ steps.bb.outputs.dir }}
           SOURCE: git:${{ github.event.pull_request.head.repo.clone_url || format('https://github.com/{0}.git', github.repository) }}@${{ github.event.pull_request.head.sha || github.sha }}
         run: |

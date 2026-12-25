@@ -36,8 +36,9 @@
  *   --source <entry>        what `bb plugin install` gets
  *   --out <dir>             results: summary.json, summary.md, bb.log, each
  *                           command's output (default: windows-check)
- *   --work <dir>            the throwaway bb's directory (default: a new one
- *                           in the temp directory); its data is `data` in it
+ *   --work <dir>            where the run makes its own directory, always a
+ *                           new one (default: the temp directory); the
+ *                           throwaway bb's data is `data` in it
  *   --port <n>              its server port (default 39886; the host daemon
  *                           gets the next one); 38886 and 38887 are refused
  *   --update-range <range>  also update the plugin, see above
@@ -48,8 +49,10 @@
  *   --popovers <mode>       the live check's popover pass (default: off)
  *
  * Exit code 0 when every step passed, 1 when one failed (summary.json says
- * which), 2 for a wrong option. The throwaway bb is stopped at the end; a
- * directory this run made goes with it, one given with --work stays.
+ * which), 2 for a wrong option. The throwaway bb is stopped at the end,
+ * also on a signal, and the run's directory goes with it once bb's ports
+ * are free (on Windows its launcher's process tree is ended, then what
+ * still listens on its ports).
  *
  * Needs the network (bb clones the plugin and downloads its toolchain);
  * --values and --screens need playwright-core (npm ci) and Google Chrome.
@@ -61,7 +64,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { answers } from "./livecheck-cleanup.mjs";
+import { answers, dirId } from "./livecheck-cleanup.mjs";
 import { LIVE_PORTS, browserArgs, cliEnv } from "./livecheck-report.mjs";
 import { EXPERIMENTS } from "./livecheck-screens.mjs";
 import { STRICT_KINDS, compareValues, valuesOf } from "./windows-check-values.mjs";
@@ -104,10 +107,15 @@ if (LIVE_PORTS.includes(port) || LIVE_PORTS.includes(port + 1)) {
 const app = resolve(values["bb-app"]);
 const out = resolve(values.out);
 mkdirSync(out, { recursive: true });
-const madeWork = !values.work;
-const work = values.work ? resolve(values.work) : mkdtempSync(join(tmpdir(), "bb-windows-check-"));
+// Always a new directory of this run's own, in --work or the temp
+// directory: no data directory or project of another bb is ever reused.
+const parent = values.work ? resolve(values.work) : tmpdir();
+mkdirSync(parent, { recursive: true });
+const work = mkdtempSync(join(parent, "bb-windows-check-"));
+/** `dev:ino` of `work` when it was made: what goes at the end must still be that directory. */
+const workId = dirId(work);
 const dataDir = join(work, "data");
-mkdirSync(dataDir, { recursive: true });
+mkdirSync(dataDir);
 const base = `http://127.0.0.1:${port}`;
 
 const started = Date.now();
@@ -202,21 +210,67 @@ async function startBb() {
   throw new Error(`bb did not answer on ${base} within 180 s`);
 }
 
-async function stopBb() {
-  if (!child) return;
-  spawnSync(process.execPath, [join(app, "dist", "bb-app.js"), "stop", "--data-dir", dataDir], {
-    env,
-    stdio: "ignore",
-    timeout: 60000,
-  });
-  for (let i = 0; i < 40 && exited === null; i += 1) await sleep(500);
-  if (exited === null) {
-    log("bb did not stop: killing its launcher");
-    try {
-      if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore" });
-      else process.kill(-child.pid, "SIGKILL");
-    } catch {}
+/** Whether neither of the throwaway bb's ports answers any more. */
+const portsFree = async () => (await answers(base)) === false && (await answers(`http://127.0.0.1:${port + 1}`)) === false;
+
+/** Waits up to `ms` for the throwaway bb's ports to be free. */
+async function portsFreeWithin(ms) {
+  for (let waited = 0; waited < ms; waited += 500) {
+    if (await portsFree()) return true;
+    await sleep(500);
   }
+  return portsFree();
+}
+
+/**
+ * The pids that listen on the throwaway bb's ports (Windows, `netstat
+ * -ano`): what is left of it once its launcher is gone. The ports were
+ * free before it started.
+ */
+function listeners() {
+  const result = spawnSync("netstat", ["-ano", "-p", "TCP"], { encoding: "utf8", windowsHide: true });
+  const pids = new Set();
+  for (const line of (result.stdout ?? "").split(/\r?\n/)) {
+    const [, local, , state, pid] = line.trim().split(/\s+/);
+    if (state === "LISTENING" && [port, port + 1].some((own) => local?.endsWith(`:${own}`)) && Number(pid) > 0) pids.add(pid);
+  }
+  return [...pids];
+}
+
+let stopping = null;
+/**
+ * Stops the throwaway bb, once; resolves with whether its ports are free.
+ * Off Windows bb's own stop, then its process group (the launcher leads
+ * one). On Windows its launcher's process tree at once (bb-app's stop
+ * there ends the launcher without its own handler, which would stop the
+ * server and the host daemon), then whatever still listens on its ports.
+ */
+function stopBb() {
+  if (!child) return Promise.resolve(true);
+  stopping ??= (async () => {
+    const tree = (pid) => spawnSync("taskkill", ["/pid", String(pid), "/t", "/f"], { stdio: "ignore", windowsHide: true });
+    if (process.platform === "win32") {
+      if (exited === null) tree(child.pid);
+    } else {
+      spawnSync(process.execPath, [join(app, "dist", "bb-app.js"), "stop", "--data-dir", dataDir], { env, stdio: "ignore", timeout: 60000 });
+      for (let i = 0; i < 40 && exited === null; i += 1) await sleep(500);
+      // Only while the launcher is there: the group's id is still its own.
+      if (exited === null) {
+        try {
+          process.kill(-child.pid, "SIGKILL");
+        } catch {}
+      }
+    }
+    if (await portsFreeWithin(10000)) return true;
+    if (process.platform === "win32") {
+      for (const pid of listeners()) {
+        log(`pid ${pid} still listens on a port of the throwaway bb: stopping it`);
+        tree(pid);
+      }
+    }
+    return portsFreeWithin(10000);
+  })();
+  return stopping;
 }
 
 /** The plugin's row of `bb plugin list --json`. */
@@ -381,25 +435,34 @@ async function checkValues(code, host, project) {
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
     args: browserArgs(),
   });
-  const literals = { machine: [...new Set([hostname(), host.name].filter(Boolean))], user: [userInfo().username] };
+  // The project's folder as a whole too: a path with a space in it is
+  // found by the patterns only up to the space (#482).
+  const literals = {
+    project: [project.folder],
+    machine: [...new Set([hostname(), host.name].filter(Boolean))],
+    user: [userInfo().username],
+  };
   const dir = join(out, "values");
   mkdirSync(dir, { recursive: true });
   const report = { locale: code, literals, folder: project.folder, routes: [] };
   const failures = [];
   try {
     const shown = {};
-    for (const language of ["en", code]) {
+    const texts = {};
+    // English is the plugin's "off" (src/locale.ts), not a language.
+    for (const [language, preference] of [["en", "off"], [code, code]]) {
       const context = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
-      await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), language);
+      await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), preference);
       const page = await context.newPage();
       for (const route of valueRoutes(host, project)) {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 30000 });
-        await page.locator('[data-sidebar="sidebar"]').first().waitFor({ state: "visible", timeout: 30000 }).catch(() => {});
+        await page.locator('[data-sidebar="sidebar"]').first().waitFor({ state: "visible", timeout: 30000 });
         await settle(page);
         const screen = await page.evaluate(readScreen);
         const name = route.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
         await page.screenshot({ path: join(dir, `${language}-${name}.png`) }).catch(() => {});
         (shown[route] ??= {})[language] = valuesOf(screen.texts, { literals, exact: { folder: [FOLDER] }, keys: screen.keys });
+        (texts[route] ??= {})[language] = screen.texts.join("\n");
       }
       await context.close();
     }
@@ -409,7 +472,14 @@ async function checkValues(code, host, project) {
       for (const kind of STRICT_KINDS) {
         if (differs[kind]) failures.push(`${route}: ${kind} ${JSON.stringify(differs[kind])}`);
       }
+      // The same text in both: the language did not come, and nothing was compared.
+      if (texts[route].en === texts[route][code]) failures.push(`${route}: reads the same in ${code} as in English`);
     }
+    // What the check is for must be there: else two empty screens pass.
+    const settings = report.routes.find(({ route }) => route === `/settings/projects/${project.id}`)?.en ?? {};
+    if (!settings.project?.length) failures.push(`/settings/projects/${project.id}: the project's folder ${project.folder} is not shown in English`);
+    if (!settings.folder?.length) failures.push(`/settings/projects/${project.id}: the folder's name ${FOLDER} is not shown in English`);
+    if (!report.routes.find(({ route }) => route === "/settings/machines")?.en.machine?.length) failures.push("/settings/machines: the machine's name is not shown in English");
   } finally {
     await browser.close().catch(() => {});
     writeFileSync(join(dir, `values-${code}.json`), JSON.stringify(report, null, 1));
@@ -436,10 +506,74 @@ function screens(code) {
   return JSON.stringify(report.locales?.[code] ? { coverage: report.locales[code].coverage, clipped: report.locales[code].clipped?.length } : Object.keys(report)).slice(0, 300);
 }
 
+const bbVersion = JSON.parse(readFileSync(join(app, "package.json"), "utf8")).version;
+
+/** summary.json and summary.md in --out. */
+function writeSummary() {
+  const summary = { platform: process.platform, arch: process.arch, node: process.version, bbApp: bbVersion, source: values.source, steps };
+  writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 1));
+  writeFileSync(
+    join(out, "summary.md"),
+    [
+      `### ${process.platform} ${process.arch}, node ${process.version}, bb-app ${bbVersion}`,
+      "",
+      `Source: \`${values.source}\``,
+      "",
+      "| Step | Result | Seconds | Detail |",
+      "|---|---|---|---|",
+      ...steps.map(({ name, ok, seconds, detail }) => `| ${name} | ${ok ? "ok" : "**failed**"} | ${seconds} | ${detail.replaceAll("|", "\\|").replaceAll("\n", " ").slice(0, 400)} |`),
+      "",
+    ].join("\n"),
+  );
+}
+
+let finishing = null;
+/**
+ * The end of every run, after the steps or on a signal, once: stops the
+ * throwaway bb (a step of its own when it does not stop), keeps bb's logs
+ * and removes this run's directory, only once bb's ports are free and only
+ * while it is still the directory this run made.
+ */
+function finish() {
+  finishing ??= (async () => {
+    const stopped = await stopBb();
+    if (!stopped) steps.push({ name: "stop bb", ok: false, seconds: 0, detail: `ports ${port} or ${port + 1} still answer; ${work} stays` });
+    const logs = join(dataDir, "logs");
+    if (existsSync(logs)) {
+      try {
+        for (const name of readdirSync(logs).filter((name) => name.endsWith(".log"))) writeFileSync(join(out, `data-log-${name}`), readFileSync(join(logs, name)));
+      } catch {}
+    }
+    try {
+      writeSummary();
+    } catch (error) {
+      log(`summary not written: ${error.message}`);
+    }
+    if (!stopped) return;
+    if (dirId(work) !== workId) {
+      log(`${work} stays: it is not the directory this run made any more`);
+      return;
+    }
+    try {
+      rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
+    } catch (error) {
+      log(`${work} stays: ${error.code ?? error.message}`);
+    }
+  })();
+  return finishing;
+}
+
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+  process.on(signal, () => {
+    log(`${signal}: stopping the throwaway bb`);
+    steps.push({ name: signal, ok: false, seconds: 0, detail: "the run was stopped" });
+    finish().finally(() => process.exit(1));
+  });
+}
+
 try {
   log(`node ${process.version} on ${process.platform} ${process.arch}; bb-app in ${app}`);
   log(`work directory ${work}`);
-  const bbVersion = JSON.parse(readFileSync(join(app, "package.json"), "utf8")).version;
   const installed =
     (await step("start bb", startBb)) &&
     (await step("install the plugin", () => {
@@ -469,37 +603,8 @@ try {
       if (ready && values.screens) await step(`the live check's screens in ${values.locale}`, () => screens(values.locale));
     }
   }
-  const summary = { platform: process.platform, arch: process.arch, node: process.version, bbApp: bbVersion, source: values.source, steps };
-  writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 1));
-  writeFileSync(
-    join(out, "summary.md"),
-    [
-      `### ${process.platform} ${process.arch}, node ${process.version}, bb-app ${bbVersion}`,
-      "",
-      `Source: \`${values.source}\``,
-      "",
-      "| Step | Result | Seconds | Detail |",
-      "|---|---|---|---|",
-      ...steps.map(({ name, ok, seconds, detail }) => `| ${name} | ${ok ? "ok" : "**failed**"} | ${seconds} | ${detail.replaceAll("|", "\\|").replaceAll("\n", " ").slice(0, 400)} |`),
-      "",
-    ].join("\n"),
-  );
 } finally {
-  await stopBb();
-  // bb's own logs go with the results.
-  const logs = join(dataDir, "logs");
-  if (existsSync(logs)) {
-    try {
-      for (const name of readdirSync(logs).filter((name) => name.endsWith(".log"))) writeFileSync(join(out, `data-log-${name}`), readFileSync(join(logs, name)));
-    } catch {}
-  }
-  if (madeWork) {
-    try {
-      rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
-    } catch (error) {
-      log(`${work} stays: ${error.code ?? error.message}`);
-    }
-  }
+  await finish();
 }
 
 process.exit(steps.length && steps.every(({ ok }) => ok) ? 0 : 1);

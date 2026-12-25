@@ -10,7 +10,7 @@
  */
 
 /** Ends a value: what follows a path in a sentence, not part of it. */
-const TRAILING = /[.,;:!?)\]}»”"'’]+$/;
+const TRAILING = /[.,;:!?)\]}»”"'’。、，；：！？）」』】〕]+$/u;
 
 /**
  * The kinds of values, each with what finds it in one text. `path`: an
@@ -19,7 +19,7 @@ const TRAILING = /[.,;:!?)\]}»”"'’]+$/;
  */
 export const VALUE_PATTERNS = Object.freeze([
   { kind: "path", pattern: /(?<![\w\\/])(?:[A-Za-z]:[\\/]|\\\\[^\s\\/"'`<>|]+[\\/])[^\s"'`<>|]*/g },
-  { kind: "path", pattern: /(?<![\w\\/.:-])(?:~|\/(?:home|Users|tmp|private|var|opt|mnt|usr|etc))(?:\/[^\s"'`<>|]*)?(?![\w])/g },
+  { kind: "path", pattern: /(?<![\w\\/.:-])(?:~(?=[\\/])|\/(?:home|Users|tmp|private|var|opt|mnt|usr|etc)(?![\w]))(?:[\\/][^\s"'`<>|]*)?/g },
   { kind: "shell", pattern: /(?<![\w.-])(?:PowerShell|pwsh(?:\.exe)?|powershell\.exe|cmd\.exe|Git Bash|bash|zsh|fish)(?![\w-])/g },
   // Written as bb writes them ("Ctrl + K", "alt+T"), compared as one
   // spelling (`normal`): a translation may capitalize a key's name. A key
@@ -35,7 +35,8 @@ const normal = (kind, value) =>
  * The machine's values among `texts` (strings: a screen's text nodes and
  * attributes), as `{ kind: [value…] }`, each value once per text it is in.
  * `literals`: more values by kind, found as they are (the machine's name,
- * the user's name); one shorter than three characters is not looked for.
+ * the user's name, the check's project folder); one shorter than three
+ * characters is not looked for.
  * `exact`: more values by kind, found only as a whole text (a folder's
  * name, which bb shows as a label of its own: "General" there must stay
  * "General", while the settings' "General" is translated elsewhere).
@@ -98,5 +99,9 @@ export function compareValues(english, translated) {
   return result;
 }
 
-/** The kinds whose difference fails the check: a path, a folder's name or the machine's name changed. */
-export const STRICT_KINDS = Object.freeze(["path", "folder", "machine"]);
+/**
+ * The kinds whose difference fails the check: a path, the check's project
+ * folder as a whole (`project`, a literal: a path with a space in it), a
+ * folder's name or the machine's name changed.
+ */
+export const STRICT_KINDS = Object.freeze(["path", "project", "folder", "machine"]);

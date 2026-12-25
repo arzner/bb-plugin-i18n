@@ -11,23 +11,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   commit (bb clones it, downloads its build toolchain and builds it on
   Windows) and checks that it runs and that `bb i18n` answers. With
   `--update-range` it updates the running plugin to a newer release; with
-  `--values` it reads the paths, the folder's and the machine's names,
-  shells and shortcuts on the screens that show them, in a language and in
-  English (`tools/windows-check-values.mjs`), with a project in a folder
-  named by bb's words (`…\Settings\General\Notes`); with `--screens` it
+  `--values` it reads the paths, the project's folder, the folder's and
+  the machine's names, shells and shortcuts on the screens that show them,
+  in a language and in English (`tools/windows-check-values.mjs`), with a
+  project in a folder named by bb's words (`…\Settings\General\Notes`),
+  and fails when the English screens do not show them; with `--screens` it
   runs `tools/livecheck.mjs --base` on that bb. Every pull request gets a
   short run in Japanese (about five minutes, not a required check); by
   hand, the update and every route in six languages on Windows and on
   Linux, compared by `tools/windows-check-compare.mjs`. Result: the
-  install, the update and the translation work as on Linux, every path
-  reads whole, and the coverage is the same.
+  install and the update work, every path reads whole, the coverage of the
+  25 default routes is Linux's to within 0.1 point, and with Windows' fonts
+  only the Korean description below was clipped.
 - Korean: the Tasks plugin's catalog description is shorter ("BB에서
   작업을 계획·추적하고 에이전트에게 맡기며, 컨텍스트를 작업 스레드와
   연결합니다."): with Windows' Korean font it took a third line of the
   card where bb's English takes two (#482).
 - The live check scores the plugin catalog once its shelves are there
-  ("View all"), not its placeholders: a Windows runner got the catalog
-  later than the screen settled (#482).
+  (the heading "BB Official" of bb's own plugins), not its placeholders:
+  a Windows runner got the catalog later than the screen settled (#482).
 
 ## 0.12.134 (bb 0.52.0)
 

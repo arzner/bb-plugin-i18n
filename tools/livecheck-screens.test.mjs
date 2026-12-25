@@ -2280,7 +2280,7 @@ describe("catalogDescriptions (#448)", () => {
   it("is measured on the catalog's screens", () => {
     expect(ROUTE_STEPS["/extensions/plugins"].descriptions).toBe(true);
     // The catalog's cards, not their placeholders (#482).
-    expect(ROUTE_STEPS["/extensions/plugins"].shows).toEqual(["View all"]);
+    expect(ROUTE_STEPS["/extensions/plugins"].shows).toEqual(["BB Official"]);
     expect(ROUTE_STEPS["/extensions/plugins?view=installed"].descriptions).toBe(true);
   });
 });

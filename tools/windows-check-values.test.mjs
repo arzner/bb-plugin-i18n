@@ -15,6 +15,20 @@ describe("valuesOf", () => {
     });
   });
 
+  it("ends a path before a full-width bracket, and takes no tilde alone for one", () => {
+    expect(valuesOf(["（D:\\test\\Notes）"]).path).toEqual(valuesOf(["(D:\\test\\Notes)"]).path);
+    expect(valuesOf(["~ 5 seconds", "約 5 秒", "~\\repo"])).toEqual({ path: ["~\\repo"] });
+  });
+
+  it("finds a folder with a space in it as a whole literal", () => {
+    const folder = "C:\\Users\\Jane Doe\\Settings\\Notes";
+    const english = valuesOf([`Folder ${folder}`], { literals: { project: [folder] } });
+    const translated = valuesOf(["Folder C:\\Users\\Jane Doe\\設定\\Notes"], { literals: { project: [folder] } });
+    // The patterns stop at the space and see the same path in both.
+    expect(english.path).toEqual(translated.path);
+    expect(compareValues(english, translated)).toEqual({ project: { missing: [folder], extra: [] } });
+  });
+
   it("finds shells by name, not inside a word", () => {
     expect(valuesOf(["Run in PowerShell", "bash or zsh", "bashful", "cmd.exe"]).shell).toEqual(["PowerShell", "bash", "cmd.exe", "zsh"]);
   });
@@ -58,6 +72,6 @@ describe("compareValues", () => {
   });
 
   it("holds paths, folder names and the machine's name strictly", () => {
-    expect(STRICT_KINDS).toEqual(["path", "folder", "machine"]);
+    expect(STRICT_KINDS).toEqual(["path", "project", "folder", "machine"]);
   });
 });
