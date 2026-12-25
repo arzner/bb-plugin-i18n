@@ -23,7 +23,16 @@
  *   notices about an install or an update, the banner of plugins that are
  *   not running).
  *
+ * The descriptions of third-party plugins are their authors' words too
+ * (#391): the dictionaries hold none of them, and one that a language would
+ * still translate in part, by a template ("Sign in to {name}" reading "Sign
+ * in to bb with your authentik account.") or by an entry without its
+ * trailing mark, is kept as written wherever it is a whole text or hint
+ * (`describes`). One a dictionary holds whole is one of bb's own strings, or
+ * this plugin's own description, and stays translated.
+ *
  * Pure: the DOM side is in translator.ts, the discovery in plugin-catalog.ts.
+ * Import-free, so the live check reads it in Node (`thirdPartyDescriptions`).
  */
 
 /** `normalizeKey` of translate.ts. */
@@ -99,6 +108,76 @@ export const MAX_NAME_LENGTH = 200;
 export const MAX_DESCRIPTION_LENGTH = 2000;
 export const MAX_IDS_PER_NAME = 20;
 export const MAX_DESCRIPTIONS_PER_NAME = 20;
+export const MAX_PLUGIN_DESCRIPTIONS = 2000;
+
+/** bb's own marketplace: the plugins bb ships or publishes itself. */
+export const BB_MARKETPLACE = "bb-official";
+
+/** The fields of an installed plugin (`bb.sdk.plugins.list()`) read here. */
+export interface InstalledPlugin {
+  readonly id: string;
+  readonly name?: string | null;
+  readonly description?: string | null;
+  readonly provenance?: string;
+  readonly catalogMarketplaceName?: string;
+  readonly catalogEntryId?: string;
+  readonly source?: string;
+}
+
+/** The fields of a catalog entry (`bb.sdk.plugins.catalog.search()`) read here. */
+export interface CatalogEntry {
+  readonly pluginId: string;
+  readonly entryId?: string;
+  readonly displayName: string;
+  readonly description?: string | null;
+  readonly marketplace: string;
+  readonly source?: string;
+  readonly listings?: readonly { readonly marketplace: string }[];
+}
+
+const builtin = (source: string | undefined): boolean => source?.startsWith("builtin:") === true;
+
+/** Whether an installed plugin is bb's own: built in, or from bb's marketplace. */
+export function isBbPlugin(plugin: InstalledPlugin): boolean {
+  return (
+    plugin.provenance === "builtin" ||
+    plugin.catalogMarketplaceName === BB_MARKETPLACE ||
+    builtin(plugin.source)
+  );
+}
+
+/** Whether a catalog entry is bb's own: listed by bb's marketplace, or built in. */
+export function isBbListing(entry: CatalogEntry): boolean {
+  return (
+    entry.marketplace === BB_MARKETPLACE ||
+    builtin(entry.source) ||
+    (entry.listings ?? []).some((listing) => listing.marketplace === BB_MARKETPLACE)
+  );
+}
+
+
+/**
+ * The descriptions of the third-party plugins among `installed` and
+ * `catalog`, normalized and sorted: those long enough to be a plugin's own
+ * words (`MIN_DESCRIPTION_LENGTH`), and none that one of bb's own plugins
+ * has too (a third-party plugin may copy the description of the bb plugin it
+ * extends; those words are bb's).
+ */
+export function thirdPartyDescriptions(
+  installed: readonly InstalledPlugin[],
+  catalog: readonly CatalogEntry[],
+): string[] {
+  const bbs = new Set<string>();
+  const theirs = new Set<string>();
+  const add = (into: Set<string>, raw: unknown) => {
+    if (typeof raw === "string") into.add(normalizeKey(raw));
+  };
+  for (const plugin of installed) add(isBbPlugin(plugin) ? bbs : theirs, plugin.description);
+  for (const entry of catalog) add(isBbListing(entry) ? bbs : theirs, entry.description);
+  return [...theirs]
+    .filter((text) => text.length >= MIN_DESCRIPTION_LENGTH && text.length <= MAX_DESCRIPTION_LENGTH && !bbs.has(text))
+    .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
+}
 
 /** What identifies the plugins of one name, for the DOM check. */
 export interface PluginIdentity {
@@ -119,6 +198,13 @@ export interface PluginNameRules {
    * wins over a plugin named "Settings!".
    */
   userEntry(entry: string | undefined): boolean;
+  /**
+   * Whether `key`, a whole text or hint normalized like a dictionary key,
+   * is the description of a third-party plugin that the translator keeps as
+   * written where a template or an entry without its trailing mark would
+   * read it (not an exact entry: those are bb's strings).
+   */
+  describes(key: string): boolean;
 }
 
 /**
@@ -130,6 +216,7 @@ export interface PluginNameRules {
 export function compilePluginNames(
   entries: readonly PluginNameEntry[],
   overridden?: Readonly<Record<string, string>>,
+  descriptions: readonly string[] = [],
 ): PluginNameRules | null {
   const byName = new Map<string, { ids: Set<string>; descriptions: Set<string> }>();
   for (const entry of entries) {
@@ -147,13 +234,19 @@ export function compilePluginNames(
       if (text.length >= MIN_DESCRIPTION_LENGTH) identity.descriptions.add(text);
     }
   }
-  if (byName.size === 0) return null;
+  const described = new Set<string>();
+  for (const description of descriptions) {
+    const text = normalizeKey(description);
+    if (text.length >= MIN_DESCRIPTION_LENGTH) described.add(text);
+  }
+  if (byName.size === 0 && described.size === 0) return null;
   return {
     size: byName.size,
     has: (key) => byName.has(key),
     get: (key) => byName.get(key),
     userEntry: (entry) =>
       entry !== undefined && overridden !== undefined && Object.prototype.hasOwnProperty.call(overridden, entry),
+    describes: (key) => described.has(key),
   };
 }
 
@@ -220,4 +313,12 @@ export function parsePluginNames(value: unknown): PluginNameEntry[] {
     entries.push({ name, ids, descriptions });
   }
   return entries;
+}
+
+/**
+ * A list of descriptions from the server or the cache, checked like
+ * `parsePluginNames`: anything that is not one gives `[]`.
+ */
+export function parsePluginDescriptions(value: unknown): string[] {
+  return isStringList(value, MAX_PLUGIN_DESCRIPTIONS, MAX_DESCRIPTION_LENGTH) ? [...value] : [];
 }

@@ -895,6 +895,18 @@ the same rules:
   (`rows.json`), as in step 2. What neither can express (a piece of a
   sentence that no row holds) cannot be fixed in a dictionary: list it in
   the pull request under "Engine limits", do not invent workarounds.
+  A third-party plugin's description is never translated (#391, README "A
+  third-party plugin's description"): no entry in any language, also when
+  the collected strings (`bb i18n missing`) list one. Only bb's own
+  plugins have their descriptions in the snapshot (`where` "marketplace" in
+  `dict/source/bb-app.jsonl`); any other plugin's comes from its
+  marketplace. The check does not count them (it reads them from its bb:
+  `bb plugin list --json` and `bb plugin search "" --json`, the log's line
+  "third-party plugins' descriptions not counted"), and a dictionary entry
+  for one is a problem of the run ("dictionary … translates a third-party
+  plugin's description"): drop the entry from every file of every
+  language, unless its English is one of bb's own strings.
+  `src/third-party-descriptions.test.ts` holds those dropped so far.
 - Compare the coverage with the previous release pull request. A drop of more
   than two points needs an explanation in the pull request.
 

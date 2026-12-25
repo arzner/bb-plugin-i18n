@@ -568,10 +568,6 @@
   "zh-CN": "现有对话"
  },
  {
-  "en": "Expand a one-liner and route it to the right project as a new thread.",
-  "zh-CN": "将一句话扩展成完整任务，并作为新对话分派到正确的项目。"
- },
- {
   "en": "Expand all files",
   "zh-CN": "展开所有文件"
  },
@@ -1181,10 +1177,6 @@
   "zh-CN": "根据规格说明或一组工单实现一项工作。"
  },
  {
-  "en": "Independent expert help and phase-bounded perspective synthesis for bb agents.",
-  "zh-CN": "为 bb 智能体提供独立的专家帮助和按阶段划分的视角综合。"
- },
- {
   "en": "Infra › CI",
   "zh-CN": "Infra › CI"
  },
@@ -1411,10 +1403,6 @@
  {
   "en": "Keeps selected macOS hosts awake while bb is running.",
   "zh-CN": "在 bb 运行期间使所选的 macOS 主机保持唤醒。"
- },
- {
-  "en": "Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window.",
-  "zh-CN": "根据你设置的上限（而不是提供商的完整窗口）跟踪上下文，让对话保持在最佳区间。"
  },
  {
   "en": "key found automatically",

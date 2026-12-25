@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
-| CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
-| Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
-| closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
-| closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
-| closed | 已关闭<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
-| Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Cloud | 云端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -122,7 +114,6 @@
 | Community | 社区 | SettingsView (title) | `src/bb-0.51-12.json` |
 | Compact a resting thread above this many tokens | 空闲对话超过此 token 数时压缩 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 恢复已过期的会话前先压缩 | SettingsView (label) | `src/bb-0.51-12.json` |
-| Compact Codex and Claude usage limits in the sidebar footer. | 在侧边栏页脚紧凑显示 Codex 和 Claude 的用量限额。 |  | `src/bb-0.51-01.json` |
 | Compact context | 压缩上下文 | server (description) | `src/bb-0.51-01.json` |
 | Compact first | 先压缩 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Compacted context | 已压缩上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-09.json` |
@@ -199,7 +190,6 @@
 | Consulting advisor | 正在咨询 Advisor |  | `src/bb-0.51-01.json` |
 | Contact | 联系方式 |  | `src/bb-0.51-01.json` |
 | Context | 上下文 | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
-| Context budget monitoring — token headroom for BB agent threads. | 上下文预算监控 — BB 智能体对话的 token 余量。 |  | `src/bb-0.51-01.json` |
 | Context clear interrupted | 清除上下文被中断 |  | `src/bb-0.51-01.json` |
 | Context cleared | 上下文已清除 |  | `src/bb-0.51-01.json` |
 | Context compacted | 上下文已压缩 |  | `src/bb-0.51-01.json` |
@@ -938,7 +928,6 @@
 | Exit handoff | 退出交接 | thread-and-compose, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | Exit plan mode | 退出计划模式 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Expand | 展开 | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.51-14.json` |
-| Expand a one-liner and route it to the right project as a new thread. | 将一句话扩展成完整任务，并作为新对话分派到正确的项目。 |  | `src/bb-0.51-02.json` |
 | Expand all files | 展开所有文件 | plugin git (text) | `src/bb-0.51-02.json` |
 | Expand browser preview | 展开浏览器预览 | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | 展开上下文 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-14.json` |
@@ -1017,5 +1006,12 @@
 | Failed to copy branch name | 无法复制分支名 | plugin git, thread-detail (copyErrorMessage) | `src/bb-0.51-09.json` |
 | Failed to copy commit SHA | 无法复制提交 SHA | plugin git, thread-detail (copyErrorMessage, text) | `src/bb-0.51-09.json` |
 | Failed to copy directory | 无法复制目录 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
+| Failed to copy file contents | 无法复制文件内容 | FilePreview (errorMessage) | `src/bb-0.51-05.json` |
+| Failed to copy file name | 无法复制文件名 | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.51-05.json` |
+| Failed to copy file path | 无法复制文件路径 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.51-05.json` |
+| Failed to copy marketplace link. | 无法复制插件市场链接。 | ToolsView (errorMessage) | `src/bb-0.51-14.json` |
+| Failed to copy message link | 无法复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Failed to copy path. | 无法复制路径。 | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.51-14.json` |
+| Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Update it to keep using bb when sign-in is required. | 로그인이 필수일 때도 bb를 계속 사용하려면 앱을 업데이트하세요. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | 업데이트 로그 복사됨 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
-| Update needed | 업데이트 필요 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
 | Update needs attention | 업데이트 확인 필요 | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update now | 지금 업데이트 | SettingsView (label) | `src/bb-0.51-07.json` |
 | Update or reinstall bb. | bb를 업데이트하거나 다시 설치하세요. | ToolsView (text) | `src/bb-0.51-07.json` |

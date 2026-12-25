@@ -608,10 +608,6 @@
   "zh-CN": "使用 Antigravity CLI agy 运行 bb 对话。"
  },
  {
-  "en": "Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring.",
-  "zh-CN": "将 CLIProxyAPI 作为常驻的 macOS 或 Linux 服务运行，包含 OAuth 账号、提供商、用量和智能体接入。"
- },
- {
   "en": "Run now",
   "zh-CN": "立即运行"
  },
@@ -778,10 +774,6 @@
  {
   "en": "See all",
   "zh-CN": "查看全部"
- },
- {
-  "en": "See what's taking up disk space on the bb server host, with drill-down by directory.",
-  "zh-CN": "查看 bb 服务器主机上占用磁盘空间的内容，可按目录逐层查看。"
  },
  {
   "en": "Select all free",
@@ -1102,10 +1094,6 @@
  {
   "en": "Skip notifications for the thread you're viewing",
   "zh-CN": "正在查看的对话不发送通知"
- },
- {
-  "en": "Smart skill index compaction — usage-ranked, budget-capped skill lists.",
-  "zh-CN": "智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。"
  },
  {
   "en": "Snappier UI:",
@@ -1486,10 +1474,6 @@
  {
   "en": "The stored configuration cannot be read.",
   "zh-CN": "无法读取已存储的配置。"
- },
- {
-  "en": "The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a `bb ayu` colour lookup.",
-  "zh-CN": "三款 ayu 主题（Light、Dark、Mirage），附带配色浏览面板和 `bb ayu` 颜色查询。"
  },
  {
   "en": "The timeline stays at the bottom:",

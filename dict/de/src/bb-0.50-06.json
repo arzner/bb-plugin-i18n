@@ -208,10 +208,6 @@
   "de": "Das Ergebnis einige Sekunden zwischenspeichern und dann neu abrufen."
  },
  {
-  "en": "Calm, configurable sounds for AI turns and attention events.",
-  "de": "Ruhige, konfigurierbare Klänge für KI-Runden und Ereignisse, die Aufmerksamkeit erfordern."
- },
- {
   "en": "can't be null at the call site.",
   "de": "kann an der Aufrufstelle nicht null sein."
  },
@@ -366,10 +362,6 @@
  {
   "en": "Choose automatic activation, BB's list, or a specific plugin on this device.",
   "de": "Wähle automatische Aktivierung, die Liste von BB oder ein bestimmtes Plugin auf diesem Gerät."
- },
- {
-  "en": "Choose local fonts and tune typography independently of your BB theme.",
-  "de": "Lokale Schriften wählen und die Typografie unabhängig vom BB-Theme abstimmen."
  },
  {
   "en": "Choose models",

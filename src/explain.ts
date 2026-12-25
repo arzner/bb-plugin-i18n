@@ -163,6 +163,13 @@ export interface Explanation {
    */
   readonly pluginName?: { readonly ids: readonly string[] };
   /**
+   * The text is the description of a third-party plugin that a template or
+   * the entry without its trailing mark would read in part: bb shows it as
+   * written (`translation` is null), wherever it is a whole text or hint
+   * (#391, src/plugin-names.ts). Absent otherwise.
+   */
+  readonly pluginDescription?: true;
+  /**
    * Name hints that translate the text in their place of bb, where the
    * place shows the name they leave for `{name}`; anywhere else they never
    * match. Absent when there are none, and when the user dictionary has the
@@ -221,7 +228,8 @@ const has = (entries: Readonly<Record<string, string>> | undefined, key: string)
 /**
  * Explains what the translator of `locale` does with `text`, with the user's
  * entries for that language (`overrides`) on top, as the frontend applies
- * them, and the discovered names of third-party plugins (`pluginNames`). A
+ * them, and the discovered names of third-party plugins (`pluginNames`)
+ * and their descriptions kept as written (`pluginDescriptions`). A
  * language without a dictionary is "no entry", not an error.
  */
 export function explain(
@@ -229,6 +237,7 @@ export function explain(
   text: string,
   overrides?: Readonly<Record<string, string>>,
   pluginNames: readonly PluginNameEntry[] = [],
+  pluginDescriptions: readonly string[] = [],
 ): Explanation {
   if (!hasDictionary(locale)) {
     return {
@@ -242,8 +251,16 @@ export function explain(
   }
   const dictionary = dictionaryFor(locale, overrides);
   const templates = patternsFor(locale);
-  const resolution = resolveValue(dictionary, text, templates);
-  const names = compilePluginNames(pluginNames, overrides);
+  const names = compilePluginNames(pluginNames, overrides, pluginDescriptions);
+  const read = resolveValue(dictionary, text, templates);
+  // A third-party plugin's description that a template or the entry without
+  // its mark would read stays as written (the translator's `keepsDescription`).
+  const described =
+    read.output !== null &&
+    (read.via === "template" || read.via === "punctuation") &&
+    names?.userEntry(read.entry) === false &&
+    names.describes(read.key);
+  const resolution = described ? { ...read, output: null } : read;
   // A plugin's page shows a built-in plugin's name in the language's words,
   // a third-party plugin's as written (the translator's `shownPluginName`).
   // The CLI has no page: a name a third-party plugin shares with a built-in
@@ -319,6 +336,7 @@ export function explain(
     ...(plugin !== undefined && translated
       ? { pluginName: { ids: [...plugin.ids].filter((id) => !id.includes("/")).sort() } }
       : {}),
+    ...(described ? { pluginDescription: true as const } : {}),
   };
   if (resolution.via === undefined) return { ...base, source: null, keptEnglish: false };
 
@@ -723,6 +741,9 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
     lines.push(
       `plugin name: stays English where bb shows it as the name of the plugin ${ids} (cards, plugin lists, its pages, its install dialog and notices)`,
     );
+  }
+  if (explanation.pluginDescription === true) {
+    lines.push("plugin description: a third-party plugin's description, shown as its author wrote it");
   }
   if (options.userDictionaryIgnored) {
     lines.push("note:        the user dictionary has problems and is ignored; see Settings > Language");

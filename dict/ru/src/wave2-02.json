@@ -5,19 +5,9 @@
   "context": "components/ui/sonner.stories.tsx"
  },
  {
-  "en": "Compact Codex and Claude usage limits in the sidebar footer.",
-  "ru": "Расход и лимиты Codex и Claude компактно в нижней части боковой панели.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Composer and models",
   "ru": "Поле ввода и модели",
   "context": "lib/app-command-metadata.ts"
- },
- {
-  "en": "Context budget monitoring — token headroom for BB agent threads.",
-  "ru": "Мониторинг бюджета контекста — запас токенов для тредов агентов BB.",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Context cleared",
@@ -185,19 +175,9 @@
   "context": "components/plugin/PluginsOverview.tsx"
  },
  {
-  "en": "Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place.",
-  "ru": "Место под дорожки моделей: Claude, Codex, OpenCode Go и OpenRouter в одном месте.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "No plugins match these filters.",
   "ru": "Под эти фильтры не подходит ни один плагин.",
   "context": "components/plugin/PluginsOverview.test.tsx"
- },
- {
-  "en": "Pattern-matched security warnings for code the agent writes.",
-  "ru": "Предупреждения безопасности по шаблонам для кода, который пишет агент.",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine.",
@@ -245,11 +225,6 @@
   "context": "components/promptbox/banner/ThreadPromptModeCard.test.tsx"
  },
  {
-  "en": "Push to your phone via ntfy.sh when a thread needs your attention.",
-  "ru": "Отправляй уведомления на телефон через ntfy.sh, когда тред требует твоего внимания.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Refactor the timeline cache",
   "ru": "Отрефакторить кэш ленты",
   "context": "routes/index.tsx"
@@ -278,11 +253,6 @@
   "en": "Report",
   "ru": "",
   "context": "components/secondary-panel/FilePreview.test.tsx"
- },
- {
-  "en": "Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring.",
-  "ru": "Запускай CLIProxyAPI как постоянную службу macOS или Linux: аккаунты OAuth, провайдеры, расход и привязка агентов.",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Running background agent:",

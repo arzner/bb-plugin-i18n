@@ -6,22 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
-| Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
-| Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
-| Server address | 服务器地址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
-| Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
-| Server move abandoned | 已放弃服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
-| Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
-| Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
-| Server not reachable | 无法访问服务器 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Server performance diagnostics | 服务器性能诊断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
-| Server profiles | 服务器配置 |  | `src/bb-0.51-04.json` |
-| Server Switcher | 服务器切换器 |  | `src/bb-0.51-04.json` |
-| Server switcher | 服务器切换器 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Servers | 服务器 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-05.json` |
 | Service | 服务 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Service URL | 服务 URL |  | `src/bb-0.51-04.json` |
 | Session cost | 会话费用 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -287,7 +271,6 @@
 | Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
 | Skipped automation | 自动化已跳过 |  | `src/bb-0.52-templates.json` |
 | Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
 | Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
 | Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -721,7 +704,6 @@
 | The thread title at the top of a thread. | 对话顶部的对话标题。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
 | The thread to switch it for | 要切换的对话 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The thread's name, renamed in place. | 对话名称，可就地重命名。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a \`bb ayu\` colour lookup. | 三款 ayu 主题（Light、Dark、Mirage），附带配色浏览面板和 \`bb ayu\` 颜色查询。 |  | `src/bb-0.51-04.json` |
 | The timeline stays at the bottom: | 时间线保持在底部： |  | `src/bb-0.51-04.json` |
 | The token id half of a Modal API token (modal token new writes one to \~/.modal.toml). | Modal API 令牌中的令牌 ID 部分（modal token new 会将其写入 \~/.modal.toml）。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
 | The token secret half of the same Modal API token. | 同一 Modal API 令牌中的令牌密钥部分。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
@@ -984,7 +966,6 @@
 | Top level | 顶层 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Top list | 顶部列表 | plugin navigation (title) | `src/bb-0.51-09.json` |
 | Top list (built-in) | 顶部列表（内置） |  | `src/bb-0.51-05.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | 在主页上显示最需要你处理的对话：错误、待输入、未读的已完成轮次。 |  | `src/bb-0.51-05.json` |
 | Top-level order when organized by machine. | 按机器整理时的顶层顺序。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Top-level order when organized by project. | 按项目整理时的顶层顺序。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Top-level order when organized chronologically. | 按时间顺序整理时的顶层顺序。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
@@ -1013,5 +994,24 @@
 | Triage user reports into fixes without leaving bb. | 不离开 bb 就能将用户反馈分拣并修复。 | thread-detail (hook) | `src/bb-0.51-14.json` |
 | Try again | 重试 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.51-05.json` |
 | Try again. | 请重试。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-13.json` |
+| Try reloading it. | 请尝试重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Turn bb into … | 把 bb 变成 … |  | `src/bb-0.51-05.json` |
+| Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Turn finished — reply needed | 轮次已结束 — 需要回复 |  | `src/bb-0.51-05.json` |
+| Turn is not steerable | 此轮次无法引导 |  | `src/bb-0.51-05.json` |
+| Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
+| Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
+| Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
+| Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | 使用 bb connect on 开启远程访问 | plugin connect (message) | `src/bb-0.52-popovers.json` |
+| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | 在“设置 → 设备”中开启“要求登录”（或运行 \`bb access require-sign-in on\`），让 bb 只向此网络中已登录的设备开放 | server (message) | `src/bb-0.52-popovers.json` |
+| Turn on tools | 开启工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
+| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。 | SettingsView (description) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -3783,12 +3783,30 @@ export class Translator {
       return { output: null, known: false };
     }
     const output =
-      resolution.output !== null &&
-      this.pluginNames?.userEntry(resolution.entry) === false &&
-      this.showsPlugin(resolution.key, node, parent)
+      (resolution.output !== null &&
+        this.pluginNames?.userEntry(resolution.entry) === false &&
+        this.showsPlugin(resolution.key, node, parent)) ||
+      this.keepsDescription(resolution)
         ? null
         : resolution.output;
     return { output, known: resolution.via !== undefined };
+  }
+
+  /**
+   * Whether `resolution` reads a third-party plugin's description in part,
+   * which stays as its author wrote it (#391, `describes` of
+   * plugin-names.ts): by a template, or by the entry of the text without its
+   * trailing mark. An exact or context entry of the whole text is one of
+   * bb's strings and translates it; so does the user's own entry. The text
+   * is not looked at unless it is translated so, and then only in a set.
+   */
+  private keepsDescription(resolution: Resolution): boolean {
+    return (
+      resolution.output !== null &&
+      (resolution.via === "template" || resolution.via === "punctuation") &&
+      this.pluginNames?.userEntry(resolution.entry) === false &&
+      this.pluginNames.describes(resolution.key)
+    );
   }
 
   /**
@@ -3982,7 +4000,8 @@ export class Translator {
               : named ||
                 (resolution.output !== null &&
                   this.pluginNames?.userEntry(resolution.entry) === false &&
-                  this.showsPlugin(resolution.key, element, element))
+                  this.showsPlugin(resolution.key, element, element)) ||
+                this.keepsDescription(resolution)
               ? null
               : resolution.output;
         // A hint of ours that is kept as bb wrote it goes back and is bb's

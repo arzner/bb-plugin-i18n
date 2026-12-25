@@ -163,6 +163,7 @@ Matches are exact and only outside protected subtrees:
 |---|---|
 | message bodies, yours and the agent's; but bb's buttons under a message (#460): the hints of its actions ("Copy message", "Edit message", a plugin's action) and of its menu's button ("Message actions"), and the tooltips over them, outside the message's text and any other protected area; the message and the row's metadata beside the buttons stay as written | `[data-markdown-preview]`, `[data-message-column]`; the buttons: `MESSAGE_ACTION_SELECTOR` (thread-detail `vB`'s `div.absolute.top-0.flex.w-max > div.flex.max-w-full.overflow-hidden > button[aria-label]`) |
 | a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
+| a third-party plugin's description that a template or an entry without its trailing mark would read in part (#391): its author's words; one a dictionary holds whole (bb's own string, this plugin's description) is translated | its whole text or hint, by the descriptions the server reads from bb's catalog; see [A third-party plugin's description](#a-third-party-plugins-description) |
 | a skill's description on its card in the skills registry (Skills → Browse, bb 0.52, #391): skills.sh's summary, the skill author's words; bb's byline "by <source>", the counts and the buttons' hints on the card are translated | the card's `span.col-span-2.row-start-2` after the empty button over it, in `[data-bb-plugin="bb--skills"]` (`SKILL_REGISTRY_DESCRIPTION_SELECTOR`); see [A skill's description in the registry](#a-skills-description-in-the-registry) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
 | queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
@@ -833,6 +834,36 @@ its SKILL.md is rendered Markdown, which stays as written anyway. The
 [live check](docs/RELEASE.md) does not count the descriptions, so the
 coverage of `extensions_skills` does not depend on what skills.sh lists
 that day.
+
+### A third-party plugin's description
+
+A plugin that neither comes with bb nor is listed by bb's own marketplace
+is a third party's (see [Third-party plugin names](#third-party-plugin-names)),
+and so is its description: its author's words, fetched from the
+marketplace while bb runs, rewritten whenever the author releases a new
+version. The dictionaries hold none of them, in any language: it shows as
+written on the plugin's card in the catalog and among the installed
+plugins, in "More from this author", on its page and in its settings.
+
+A dictionary may still read such a description in part: a template of
+bb's ("Sign in to {name}" reads "Sign in to bb with your authentik
+account." as «Войти в bb with your authentik account.»), or an entry of
+the text without its trailing mark. The server finds the third-party
+descriptions a language would read so, from the same catalog that gives
+the plugin names, and sends them to the window with the names; there such
+a text stays as written wherever it is a whole text or hint. bb's markup
+does not tell a third party's card from one of bb's own plugins (the same
+card, row and page), but the catalog does, and a whole sentence of an
+author's is no label of bb's. Two kinds of descriptions stay translated,
+because a dictionary holds them whole: one of bb's own strings (a third
+party may copy the description of the bb plugin it builds on, as a copy of
+bb's GitHub plugin does), and this plugin's own description. Your own
+entry for a description wins, as always.
+
+The [live check](docs/RELEASE.md) reads the third-party descriptions from
+its bb's catalog and does not count them, so the coverage of the plugin
+screens does not depend on what the marketplace lists that day; a
+dictionary entry for one of them is a problem of the run.
 
 ### Third-party plugin names
 
@@ -3566,6 +3597,12 @@ section.
   heading "Footnotes" that bb's Markdown renderer writes over a listing's
   footnotes included: it has the markup of an author's heading (see
   [A plugin's overview](#a-plugins-overview)).
+- A third-party plugin's description is read in part by no template
+  only once the server has read bb's catalog (#391): until then, in a
+  window that has no list cached yet, a template of bb's may read it as
+  before. A third-party description that is also one of bb's own strings,
+  word for word, is translated, also on its own card (see [A third-party
+  plugin's description](#a-third-party-plugins-description)).
 - A machine's lifecycle message with a value in it (`Machine resume
   failed: <error>`, `Needs recovery: <error>`, the machine provider's
   failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,

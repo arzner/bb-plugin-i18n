@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Header | Encabezado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | Encabezados | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Headers supplied by a command cannot be imported. | Los encabezados que aporta un comando no se pueden importar. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
@@ -1021,5 +1019,7 @@
 | Open Folder | Abrir carpeta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | Abrir carpeta en… | thread-detail (label) | `src/bb-0.52-01.json` |
 | Open getbb.app | Abrir getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Open in | Abrir en | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
+| Open in browser | Abrir en el navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

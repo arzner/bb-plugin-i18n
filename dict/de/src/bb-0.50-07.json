@@ -76,10 +76,6 @@
   "de": "Die aktuellen Änderungen im Arbeitsbereich committen und diesen Branch dann per Squash mergen."
  },
  {
-  "en": "Compact Codex and Claude usage limits in the sidebar footer.",
-  "de": "Kompakte Anzeige der Nutzungslimits von Codex und Claude in der Fußzeile der Seitenleiste."
- },
- {
   "en": "Compact context",
   "de": "Kontext komprimieren"
  },
@@ -166,10 +162,6 @@
  {
   "en": "Contact",
   "de": "Kontakt"
- },
- {
-  "en": "Context budget monitoring — token headroom for BB agent threads.",
-  "de": "Überwachung des Kontextbudgets – Token-Spielraum für BB-Agent-Threads."
  },
  {
   "en": "Context clear interrupted",

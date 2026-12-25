@@ -6,15 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Login session was not found. Start again. | Anmeldesitzung nicht gefunden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Looked for MCP servers to import | Nach importierbaren MCP-Servern gesucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| Looking for git repos you've touched recently… | Suche nach Git-Repos, an denen du kürzlich gearbeitet hast… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Looking for MCP servers to import | Suche nach importierbaren MCP-Servern | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Looking for servers… | Suche nach Servern… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Low | Niedrig | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `src/bb-0.50-17.json` |
-| Lower agent CPU priority | Niedrigere CPU-Priorität für Agents |  | `src/bb-0.50-20.json` |
-| Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Weniger CPU, schnellerer Start und stabilere Runden – dazu bb harness, MCP-Verbindungen, Geräteanmeldung und Sammelantwort | SettingsView (headline) | `src/bb-0.52-01.json` |
-| Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Kleinere Zahlen kommen in der Failover-Reihenfolge zuerst. Bei Gleichstand gilt die Reihenfolge, in der die Konten hinzugefügt wurden. Bestehende Unterhaltungen bleiben angeheftet. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Lowercase letters, numbers, and dashes only. | Nur Kleinbuchstaben, Ziffern und Bindestriche. |  | `src/bb-0.50-09.json` |
 | Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.50-18.json` |
 | Machine access | Rechnerzugriff |  | `src/bb-0.50-01.json` |
@@ -199,7 +190,6 @@
 | Model | Modell | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.50-16.json` |
 | Model fallback | Ersatzmodell | thread-detail (ariaLabel, text) | `src/bb-0.50-23.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter | plugin automations (description) | `src/bb-0.52-02.json` |
-| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
 | Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model refused the request | Das Modell hat die Anfrage abgelehnt | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
@@ -246,7 +236,6 @@
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
 | Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
 | Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
 | Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
@@ -938,7 +927,6 @@
 | Paste the key; bb sends it as Bearer | Schlüssel einfügen; bb sendet ihn als Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | path is covered now. | Pfad ist jetzt abgedeckt. |  | `src/bb-0.50-11.json` |
 | Path not found | Pfad nicht gefunden |  | `src/bb-0.50-18.json` |
-| Pattern-matched security warnings for code the agent writes. | Musterbasierte Sicherheitswarnungen für Code, den der Agent schreibt. |  | `src/bb-0.50-11.json` |
 | Pause automation | Automatisierung pausieren | plugin automations (label) | `src/bb-0.50-28.json` |
 | Pause company logos | Firmenlogos anhalten |  | `src/bb-0.50-11.json` |
 | Paused | Pausiert | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.50-15.json` |
@@ -946,7 +934,6 @@
 | Pay as you go | Nutzungsbasiert | plugin provider-acp (label) | `src/bb-0.51.json` |
 | PDF preview | PDF-Vorschau | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
 | PDF viewer | PDF-Viewer | plugin pdf-preview (title) | `src/bb-0.50-31.json` |
-| Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees. | Bereitstellungsskripte pro Repo, Protokolle und Git-Hook-Anbindung für frische bb-Worktrees. |  | `src/bb-0.50-11.json` |
 | Per-run agent concurrency | Agent-Parallelität pro Lauf | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Performance | Leistung |  | `src/bb-0.50-11.json` |
 | Permanently delete a thread in cold storage | Einen Thread im Kaltspeicher endgültig löschen | plugin storage-retention (summary) | `src/bb-0.51.json` |
@@ -1018,5 +1005,18 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | plugin thread-list (description) | `src/bb-0.50-35.json` |
 | Pinned — contains a thread open in split | Angeheftet — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
+| Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
+| Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
+| Plan mode controls | Steuerung des Planmodus |  | `src/bb-0.50-11.json` |
+| Plan ready for review | Plan bereit zum Review | thread-detail (text) | `src/bb-0.50-23.json` |
+| Plan review | Plan-Review | thread-detail (label) | `src/bb-0.50-23.json` |
+| Plan usage | Nutzung im Tarif | plugin provider-acp (label) | `src/bb-0.50-36.json` |
+| Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
+| Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
+| Please retry the thread to continue. | Wiederhole den Thread, um fortzufahren. |  | `src/bb-0.52-notices.json` |
+| Please try again | Bitte versuche es erneut | index (description) | `src/bb-0.50-03.json` |
+| Please try again. | Bitte versuche es erneut. | thread-and-compose (description) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

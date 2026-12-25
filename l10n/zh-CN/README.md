@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6507 |
+| translated | 6488 |
 | kept in English on purpose | 22 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close video preview |
-| [2](strings-02.md) | Close voice preferences | Failed to copy directory |
-| [3](strings-03.md) | Failed to copy file contents | Machines and apps use this address to re… |
-| [4](strings-04.md) | Machines and configuration | Plugins options |
-| [5](strings-05.md) | Plugins run as full-trust code with acce… | Sent to the agent just now |
-| [6](strings-06.md) | Sentry triage is re-running tests; LIN-4… | Try again. |
-| [7](strings-07.md) | Try reloading it. | 🧠 Extended |
+| [1](strings-01.md) | % left | Closed agent |
+| [2](strings-02.md) | Closed Pull Request | Failed to copy selection |
+| [3](strings-03.md) | Failed to copy thread link | Make default |
+| [4](strings-04.md) | Make prompt box larger | PR review |
+| [5](strings-05.md) | PR unavailable | Servers |
+| [6](strings-06.md) | Service | Turn this off to use the default service… |
+| [7](strings-07.md) | Turning off keeps this bb signed in to y… | 🧠 Extended |
 
 ## Templates
 

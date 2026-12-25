@@ -104,10 +104,6 @@
   "de": "Alle ansehen"
  },
  {
-  "en": "See what's taking up disk space on the bb server host, with drill-down by directory.",
-  "de": "Zeigt, was auf dem Host des bb-Servers Speicherplatz belegt, mit Aufschlüsselung nach Verzeichnis."
- },
- {
   "en": "Select all free",
   "de": "Alle kostenlosen auswählen"
  },
@@ -374,10 +370,6 @@
  {
   "en": "slash command and skill lists come from a cache instead of waiting on the machine for each new thread.",
   "de": "Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten."
- },
- {
-  "en": "Smart skill index compaction — usage-ranked, budget-capped skill lists.",
-  "de": "Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze."
  },
  {
   "en": "Snappier UI:",

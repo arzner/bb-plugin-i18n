@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Handoff to new thread | Transferir para nova conversa | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
-| Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | Cabeçalhos | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -1024,5 +1021,7 @@
 | Open file externally | Abrir arquivo externamente | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | Abrir arquivo em aba | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Abrir pasta | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
+| Open folder in… | Abrir pasta em… | thread-detail (label) | `src/bb-0.52-01.json` |
+| Open getbb.app | Abrir getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

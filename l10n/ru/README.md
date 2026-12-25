@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6572 |
+| translated | 6553 |
 | kept in English on purpose | 106 |
 | same as English | 186 |
 | not used: sentence fragment | 9 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clear shortcut for New thread |
-| [2](strings-02.md) | Clear shortcut for New window | Exit plan mode |
-| [3](strings-03.md) | Expand | Loading environments |
-| [4](strings-04.md) | Loading file preview | Pair again |
-| [5](strings-05.md) | Pair again… | Save title |
-| [6](strings-06.md) | Save variables | This browser can't use a mic. |
-| [7](strings-07.md) | This browser does not expose microphone… | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear shortcut for Open server settings |
+| [2](strings-02.md) | Clear shortcut for Open settings | Expand Pinned section |
+| [3](strings-03.md) | Expand queued messages | Loading image |
+| [4](strings-04.md) | Loading image… | panel === null ? null : ( |
+| [5](strings-05.md) | Panel tab | Sawyer’s MacBook Pro |
+| [6](strings-06.md) | Scan | This desktop app |
+| [7](strings-07.md) | This device | 🧠 Extended |
 
 ## Templates
 

@@ -12,10 +12,6 @@
     "ru": "файлы .mdx"
   },
   {
-    "en": "A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal.",
-    "ru": "Тёмная палитра семейства Monokai для bb: один смысл на оттенок, единая шкала текста и подходящий терминал."
-  },
-  {
     "en": "ACP providers",
     "ru": "Провайдеры ACP"
   },
@@ -128,10 +124,6 @@
     "ru": "Автор:"
   },
   {
-    "en": "Calm, configurable sounds for AI turns and attention events.",
-    "ru": "Спокойные настраиваемые звуки для ходов агента и событий, требующих внимания."
-  },
-  {
     "en": "Cancel",
     "ru": "Отмена"
   },
@@ -154,10 +146,6 @@
   {
     "en": "Choose another app to open workspace",
     "ru": "Выбрать другое приложение для рабочей области"
-  },
-  {
-    "en": "Choose local fonts and tune typography independently of your BB theme.",
-    "ru": "Выбирает локальные шрифты и настраивает типографику независимо от темы BB."
   },
   {
     "en": "Claude Code provider",
@@ -336,10 +324,6 @@
     "ru": "Не даёт выбранным хостам macOS уснуть, пока работает bb."
   },
   {
-    "en": "Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window.",
-    "ru": "Держит треды в комфортной зоне: считает контекст относительно заданного тобой предела, а не полного окна провайдера."
-  },
-  {
     "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
     "ru": "Любой провайдер может задать пользователю вопрос с вариантами, как AskUserQuestion в Claude Code."
   },
@@ -418,10 +402,6 @@
   {
     "en": "Models",
     "ru": "Модели"
-  },
-  {
-    "en": "Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread.",
-    "ru": "Переносит сессию между агентами и машинами в обе стороны: отдаёт тред bb другому провайдеру (и при желании на другую подключённую машину, вместе с незакоммиченной работой) либо принимает внешнюю сессию Claude Code / Codex / Gemini CLI / OpenCode, локальную или удалённую, как тред bb."
   },
   {
     "en": "New automation",
@@ -776,10 +756,6 @@
     "ru": "Безопасно запрашивает учётные данные у пользователя и сводит их в файлы dotenv."
   },
   {
-    "en": "See what's taking up disk space on the bb server host, with drill-down by directory.",
-    "ru": "Показывает, что занимает место на диске хоста сервера bb, с разбором по каталогам."
-  },
-  {
     "en": "Send",
     "ru": "Отправить"
   },
@@ -848,10 +824,6 @@
     "ru": "Терминал переподключён"
   },
   {
-    "en": "The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a `bb ayu` colour lookup.",
-    "ru": "Три темы ayu — Light, Dark и Mirage — с панелью обзора палитры и поиском цвета через `bb ayu`."
-  },
-  {
     "en": "This diff was truncated for display.",
     "ru": "Этот дифф сокращён для отображения."
   },
@@ -886,10 +858,6 @@
   {
     "en": "Threads",
     "ru": "Треды"
-  },
-  {
-    "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-    "ru": "На главной — треды, где нужен ты: ошибки, ожидание ввода, непрочитанные готовые ходы."
   },
   {
     "en": "Turn finished — reply needed",

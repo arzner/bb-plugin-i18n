@@ -32,6 +32,7 @@ import {
   pageScript,
   recordTitles,
   scanPage,
+  thirdPartyScript,
   titleRules,
   titleVerdict,
   usageInputs,
@@ -162,6 +163,37 @@ describe("scanPage: a skill's description in the skills registry is not scored (
       // The card's last line stands for bb's byline here: still scored.
       expect(translated).toBe(1);
       expect(left).toEqual(["Archive"]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// A third-party plugin's description, its author's (#391)
+// ---------------------------------------------------------------------------
+
+describe("scanPage: a third-party plugin's description is not scored (#391)", () => {
+  it("leaves the descriptions out of both counts, wherever they show; bb's words beside them count", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        `<!doctype html><html><body><main><div id="plugins-browse-results"><div>` +
+          `<span><span>authentik Login</span></span><span><span>Sign in to bb with your authentik account.</span></span>` +
+          `<p>Einstellungen</p></div><p data-plugin-summary="">Calm, configurable sounds for AI turns and attention events.</p>` +
+          `<p>Archive</p><p>Sign in to GitHub</p></div></main></body></html>`,
+      );
+      await page.addScriptTag({ content: script });
+      const args = [USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, null, null, PLACEHOLDER_FIELDS, ATTRIBUTE_PROTECTED_SELECTOR];
+      const before = await page.evaluate(scanPage, args);
+      expect(before.left).toContain("Sign in to bb with your authentik account.");
+      await page.addScriptTag({
+        content: thirdPartyScript(["Sign in to bb with your authentik account.", "Calm, configurable sounds for AI turns and attention events."]),
+      });
+      const { translated, left } = await page.evaluate(scanPage, args);
+      expect(translated).toBe(1);
+      expect(left).toEqual(["authentik Login", "Archive", "Sign in to GitHub"]);
     } finally {
       await page.close();
     }

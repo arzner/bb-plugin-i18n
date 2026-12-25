@@ -208,10 +208,6 @@
   "de": "Alles nach dieser Nachricht bleibt außerhalb der Übergabe."
  },
  {
-  "en": "Expand a one-liner and route it to the right project as a new thread.",
-  "de": "Einen Einzeiler ausarbeiten und als neuen Thread an das richtige Projekt leiten."
- },
- {
   "en": "Expand queued messages",
   "de": "Nachrichten in der Warteschlange ausklappen"
  },

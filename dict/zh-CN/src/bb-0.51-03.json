@@ -180,10 +180,6 @@
   "zh-CN": "模拟 CLI 流量"
  },
  {
-  "en": "Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place.",
-  "zh-CN": "模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。"
- },
- {
   "en": "More pages",
   "zh-CN": "更多页面"
  },
@@ -194,10 +190,6 @@
  {
   "en": "Mount only nearby rows in long timelines and expanded timeline details.",
   "zh-CN": "在长时间线和展开的时间线详情中只挂载附近的行。"
- },
- {
-  "en": "Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread.",
-  "zh-CN": "在智能体和机器之间双向迁移会话 — 将 bb 对话交接给其他提供商（也可以交接到另一台已注册的机器，并带上未提交的工作），或将外部的 Claude Code / Codex / Gemini CLI / OpenCode 会话（本地或远程）接管为 bb 对话。"
  },
  {
   "en": "Move your server — experimental.",
@@ -1012,20 +1004,12 @@
   "zh-CN": "未找到路径"
  },
  {
-  "en": "Pattern-matched security warnings for code the agent writes.",
-  "zh-CN": "针对智能体所写代码的模式匹配安全警告。"
- },
- {
   "en": "Pause automation",
   "zh-CN": "暂停自动化"
  },
  {
   "en": "Pause company logos",
   "zh-CN": "暂停公司 Logo 动画"
- },
- {
-  "en": "Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees.",
-  "zh-CN": "为新的 bb 工作树提供按仓库的初始化脚本、日志和 Git 钩子接入。"
  },
  {
   "en": "Performance",
@@ -1418,10 +1402,6 @@
  {
   "en": "Provisioning thread...",
   "zh-CN": "正在初始化对话…"
- },
- {
-  "en": "Push to your phone via ntfy.sh when a thread needs your attention.",
-  "zh-CN": "当对话需要你关注时，通过 ntfy.sh 推送到你的手机。"
  },
  {
   "en": "Pushed the guard and a follow-up. Re-running the suite.",

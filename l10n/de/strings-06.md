@@ -6,22 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Select a model. | Wähle ein Modell. | root-compose (message) | `src/bb-0.50-17.json` |
-| Select a note or HTML page. | Wähle eine Notiz oder HTML-Seite. | plugin docs (text) | `src/bb-0.50-29.json` |
-| Select a project… | Projekt auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
-| Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
-| Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Select all archived threads | Alle archivierten Threads auswählen |  | `src/bb-0.52-templates.json` |
-| Select all free | Alle kostenlosen auswählen |  | `src/bb-0.50-13.json` |
-| Select all linked threads | Alle verknüpften Threads auswählen |  | `src/bb-0.52-templates.json` |
-| Select all listed | Alle aufgeführten auswählen |  | `src/bb-0.50-13.json` |
-| Select all other instances | Alle anderen Instanzen auswählen |  | `src/bb-0.52-templates.json` |
-| Select all projects | Alle Projekte auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Select all unidentified sources | Alle nicht erkannten Quellen auswählen |  | `src/bb-0.52-templates.json` |
-| Select an environment. | Wähle eine Umgebung. | root-compose (text) | `src/bb-0.50-17.json` |
-| Select Anthropic login method: | Anmeldemethode für Anthropic wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select branch | Branch auswählen | PluginBranchPicker, plugin git (text) | `src/bb-0.50-17.json` |
-| Select elements in a Browser tab, comment on them, and add them to the prompt. | Wähle Elemente in einem Browser-Tab aus, kommentiere sie und füge sie dem Prompt hinzu. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.50-26.json` |
 | Select Existing worktree to load worktrees. | Wähle „Bestehender Worktree“, um Worktrees zu laden. | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
 | Select model | Modell auswählen | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | Select multiple sidebar threads | Mehrere Threads in der Seitenleiste auswählen |  | `src/bb-0.50-13.json` |
@@ -358,7 +342,6 @@
 | Skipped automation | Automatisierung übersprungen |  | `src/bb-0.52-templates.json` |
 | Skipped until a newer version | Übersprungen bis zu einer neueren Version | SettingsView (text) | `src/bb-0.50-21.json` |
 | slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
 | Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
 | Snapshotting the filesystem… | Snapshot des Dateisystems wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -798,7 +781,6 @@
 | The thread title at the top of a thread. | Der Thread-Titel oben im Thread. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | The thread to switch it for | Der Thread, für den umgeschaltet wird | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The thread's name, renamed in place. | Der Name des Threads, direkt umbenennbar. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a \`bb ayu\` colour lookup. | Die drei ayu-Themes – Light, Dark, Mirage – mit einem Bereich zum Erkunden der Palette und einer Farbsuche per \`bb ayu\`. |  | `src/bb-0.50-14.json` |
 | The timeline stays at the bottom: | Der Verlauf bleibt unten: |  | `src/bb-0.50-14.json` |
 | The token id half of a Modal API token (modal token new writes one to \~/.modal.toml). | Die Token-ID-Hälfte eines Modal-API-Tokens (modal token new schreibt eines nach \~/.modal.toml). | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
 | The token secret half of the same Modal API token. | Die Token-Secret-Hälfte desselben Modal-API-Tokens. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
@@ -1011,5 +993,23 @@
 | Threads | *same as English* | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.50-01.json` |
 | Threads \& editing | Threads \& Bearbeiten |  | `src/bb-0.50-21.json` |
 | Threads actions | Aktionen für Abschnitt „Threads“ |  | `core.json` |
+| Threads archived | Threads archiviert | index (text) | `src/bb-0.50-04.json` |
+| threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen. |  | `src/bb-0.50-14.json` |
+| Threads in this section will move back to Threads. | Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben. | plugin thread-list (description) | `src/bb-0.50-35.json` |
+| Threads in this section will move back to Unorganized. | Threads in diesem Abschnitt kommen zurück nach „Nicht zugeordnet“. |  | `src/bb-0.50-14.json` |
+| Threads that use its models will say so and wait until someone signs in again. | Threads, die seine Modelle nutzen, weisen darauf hin und warten, bis sich jemand wieder anmeldet. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
+| Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Threads · Archived | Threads · Archiviert | index (text) | `src/bb-0.50-04.json` |
+| Threads — contains a thread open in split | Threads — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
+| Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
+| throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
+| Tick at least one model | Hake mindestens ein Modell an |  | `src/bb-0.50-14.json` |
+| Tier | Stufe | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Tightening the type so | Der Typ wird verschärft, damit |  | `src/bb-0.50-14.json` |
+| Time | Uhrzeit | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
+| Timed out | Zeitüberschreitung | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Timeline image preview | Bildvorschau im Verlauf | thread-detail (title) | `src/bb-0.50-23.json` |
+| Timeline windowing | Fensterung des Verlaufs |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

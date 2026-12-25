@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Select the next higher supported reasoning effort, wrapping after the highest. | Elige el siguiente esfuerzo de razonamiento admitido más alto, volviendo al principio tras el más alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the next lower supported reasoning effort, wrapping before the lowest. | Elige el siguiente esfuerzo de razonamiento admitido más bajo, volviendo al final tras el más bajo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | Elige el siguiente modelo del proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | Elige el siguiente proveedor del cuadro de mensaje, volviendo al principio al llegar al final. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Elige la siguiente pestaña visible del panel derecho, pasando por todas las divisiones del panel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -873,7 +871,6 @@
 | Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nivel superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista superior | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | En el inicio, los hilos que te necesitan: errores, respuestas pendientes, turnos acabados sin leer. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Orden superior al organizar por máquina. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Orden superior al organizar por proyecto. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Orden superior al organizar cronológicamente. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1014,5 +1011,8 @@
 | Update or reinstall bb. | Actualiza o reinstala bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update outside the version range | Actualización fuera del rango de versiones | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update preferences | Preferencias de actualización | SettingsView (title) | `src/bb-0.51-07.json` |
+| Update project path | Actualizar ruta del proyecto | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
+| Update retry failed | Falló el reintento de actualización | SettingsView (text) | `src/bb-0.51-07.json` |
+| Update the bb app | Actualizar la app de bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

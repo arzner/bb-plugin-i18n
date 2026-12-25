@@ -15,6 +15,7 @@ import * as rowsModule from "../src/rows.ts";
 import * as namesModule from "../src/name-hints.ts";
 import * as queuedModule from "../src/queued-status.ts";
 import * as statusModule from "../src/summary-status.ts";
+import { thirdPartyDescriptions } from "../src/plugin-names.ts";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
 import { GITHUB_ROUTES } from "./livecheck-github.mjs";
 import {
@@ -31,6 +32,10 @@ import {
   readSelect,
   routeSteps,
   spellingsOf,
+  strayDescriptions,
+  thirdPartyScript,
+  thirdPartyTexts,
+  OWN_PLUGIN_ID,
   approvalLineEntries,
   countsAsEnglish,
   LAYOUTS,
@@ -2280,5 +2285,61 @@ describe("catalogDescriptions (#448)", () => {
   it("is measured on the catalog's screens", () => {
     expect(ROUTE_STEPS["/extensions/plugins"].descriptions).toBe(true);
     expect(ROUTE_STEPS["/extensions/plugins?view=installed"].descriptions).toBe(true);
+  });
+});
+
+describe("third-party plugins' descriptions on the check's bb (#391)", () => {
+  const READ_IN_PART = "Sign in to bb with your authentik account.";
+  const OWN = "Use bb in Russian, German and more: menus, settings and dialogs.";
+  const catalog = {
+    results: [
+      { pluginId: "authentik-login", displayName: "authentik Login", description: READ_IN_PART, marketplace: "bb-community" },
+      { pluginId: OWN_PLUGIN_ID, displayName: "Interface Language", description: OWN, marketplace: "bb-community" },
+      { pluginId: "docs", displayName: "Docs", description: "Collaborate with agents on Markdown docs.", marketplace: "bb-official" },
+      { id: "legacy", displayName: "Legacy", description: "Keeps a list of fonts for every thread you open.", marketplace: "bb-community" },
+    ],
+  };
+  const installed = {
+    plugins: [
+      { id: OWN_PLUGIN_ID, name: "Interface Language", description: OWN, provenance: "direct" },
+      { id: "tasks", name: "Tasks", description: "Plan and track work in BB.", provenance: "builtin" },
+      { id: "local", name: "Local", description: "Shows the weather of every machine in the sidebar.", provenance: "direct" },
+    ],
+  };
+
+  it("are the third parties' as the plugin reads them, the plugin's own left out", () => {
+    expect(thirdPartyTexts(installed, catalog, thirdPartyDescriptions)).toEqual([
+      "Keeps a list of fonts for every thread you open.",
+      "Shows the weather of every machine in the sidebar.",
+      READ_IN_PART,
+    ]);
+  });
+
+  it("read bare lists too, and nothing from what holds none", () => {
+    expect(thirdPartyTexts(installed.plugins, catalog.results, thirdPartyDescriptions)).toHaveLength(3);
+    expect(thirdPartyTexts(null, { error: "down" }, thirdPartyDescriptions)).toEqual([]);
+  });
+
+  it("go to the page as a set", () => {
+    const window = {};
+    runInNewContext(thirdPartyScript([READ_IN_PART]), { window, Set });
+    expect([...window.__livecheckThirdParty]).toEqual([READ_IN_PART]);
+  });
+
+  it("find a dictionary entry that came back, not one of bb's own strings", () => {
+    const bbWords = "Browse GitHub issues and pull requests in BB, then send them to agents.";
+    const dictionaries = {
+      ru: { [READ_IN_PART]: "Войти в bb с аккаунтом authentik.", [bbWords]: "Просматривай issues…", Settings: "Настройки" },
+      de: { Settings: "Einstellungen" },
+    };
+    expect(strayDescriptions(dictionaries, [READ_IN_PART, bbWords], new Set([bbWords]))).toEqual([{ code: "ru", text: READ_IN_PART }]);
+  });
+
+  it("find none in the shipped dictionaries for the descriptions #391 removed", () => {
+    const removed = [
+      "Calm, configurable sounds for AI turns and attention events.",
+      "Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring.",
+    ];
+    expect(strayDescriptions(DICTIONARIES, removed, new Set())).toEqual([]);
   });
 });

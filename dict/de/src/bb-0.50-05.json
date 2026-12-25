@@ -328,14 +328,6 @@
   "de": "Eine geänderte Dienst-URL muss getestet werden, bevor sie gespeichert werden kann."
  },
  {
-  "en": "A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal.",
-  "de": "Eine dunkle Palette der Monokai-Familie für bb: eine Bedeutung pro Farbton, eine einzige Textabstufung und ein passendes Terminal."
- },
- {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "de": "Ein dauerhafter Reviewer mit einem zweiten Modell für Coding-Threads in bb."
- },
- {
   "en": "A persistent telemetry opt-out is available in settings.",
   "de": "In den Einstellungen kannst du Telemetrie dauerhaft deaktivieren."
  },

@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Update preferences | Налаштування оновлень | SettingsView (title) | `src/bb-0.51-07.json` |
-| Update project path | Оновити шлях до проєкту | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | Не вдалося повторити оновлення | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update the bb app | Оновити застосунок bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Онови застосунок BB для ПК, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | Онови мобільний застосунок BB, щоб відкривати посилання застосунків. | index (text) | `src/bb-0.51-07.json` |

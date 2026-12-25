@@ -196,16 +196,8 @@
   "de": "Pfad ist jetzt abgedeckt."
  },
  {
-  "en": "Pattern-matched security warnings for code the agent writes.",
-  "de": "Musterbasierte Sicherheitswarnungen für Code, den der Agent schreibt."
- },
- {
   "en": "Pause company logos",
   "de": "Firmenlogos anhalten"
- },
- {
-  "en": "Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees.",
-  "de": "Bereitstellungsskripte pro Repo, Protokolle und Git-Hook-Anbindung für frische bb-Worktrees."
  },
  {
   "en": "Performance",
@@ -550,10 +542,6 @@
  {
   "en": "Provisioning thread...",
   "de": "Thread wird bereitgestellt…"
- },
- {
-  "en": "Push to your phone via ntfy.sh when a thread needs your attention.",
-  "de": "Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht."
  },
  {
   "en": "Pushed the guard and a follow-up. Re-running the suite.",
