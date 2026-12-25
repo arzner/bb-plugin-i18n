@@ -1189,7 +1189,7 @@
  },
  {
   "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-  "ko": "BB에서 작업을 계획하고 추적하며, 에이전트에게 작업을 맡기고, 작업 컨텍스트를 작업 스레드와 연결해 둡니다."
+  "ko": "BB에서 작업을 계획·추적하고 에이전트에게 맡기며, 컨텍스트를 작업 스레드와 연결합니다."
  },
  {
   "en": "Plugin Development",
