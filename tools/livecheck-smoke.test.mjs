@@ -1,3 +1,7 @@
+import { mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
@@ -22,18 +26,23 @@ import {
   REDIRECTS,
   SCORED,
   SCREEN,
+  SESSIONS,
   SILENT_PORT,
   TOAST_SCREEN,
   WIDTHS,
   cleanupErrors,
+  endErrors,
   fakePage,
   guardErrors,
   noPageErrors,
+  plantSessions,
   popoverErrors,
   popoverPage,
   portTakenErrors,
   TOOLCHAIN_INSTALL,
   screenErrors,
+  sessionErrors,
+  sessionRemoved,
   shapeErrors,
 } from "./livecheck-smoke.mjs";
 
@@ -608,6 +617,87 @@ describe("leftovers of the check", () => {
     const earlier = "/tmp/bb-livecheck-Old001";
     expect(cleanupErrors({ left: [earlier, own], before: [earlier] })).toEqual([`the check left ${own} behind`]);
     expect(cleanupErrors({ left: [...stays, own], planted })).toEqual([`the check left ${own} behind`]);
+  });
+});
+
+describe("agent sessions of the check (#341)", () => {
+  it("plants one run whose sessions its end removes, a person's and a guardian's beside them, and an earlier run's", () => {
+    expect(Object.entries(SESSIONS).filter(([, { own }]) => own).map(([name]) => name)).toEqual(["own"]);
+    expect(SESSIONS.own).toMatchObject({ stranger: true, child: true });
+  });
+
+  it("knows which planted file goes: only the run's own sessions, only at its normal end", () => {
+    const kinds = ["claude", "codex", "child", "stranger", "project", "memory", "cache"];
+    const removed = (name, ended) => kinds.map((kind) => sessionRemoved(name, kind, { ended }));
+    expect(removed("own", true)).toEqual([true, true, false, false, false, false, false]);
+    expect(removed("own", false)).toEqual(kinds.map(() => false));
+    expect(removed("earlier", true)).toEqual(kinds.map(() => false));
+    expect(removed("bb-app-0.0.1", true)).toEqual(kinds.map(() => false));
+  });
+
+  it("passes when exactly those went and the rest is as planted, and names each that went wrong", () => {
+    const planted = [
+      { name: "own", kind: "claude", path: "/c/own.jsonl", content: "a" },
+      { name: "own", kind: "project", path: "/c", content: null },
+      { name: "own", kind: "stranger", path: "/c/stranger.jsonl", content: "b" },
+      { name: "earlier", kind: "codex", path: "/x/earlier.jsonl", content: "c" },
+      { name: "bb-app-0.0.1", kind: "cache", path: "/k/package.json", content: "d" },
+    ];
+    const as = (files) => (path) => (path in files ? files[path] : null);
+    const all = { "/c/own.jsonl": "a", "/c": "", "/c/stranger.jsonl": "b", "/x/earlier.jsonl": "c", "/k/package.json": "d" };
+    const { "/c/own.jsonl": _, ...ended } = all;
+    expect(sessionErrors(planted, as(all))).toEqual([]);
+    expect(sessionErrors(planted, as(ended), { ended: true })).toEqual([]);
+    expect(sessionErrors(planted, as(ended))).toEqual(['the planted claude of "own" was removed: /c/own.jsonl']);
+    expect(sessionErrors(planted, as({ ...all, "/x/earlier.jsonl": "changed" }), { ended: true })).toEqual([
+      'the planted claude of "own" was not removed: /c/own.jsonl',
+      'the planted codex of "earlier" changed: /x/earlier.jsonl',
+    ]);
+    expect(sessionErrors(planted, as({ "/x/earlier.jsonl": "c" }), { ended: true })).toEqual([
+      'the planted project of "own" was removed: /c',
+      'the planted stranger of "own" was removed: /c/stranger.jsonl',
+      'the planted cache of "bb-app-0.0.1" was removed: /k/package.json',
+    ]);
+    // What cannot be read is no removal.
+    const denied = (path) => {
+      if (path === "/c/stranger.jsonl") throw Object.assign(new Error("denied"), { code: "EACCES" });
+      return as(all)(path);
+    };
+    expect(sessionErrors(planted, denied)).toEqual(['the planted stranger of "own" could not be read (EACCES): /c/stranger.jsonl']);
+  });
+
+  it.skipIf(process.getuid?.() === undefined)("plants sessions the check's end treats as the smoke expects", () => {
+    // In a temp directory of its own: the runs' directories are named there.
+    const temp = realpathSync(mkdtempSync(join(tmpdir(), "smoke-test-")));
+    const was = process.env.TMPDIR;
+    process.env.TMPDIR = temp;
+    let sessions = null;
+    try {
+      sessions = plantSessions();
+      expect(sessionErrors(sessions.planted, sessions.read)).toEqual([]);
+      expect(endErrors(sessions)).toEqual([]);
+      // Run again, nothing is as the end expects any more: it says so.
+      expect(endErrors(sessions).join("\n")).toMatch(/at the end the run logged/);
+    } finally {
+      sessions?.remove();
+      rmSync(temp, { recursive: true, force: true });
+      if (was === undefined) delete process.env.TMPDIR;
+      else process.env.TMPDIR = was;
+    }
+  });
+
+  it("fails an end that removes with --keep, or more than the run's own", () => {
+    const sessions = { own: { threads: [] }, env: {}, planted: [{ name: "own", kind: "stranger", path: "/s", content: "x" }] };
+    const files = { "/s": "x" };
+    sessions.read = (path) => files[path] ?? null;
+    const greedy = (run, { stay, log }) => {
+      delete files["/s"];
+      log(stay ? "the agent sessions of this run stay: --keep" : "removed the agent sessions of this run: 1 of Claude Code and 1 of Codex (0.0 MB)");
+    };
+    expect(endErrors(sessions, greedy)).toEqual([
+      'with --keep the planted stranger of "own" was removed: /s',
+      'at the end the planted stranger of "own" was removed: /s',
+    ]);
   });
 });
 

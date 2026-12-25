@@ -50,7 +50,13 @@
  * No scenario may leave a temp directory of the check behind
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
  * directories of LEFTOVERS next to it; its run must sweep the two that may
- * go and leave the four that may not.
+ * go and leave the four that may not. It also plants the agent sessions of
+ * SESSIONS in a Claude Code, a Codex and a cache directory of its own
+ * (CLAUDE_CONFIG_DIR, CODEX_HOME and XDG_CACHE_HOME of that run,
+ * tools/livecheck-home.mjs), and an old bb-app cache: the run must leave
+ * every planted file as it was. Then the planted run ends as the check ends
+ * one (`endErrors`): with --keep nothing goes, at a normal end its own two
+ * sessions do, and nothing else.
  *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
@@ -70,7 +76,19 @@
  * part of `npm test`: it downloads the image's parts and bb-app.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
@@ -79,6 +97,7 @@ import { parseArgs } from "node:util";
 
 import { STALE_MS, WORK_PREFIX, madeBy, removeDir, writeMarker } from "./livecheck-cleanup.mjs";
 import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
+import { claudeProject, removeRunSessions } from "./livecheck-home.mjs";
 import { LAYOUTS, PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,6 +159,90 @@ export const LEFTOVERS = {
   answering: { age: 2 * STALE_MS, marker: "answering", removed: false },
   foreign: { age: 2 * STALE_MS, foreign: true, removed: false },
 };
+
+/**
+ * Agent sessions the smoke plants for `screen` (#341), each a Claude Code
+ * transcript and a Codex rollout in the demo repository of a run of the
+ * check whose directory is gone. `own`: the run whose sessions bb named
+ * (`plantSessions` gives that run as the check's end takes it); beside its
+ * transcript `stranger`, a person's session in the same demo repository,
+ * and beside its rollout `child`, a Codex rollout whose parent is its
+ * session (a guardian's). `earlier`: an earlier run's, which no run
+ * removes.
+ */
+export const SESSIONS = {
+  own: { own: true, stranger: true, child: true },
+  earlier: {},
+};
+
+/**
+ * Whether a planted file of SESSIONS `name` is removed: `kind` "claude" or
+ * "codex" (a session of the run), "stranger" or "child" (another's),
+ * "project" or "memory" (a Claude Code project directory and its empty
+ * memory/: they go once nothing else is left in it) or "cache" (an old
+ * bb-app cache). `ended`: after a normal end of the `own` run; before it,
+ * and with --keep, nothing is.
+ */
+export function sessionRemoved(name, kind, { ended = false } = {}) {
+  const spec = SESSIONS[name];
+  if (!ended || !spec?.own) return false;
+  if (kind === "claude" || kind === "codex") return true;
+  if (kind === "project" || kind === "memory") return !spec.stranger;
+  return false;
+}
+
+/**
+ * What is wrong with the planted SESSIONS: `planted` their files and
+ * directories (`{ name, kind, path, content }`, `content` null for a
+ * directory), `read` a file's text or a directory's "" (null when it is not
+ * there; it throws when that cannot be told), `ended` as `sessionRemoved`
+ * takes it. A file that stays must be as it was planted.
+ */
+export function sessionErrors(planted, read, { ended = false } = {}) {
+  const errors = [];
+  for (const { name, kind, path, content } of planted) {
+    let now;
+    try {
+      now = read(path);
+    } catch (error) {
+      errors.push(`the planted ${kind} of "${name}" could not be read (${error?.code ?? error?.message ?? error}): ${path}`);
+      continue;
+    }
+    const removed = now === null;
+    const expected = sessionRemoved(name, kind, { ended });
+    if (removed !== expected) errors.push(`the planted ${kind} of "${name}" was ${removed ? "removed" : "not removed"}: ${path}`);
+    else if (!removed && content !== null && now !== content) errors.push(`the planted ${kind} of "${name}" changed: ${path}`);
+  }
+  return errors;
+}
+
+/**
+ * The end of the planted `own` run, as the check's `finish()` ends one
+ * (tools/livecheck-home.mjs `removeRunSessions`): with --keep, which must
+ * leave every planted file as it was, then a normal end, which must remove
+ * the run's two sessions and nothing else. The check itself names the
+ * sessions of agent threads only, which the container has none of (no
+ * logins). `sessions`: what `plantSessions` returned. Returns what is
+ * wrong.
+ */
+export function endErrors(sessions, remove = removeRunSessions) {
+  const errors = [];
+  const end = (stay) => {
+    const lines = [];
+    remove(sessions.own, { env: sessions.env, stay, log: (line) => lines.push(line) });
+    return lines;
+  };
+  const kept = end("--keep");
+  if (kept.join("\n") !== "the agent sessions of this run stay: --keep") errors.push(`with --keep the run logged ${JSON.stringify(kept)}`);
+  errors.push(...sessionErrors(sessions.planted, sessions.read).map((error) => `with --keep ${error}`));
+  const ended = end(null);
+  if (!ended.some((line) => line.startsWith("removed the agent sessions of this run: 1 of Claude Code and 1 of Codex"))) {
+    errors.push(`at the end the run logged ${JSON.stringify(ended)}`);
+  }
+  errors.push(...sessionErrors(sessions.planted, sessions.read, { ended: true }).map((error) => `at the end ${error}`));
+  return errors;
+}
+
 export const ANSWERING_PORT = 39892;
 export const SILENT_PORT = 39893;
 /** A pid no process has: above the kernel's limit (2^22). */
@@ -848,6 +951,127 @@ async function plantLeftovers() {
   return { planted, remove };
 }
 
+/** Six letters or digits, as mkdtemp names a directory. */
+const suffix = () => randomBytes(12).toString("base64").replace(/[^A-Za-z0-9]/g, "").slice(0, 6).padEnd(6, "0");
+/** A session id as Claude Code and Codex make them. */
+const uuid = () => randomBytes(16).toString("hex").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+const jsonl = (entries) => entries.map((entry) => `${JSON.stringify(entry)}\n`).join("");
+
+/**
+ * Plants SESSIONS into a directory of its own (`env`: CLAUDE_CONFIG_DIR,
+ * CODEX_HOME and XDG_CACHE_HOME for the run), as Claude Code and Codex
+ * write them: a transcript whose entries record the session and the
+ * working directory, a rollout whose session_meta and turn do. Also an old
+ * bb-app cache, which stays: the smoke's copy of the checkout has no git,
+ * so which versions its worktrees check is unknown. Returns what it planted
+ * (`sessionErrors`), the environment, the `own` run as the check's end
+ * takes it (`endErrors`), a reader and a function that takes it all away
+ * again.
+ */
+export function plantSessions() {
+  const home = mkdtempSync(join(tmpdir(), "smoke-sessions-"));
+  const env = {
+    CLAUDE_CONFIG_DIR: join(home, "claude"),
+    CODEX_HOME: join(home, "codex"),
+    XDG_CACHE_HOME: join(home, "cache"),
+  };
+  const planted = [];
+  let own = null;
+  const remove = () => rmSync(home, { recursive: true, force: true });
+  // Only a file that is not there counts as removed: anything else that
+  // keeps it from being read is an error of the smoke's own.
+  const read = (path) => {
+    try {
+      return lstatSync(path).isDirectory() ? "" : readFileSync(path, "utf8");
+    } catch (error) {
+      if (error?.code === "ENOENT") return null;
+      throw error;
+    }
+  };
+  const set = (path, ms) => utimesSync(path, new Date(ms), new Date(ms));
+  try {
+    const now = Date.now();
+    for (const [name, spec] of Object.entries(SESSIONS)) {
+      const work = goneWork();
+      const demo = join(work, "demo");
+      const written = now - (spec.own ? 10 * 60000 : 2 * STALE_MS);
+      const plant = (kind, path, content) => {
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, content);
+        set(path, written);
+        planted.push({ name, kind, path, content });
+      };
+      const prompt = (id, text) => ({ type: "user", cwd: demo, sessionId: id, entrypoint: "sdk-cli", message: { content: text } });
+      const claude = uuid();
+      const project = join(env.CLAUDE_CONFIG_DIR, "projects", claudeProject(demo));
+      plant("claude", join(project, `${claude}.jsonl`), jsonl([
+        prompt(claude, "Plan a CONTRIBUTING.md"),
+        { type: "assistant", cwd: demo, sessionId: claude, entrypoint: "sdk-cli", message: { content: "Done." } },
+      ]));
+      if (spec.stranger) {
+        const other = uuid();
+        plant("stranger", join(project, `${other}.jsonl`), jsonl([prompt(other, "Mine.")]));
+      }
+      const date = new Date(written);
+      const two = (n) => String(n).padStart(2, "0");
+      const day = join(env.CODEX_HOME, "sessions", String(date.getUTCFullYear()), two(date.getUTCMonth() + 1), two(date.getUTCDate()));
+      const stamp = date.toISOString().slice(0, 19).replaceAll(":", "-");
+      const codex = uuid();
+      const rollout = (kind, id, parent) =>
+        plant(kind, join(day, `rollout-${stamp}-${id}.jsonl`), jsonl([
+          { type: "session_meta", payload: { id, cwd: demo, originator: "bb", source: "vscode", ...(parent ? { parent_thread_id: parent, source: { subagent: { other: "guardian" } } } : {}) } },
+          { type: "response_item", payload: { type: "message", role: "user", content: [{ type: "input_text", text: "Plan a CONTRIBUTING.md" }] } },
+          { type: "turn_context", payload: { cwd: demo } },
+        ]));
+      rollout("codex", codex);
+      if (spec.child) rollout("child", uuid(), codex);
+      mkdirSync(join(project, "memory"));
+      for (const dir of [join(project, "memory"), project]) set(dir, written);
+      planted.push({ name, kind: "memory", path: join(project, "memory"), content: null }, { name, kind: "project", path: project, content: null });
+      if (spec.own) {
+        own = {
+          work,
+          demos: [demo],
+          started: new Date(written - 600000).toISOString(),
+          threads: [
+            { provider: "claude", ids: new Set([claude]) },
+            { provider: "codex", ids: new Set([codex]) },
+          ],
+        };
+      }
+    }
+    // An old bb-app cache, as findBbApp installs one.
+    const cache = join(env.XDG_CACHE_HOME, "bb-plugin-i18n", "bb-app-0.0.1");
+    const pkg = `${JSON.stringify({ name: "bb-app", version: "0.0.1" })}\n`;
+    const cached = [
+      [join(cache, "node_modules", "bb-app", "package.json"), pkg],
+      [join(cache, "package.json"), `${JSON.stringify({ dependencies: { "bb-app": "0.0.1" } })}\n`],
+      [join(cache, "package-lock.json"), "{}\n"],
+    ];
+    for (const [path, content] of cached) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content);
+      planted.push({ name: "bb-app-0.0.1", kind: "cache", path, content });
+    }
+    for (const path of [...cached.map(([path]) => path), join(cache, "node_modules", "bb-app"), join(cache, "node_modules"), cache]) {
+      set(path, now - 30 * STALE_MS);
+    }
+    planted.push({ name: "bb-app-0.0.1", kind: "cache", path: cache, content: null });
+  } catch (error) {
+    remove();
+    throw error;
+  }
+  return { planted, env, own, read, remove };
+}
+
+/** One of the check's names for a run's directory that is not there. */
+function goneWork() {
+  for (;;) {
+    const dir = join(tmpdir(), `${WORK_PREFIX}${suffix()}`);
+    if (!existsSync(dir)) return dir;
+  }
+}
+
 async function inContainer(values) {
   const { locale } = values;
   // A new directory per run: nothing that is already in --out is touched.
@@ -971,11 +1195,20 @@ async function inContainer(values) {
       name: "screen",
       async run() {
         const { planted, remove } = await plantLeftovers();
+        let sessions = null;
         try {
-          const run = await runCheck(out, "screen", [...common, SCREEN], 600000);
-          // `left` before the planted directories go again.
-          return { run, errors: screenErrors(run, { locale, bbApp }), planted, left: workDirs() };
+          sessions = plantSessions();
+          const run = await runCheck(out, "screen", [...common, SCREEN], 600000, sessions.env);
+          // `left` before the planted directories go again. The run touched
+          // none of the planted sessions; then the planted run ends.
+          const errors = [
+            ...screenErrors(run, { locale, bbApp }),
+            ...sessionErrors(sessions.planted, sessions.read),
+            ...endErrors(sessions),
+          ];
+          return { run, errors, planted, left: workDirs() };
         } finally {
+          sessions?.remove();
           await remove();
         }
       },

@@ -3379,6 +3379,65 @@ since that bb's project points there; a later run removes it once that bb is
 gone. A `--base` run that fails before it asks for the project removes it at
 once.
 
+The demo agent threads leave their sessions in the home directory, among
+the user's own (#341): Claude Code a transcript per session in a project
+directory per working directory
+(`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo/<uuid>.jsonl`), Codex
+a rollout per session (`~/.codex/sessions/YYYY/MM/DD/rollout-…-<uuid>.jsonl`);
+`CLAUDE_CONFIG_DIR` and `CODEX_HOME` move them. Which are the run's only
+the run knows, and only at its end: before it stops its bb, it reads the
+events of each agent thread it created, where bb names the thread's
+provider session (`thread/identity`, `providerThreadId`), and keeps those
+ids in memory. Once its bb has stopped and its directory is gone, the files
+of those ids go, and nothing else (`tools/livecheck-home.mjs`). Nothing goes
+with `--keep` or `--base`, after a signal, when the directory stays, or
+when the session of a thread cannot be told (its events cannot be read, or
+name none): the run logs one line and the sessions stay for good. No run
+looks at another run's sessions: a killed run's, and those of runs from
+before this, stay where they are.
+
+Each file goes only when it is the one file of that id where its CLI keeps
+it (Claude Code: `<uuid>.jsonl` in the project directory of the run's demo
+repository; Codex: the rollout named for the id, in a day directory of the
+run's time), and records that session alone: a Claude Code transcript that
+session id and no other and the demo repository as its one working
+directory, with no directory of the session beside it (subagents, tool
+results); a Codex rollout one `session_meta`, its first line, of that id and
+of no parent (no subagent, no fork), in the demo repository, and every turn
+there too. Whatever cannot be read, is a link or another user's, or has a
+line that is no JSON stays; every directory on the way is reached without a
+link, and a file is moved aside first and removed only while it is still the
+one that was read, else put back. A project directory goes only when nothing
+but an empty `memory/` is left in it. The CLIs' shared files are not edited
+and keep their entries of a removed session: Claude Code's
+`session-env/<uuid>/` and `file-history/<uuid>/` (a few bytes each), Codex's
+`session_index.jsonl`, its databases (`state_5.sqlite` keeps a row per
+thread with the rollout's path) and its emptied day directories. An
+accepted limit: a person who continues one of the run's sessions while the
+run goes on, in its throwaway bb or with the CLI (`claude --resume <id>`,
+`codex resume <id>` in its demo repository), adds to that session, and what
+they add goes with it at the run's end.
+
+`findBbApp` installs each bb version it checks into
+`~/.cache/bb-plugin-i18n/bb-app-<x.y.z>` (some 240 MB, `XDG_CACHE_HOME`
+moves it) and marks it as used on each run, under a lock of that version
+(`--bb-app` in such a cache marks that one). `--bb-version` and
+`dict/source/meta.json` name an x.y.z version, or the run stops before any
+path is made of it. Before a run, a cache goes, moved aside under its lock
+first and checked again there, only when it is a directory of this user
+named exactly `bb-app-<x.y.z>`, an install of bb-app at that version and
+nothing more (its `package.json` says so, and it holds only what npm puts
+there), no lock of its version is there (one is skipped, never taken over),
+the version is in no worktree's `dict/source/meta.json` (a release thread on
+the next bb keeps its own) and is not the one the run checks, `--bb-app` is
+not in it, no process uses it, and nothing marked or changed it for 7 days.
+When the worktrees or the processes cannot be listed (no git, or a copy of
+the checkout), all stay; so does everything else in the cache: `toolchain-*`,
+and a cache moved aside that did not go. Only the top of a cache is checked
+against npm's shape: a file put deeper into the check's own cache
+(`node_modules/bb-app/…`) goes with it, an accepted limit. None of these
+cleanups ever fails the run: one that cannot do its work logs a line.
+
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
 Chrome, the CJK font CI installs (the same pinned `fonts-noto-cjk` of Ubuntu

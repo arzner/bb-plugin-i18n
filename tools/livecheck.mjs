@@ -136,6 +136,17 @@
  * With --base the demo repository of the agent threads stays: that bb's
  * project "demo" points there.
  *
+ * The demo agents keep their sessions in the home directory (Claude Code in
+ * ~/.claude/projects, Codex in ~/.codex/sessions; CLAUDE_CONFIG_DIR and
+ * CODEX_HOME move them). Before it stops its bb, a run reads the session
+ * ids bb names for the agent threads it created, and keeps them in memory;
+ * once its bb has stopped and its directory is gone, the files of those
+ * sessions go, each only while it records that session and the run's demo
+ * repository alone. Nothing goes with --keep or --base, after a signal, or
+ * when the session of a thread is not known; no run looks at another's.
+ * Before a run, the bb-app caches of versions that no worktree of this
+ * repository checks, unused for 7 days, go as well (tools/livecheck-home.mjs).
+ *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
  * <locale>/*.png screenshots (phone screens as <screen>@390.png). The
@@ -171,10 +182,11 @@ import {
   mkdtempSync,
   openSync,
   readFileSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
-import { homedir, tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -331,6 +343,18 @@ import {
   standInEnv,
   verifyStandIns,
 } from "./livecheck-github.mjs";
+import {
+  BB_VERSION,
+  appCache,
+  demoDirs,
+  markAppUsed,
+  parseWorktrees,
+  pruneBbApps,
+  removeRunSessions,
+  threadSessions,
+  withAppLock,
+  worktreeVersions,
+} from "./livecheck-home.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
@@ -509,6 +533,11 @@ for (const code of locales) {
 const bbVersion =
   values["bb-version"] ??
   JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8")).bbApp;
+// A version names directories and locks in the cache: never a path (#341).
+if (typeof bbVersion !== "string" || !BB_VERSION.test(bbVersion)) {
+  console.error(`[livecheck] invalid bb version: ${bbVersion}`);
+  process.exit(2);
+}
 
 /**
  * Whether the run sets up the GitHub plugin for its screens (#255): on
@@ -579,7 +608,8 @@ const dialogProblem = (text) => {
 // A throwaway bb
 // ---------------------------------------------------------------------------
 
-function findBbApp(version) {
+async function findBbApp(version) {
+  // Marked as used before the sweeps when it is one of the check's caches (#341).
   if (values["bb-app"]) return values["bb-app"];
   try {
     const global = join(
@@ -590,20 +620,50 @@ function findBbApp(version) {
       return global;
     }
   } catch {}
-  const cache = join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "bb-plugin-i18n");
-  const dir = join(cache, `bb-app-${version}`);
+  const cache = appCache();
+  const name = `bb-app-${version}`;
+  const dir = join(cache, name);
   const pkg = join(dir, "node_modules", "bb-app");
-  if (!existsSync(join(pkg, "package.json"))) {
-    log(`installing bb-app@${version} into ${dir}`);
-    mkdirSync(dir, { recursive: true });
-    execFileSync(
-      "npm",
-      ["install", "--prefix", dir, `bb-app@${version}`, "--no-audit", "--no-fund", "--loglevel=error"],
-      // npm is a Node program of the run too (#346).
-      { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
-    );
-  }
+  // Under the lock of its version, which a run that removes old caches
+  // takes too (#341): none goes while it is installed or marked as used.
+  mkdirSync(cache, { recursive: true });
+  await withAppLock(cache, version, Date.now() + 10 * 60000, async () => {
+    if (!existsSync(join(pkg, "package.json"))) {
+      log(`installing bb-app@${version} into ${dir}`);
+      mkdirSync(dir, { recursive: true });
+      execFileSync(
+        "npm",
+        ["install", "--prefix", dir, `bb-app@${version}`, "--no-audit", "--no-fund", "--loglevel=error"],
+        // npm is a Node program of the run too (#346).
+        { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
+      );
+    }
+    // Used now: a later run keeps it for 7 days, whichever version its checkout is on.
+    try {
+      utimesSync(dir, new Date(), new Date());
+    } catch {}
+  });
   return pkg;
+}
+
+/**
+ * The bb versions of dict/source/meta.json in every worktree of this
+ * repository (a release thread's is on the next bb), this checkout's
+ * included; null when they cannot be listed (no git) or this checkout is
+ * not among them (a copy inside another repository): then no bb-app cache
+ * goes (#341).
+ */
+function checkoutVersions() {
+  try {
+    const output = execFileSync("git", ["worktree", "list", "--porcelain", "-z"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return worktreeVersions(root, parseWorktrees(output));
+  } catch {
+    return null;
+  }
 }
 
 let bb = null;
@@ -629,6 +689,8 @@ let toolchain = null;
 let work = null;
 /** `dirId` of `work` when it was made: what is removed at the end must still be that directory. */
 let workId = null;
+/** The demo repository of `work` by each of its names: what the agents record as their working directory (#341). */
+let workDemos = [];
 /** What the MARKER of this run's directory says about the run itself. */
 const thisRun = { pid: process.pid, pidStart: startOf(process.pid), started: new Date().toISOString() };
 
@@ -636,7 +698,58 @@ const thisRun = { pid: process.pid, pidStart: startOf(process.pid), started: new
 function makeWork(extra) {
   work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
   workId = dirId(work);
+  workDemos = demoDirs(work);
   return writeMarker(work, { ...thisRun, ...extra });
+}
+
+/**
+ * The agent threads of this run (Claude Code, Codex), id → provider: the
+ * sessions they keep in the home directory are the run's (#341).
+ */
+const agentThreads = new Map();
+
+/** A thread of this run, noted when its provider keeps sessions in the home directory. */
+function noteThread(id, provider) {
+  const name = { "claude-code": "claude", codex: "codex" }[provider];
+  if (name) agentThreads.set(id, name);
+}
+
+/** The events of `bb thread log --json`: the array, without a hint after it. */
+function parseEvents(output) {
+  try {
+    return JSON.parse(output);
+  } catch {
+    return JSON.parse(output.slice(0, output.lastIndexOf("\n]") + 2));
+  }
+}
+
+/**
+ * The sessions of this run's agent threads as the run ends, while its bb
+ * still runs: each thread's events (`bb thread log`, together at most 20 s)
+ * name them (tools/livecheck-home.mjs `threadSessions`). Kept in memory
+ * only, for `removeRunSessions`; a thread whose events cannot be read in
+ * time has an `error`, and then nothing of the run goes. Never throws.
+ */
+function runSessions() {
+  if (!agentThreads.size || !work) return { work, demos: workDemos, started: thisRun.started, threads: [] };
+  const until = Date.now() + 20000;
+  const threads = [];
+  for (const [id, provider] of agentThreads) {
+    const left = until - Date.now();
+    if (left < 1000) {
+      threads.push({ provider, error: "no time left" });
+      continue;
+    }
+    try {
+      const events = parseEvents(bbCli(["thread", "log", id, "--all", "--json"], { timeout: Math.min(10000, left) }));
+      threads.push({ provider, ids: threadSessions(events, id) });
+    } catch (error) {
+      threads.push({ provider, error: failureOf(error).slice(0, 80) });
+    }
+  }
+  const named = threads.reduce((sum, thread) => sum + (thread.ids?.size ?? 0), 0);
+  log(`bb named ${named} agent session(s) of this run's ${threads.length} agent thread(s)`);
+  return { work, demos: workDemos, started: thisRun.started, threads };
 }
 
 /**
@@ -729,7 +842,7 @@ let preparation = null;
 async function startBb() {
   base = `http://127.0.0.1:${port}`;
   await portsFree();
-  const app = findBbApp(bbVersion);
+  const app = await findBbApp(bbVersion);
   // Which run made it: a later run's sweep leaves it while this one lives.
   makeWork({ base });
   const dataDir = join(work, "data");
@@ -888,6 +1001,17 @@ function finish() {
       if (preparation) {
         await Promise.race([preparation.catch(() => {}), sleep(15000)]);
       }
+      // While bb still runs, its events name the sessions of every agent
+      // thread (#341). Only a normal run's end removes them, below.
+      const sessions = external || values.keep || signalled !== null ? null : runSessions();
+      const stay = external
+        ? `its bb (--base ${base}) is not the check's`
+        : values.keep
+          ? "--keep"
+          : signalled !== null
+            ? "the run was interrupted"
+            : null;
+      if (stay) removeRunSessions({ threads: [...agentThreads.values()].map((provider) => ({ provider })) }, { stay, log });
       if (external) {
         if (!work) return;
         if (demoAsked) {
@@ -923,6 +1047,7 @@ function finish() {
                 : null;
       if (why) {
         log(`${work} stays: ${why}; a later run removes it once nothing uses it`);
+        if (sessions) removeRunSessions(sessions, { stay: "its directory stays", log });
         return;
       }
       if (values.keep) {
@@ -931,6 +1056,9 @@ function finish() {
       }
       removeDir(work);
       log(`removed ${work}`);
+      // What its demo agents left in the home directory (#341): the
+      // sessions bb named for them, once the directory is gone. Never throws.
+      if (sessions) removeRunSessions(sessions, { stay: signalled === null ? null : "the run was interrupted", log });
     } catch (error) {
       log(`${work ?? "the throwaway bb"} not cleaned up: ${String(error?.message ?? error).split("\n")[0]}`);
     }
@@ -1392,6 +1520,7 @@ async function createThreads() {
         "--prompt", thread.prompt,
       ]);
       threads.push({ id: created.id, ...thread });
+      noteThread(created.id, thread.provider);
       log(`thread ${created.id}: ${thread.provider} "${thread.title}"`);
     } catch (error) {
       problem(`thread "${thread.title}" (${thread.provider}) not created: ${failureOf(error)}`);
@@ -2952,6 +3081,7 @@ async function prepareDialogs(threads) {
     ]);
     const thread = { id: created.id, ...spec };
     helpers.push(thread);
+    noteThread(thread.id, spec.provider);
     log(`dialogs: thread ${thread.id}: ${spec.provider} "${spec.title}"`);
     // Until it waits for the approval, or ends without asking (then it cannot be checked).
     for (let second = 0; second < 240 && !approval; second += 3) {
@@ -3147,6 +3277,18 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
 
 // What earlier runs left in the temp directory (killed, or kept with --keep).
 await sweep({ prefix: WORK_PREFIX, log }).catch((error) => log(`no sweep of earlier runs: ${error}`));
+// And in the cache (#341): the bb-app caches no worktree checks any more.
+// Never throws. A cache of the check's own given with --bb-app is used from
+// now on, also for another run's pruning meanwhile.
+if (values["bb-app"]) await markAppUsed(values["bb-app"]);
+await pruneBbApps({
+  keep: (() => {
+    const versions = checkoutVersions();
+    return versions && new Set([...versions, bbVersion]);
+  })(),
+  keepPaths: values["bb-app"] ? [resolve(values["bb-app"])] : [],
+  log,
+});
 
 let browser;
 let failed = false;
