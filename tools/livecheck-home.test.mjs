@@ -1,9 +1,8 @@
 // Every test here runs on a fixture home in a temp directory: each call
-// gets its env, home, cache and temp roots explicitly, never the real
-// ~/.claude, ~/.codex or ~/.cache.
+// gets its env, home and cache explicitly, never the real ~/.claude,
+// ~/.codex or ~/.cache.
 import {
   appendFileSync,
-  chmodSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -23,8 +22,10 @@ import { basename, dirname, join } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { RUN_ENV, STALE_MS, TOOL, startOf } from "./livecheck-cleanup.mjs";
+import { TOOL, startOf } from "./livecheck-cleanup.mjs";
 import {
+  APP_STALE_MS,
+  BB_VERSION,
   appCache,
   claudeDir,
   claudeProject,
@@ -33,33 +34,28 @@ import {
   codexRolloutReason,
   demoDirs,
   describeSessions,
-  manifestDir,
   markAppUsed,
   metaVersions,
   parseWorktrees,
   plainPath,
   pruneBbApps,
-  readManifest,
   readOwn,
   removeFile,
   removeRunSessions,
-  sealRun,
-  sweepSessions,
   threadSessions,
-  validManifest,
   withAppLock,
   worktreeVersions,
-  writeManifest,
 } from "./livecheck-home.mjs";
 
 const UID = process.getuid?.();
 /** What reads owners and links: not on a system without uids. */
 const posix = describe.skipIf(UID === undefined);
 const posixIt = it.skipIf(UID === undefined);
-const DAY = STALE_MS;
 const NOW = Date.now();
-/** Long before NOW: a run that is over. */
-const LONG_AGO = NOW - 2 * DAY;
+/** Long before NOW: a cache nothing used for longer than APP_STALE_MS. */
+const LONG_AGO = NOW - 2 * APP_STALE_MS;
+/** A run's time: an hour ago. */
+const RUN_AT = NOW - 3600000;
 const GONE_PID = 2 ** 30;
 let serial = 0;
 const ID = () => `${String((serial += 1)).padStart(8, "0")}-1111-2222-3333-444444444444`;
@@ -70,10 +66,10 @@ afterEach(() => {
 });
 
 /**
- * A home of fixtures: `tmp` stands for the temp directory (`roots`); with
- * an empty `env`, Claude Code, Codex and the cache are in `home`
- * (~/.claude, ~/.codex, ~/.cache). By its real path: the temp directory
- * may be reached through a link (macOS).
+ * A home of fixtures: `tmp` stands for the temp directory; with an empty
+ * `env`, Claude Code, Codex and the cache are in `home` (~/.claude,
+ * ~/.codex, ~/.cache). By its real path: the temp directory may be reached
+ * through a link (macOS).
  */
 function fixture() {
   const base = realpathSync(mkdtempSync(join(tmpdir(), "livecheck-home-test-")));
@@ -82,17 +78,7 @@ function fixture() {
   const tmp = join(base, "tmp");
   mkdirSync(home);
   mkdirSync(tmp);
-  const env = {};
-  return {
-    base,
-    home,
-    tmp,
-    env,
-    roots: [tmp],
-    projects: join(home, ".claude", "projects"),
-    sessions: join(home, ".codex", "sessions"),
-    manifests: manifestDir(env, home),
-  };
+  return { base, home, tmp, env: {}, projects: join(home, ".claude", "projects"), sessions: join(home, ".codex", "sessions") };
 }
 
 const jsonl = (entries) => entries.map((entry) => `${JSON.stringify(entry)}\n`).join("");
@@ -116,10 +102,10 @@ const claudeEntries = (cwd, id) => [
   { type: "user", cwd, sessionId: id, entrypoint: "sdk-cli", promptId: "p1", message: { content: "Plan a CONTRIBUTING.md" } },
   { type: "assistant", cwd, sessionId: id, entrypoint: "sdk-cli", message: { content: [{ type: "tool_use" }] } },
   { type: "user", cwd, sessionId: id, entrypoint: "sdk-cli", promptId: "p1", message: { content: [{ type: "tool_result" }] } },
-  { type: "assistant", cwd, sessionId: id, entrypoint: "sdk-cli", message: { content: "Done." } },
+  { type: "summary", leafUuid: "x" },
 ];
-const claudeSession = (f, cwd, id, { entries = claudeEntries(cwd, id), written = LONG_AGO - 600000 } = {}) =>
-  put(join(f.projects, claudeProject(cwd), `${id}.jsonl`), jsonl(entries), written);
+const claudeSession = (f, cwd, id, { entries = claudeEntries(cwd, id), project = claudeProject(cwd) } = {}) =>
+  put(join(f.projects, project, `${id}.jsonl`), jsonl(entries), RUN_AT);
 
 /** A Codex rollout's entries of session `id` in `cwd`; `meta`: more of its session_meta. */
 const codexEntries = (cwd, id, meta = {}) => [
@@ -127,45 +113,38 @@ const codexEntries = (cwd, id, meta = {}) => [
   { type: "response_item", payload: { type: "message", role: "user", content: [{ type: "input_text", text: "Plan" }] } },
   { type: "turn_context", payload: { cwd } },
 ];
-function codexRollout(f, cwd, id, { entries = codexEntries(cwd, id), written = LONG_AGO - 600000, name } = {}) {
+function codexRollout(f, cwd, id, { entries = codexEntries(cwd, id), written = RUN_AT, name } = {}) {
   return put(join(dayOf(f.sessions, written), name ?? `rollout-${stampOf(written)}-${id}.jsonl`), jsonl(entries), written);
 }
 
 /**
- * A run of the check whose directory `<tmp>/bb-livecheck-XXXXXX` is there
- * (`there`) or gone, with a session of each CLI in its demo repository,
- * and bb's events of its two threads (one turn each, the run's).
+ * A run of the check whose directory `<tmp>/bb-livecheck-XXXXXX` is gone
+ * (or `there`), with a session of each CLI in its demo repository and the
+ * session ids bb named for its two threads, as `removeRunSessions` takes
+ * a run.
  */
-function makeRun(f, { there = false, written = LONG_AGO - 600000 } = {}) {
+function makeRun(f, { there = false } = {}) {
   const work = join(f.tmp, `bb-livecheck-r${String((serial += 1)).padStart(5, "0")}`);
   const demo = join(work, "demo");
   if (there) mkdirSync(demo, { recursive: true });
   const claude = ID();
   const codex = ID();
-  const files = [claudeSession(f, demo, claude, { written }), codexRollout(f, demo, codex, { written })];
-  const events = (thread, id) => [
-    { threadId: thread, type: "client/turn/requested", data: { input: [{ type: "text", text: "Plan" }] } },
-    { threadId: thread, type: "thread/identity", data: { providerThreadId: id } },
-  ];
   return {
     work,
     demo,
     ids: { claude, codex },
-    files,
+    files: [claudeSession(f, demo, claude), codexRollout(f, demo, codex)],
     project: join(f.projects, claudeProject(demo)),
-    run: { work, demos: [demo], pid: GONE_PID, pidStart: null, started: new Date(written - 3600000).toISOString() },
-    threads: [
-      { provider: "claude", ...threadSessions(events("thr_a", claude), "thr_a") },
-      { provider: "codex", ...threadSessions(events("thr_b", codex), "thr_b") },
-    ],
+    run: {
+      work,
+      demos: [demo],
+      started: new Date(RUN_AT - 600000).toISOString(),
+      threads: [
+        { provider: "claude", ids: new Set([claude]) },
+        { provider: "codex", ids: new Set([codex]) },
+      ],
+    },
   };
-}
-
-/** Seals a run as `sealRun` does at its end, at `at`; its manifest's time is `at` too. */
-function seal(f, run, { at = LONG_AGO, log } = {}) {
-  run.sealed = sealRun(run.run, run.threads, { env: f.env, home: f.home, now: at, roots: f.roots, log });
-  if (run.sealed.path) setTime(run.sealed.path, at);
-  return run;
 }
 
 const logs = () => {
@@ -174,9 +153,8 @@ const logs = () => {
   return { lines, log };
 };
 
-/** A sweep of `f` with nothing running, none of the runs alive. */
-const sweepOf = (f, options = {}) =>
-  sweepSessions({ env: f.env, home: f.home, now: NOW, roots: f.roots, processes: () => [], environ: () => null, runs: () => false, ...options });
+/** The end of the run `made` in the fixture home `f`. */
+const end = (f, made, options = {}) => removeRunSessions(made.run, { env: f.env, home: f.home, now: NOW, ...options });
 
 describe("where the CLIs keep their sessions", () => {
   it("follows CLAUDE_CONFIG_DIR, CODEX_HOME and XDG_CACHE_HOME, else the home directory", () => {
@@ -186,7 +164,6 @@ describe("where the CLIs keep their sessions", () => {
     expect(codexHome({ CODEX_HOME: "/x" }, "/h")).toBe("/x");
     expect(appCache({}, "/h")).toBe(join("/h", ".cache", "bb-plugin-i18n"));
     expect(appCache({ XDG_CACHE_HOME: "/k" }, "/h")).toBe(join("/k", "bb-plugin-i18n"));
-    expect(manifestDir({ XDG_CACHE_HOME: "/k" }, "/h")).toBe(join("/k", "bb-plugin-i18n", "sessions"));
   });
 
   it("names Claude Code's project directory as the CLI does: each character but a letter or digit as -", () => {
@@ -219,7 +196,7 @@ describe("plainPath", () => {
 });
 
 describe("threadSessions", () => {
-  it("takes the sessions a thread's identity names, and counts every turn someone asked for", () => {
+  it("takes the sessions the thread's identity names, only of that thread", () => {
     const a = ID();
     const b = ID();
     const events = [
@@ -227,17 +204,14 @@ describe("threadSessions", () => {
       { threadId: "thr_a", type: "thread/identity", data: { providerThreadId: a } },
       { threadId: "thr_a", type: "turn/started", data: { providerThreadId: b } },
       { threadId: "thr_a", type: "thread/identity", data: { providerThreadId: "not-a-uuid" } },
+      { threadId: "thr_a", type: "thread/identity", data: { providerThreadId: "../../x" } },
       { threadId: "thr_b", type: "thread/identity", data: { providerThreadId: b } },
       { type: "thread/identity", data: { providerThreadId: b } },
-      { threadId: "thr_b", type: "client/turn/requested", data: {} },
       null,
     ];
-    expect(threadSessions(events, "thr_a")).toEqual({ ids: new Set([a]), turns: 1 });
-    expect(threadSessions(events, "thr_b")).toEqual({ ids: new Set([b]), turns: 1 });
-    // A person's message, also one steered into a running turn.
-    const continued = [...events, { threadId: "thr_a", type: "client/turn/steer", data: { input: [{ type: "text", text: "and more" }] } }];
-    expect(threadSessions(continued, "thr_a").turns).toBe(2);
-    expect(threadSessions({ events }, "thr_a")).toEqual({ ids: new Set(), turns: 0 });
+    expect(threadSessions(events, "thr_a")).toEqual(new Set([a]));
+    expect(threadSessions(events, "thr_b")).toEqual(new Set([b]));
+    expect(threadSessions({ events }, "thr_a")).toEqual(new Set());
   });
 });
 
@@ -246,30 +220,16 @@ describe("claudeTranscriptReason", () => {
   const id = "00000001-1111-2222-3333-444444444444";
   const entries = claudeEntries(demo, id);
 
-  it("passes a transcript of the one session and its one prompt in the one demo repository", () => {
-    const denied = { type: "user", cwd: demo, sessionId: id, interruptedByCancel: true, message: { content: [{ type: "text", text: "[Request interrupted by user for tool use]" }] } };
-    const note = { type: "user", cwd: demo, sessionId: id, isMeta: true, message: { content: "<command-name>" } };
-    expect(claudeTranscriptReason(jsonl([...entries, denied, note, { type: "summary", leafUuid: "x" }]), id, demo)).toBe(null);
+  it("passes a transcript of the one session in the demo repository", () => {
+    expect(claudeTranscriptReason(jsonl(entries), id, demo)).toBe(null);
   });
 
-  it("keeps one with another prompt: a person's continuation", () => {
-    const more = { type: "user", cwd: demo, sessionId: id, entrypoint: "sdk-cli", promptId: "p2", message: { content: "And now this" } };
-    expect(claudeTranscriptReason(jsonl([...entries, more]), id, demo)).toMatch(/more than the run's prompt/);
-    expect(claudeTranscriptReason(jsonl([...entries, { ...entries[1], promptId: "p2" }]), id, demo)).toMatch(/more than the run's prompt/);
-    // A second prompt that says no other prompt id, or the same one.
-    for (const promptId of [undefined, "p1"]) {
-      const again = { type: "user", cwd: demo, sessionId: id, promptId, message: { content: [{ type: "text", text: "And now this" }] } };
-      expect(claudeTranscriptReason(jsonl([...entries, again]), id, demo)).toMatch(/more than the run's prompt/);
-    }
-    expect(claudeTranscriptReason(jsonl(entries.slice(1)), id, demo)).toMatch(/no prompt/);
-  });
-
-  it("keeps one of another working directory, another session or none, another entry point", () => {
-    expect(claudeTranscriptReason(jsonl([...entries, { ...entries[3], cwd: `${demo}/sub` }]), id, demo)).toMatch(/another working directory/);
-    expect(claudeTranscriptReason(jsonl([{ ...entries[0], cwd: undefined }]), id, demo)).toMatch(/no working directory/);
-    expect(claudeTranscriptReason(jsonl([...entries, { ...entries[3], sessionId: ID() }]), id, demo)).toMatch(/another session/);
+  it("keeps one of another session or none, of another working directory or none", () => {
+    expect(claudeTranscriptReason(jsonl([...entries, { ...entries[1], sessionId: ID() }]), id, demo)).toMatch(/another session/);
     expect(claudeTranscriptReason(jsonl(entries.map(({ sessionId, ...entry }) => entry)), id, demo)).toMatch(/another session, or none/);
-    expect(claudeTranscriptReason(jsonl([...entries, { ...entries[3], entrypoint: "cli" }]), id, demo)).toMatch(/another entry point/);
+    expect(claudeTranscriptReason(jsonl([...entries, { ...entries[1], cwd: `${demo}/sub` }]), id, demo)).toMatch(/another working directory/);
+    expect(claudeTranscriptReason(jsonl(entries.map(({ cwd, ...entry }) => entry)), id, demo)).toMatch(/another working directory, or none/);
+    expect(claudeTranscriptReason(jsonl(entries), id, undefined)).toMatch(/another working directory/);
   });
 
   it("keeps one with a line that is no JSON object", () => {
@@ -283,25 +243,23 @@ describe("codexRolloutReason", () => {
   const id = "00000001-1111-2222-3333-444444444444";
   const entries = codexEntries(demo, id);
 
-  it("passes a rollout of the one session and its one turn in a demo repository of the run", () => {
-    expect(codexRolloutReason(jsonl(entries), id, [demo])).toBe(null);
+  it("passes a rollout of the one session in a demo repository of the run", () => {
+    expect(codexRolloutReason(jsonl([...entries, entries[1], entries[2]]), id, [demo])).toBe(null);
   });
 
-  it("keeps one of another session, a second session_meta, a subagent's or a fork", () => {
+  it("keeps one of another session, a second session_meta, one not first, a subagent's or a fork", () => {
     expect(codexRolloutReason(jsonl(codexEntries(demo, ID())), id, [demo])).toMatch(/its session alone/);
     expect(codexRolloutReason(jsonl([...entries, ...codexEntries(demo, ID()).slice(0, 1)]), id, [demo])).toMatch(/its session alone/);
+    expect(codexRolloutReason(jsonl([...entries, entries[0]]), id, [demo])).toMatch(/its session alone/);
     expect(codexRolloutReason(jsonl([entries[2], ...entries]), id, [demo])).toMatch(/its session alone/);
     expect(codexRolloutReason(jsonl(codexEntries(demo, id, { parent_thread_id: ID() })), id, [demo])).toMatch(/subagent's or a fork/);
     expect(codexRolloutReason(jsonl(codexEntries(demo, id, { forked_from_id: ID() })), id, [demo])).toMatch(/subagent's or a fork/);
   });
 
-  it("keeps one with a second turn, a turn elsewhere, a worker's, or a broken line", () => {
-    expect(codexRolloutReason(jsonl([...entries, entries[1], entries[2]]), id, [demo])).toMatch(/more than the run's turn/);
-    const elsewhere = [entries[0], entries[1], { type: "turn_context", payload: { cwd: "/elsewhere" } }];
+  it("keeps one in another directory, with a turn elsewhere, or a broken line", () => {
+    expect(codexRolloutReason(jsonl(codexEntries("/home/u/bb-plugin-i18n", id)), id, [demo])).toMatch(/another working directory/);
+    const elsewhere = [...entries, { type: "turn_context", payload: { cwd: "/elsewhere" } }];
     expect(codexRolloutReason(jsonl(elsewhere), id, [demo])).toMatch(/another working directory/);
-    const worker = codexEntries("/home/u/bb-plugin-i18n", id);
-    worker.push({ type: "response_item", payload: { content: [{ text: `look at ${demo}` }] } });
-    expect(codexRolloutReason(jsonl(worker), id, [demo])).toMatch(/another working directory/);
     expect(codexRolloutReason(`${JSON.stringify(entries[0])}\nnot json\n`, id, [demo])).toMatch(/no JSON object/);
   });
 });
@@ -321,129 +279,6 @@ posix("readOwn", () => {
     expect(() => readOwn(join(f.base, "link.jsonl"), UID)).toThrow();
     expect(() => readOwn(f.base, UID)).toThrow(/no plain file/);
     expect(() => readOwn(path, UID + 1)).toThrow(/another user's/);
-  });
-});
-
-posix("sealRun", () => {
-  it("seals the files of the run's threads as they are, with where the CLIs keep them", () => {
-    const f = fixture();
-    const run = makeRun(f, { there: true });
-    const { lines, log } = logs();
-    seal(f, run, { log });
-    const { manifest, path } = run.sealed;
-    expect(path).toBe(join(f.manifests, `${basename(run.work)}-${manifest.run}.json`));
-    expect(manifest.roots).toEqual({ claude: f.projects, codex: f.sessions });
-    expect(manifest.sealed.files.map(({ path: file }) => file).sort()).toEqual([...run.files].sort());
-    expect(manifest.sealed.files[0]).toMatchObject({ size: statSync(manifest.sealed.files[0].path).size });
-    expect(statSync(f.manifests).mode & 0o777).toBe(0o700);
-    expect(statSync(path).mode & 0o777).toBe(0o600);
-    expect(readManifest(path, UID, f.roots).manifest).toEqual(manifest);
-    expect(lines).toEqual([]);
-  });
-
-  it("leaves out a thread that someone continued, whose events could not be read, or that named no session", () => {
-    const f = fixture();
-    const run = makeRun(f, { there: true });
-    const { lines, log } = logs();
-    run.threads = [
-      { ...run.threads[0], turns: 2 },
-      { provider: "codex", error: "ETIMEDOUT" },
-      { provider: "claude", ids: new Set(), turns: 1 },
-    ];
-    seal(f, run, { log });
-    expect(run.sealed.manifest).toBe(null);
-    expect(readdirSync(f.home)).not.toContain(".cache");
-    expect(lines).toEqual([
-      "left 3 agent session(s) of this run: 1: its thread had 2 turns, not the run's one; 1: its thread's events could not be read (ETIMEDOUT); 1: bb named no session of its thread",
-    ]);
-  });
-
-  it("leaves out a file that holds more than the run's session, and a session with two files", () => {
-    const f = fixture();
-    const run = makeRun(f, { there: true });
-    appendFileSync(run.files[0], jsonl([{ type: "user", cwd: run.demo, sessionId: run.ids.claude, entrypoint: "sdk-cli", promptId: "p2", message: { content: "more" } }]));
-    // A person's copy beside the rollout under a name of Codex's, and one under another name.
-    const copy = codexRollout(f, run.demo, run.ids.codex, { written: LONG_AGO - 300000 });
-    const backup = put(join(dirname(run.files[1]), `rollout-backup-${run.ids.codex}.jsonl`), readFileSync(run.files[1], "utf8"));
-    const { lines, log } = logs();
-    seal(f, run, { log });
-    expect(run.sealed.manifest).toBe(null);
-    expect(lines.join("\n")).toMatch(/2 files of the session/);
-    expect(lines.join("\n")).toMatch(/more than the run's prompt/);
-    for (const path of [...run.files, copy, backup]) expect(existsSync(path)).toBe(true);
-  });
-
-  it("never throws: a cache where the manifests cannot go", () => {
-    const f = fixture();
-    const run = makeRun(f, { there: true });
-    put(f.manifests, "a file where the directory would be\n");
-    const { lines, log } = logs();
-    expect(sealRun(run.run, run.threads, { env: f.env, home: f.home, roots: f.roots, log }).manifest).toBe(null);
-    expect(lines).toEqual([expect.stringMatching(/^the agent sessions of this run not sealed, they stay: /)]);
-  });
-});
-
-posix("manifests", () => {
-  it("takes only a sealed manifest of a run of the check", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f, { there: true }));
-    const { manifest, path } = run.sealed;
-    expect(validManifest(manifest, basename(path), f.roots)).toBe(true);
-    expect(validManifest(manifest, "bb-livecheck-other0-0123456789abcdef.json", f.roots)).toBe(false);
-    const [claude] = manifest.sealed.files;
-    const bad = [
-      { tool: "someone else" },
-      { run: "x" },
-      { sealed: null },
-      { sealed: { at: "not a time", files: [] } },
-      { sealed: { at: "2000-01-01T00:00:00.000Z", files: [] } },
-      { pid: undefined },
-      { pid: 0 },
-      { started: undefined },
-      { work: `${run.work}/` },
-      { work: join(f.base, "elsewhere", basename(run.work)), demos: [join(f.base, "elsewhere", basename(run.work), "demo")] },
-      { demos: [join(run.work, "demo"), "/home/u/demo"] },
-      { roots: { claude: "relative", codex: null } },
-      { sealed: { ...manifest.sealed, files: [{ ...claude, path: join(f.home, "notes.jsonl") }] } },
-      { sealed: { ...manifest.sealed, files: [{ ...claude, path: join(f.projects, "-home-u-project", `${claude.id}.jsonl`) }] } },
-      { sealed: { ...manifest.sealed, files: [{ ...claude, id: ID() }] } },
-      { sealed: { ...manifest.sealed, files: [claude, claude] } },
-      { sealed: { ...manifest.sealed, files: [{ ...claude, size: undefined }] } },
-    ];
-    for (const change of bad) expect(validManifest({ ...manifest, ...change }, undefined, f.roots)).toBe(false);
-    // Another temp directory than the run's.
-    expect(validManifest(manifest, undefined, [join(f.base, "other")])).toBe(false);
-  });
-
-  it("writes none over another, nor into a directory others may write or reached through a link", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f, { there: true }));
-    const { manifest, path } = run.sealed;
-    expect(() => writeManifest(f.manifests, manifest, f.roots)).toThrow(expect.objectContaining({ code: "EEXIST" }));
-    chmodSync(f.manifests, 0o777);
-    expect(() => writeManifest(f.manifests, { ...manifest, run: "0123456789abcdef" }, f.roots)).toThrow(/written by others/);
-    chmodSync(f.manifests, 0o700);
-    renameSync(f.manifests, join(f.base, "real"));
-    symlinkSync(join(f.base, "real"), f.manifests);
-    expect(() => writeManifest(f.manifests, { ...manifest, run: "0123456789abcdef" }, f.roots)).toThrow(/through a link/);
-    expect(readdirSync(join(f.base, "real"))).toEqual([basename(path)]);
-  });
-
-  it("reads none that others may write, that is a link or no manifest", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f, { there: true }));
-    const { path } = run.sealed;
-    chmodSync(path, 0o666);
-    expect(readManifest(path, UID, f.roots)).toBe(false);
-    chmodSync(path, 0o600);
-    renameSync(path, join(f.base, "elsewhere.json"));
-    symlinkSync(join(f.base, "elsewhere.json"), path);
-    expect(readManifest(path, UID, f.roots)).toBe(false);
-    rmSync(path);
-    expect(readManifest(path, UID, f.roots)).toBe(null);
-    put(path, "{}\n");
-    chmodSync(path, 0o600);
-    expect(readManifest(path, UID, f.roots)).toBe(false);
   });
 });
 
@@ -473,207 +308,134 @@ posix("removeFile", () => {
 });
 
 posix("removeRunSessions", () => {
-  it("removes this run's sealed files once its directory is gone, then its project directory and manifest", () => {
+  it("removes the files of the sessions bb named for the run's threads once its directory is gone, then its project directory", () => {
     const f = fixture();
-    const run = seal(f, makeRun(f, { there: true }));
-    mkdirSync(join(run.project, "memory"));
-    rmSync(run.work, { recursive: true });
+    const made = makeRun(f);
+    mkdirSync(join(made.project, "memory"));
     const { lines, log } = logs();
-    const { removed } = removeRunSessions(run.sealed, { log, roots: f.roots });
-    expect(removed).toHaveLength(2);
-    for (const path of [...run.files, run.project, run.sealed.path]) expect(existsSync(path)).toBe(false);
-    expect(lines).toEqual(["removed the agent sessions of this run: 1 of Claude Code and 1 of Codex (0.0 MB)"]);
+    const { removed } = end(f, made, { log });
+    expect(removed.map(({ path }) => path).sort()).toEqual([...made.files].sort());
+    for (const path of [...made.files, made.project]) expect(existsSync(path)).toBe(false);
+    expect(lines).toEqual([expect.stringMatching(/^removed the agent sessions of this run: 1 of Claude Code and 1 of Codex \(0\.0 MB\)$/)]);
   });
 
-  it("removes nothing while the run's directory is there, or when the manifest is not the one it sealed", () => {
+  it("never touches a session bb did not name for the run: a person's in its demo repository, a fork, another run's", () => {
     const f = fixture();
-    const run = seal(f, makeRun(f, { there: true }));
-    const first = logs();
-    removeRunSessions(run.sealed, { log: first.log, roots: f.roots });
-    expect(first.lines).toEqual([`the agent sessions of ${run.work} stay: the directory is still there`]);
-    rmSync(run.work, { recursive: true });
-    const second = logs();
-    removeRunSessions({ ...run.sealed, manifest: { ...run.sealed.manifest, run: "0123456789abcdef" } }, { log: second.log, roots: f.roots });
-    expect(second.lines).toEqual(["the agent sessions of this run stay: its manifest is not the one it sealed"]);
-    for (const path of [...run.files, run.sealed.path]) expect(existsSync(path)).toBe(true);
+    const made = makeRun(f);
+    const other = makeRun(f);
+    const person = claudeSession(f, made.demo, ID());
+    const fork = codexRollout(f, made.demo, ID(), { entries: codexEntries(made.demo, ID(), { forked_from_id: made.ids.codex }) });
+    end(f, made);
+    for (const path of made.files) expect(existsSync(path)).toBe(false);
+    for (const path of [...other.files, person, fork]) expect(existsSync(path)).toBe(true);
+    expect(readdirSync(made.project)).toEqual([basename(person)]);
   });
 
-  it("keeps a file that changed after the run's check, and the manifest with it", () => {
+  it("removes nothing with a reason to stay, a thread whose sessions are not known, or while the directory is there", () => {
     const f = fixture();
-    const run = seal(f, makeRun(f, { there: true }));
-    appendFileSync(run.files[1], "{}\n");
-    rmSync(run.work, { recursive: true });
-    const { lines, log } = logs();
-    removeRunSessions(run.sealed, { log, roots: f.roots });
-    expect(existsSync(run.files[0])).toBe(false);
-    expect(existsSync(run.files[1])).toBe(true);
-    expect(existsSync(run.sealed.path)).toBe(true);
-    expect(lines).toEqual([
-      "removed the agent sessions of this run: 1 of Claude Code (0.0 MB)",
-      "left 1 agent session(s) of this run: 1: changed after its run's check",
-    ]);
-  });
-});
-
-posix("sweepSessions", () => {
-  it("removes the files an earlier run's manifest seals once that run is over, and the manifest", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f));
-    const { lines, log } = logs();
-    const { removed } = sweepOf(f, { log });
-    expect(removed.map(({ path }) => path).sort()).toEqual([...run.files].sort());
-    for (const path of [...run.files, run.project, run.sealed.path]) expect(existsSync(path)).toBe(false);
-    expect(lines).toEqual(["removed the agent sessions of earlier runs: 1 of Claude Code and 1 of Codex (0.0 MB)"]);
-  });
-
-  it("never touches a session no manifest names: of a killed run, a person's, a fork", () => {
-    const f = fixture();
-    const run = makeRun(f);
-    const killed = makeRun(f);
-    // A person's session started in the run's own demo repository, and a fork of the run's.
-    const person = claudeSession(f, run.demo, ID());
-    const fork = codexRollout(f, run.demo, ID(), { entries: codexEntries(run.demo, ID(), { forked_from_id: run.ids.codex }) });
-    seal(f, run);
-    sweepOf(f);
-    for (const path of run.files) expect(existsSync(path)).toBe(false);
-    for (const path of [...killed.files, person, fork]) expect(existsSync(path)).toBe(true);
-    expect(readdirSync(run.project)).toEqual([basename(person)]);
-  });
-
-  it("waits while the run is alive, its directory is there, or it ended in the last day", () => {
-    const f = fixture();
-    const alive = makeRun(f);
-    alive.run.pid = process.pid;
-    alive.run.pidStart = startOf(process.pid);
-    seal(f, alive);
-    const there = seal(f, makeRun(f, { there: true }));
-    const recent = seal(f, makeRun(f, { written: NOW - 3 * 3600000 }), { at: NOW - 3600000 });
-    const { lines, log } = logs();
-    sweepSessions({ env: f.env, home: f.home, now: NOW, roots: f.roots, processes: () => [], environ: () => null, log });
-    for (const run of [alive, there, recent]) for (const path of [...run.files, run.sealed.path]) expect(existsSync(path)).toBe(true);
-    const said = lines.join("\n");
-    expect(said).toMatch(/left the agent sessions of 3 earlier run\(s\) for now/);
-    expect(said).toMatch(/its run is still alive/);
-    expect(said).toMatch(/its run's directory is still there/);
-    expect(said).toMatch(/its run ended less than/);
-  });
-
-  it("waits while a process uses the run's directory, even removed, or carries its mark, or none can be listed", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f));
-    const uses = [
-      [{ pid: 7, args: ["vim", join(run.demo, "README.md")], cwd: "/" }],
-      [{ pid: 7, args: ["bash"], cwd: `${run.demo} (deleted)` }],
-      [{ pid: 7, args: ["bash"], cwd: run.work }],
+    const made = makeRun(f);
+    const cases = [
+      [{ stay: "--keep" }, made.run, "the agent sessions of this run stay: --keep"],
+      [{}, { ...made.run, threads: [...made.run.threads, { provider: "codex", error: "ETIMEDOUT" }] }, /not every thread's session is known \(its events could not be read \(ETIMEDOUT\)\)/],
+      [{}, { ...made.run, threads: [...made.run.threads, { provider: "claude", ids: new Set() }] }, /not every thread's session is known \(bb named no session\)/],
     ];
-    for (const listed of uses) {
+    for (const [options, run, said] of cases) {
       const { lines, log } = logs();
-      sweepOf(f, { processes: () => listed, log });
-      expect(lines.join("\n")).toMatch(/in use by pid 7/);
+      expect(removeRunSessions(run, { env: f.env, home: f.home, now: NOW, log, ...options }).removed).toEqual([]);
+      expect(lines).toEqual([said instanceof RegExp ? expect.stringMatching(said) : said]);
     }
-    const marked = logs();
-    sweepOf(f, { processes: () => [{ pid: 8, args: ["node"], cwd: "/" }], environ: () => [`${RUN_ENV}=${run.work}`], log: marked.log });
-    expect(marked.lines.join("\n")).toMatch(/in use by pid 8/);
-    sweepOf(f, { processes: () => null });
-    sweepOf(f, {
-      processes: () => {
-        throw new Error("no /proc");
-      },
-    });
-    for (const path of [...run.files, run.sealed.path]) expect(existsSync(path)).toBe(true);
-  });
-
-  it("keeps a file that changed after its run's check, or that holds a person's continuation", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f));
-    appendFileSync(run.files[0], jsonl([{ type: "user", cwd: run.demo, sessionId: run.ids.claude, entrypoint: "sdk-cli", promptId: "p2", message: { content: "more" } }]));
-    setTime(run.files[0], LONG_AGO - 600000);
+    mkdirSync(made.demo, { recursive: true });
     const { lines, log } = logs();
-    sweepOf(f, { log });
-    expect(existsSync(run.files[0])).toBe(true);
-    expect(existsSync(run.files[1])).toBe(false);
-    expect(existsSync(run.sealed.path)).toBe(true);
-    expect(lines.join("\n")).toMatch(/left 1 agent session\(s\) of earlier runs: 1: changed after its run's check/);
+    end(f, made, { log });
+    expect(lines).toEqual([`the agent sessions of this run stay: ${made.work} is still there`]);
+    for (const path of made.files) expect(existsSync(path)).toBe(true);
+    // Without agent threads it says nothing.
+    const quiet = logs();
+    removeRunSessions({ ...made.run, threads: [] }, { stay: "--keep", log: quiet.log });
+    expect(quiet.lines).toEqual([]);
   });
 
-  it("looks where the run's CLIs kept them, not where this run's do", () => {
+  it("keeps a file that is not its session's alone, or not in the run's demo repository", () => {
     const f = fixture();
-    const run = seal(f, makeRun(f));
-    const other = { ...f, env: { CLAUDE_CONFIG_DIR: join(f.base, "claude"), CODEX_HOME: join(f.base, "codex"), XDG_CACHE_HOME: join(f.home, ".cache") } };
-    sweepOf(other);
-    for (const path of [...run.files, run.sealed.path]) expect(existsSync(path)).toBe(false);
-  });
-
-  it("follows no link to a CLI's directory, on the way there or to the file", () => {
-    const f = fixture();
-    const run = seal(f, makeRun(f));
-    renameSync(join(f.home, ".claude"), join(f.base, "claude-real"));
-    symlinkSync(join(f.base, "claude-real"), join(f.home, ".claude"));
-    const day = dirname(run.files[1]);
-    renameSync(day, join(f.base, "day-real"));
-    symlinkSync(join(f.base, "day-real"), day);
+    const made = makeRun(f);
+    put(made.files[0], jsonl([...claudeEntries(made.demo, made.ids.claude), { type: "user", cwd: made.demo, sessionId: ID(), message: { content: "x" } }]), RUN_AT);
+    put(made.files[1], jsonl([...codexEntries(made.demo, made.ids.codex), ...codexEntries(made.demo, ID()).slice(0, 1)]), RUN_AT);
     const { lines, log } = logs();
-    sweepOf(f, { log });
-    expect(lines.join("\n")).toMatch(/left 2 agent session\(s\) of earlier runs/);
-    expect(readdirSync(join(f.base, "claude-real", "projects", basename(run.project)))).toHaveLength(1);
-    expect(readdirSync(join(f.base, "day-real"))).toHaveLength(1);
-    expect(existsSync(run.sealed.path)).toBe(true);
+    end(f, made, { log });
+    for (const path of made.files) expect(existsSync(path)).toBe(true);
+    expect(lines).toEqual(["left 2 agent session(s) of this run: 1: it records another session, or none; 1: it is no rollout of its session alone"]);
 
     const g = fixture();
-    const linked = seal(g, makeRun(g));
-    const target = put(join(g.base, "elsewhere.jsonl"), readFileSync(linked.files[0], "utf8"));
-    rmSync(linked.files[0]);
-    symlinkSync(target, linked.files[0]);
-    sweepOf(g);
-    expect(existsSync(target)).toBe(true);
-    expect(lstatSync(linked.files[0]).isSymbolicLink()).toBe(true);
+    const elsewhere = makeRun(g);
+    // The run's session id in another project directory, and a Codex rollout of the id in another repository.
+    rmSync(elsewhere.files[0]);
+    const moved = claudeSession(g, "/home/u/project", elsewhere.ids.claude, { entries: claudeEntries(elsewhere.demo, elsewhere.ids.claude) });
+    put(elsewhere.files[1], jsonl(codexEntries("/home/u/project", elsewhere.ids.codex)), RUN_AT);
+    const second = logs();
+    end(g, elsewhere, { log: second.log });
+    for (const path of [moved, elsewhere.files[1]]) expect(existsSync(path)).toBe(true);
+    expect(second.lines).toEqual(["left 2 agent session(s) of this run: 1: not found where its CLI keeps it; 1: it records another working directory"]);
   });
 
-  it("takes no manifest that is unsealed, crafted, others may write, or in a directory reached through a link", () => {
+  it("keeps a transcript with a directory of its session beside it, a session with two files, and copies under other names", () => {
     const f = fixture();
-    const run = seal(f, makeRun(f));
-    const { manifest } = run.sealed;
-    const unsealed = join(f.manifests, `${basename(run.work)}-0123456789abcdef.json`);
-    put(unsealed, JSON.stringify({ ...manifest, run: "0123456789abcdef", sealed: null }));
-    chmodSync(unsealed, 0o600);
-    chmodSync(run.sealed.path, 0o644 | 0o020);
+    const made = makeRun(f);
+    mkdirSync(join(made.project, made.ids.claude, "subagents"), { recursive: true });
+    // A person's copy of the rollout under a name of Codex's, a day later, and one under another name.
+    const copy = codexRollout(f, made.demo, made.ids.codex, { written: RUN_AT + 86400000 });
+    const backup = put(join(dirname(made.files[1]), `rollout-backup-${made.ids.codex}.jsonl`), readFileSync(made.files[1], "utf8"));
     const { lines, log } = logs();
-    sweepOf(f, { log });
-    expect(lines.join("\n")).toMatch(/0123456789abcdef\.json is no manifest of the live check/);
-    for (const path of run.files) expect(existsSync(path)).toBe(true);
-    chmodSync(run.sealed.path, 0o600);
-    renameSync(f.manifests, join(f.base, "manifests-real"));
-    symlinkSync(join(f.base, "manifests-real"), f.manifests);
-    const second = logs();
-    sweepOf(f, { log: second.log });
-    expect(second.lines.join("\n")).toMatch(/through a link/);
-    for (const path of run.files) expect(existsSync(path)).toBe(true);
+    end(f, made, { log });
+    for (const path of [...made.files, copy, backup]) expect(existsSync(path)).toBe(true);
+    expect(lines).toEqual(["left 2 agent session(s) of this run: 1: 2 files of its session; 1: a directory of the session is beside it"]);
+  });
+
+  it("follows CLAUDE_CONFIG_DIR and CODEX_HOME, and no link to a CLI's directory, on the way or to the file", () => {
+    const f = fixture();
+    f.env = { CLAUDE_CONFIG_DIR: join(f.base, "claude"), CODEX_HOME: join(f.base, "codex") };
+    f.projects = join(f.base, "claude", "projects");
+    f.sessions = join(f.base, "codex", "sessions");
+    const moved = makeRun(f);
+    end(f, moved);
+    for (const path of moved.files) expect(existsSync(path)).toBe(false);
+
+    const g = fixture();
+    const linked = makeRun(g);
+    renameSync(join(g.home, ".claude"), join(g.base, "claude-real"));
+    symlinkSync(join(g.base, "claude-real"), join(g.home, ".claude"));
+    const day = dirname(linked.files[1]);
+    renameSync(day, join(g.base, "day-real"));
+    symlinkSync(join(g.base, "day-real"), day);
+    const { lines, log } = logs();
+    end(g, linked, { log });
+    expect(readdirSync(join(g.base, "claude-real", "projects", basename(linked.project)))).toHaveLength(1);
+    expect(readdirSync(join(g.base, "day-real"))).toHaveLength(1);
+    expect(lines.join("\n")).toMatch(/agent sessions not looked at: Claude Code: .* through a link/);
+
+    const h = fixture();
+    const file = makeRun(h);
+    const target = put(join(h.base, "elsewhere.jsonl"), readFileSync(file.files[0], "utf8"));
+    rmSync(file.files[0]);
+    symlinkSync(target, file.files[0]);
+    end(h, file);
+    expect(existsSync(target)).toBe(true);
+    expect(lstatSync(file.files[0]).isSymbolicLink()).toBe(true);
   });
 
   it("lists what it would remove and removes nothing with dryRun", () => {
     const f = fixture();
-    const run = seal(f, makeRun(f));
+    const made = makeRun(f);
     const { lines, log } = logs();
-    const { removed } = sweepOf(f, { dryRun: true, log });
-    expect(removed).toHaveLength(2);
-    for (const path of [...run.files, run.sealed.path]) expect(existsSync(path)).toBe(true);
-    expect(lines).toEqual([expect.stringMatching(/^would remove the agent sessions of earlier runs/)]);
+    expect(end(f, made, { dryRun: true, log }).removed).toHaveLength(2);
+    for (const path of made.files) expect(existsSync(path)).toBe(true);
+    expect(lines).toEqual([expect.stringMatching(/^would remove the agent sessions of this run/)]);
   });
 
   it("never throws, and says so in one line", () => {
-    const f = fixture();
-    seal(f, makeRun(f));
     const { lines, log } = logs();
-    expect(() =>
-      sweepOf(f, {
-        log,
-        runs: () => {
-          throw new Error("broken");
-        },
-      }),
-    ).not.toThrow();
-    expect(lines).toEqual(["no sweep of earlier runs' agent sessions: broken"]);
-    expect(sweepSessions({ env: { XDG_CACHE_HOME: "relative" }, home: f.home, log }).removed).toEqual([]);
+    expect(removeRunSessions({ threads: [{ provider: "claude", ids: new Set([ID()]) }] }, { log })).toEqual({ removed: [], kept: [] });
+    expect(lines).toEqual([expect.stringMatching(/^the agent sessions of this run not cleaned up: /)]);
+    expect(removeRunSessions(null, { log })).toEqual({ removed: [], kept: [] });
   });
 });
 
@@ -717,6 +479,44 @@ describe("parseWorktrees, metaVersions and worktreeVersions", () => {
   });
 });
 
+describe("parseWorktrees, metaVersions and worktreeVersions", () => {
+  const meta = (dir) => join(dir, "dict", "source", "meta.json");
+
+  it("reads the paths of git worktree list --porcelain -z", () => {
+    const output = "worktree /a\0HEAD 1\0branch refs/heads/main\0\0worktree /b c\0HEAD 2\0detached\0\0";
+    expect(parseWorktrees(output)).toEqual(["/a", "/b c"]);
+  });
+
+  it("gives the bb versions of their meta.json; a gone one counts for none, an unreadable or odd one makes it unknown", () => {
+    const files = {
+      [meta("/a")]: '{"bbApp":"0.52.0"}',
+      [meta("/b")]: '{"bbApp":"0.53.0"}',
+      [meta("/c")]: "{",
+      [meta("/d")]: '{"bbApp":"../0.52.0"}',
+      [meta("/e")]: '{"bbApp":"0.53.0-beta.1"}',
+    };
+    const read = (path) => {
+      if (path in files) return files[path];
+      if (path === meta("/bad")) throw Object.assign(new Error("denied"), { code: "EACCES" });
+      throw Object.assign(new Error("gone"), { code: "ENOENT" });
+    };
+    expect([...metaVersions(["/a", "/b", "/gone"], read)]).toEqual(["0.52.0", "0.53.0"]);
+    for (const odd of ["/bad", "/c", "/d", "/e"]) expect(metaVersions(["/a", odd], read)).toBe(null);
+  });
+
+  it("knows them only when the checkout is one of the worktrees", () => {
+    const read = (path) => ([meta("/a"), meta("/b")].includes(path) ? '{"bbApp":"0.52.0"}' : "{}");
+    expect([...worktreeVersions("/a", ["/a", "/b"], read)]).toEqual(["0.52.0"]);
+    // A copy of the checkout inside another repository sees that one's worktrees.
+    expect(worktreeVersions("/copy", ["/a", "/b"], read)).toBe(null);
+  });
+
+  it("takes a bb version only as x.y.z", () => {
+    expect(["0.52.0", "10.0.11"].every((version) => BB_VERSION.test(version))).toBe(true);
+    expect(["0.52", "0.52.0-beta.1", "../0.52.0", "0.52.0/x", "latest", " 0.52.0"].some((version) => BB_VERSION.test(version))).toBe(false);
+  });
+});
+
 /** An install of bb-app `version` in `cache`, as findBbApp makes one, all of it `ms` old. */
 function bbApp(cache, version, ms = LONG_AGO, { pkg = { name: "bb-app", version } } = {}) {
   const dir = join(cache, `bb-app-${version}`);
@@ -745,7 +545,7 @@ posix("withAppLock", () => {
     expect(existsSync(lock)).toBe(false);
   });
 
-  it("waits for a holder that runs until the deadline, and takes over only from one that is gone", async () => {
+  it("waits for a holder that runs until the deadline, and takes over only from one of the check's that is gone", async () => {
     const f = fixture();
     lockOf(f.base, "0.50.1", process.pid, startOf(process.pid));
     await expect(withAppLock(f.base, "0.50.1", Date.now() + 600, async () => "ran")).rejects.toMatchObject({ code: "EHELD" });
@@ -770,6 +570,7 @@ posix("withAppLock", () => {
   it("takes no version that is a path", async () => {
     const f = fixture();
     await expect(withAppLock(f.base, "../../x", Date.now(), async () => "ran")).rejects.toThrow(/invalid bb version/);
+    expect(readdirSync(f.base)).toEqual(["home", "tmp"]);
   });
 });
 
@@ -782,24 +583,33 @@ posix("pruneBbApps", () => {
     const old = bbApp(cache, "0.50.1");
     const kept = bbApp(cache, "0.52.0");
     put(join(cache, "toolchain-0.28.2", "marker"), "x", LONG_AGO);
-    put(join(cache, "sessions", "bb-livecheck-abcdef-0123456789abcdef.json"), "{}", LONG_AGO);
     put(join(cache, "notes.txt"), "mine", LONG_AGO);
     // What an earlier removal left moved aside stays: nothing tells what it is now.
-    put(join(cache, ".bb-app-0.40.0.removing-0123abcd", "node_modules", "x"), "x");
+    put(join(cache, ".bb-app-0.40.0.removing-0123abcd", "node_modules", "x"), "x", LONG_AGO);
+    // Not named exactly bb-app-<x.y.z>: a backup, a pre-release.
+    bbApp(cache, "0.50.1-backup", LONG_AGO, { pkg: { name: "bb-app", version: "0.50.1" } });
+    bbApp(cache, "0.49.0-beta.1");
     const { lines, log } = logs();
     const { removed } = await prune(cache, { log });
     expect(removed.map(({ version }) => version)).toEqual(["0.50.1"]);
     expect(existsSync(old)).toBe(false);
-    expect(readdirSync(cache).sort()).toEqual([".bb-app-0.40.0.removing-0123abcd", "bb-app-0.52.0", "notes.txt", "sessions", "toolchain-0.28.2"]);
+    expect(readdirSync(cache).sort()).toEqual([
+      ".bb-app-0.40.0.removing-0123abcd",
+      "bb-app-0.49.0-beta.1",
+      "bb-app-0.50.1-backup",
+      "bb-app-0.52.0",
+      "notes.txt",
+      "toolchain-0.28.2",
+    ]);
     expect(existsSync(join(kept, "node_modules", "bb-app", "package.json"))).toBe(true);
-    expect(lines).toEqual([expect.stringMatching(/^removed the bb-app cache of bb 0\.50\.1 \(0 MB\)/)]);
+    expect(lines).toEqual([expect.stringMatching(/^removed the bb-app cache of bb 0\.50\.1 \(0 MB\): no worktree checks it, nothing used it for 7 d/)]);
   });
 
-  it("keeps one used or changed in the last day, deep inside too", async () => {
+  it("keeps one marked or changed in the last 7 days, deep inside too", async () => {
     const f = fixture();
     const cache = join(f.base, "cache");
     const touched = bbApp(cache, "0.49.0");
-    setTime(touched, NOW - 3600000);
+    setTime(touched, NOW - 6 * 86400000);
     const deep = bbApp(cache, "0.48.0");
     setTime(join(deep, "node_modules", "bb-app", "dist", "bb-app.js"), NOW - 3600000);
     const { kept } = await prune(cache);
@@ -812,16 +622,21 @@ posix("pruneBbApps", () => {
     expect(existsSync(touched) && existsSync(deep)).toBe(true);
   });
 
-  it("keeps one in use (also through a link), the one --bb-app names, and one whose lock another run holds", async () => {
+  it("keeps one in use (also through a link), the one --bb-app names, and one with any lock of its version, never taken over", async () => {
     const f = fixture();
     const cache = join(f.base, "cache");
     const used = bbApp(cache, "0.47.0");
     const linked = bbApp(cache, "0.44.0");
     const given = bbApp(cache, "0.46.0");
     const locked = bbApp(cache, "0.45.0");
+    const killed = bbApp(cache, "0.43.0");
+    const odd = bbApp(cache, "0.42.0");
     symlinkSync(given, join(f.base, "given"));
     symlinkSync(linked, join(f.base, "linked"));
     lockOf(cache, "0.45.0", process.pid, startOf(process.pid));
+    // The lock of an install that was killed: it stays, and so does its cache.
+    lockOf(cache, "0.43.0", GONE_PID);
+    symlinkSync(join(f.base, "nowhere"), join(cache, ".bb-app-0.42.0.lock"));
     const { kept } = await prune(cache, {
       processes: () => [
         { pid: 9, args: ["node", join(used, "node_modules", "bb-app", "dist", "bb-app.js")], cwd: "/" },
@@ -833,23 +648,26 @@ posix("pruneBbApps", () => {
       "0.47.0": "in use by pid 9",
       "0.44.0": "in use by pid 10",
       "0.46.0": "this run uses it",
-      "0.45.0": "another run holds its lock",
+      "0.45.0": "a lock of its version is there",
+      "0.43.0": "a lock of its version is there",
+      "0.42.0": "a lock of its version is there",
     });
-    for (const dir of [used, linked, given, locked]) expect(existsSync(dir)).toBe(true);
+    for (const dir of [used, linked, given, locked, killed, odd]) expect(existsSync(dir)).toBe(true);
+    expect(JSON.parse(readFileSync(join(cache, ".bb-app-0.43.0.lock"), "utf8")).pid).toBe(GONE_PID);
   });
 
-  it("keeps one that is no install of its version: a backup, another package, more than npm puts there, a link", async () => {
+  it("keeps one that is no install of its version: another package, more than npm puts there, a link", async () => {
     const f = fixture();
     const cache = join(f.base, "cache");
-    bbApp(cache, "0.50.1-backup", LONG_AGO, { pkg: { name: "bb-app", version: "0.50.1" } });
     bbApp(cache, "0.44.0", LONG_AGO, { pkg: { name: "other", version: "0.44.0" } });
+    bbApp(cache, "0.41.0", LONG_AGO, { pkg: { name: "bb-app", version: "0.40.0" } });
     const extra = bbApp(cache, "0.43.0");
     put(join(extra, "notes.txt"), "mine", LONG_AGO);
     setTime(extra, LONG_AGO);
     const real = bbApp(join(f.base, "elsewhere"), "0.42.0");
     symlinkSync(real, join(cache, "bb-app-0.42.0"));
     await prune(cache);
-    expect(readdirSync(cache).sort()).toEqual(["bb-app-0.42.0", "bb-app-0.43.0", "bb-app-0.44.0", "bb-app-0.50.1-backup"]);
+    expect(readdirSync(cache).sort()).toEqual(["bb-app-0.41.0", "bb-app-0.42.0", "bb-app-0.43.0", "bb-app-0.44.0"]);
     expect(existsSync(join(real, "node_modules", "bb-app", "package.json"))).toBe(true);
   });
 
@@ -857,10 +675,21 @@ posix("pruneBbApps", () => {
     const f = fixture();
     const cache = join(f.base, "cache");
     const old = bbApp(cache, "0.50.1");
-    const { lines, log } = logs();
-    await prune(cache, { keep: null, log });
-    expect(lines).toEqual([expect.stringMatching(/^kept the bb-app caches: the worktrees .* cannot be listed/)]);
-    await prune(cache, { processes: () => null });
+    const first = logs();
+    await prune(cache, { keep: null, log: first.log });
+    expect(first.lines).toEqual([expect.stringMatching(/^kept the bb-app caches: the worktrees .* cannot be listed/)]);
+    const second = logs();
+    await prune(cache, { processes: () => null, log: second.log });
+    await prune(cache, {
+      processes: () => {
+        throw new Error("no /proc");
+      },
+      log: second.log,
+    });
+    expect(second.lines).toEqual([
+      "kept the bb-app caches: the processes that might use them cannot be listed",
+      "kept the bb-app caches: the processes that might use them cannot be listed",
+    ]);
     symlinkSync(cache, join(f.base, "cache-link"));
     await prune(join(f.base, "cache-link"));
     expect(existsSync(old)).toBe(true);
@@ -870,13 +699,10 @@ posix("pruneBbApps", () => {
     const f = fixture();
     const cache = join(f.base, "cache");
     const old = bbApp(cache, "0.50.1");
-    put(join(cache, ".bb-app-0.50.1.lock", "notes.txt"), "mine", LONG_AGO);
     const { removed } = await prune(cache, { dryRun: true });
     expect(removed.map(({ version }) => version)).toEqual(["0.50.1"]);
     expect(existsSync(old)).toBe(true);
-    expect(readFileSync(join(cache, ".bb-app-0.50.1.lock", "notes.txt"), "utf8")).toBe("mine");
-    // Without dryRun, that lock is not the check's: the cache stays.
-    expect((await prune(cache)).kept).toEqual([{ path: old, version: "0.50.1", reason: "another run holds its lock" }]);
+    expect(readdirSync(cache)).toEqual(["bb-app-0.50.1"]);
   });
 
   it("never throws", async () => {

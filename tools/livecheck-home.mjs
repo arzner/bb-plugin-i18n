@@ -1,10 +1,10 @@
 /**
- * What the live check leaves in the home directory, and how it goes away
- * (#341): the sessions of its demo agent threads and the bb-app caches of
- * bb versions no checkout uses any more. Next to tools/livecheck-cleanup.mjs
- * (#200), which removes the run's own directory in the temp directory; its
- * rules are the bar here. Unreadable, unknown or ambiguous always means
- * keep.
+ * What the live check leaves in the home directory, and how some of it goes
+ * away (#341): the sessions of its demo agent threads and the bb-app caches
+ * of bb versions no checkout uses any more. Next to
+ * tools/livecheck-cleanup.mjs (#200), which removes the run's own directory
+ * in the temp directory; its rules are the bar here. A leftover is fine, a
+ * wrong deletion is not: unreadable, unknown or ambiguous always means keep.
  *
  * With agent threads, Claude Code and Codex work in the run's demo
  * repository `<temp>/bb-livecheck-XXXXXX/demo` and keep their sessions in
@@ -15,65 +15,57 @@
  * - Codex: a rollout per session,
  *   `<CODEX_HOME, else ~/.codex>/sessions/YYYY/MM/DD/rollout-<time>-<uuid>.jsonl`.
  *
- * Whose a session is, only the run knows, and only at its end. Before it
- * stops its bb, the run reads the events of each of its agent threads
- * (`threadSessions`): bb names the thread's provider session there
- * (`thread/identity`, `providerThreadId`: the transcript's or rollout's
- * uuid), and every turn someone asked for. A thread counts only when the
- * one turn in it is the run's own (`bb thread create --prompt`): one that a
- * person or anything else continued in bb, even during the run, does not.
- * The run then seals its MANIFEST (`sealRun`) right away,
- * `<XDG_CACHE_HOME, else ~/.cache>/bb-plugin-i18n/sessions/bb-livecheck-XXXXXX-<run>.json`:
- * where Claude Code's and Codex's sessions were, and for each session file
- * of those threads its path, size, mtime, device and inode, as they are
- * then. A session no manifest names is never touched: not one a person or
- * another agent started in a demo repository, not one of a run that was
- * killed (it seals nothing), nor one of a run from before the manifest.
+ * Only a run itself removes sessions, and only its own, at the end of a
+ * normal run (`removeRunSessions`): before it stops its bb, it reads the
+ * events of each agent thread it created (`threadSessions`), where bb names
+ * the thread's provider session (`thread/identity`, `providerThreadId`: the
+ * transcript's or rollout's uuid), and keeps those ids in memory. After its
+ * bb has stopped and its directory is gone, it removes the file of each of
+ * those ids, and nothing else. Nothing goes with --keep or --base, when the
+ * run is interrupted or killed, or when it could not tell the session of
+ * every agent thread; the run logs one line, and the sessions stay for
+ * good: no later run looks at them. Neither does one at the sessions of runs
+ * from before this, nor at anyone else's.
  *
- * A sealed file goes only when all of these hold (`fileReason`), and only
- * while it is still the very file that was read (`removeFile`: moved aside
+ * A file of such an id goes only when all of these hold, and only while it
+ * is still the very file that was read (`removeFile`: moved aside
  * atomically, compared, then unlinked, or put back):
- * - it is exactly as sealed: nothing wrote to it after the run's check;
- * - it is where its CLI keeps that session, under the directory the run
- *   recorded, every directory on the way this user's and no link
- *   (`plainPath`, `ownDir`), itself a plain file of this user, read with
- *   O_NOFOLLOW, every line a JSON object;
- * - it holds that one session and nothing else (`claudeTranscriptReason`,
- *   `codexRolloutReason`): every working directory it records is the run's
- *   demo repository, every session id its own, and one prompt only (a
- *   Claude Code transcript also from one entry point: `claude --resume` by
- *   hand adds another; a Codex rollout has one `session_meta` and one turn);
- * - (Claude Code) no directory of the session is beside it (subagents, tool
- *   results: demo sessions have none).
+ * - it is the one file of that id where its CLI keeps it: Claude Code's
+ *   `<id>.jsonl` in the project directory of the run's demo repository,
+ *   Codex's rollout named for the id in a day directory of the run's time;
+ *   every directory on the way this user's and no link (`plainPath`,
+ *   `ownDir`), itself a plain file of this user, read with O_NOFOLLOW, every
+ *   line a JSON object;
+ * - it is that session's: a Claude Code transcript records that session id
+ *   and no other, and the demo repository as its one working directory, and
+ *   no directory of the session is beside it (subagents, tool results: demo
+ *   sessions have none); a Codex rollout begins with its one
+ *   `session_meta`, of that id, of no parent (no subagent, no fork), in a
+ *   demo repository of the run, and every turn is in that directory too.
  * A project directory goes only when nothing but an empty `memory/` is left
- * in it; a manifest once none of its files is left. The CLIs' shared files
- * stay as they are and keep entries of a removed session: Claude Code's
- * `session-env/<uuid>/` and `file-history/<uuid>/` (a few bytes each),
- * Codex's `session_index.jsonl`, its databases (`state_5.sqlite` has a row
- * per thread with the rollout's path) and its emptied day directories.
+ * in it. The CLIs' shared files stay as they are and keep entries of a
+ * removed session: Claude Code's `session-env/<uuid>/` and
+ * `file-history/<uuid>/` (a few bytes each), Codex's `session_index.jsonl`,
+ * its databases (`state_5.sqlite` has a row per thread with the rollout's
+ * path) and its emptied day directories.
  *
- * When:
- * - at the end of a run, once its directory is gone (its processes
- *   stopped, nothing else used it): the files of its manifest
- *   (`removeRunSessions`). Not with --keep, nor while the directory stays;
- * - before a run, those of earlier runs' manifests (`sweepSessions`) once
- *   that run is gone (its pid and start time), its directory is gone by
- *   each of its names, nothing uses it (no process names it, works in it,
- *   or carries its RUN_ENV mark), and the manifest is unchanged for a day.
+ * A person who types into the run's own throwaway bb while it runs adds to
+ * the run's sessions, and that goes with them: an accepted limit.
  *
  * The bb-app caches (`pruneBbApps`): `findBbApp` installs each bb version
- * into `<XDG_CACHE_HOME, else ~/.cache>/bb-plugin-i18n/bb-app-<version>`
- * and marks it as used, under a lock of its version (`withAppLock`, a file
- * of its own: one whose holder still runs, or that is not the check's, is
- * never taken over). A cache goes, under the same lock, moved aside first
- * and checked again there, only when it is an install of bb-app at its
- * version (its package.json says so, and the directory holds nothing npm
- * does not put there, all of this user's), its version is in no worktree's
+ * into `<XDG_CACHE_HOME, else ~/.cache>/bb-plugin-i18n/bb-app-<x.y.z>` and
+ * marks it as used, under a lock of its version (`withAppLock`). A cache
+ * goes only when it is a directory of this user named exactly
+ * `bb-app-<x.y.z>`, an install of bb-app at that version and nothing more
+ * (its package.json says so; the directory holds only what npm puts there),
+ * no lock of its version is there (a run installs or uses it; that one is
+ * skipped, never taken over), its version is in no worktree's
  * dict/source/meta.json and is not the one this run checks, --bb-app is
- * not in it, no process uses it (also through a link), and nothing in it
- * was used or changed in the last day. When the worktrees cannot be
- * listed, all stay; `toolchain-*` and everything else in the cache always
- * do.
+ * not in it, no process uses it (also through a link), and nothing marked
+ * or changed it for 7 days. It is moved aside under its lock first and
+ * checked again there. When the worktrees or the processes cannot be
+ * listed, all stay; a cache moved aside that did not go, `toolchain-*` and
+ * everything else in the cache always do.
  *
  * Every function here logs at most a few lines and never throws: a cleanup
  * that fails never fails the run.
@@ -85,11 +77,9 @@ import {
   fstatSync,
   linkSync,
   lstatSync,
-  mkdirSync,
   openSync,
   readdirSync,
   readFileSync,
-  readSync,
   realpathSync,
   renameSync,
   rmdirSync,
@@ -101,33 +91,23 @@ import {
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-import {
-  RUN_ENV,
-  STALE_MS,
-  TOOL,
-  WORK_PREFIX,
-  ago,
-  environOf,
-  listProcesses,
-  madeBy,
-  runs as runsNow,
-  startOf,
-  tempRoots,
-  usersOf,
-} from "./livecheck-cleanup.mjs";
+import { TOOL, ago, listProcesses, runs as runsNow, startOf, usersOf } from "./livecheck-cleanup.mjs";
 
 /** Claude Code's settings and sessions (CLAUDE_CONFIG_DIR moves them). */
 export const claudeDir = (env = process.env, home = homedir()) => env.CLAUDE_CONFIG_DIR || join(home, ".claude");
 /** Codex's (CODEX_HOME moves them). */
 export const codexHome = (env = process.env, home = homedir()) => env.CODEX_HOME || join(home, ".codex");
-/** The live check's cache: bb-app per version, bb's plugin build toolchain, the manifests. */
+/** The live check's cache: bb-app per version, bb's plugin build toolchain. */
 export const appCache = (env = process.env, home = homedir()) =>
   join(env.XDG_CACHE_HOME || join(home, ".cache"), "bb-plugin-i18n");
-/** Where the runs' manifests are. */
-export const manifestDir = (env = process.env, home = homedir()) => join(appCache(env, home), "sessions");
 
-/** A bb version as the check takes one (tools/livecheck-docker.mjs too): never a path. */
-export const BB_VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+/**
+ * A bb version as the check takes one, from --bb-version or meta.json
+ * (tools/livecheck-docker.mjs too), before any path is made of it: x.y.z.
+ */
+export const BB_VERSION = /^\d+\.\d+\.\d+$/;
+/** How long a bb-app cache nothing marked or changed stays anyway. */
+export const APP_STALE_MS = 7 * 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -190,9 +170,15 @@ function present(path) {
   }
 }
 
+/** Whether `path` is inside `root` (both plain). */
+const inside = (path, root) => {
+  const rel = relative(root, path);
+  return Boolean(rel) && !rel.startsWith("..") && !isAbsolute(rel);
+};
+
 /** The most of a session file that is read: a demo session's is some 200 KB. */
 const SESSION_BYTES = 64 * 1024 * 1024;
-/** The most a manifest or a package.json may hold. */
+/** The most a package.json or a lock file may hold. */
 const SMALL_BYTES = 1024 * 1024;
 
 /**
@@ -229,219 +215,72 @@ export function entriesOf(text) {
   return entries;
 }
 
-/**
- * Whether a Claude Code transcript entry is a prompt: a user's message that
- * is no tool's result, no note of the CLI (`isMeta`), and not the CLI's
- * "[Request interrupted by user…]" when a tool call is cancelled (a denied
- * approval).
- */
-function isPrompt(entry) {
-  if (entry.type !== "user" || entry.isMeta || entry.interruptedByCancel) return false;
-  const content = entry.message?.content;
-  if (typeof content === "string") return true;
-  if (!Array.isArray(content)) return true;
-  return content.some((part) => part?.type !== "tool_result");
-}
+/** A session id as both CLIs make them (Codex's may be UUIDv7). */
+const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+/** A rollout's name as Codex makes it: `rollout-<local time>-<id>.jsonl`. */
+const ROLLOUT_NAME = /^rollout-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jsonl$/;
 
 /**
  * Why the Claude Code transcript `text` is not one of session `id` in the
- * demo repository `demo` alone, or null when it is: each entry with a
- * `cwd` records `demo` and at least one does; each with a `sessionId`
- * records `id` and at least one does; one prompt; all entries that say how
- * the CLI was started or which prompt they answer say the same.
+ * demo repository `demo`, or null when it is: each entry with a
+ * `sessionId` records `id` and at least one does; each with a `cwd`
+ * records `demo` and at least one does.
  */
 export function claudeTranscriptReason(text, id, demo) {
   const entries = entriesOf(text);
   if (!entries) return "a line is no JSON object";
-  const cwds = new Set();
   const ids = new Set();
-  const entrypoints = new Set();
-  const promptIds = new Set();
-  let prompts = 0;
+  const cwds = new Set();
   for (const entry of entries) {
-    if (Object.hasOwn(entry, "cwd")) cwds.add(entry.cwd);
     if (Object.hasOwn(entry, "sessionId")) ids.add(entry.sessionId);
-    if (Object.hasOwn(entry, "entrypoint")) entrypoints.add(entry.entrypoint);
-    if (Object.hasOwn(entry, "promptId")) promptIds.add(entry.promptId);
-    if (isPrompt(entry)) prompts += 1;
+    if (Object.hasOwn(entry, "cwd")) cwds.add(entry.cwd);
   }
-  if (!cwds.size) return "it records no working directory";
-  if (cwds.size > 1 || !cwds.has(demo)) return "it records another working directory";
   if (ids.size !== 1 || !ids.has(id)) return "it records another session, or none";
-  if (entrypoints.size > 1) return "it was continued from another entry point";
-  if (!prompts) return "it holds no prompt";
-  if (prompts > 1 || promptIds.size > 1) return "it holds more than the run's prompt";
+  if (cwds.size !== 1 || !cwds.has(demo)) return "it records another working directory, or none";
   return null;
 }
 
 /**
  * Why the Codex rollout `text` is not one of session `id` in a demo
- * repository of `demos` alone, or null when it is: its first line is its
- * one `session_meta`, of `id` and of no parent (no subagent, no fork); it
- * has one turn (`turn_context`); both record the same working directory,
- * one of `demos`.
+ * repository of `demos`, or null when it is: its first line is its one
+ * `session_meta`, of `id`, of no parent (no subagent, no fork), with a
+ * working directory of `demos`; each turn (`turn_context`) records that
+ * directory too.
  */
 export function codexRolloutReason(text, id, demos) {
   const entries = entriesOf(text);
   if (!entries) return "a line is no JSON object";
   const metas = entries.filter((entry) => entry.type === "session_meta");
-  const turns = entries.filter((entry) => entry.type === "turn_context");
   if (entries[0]?.type !== "session_meta" || metas.length !== 1 || metas[0].payload?.id !== id) {
     return "it is no rollout of its session alone";
   }
-  const { parent_thread_id: parent, forked_from_id: forked } = metas[0].payload;
+  const { parent_thread_id: parent, forked_from_id: forked, cwd } = metas[0].payload;
   if ((parent !== undefined && parent !== null) || (forked !== undefined && forked !== null)) {
     return "it is a subagent's or a fork";
   }
-  if (turns.length !== 1) return "it holds more than the run's turn";
-  const cwds = new Set([...metas, ...turns].map((entry) => entry.payload?.cwd));
-  if (cwds.size !== 1 || !demos.includes([...cwds][0])) return "it records another working directory";
+  const turns = entries.filter((entry) => entry.type === "turn_context");
+  if (!demos.includes(cwd) || turns.some((entry) => entry.payload?.cwd !== cwd)) {
+    return "it records another working directory";
+  }
   return null;
 }
 
-const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-/** A rollout as Codex names one: its time and its session. */
-const ROLLOUT_NAME = /^rollout-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jsonl$/;
-
 /**
- * What bb's events of the thread `thread` tell about it: `ids`, the
- * provider sessions its `thread/identity` events name, and `turns`, how
- * many of its events ask for a turn or bring in someone's input. Events of
- * another thread, or without one, count for neither.
+ * The provider sessions of bb thread `thread` that its events (`bb thread
+ * log <id> --all --json`) name: each `thread/identity` of that thread with
+ * a session id as `providerThreadId`.
  */
 export function threadSessions(events, thread) {
   const ids = new Set();
-  let turns = 0;
   for (const event of Array.isArray(events) ? events : []) {
-    if (!event || typeof event !== "object" || event.threadId !== thread) continue;
+    if (event?.threadId !== thread || event.type !== "thread/identity") continue;
     const id = event.data?.providerThreadId;
-    if (event.type === "thread/identity" && typeof id === "string" && SESSION_ID.test(id)) ids.add(id);
-    if (event.type === "client/turn/requested" || Array.isArray(event.data?.input)) turns += 1;
+    if (typeof id === "string" && SESSION_ID.test(id)) ids.add(id);
   }
-  return { ids, turns };
+  return ids;
 }
 
-const PROVIDERS = ["claude", "codex"];
-const MANIFEST_NAME = new RegExp(`^${WORK_PREFIX}[A-Za-z0-9]{6}-[0-9a-f]{16}\\.json$`);
-
-/** A run's manifest in `dir`: named for the run's directory and the run. */
-export const manifestPath = (dir, manifest) => join(dir, `${basename(manifest.work)}-${manifest.run}.json`);
-
-const plain = (path) => typeof path === "string" && isAbsolute(path) && resolve(path) === path;
-const isoTime = (text) => typeof text === "string" && Number.isFinite(Date.parse(text));
-/** Whether `path` is inside `root` (both plain). */
-const inside = (path, root) => {
-  const rel = relative(root, path);
-  return Boolean(rel) && !rel.startsWith("..") && !isAbsolute(rel);
-};
-
-/**
- * Whether a sealed file's path is where its CLI keeps that session: a
- * Claude Code transcript `<projects>/<a demo repository's name>/<id>.jsonl`,
- * a Codex rollout `<sessions>/YYYY/MM/DD/rollout-<time>-<id>.jsonl`.
- */
-function placed(file, manifest) {
-  const root = manifest.roots?.[file.provider];
-  if (!plain(root) || !plain(file.path) || !inside(file.path, root)) return false;
-  const parts = relative(root, file.path).split(sep);
-  if (file.provider === "claude") {
-    return parts.length === 2 && manifest.demos.some((demo) => claudeProject(demo) === parts[0]) && parts[1] === `${file.id}.jsonl`;
-  }
-  return (
-    parts.length === 4 &&
-    /^\d{4}$/.test(parts[0]) &&
-    /^\d{2}$/.test(parts[1]) &&
-    /^\d{2}$/.test(parts[2]) &&
-    ROLLOUT_NAME.exec(parts[3])?.[1] === file.id
-  );
-}
-
-/**
- * Whether `manifest` is a sealed manifest of a run of the live check, of
- * the name `name` when given: its maker TOOL; a run's id; `work` a run's
- * directory in one of the temp directories `roots` (by either name),
- * spelled plainly; `demos` its demo repository by each of its names, the
- * first `<work>/demo`; the run's pid, start time and the time it started;
- * `roots` where Claude Code's and Codex's sessions were; `sealed` its time
- * and each file with its session, a path where that CLI keeps it, its
- * size, mtime, device and inode.
- */
-export function validManifest(manifest, name, roots = tempRoots()) {
-  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest) || manifest.tool !== TOOL) return false;
-  const { run, work, demos, pid, pidStart, started, sealed } = manifest;
-  if (typeof run !== "string" || !/^[0-9a-f]{16}$/.test(run)) return false;
-  if (!plain(work) || !madeBy(WORK_PREFIX, basename(work))) return false;
-  const temps = new Set(roots.flatMap((root) => [resolve(root), realOr(resolve(root))]));
-  if (!temps.has(dirname(work))) return false;
-  if (name !== undefined && name !== `${basename(work)}-${run}.json`) return false;
-  if (!Array.isArray(demos) || demos[0] !== join(work, "demo")) return false;
-  const demoOf = (demo) => plain(demo) && basename(demo) === "demo" && basename(dirname(demo)) === basename(work) && temps.has(dirname(dirname(demo)));
-  if (!demos.every(demoOf)) return false;
-  if (!Number.isInteger(pid) || pid <= 0 || !(pidStart === null || typeof pidStart === "string")) return false;
-  if (!isoTime(started) || !sealed || !isoTime(sealed.at) || Date.parse(sealed.at) < Date.parse(started)) return false;
-  const providerRoots = manifest.roots;
-  if (!providerRoots || typeof providerRoots !== "object") return false;
-  if (!PROVIDERS.every((provider) => providerRoots[provider] === null || plain(providerRoots[provider]))) return false;
-  if (!Array.isArray(sealed.files)) return false;
-  const paths = new Set();
-  for (const file of sealed.files) {
-    if (!file || !PROVIDERS.includes(file.provider) || !SESSION_ID.test(file.id ?? "")) return false;
-    if (!["size", "mtimeMs", "dev", "ino"].every((key) => Number.isFinite(file[key]))) return false;
-    if (!placed(file, manifest) || paths.has(file.path)) return false;
-    paths.add(file.path);
-  }
-  return true;
-}
-
-/** Whether a directory or file may be written by others than its owner: a manifest there proves nothing. */
-const shared = (stat) => (stat.mode & 0o022) !== 0;
-
-/**
- * Writes a sealed manifest into `dir` (made, without a link on its way, of
- * this user, written by no one else): to a file beside it first, then
- * linked into place, never over another. Returns its path; throws when it
- * cannot.
- */
-export function writeManifest(dir, manifest, roots) {
-  if (!validManifest(manifest, undefined, roots)) throw refusal("no valid manifest");
-  mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const root = plainPath(dir);
-  const uid = process.getuid?.();
-  if (shared(ownDir(root, uid))) throw refusal(`${root} may be written by others`);
-  const path = manifestPath(root, manifest);
-  const staged = `${path}.${process.pid}.${randomBytes(4).toString("hex")}`;
-  writeFileSync(staged, `${JSON.stringify(manifest)}\n`, { mode: 0o600, flag: "wx" });
-  try {
-    linkSync(staged, path);
-  } finally {
-    unlinkSync(staged);
-  }
-  return path;
-}
-
-/**
- * The manifest at `path`: `{ manifest, stat }`; null when there is none;
- * false when what is there is no sealed manifest of the live check (a
- * link, a large file, one others may write, another file).
- */
-export function readManifest(path, uid, roots) {
-  let read;
-  try {
-    read = readOwn(path, uid, { limit: SMALL_BYTES });
-  } catch (error) {
-    return error?.code === "ENOENT" ? null : false;
-  }
-  if (shared(read.stat)) return false;
-  let manifest;
-  try {
-    manifest = JSON.parse(read.text);
-  } catch {
-    return false;
-  }
-  return validManifest(manifest, basename(path), roots) ? { manifest, stat: read.stat } : false;
-}
-
-/** Where the CLIs keep their sessions now, each reached without a link (null: none, or not usable). */
+/** Where the CLIs keep their sessions, each reached without a link (null: none, or not usable). */
 function cliRoots(env, home, uid, problems) {
   const root = (provider, dir, sub) => {
     try {
@@ -458,35 +297,25 @@ function cliRoots(env, home, uid, problems) {
 }
 
 /**
- * The session files of `sessions` (`{ provider, id }`) in the CLIs'
- * directories `roots`, each `{ provider, id, path, stat }`: Claude Code's
+ * The files of the sessions `sessions` (`{ provider, id }`) in the CLIs'
+ * directories `roots`, each `{ provider, id, path }`: Claude Code's
  * `<id>.jsonl` in the project directory of a name of the demo repository,
  * Codex's rollouts named for the session in the days from `from` to `to`
  * (ms; two days either way, as Codex names a day by local time). Only
- * plain files of `uid`, through directories of `uid`; a session with more
- * than one file stays out (`problems`).
+ * through directories of `uid`; a session with more than one file stays
+ * out, and so does one with none (`left`).
  */
-function findFiles(sessions, demos, roots, { uid, from, to, problems }) {
-  const found = new Map();
+function findFiles(sessions, demos, roots, { uid, from, to, left, problems }) {
+  const found = new Map(sessions.map(({ provider, id }) => [`${provider} ${id}`, []]));
   const add = (provider, id, path) => {
-    try {
-      const stat = lstatSync(path);
-      if (!stat.isFile() || stat.uid !== uid) {
-        problems.push(`${path} is no plain file of this user`);
-        return;
-      }
-      const key = `${provider} ${id}`;
-      found.set(key, [...(found.get(key) ?? []), { provider, id, path, stat }]);
-    } catch (error) {
-      if (error?.code !== "ENOENT") problems.push(`${path}: ${why(error)}`);
-    }
+    if (present(path) !== false) found.get(`${provider} ${id}`)?.push(path);
   };
   const dirsIn = (dir, pattern) => {
     let names = [];
     try {
       names = readdirSync(dir);
     } catch (error) {
-      if (error?.code !== "ENOENT") problems.push(`${dir}: ${why(error)}`);
+      problems.push(`${dir}: ${why(error)}`);
     }
     return names.filter((name) => {
       if (!pattern.test(name)) return false;
@@ -535,23 +364,22 @@ function findFiles(sessions, demos, roots, { uid, from, to, problems }) {
     }
   }
   const files = [];
-  for (const [key, list] of found) {
-    if (list.length === 1) files.push(list[0]);
-    else problems.push(`${list.length} files of the session ${key.split(" ")[1]}`);
+  for (const [key, paths] of found) {
+    const [provider, id] = key.split(" ");
+    if (paths.length === 1) files.push({ provider, id, path: paths[0] });
+    else if (paths.length) left.push({ reason: `${paths.length} files of its session` });
+    else if (roots[provider]) left.push({ reason: "not found where its CLI keeps it" });
   }
   return files;
 }
 
 /**
- * Why the sealed file `file` of `manifest` stays, or null when it may go,
- * with the stat of what was read (`{ reason, stat }`): see the module's
- * header.
+ * Why `file` (`{ provider, id, path }`, of a run with the demo
+ * repositories `demos`) stays, or null when it may go, with the stat of
+ * what was read (`{ reason, stat }`): see the module's header.
  */
-export function fileReason(file, manifest, uid) {
-  const root = manifest.roots[file.provider];
+function fileReason(file, demos, root, uid) {
   try {
-    if (plainPath(root) !== root) return { reason: "its CLI's directory is not where it was" };
-    ownDir(root, uid);
     let dir = dirname(file.path);
     for (; dir !== root && inside(dir, root); dir = dirname(dir)) ownDir(dir, uid);
   } catch (error) {
@@ -564,15 +392,12 @@ export function fileReason(file, manifest, uid) {
     return { reason: `not readable: ${why(error)}` };
   }
   const { text, stat } = read;
-  if (!["size", "mtimeMs", "dev", "ino"].every((key) => file[key] === stat[key])) {
-    return { reason: "changed after its run's check" };
-  }
   if (file.provider === "claude") {
     if (present(join(dirname(file.path), file.id)) !== false) return { reason: "a directory of the session is beside it" };
-    const demo = manifest.demos.find((name) => claudeProject(name) === basename(dirname(file.path)));
+    const demo = demos.find((name) => claudeProject(name) === basename(dirname(file.path)));
     return { reason: claudeTranscriptReason(text, file.id, demo), stat };
   }
-  return { reason: codexRolloutReason(text, file.id, manifest.demos), stat };
+  return { reason: codexRolloutReason(text, file.id, demos), stat };
 }
 
 /** Whether two stats are of the same file, unchanged. */
@@ -599,7 +424,6 @@ export function removeFile(path, expected) {
     linkSync(staged, path);
     unlinkSync(staged);
   } catch {
-    // Something took its place meanwhile: the file stays under the name it was moved to.
     throw refusal(`${path} changed meanwhile; it is in ${basename(staged)} now`);
   }
   throw refusal(`${path} changed meanwhile`);
@@ -623,157 +447,86 @@ function tidyProject(project, uid) {
 /** "3 of Claude Code and 1 of Codex (1.2 MB)": what a list of session files is. */
 export function describeSessions(files) {
   const count = (provider) => files.filter((file) => file.provider === provider).length;
-  const bytes = files.reduce((sum, file) => sum + (file.size ?? file.stat?.size ?? 0), 0);
+  const bytes = files.reduce((sum, file) => sum + (file.size ?? 0), 0);
   const parts = [];
   if (count("claude")) parts.push(`${count("claude")} of Claude Code`);
   if (count("codex")) parts.push(`${count("codex")} of Codex`);
   return `${parts.join(" and ")} (${(bytes / 1e6).toFixed(1)} MB)`;
 }
 
-/** "2: changed after its run's check; 1: …": reasons by count. */
+/** "2: not readable: EACCES; 1: …": reasons by count. */
 const reasons = (kept) => {
   const counts = new Map();
   for (const { reason } of kept) counts.set(reason, (counts.get(reason) ?? 0) + 1);
   return [...counts].map(([reason, n]) => `${n}: ${reason}`).join("; ");
 };
 
-/**
- * At the end of a run, before its bb stops: seals the run's manifest.
- * `run`: `{ work, demos, pid, pidStart, started }`; `threads`: each agent
- * thread's `{ provider, ids, turns }` (`threadSessions`), or `{ provider,
- * error }` when its events could not be read. Only the sessions of a
- * thread with the one turn the run asked for count, and of those only the
- * files that hold that session alone (`fileReason`, as they are now).
- * Returns `{ manifest, path, sealed, left }` (`manifest` null when nothing
- * was sealed); logs what stays and why. Never throws.
- */
-export function sealRun(run, threads, options = {}) {
-  const { env = process.env, now = Date.now(), log = () => {}, roots: temps = tempRoots() } = options;
-  const result = { manifest: null, path: null, sealed: [], left: [] };
-  try {
-    const uid = process.getuid?.();
-    if (uid === undefined) return result;
-    const home = options.home ?? homedir();
-    const sessions = [];
-    for (const thread of threads) {
-      if (thread.error) result.left.push({ reason: `its thread's events could not be read (${thread.error})` });
-      else if (thread.turns !== 1) result.left.push({ reason: `its thread had ${thread.turns} turns, not the run's one` });
-      else if (!thread.ids.size) result.left.push({ reason: "bb named no session of its thread" });
-      else for (const id of thread.ids) sessions.push({ provider: thread.provider, id });
-    }
-    const problems = [];
-    const roots = cliRoots(env, home, uid, problems);
-    const files = findFiles(sessions, run.demos, roots, { uid, from: Date.parse(run.started) || now, to: now, problems });
-    const manifest = {
-      tool: TOOL,
-      run: randomBytes(8).toString("hex"),
-      work: run.work,
-      demos: run.demos,
-      pid: run.pid,
-      pidStart: run.pidStart ?? null,
-      started: run.started,
-      roots,
-      sealed: { at: new Date(now).toISOString(), files: [] },
-    };
-    for (const found of files) {
-      const file = { provider: found.provider, id: found.id, path: found.path, ...pick(found.stat) };
-      const { reason } = fileReason(file, manifest, uid);
-      if (reason) result.left.push({ reason });
-      else manifest.sealed.files.push(file);
-    }
-    const missing = sessions.length - files.length;
-    if (missing > 0) result.left.push(...Array.from({ length: missing }, () => ({ reason: "not found where its CLI keeps it" })));
-    if (problems.length) log(`agent sessions not looked at: ${[...new Set(problems)].join("; ")}`);
-    if (result.left.length) log(`left ${result.left.length} agent session(s) of this run: ${reasons(result.left)}`);
-    if (!manifest.sealed.files.length) return result;
-    result.path = writeManifest(manifestDir(env, home), manifest, temps);
-    result.manifest = manifest;
-    result.sealed = manifest.sealed.files;
-    return result;
-  } catch (error) {
-    log(`the agent sessions of this run not sealed, they stay: ${why(error)}`);
-    return { manifest: null, path: null, sealed: [], left: result.left };
-  }
-}
-
-const pick = ({ size, mtimeMs, dev, ino }) => ({ size, mtimeMs, dev, ino });
-
-/**
- * Removes the sealed files of one manifest that may go (`fileReason`),
- * unless `dryRun`, and the manifest at `path` (as `stat` says it was read)
- * once none of its files is left. Returns `{ removed, kept, problems }`.
- */
-function removeSealed(manifest, path, stat, { uid, dryRun }) {
-  const removed = [];
-  const kept = [];
-  const problems = [];
-  let left = 0;
-  for (const file of manifest.sealed.files) {
-    const there = present(file.path);
-    if (there === false) continue;
-    left += 1;
-    if (there === null) {
-      kept.push({ ...file, reason: "whether it is there cannot be told" });
-      continue;
-    }
-    const { reason, stat: read } = fileReason(file, manifest, uid);
-    if (reason) {
-      kept.push({ ...file, reason });
-      continue;
-    }
-    if (dryRun) {
-      removed.push(file);
-      continue;
-    }
-    try {
-      removeFile(file.path, read);
-      removed.push(file);
-      left -= 1;
-    } catch (error) {
-      kept.push({ ...file, reason: `not removed: ${why(error)}` });
-    }
-  }
-  if (!dryRun) {
-    for (const project of new Set(removed.filter(({ provider }) => provider === "claude").map((file) => dirname(file.path)))) {
-      tidyProject(project, uid);
-    }
-    if (!left) {
-      try {
-        removeFile(path, stat);
-      } catch (error) {
-        problems.push(`the manifest ${basename(path)} not removed: ${why(error)}`);
-      }
-    }
-  }
-  return { removed, kept, problems };
-}
-
 const nobody = () => ({ removed: [], kept: [] });
 
 /**
- * At the end of a run whose directory is gone (its processes stopped,
- * nothing else used it): removes the files its manifest `sealed` (from
- * `sealRun`, at `path`) names, and then the manifest. Never throws;
- * returns `{ removed, kept }`.
+ * At the end of a normal run, after its bb has stopped and its directory
+ * was removed: removes the session files of its own agent threads. `run`:
+ * `{ work, demos, started, threads }`, `threads` each agent thread the run
+ * created, `{ provider: "claude" | "codex", ids }` with the session ids its
+ * events named (`threadSessions`), or `{ provider, error }` when they could
+ * not be read. `stay`: why nothing of this run goes (--keep, --base, an
+ * interrupted run): then it only logs that. Nothing goes either when a
+ * thread's sessions are not known, or the run's directory is there by any
+ * of its names. Never throws; returns `{ removed, kept }`.
  */
-export function removeRunSessions(sealed, { log = () => {}, dryRun = false, roots = tempRoots() } = {}) {
+export function removeRunSessions(run, options = {}) {
+  const { env = process.env, now = Date.now(), log = () => {}, stay = null, dryRun = false } = options;
   try {
+    const threads = run?.threads ?? [];
+    if (!threads.length) return nobody();
+    if (stay) {
+      log(`the agent sessions of this run stay: ${stay}`);
+      return nobody();
+    }
+    const unknown = threads.filter((thread) => thread.error || !thread.ids?.size);
+    if (unknown.length) {
+      const detail = unknown.map((thread) => (thread.error ? `its events could not be read (${thread.error})` : "bb named no session")).join("; ");
+      log(`the agent sessions of this run stay: not every thread's session is known (${detail})`);
+      return nobody();
+    }
+    if (run.demos.map(dirname).some((work) => present(work) !== false)) {
+      log(`the agent sessions of this run stay: ${run.work} is still there`);
+      return nobody();
+    }
     const uid = process.getuid?.();
-    if (uid === undefined || !sealed?.path) return nobody();
-    const read = readManifest(sealed.path, uid, roots);
-    if (!read || read.manifest.run !== sealed.manifest?.run) {
-      log("the agent sessions of this run stay: its manifest is not the one it sealed");
-      return nobody();
+    if (uid === undefined) return nobody();
+    const home = options.home ?? homedir();
+    const problems = [];
+    const kept = [];
+    const roots = cliRoots(env, home, uid, problems);
+    const sessions = threads.flatMap((thread) => [...thread.ids].map((id) => ({ provider: thread.provider, id })));
+    const files = findFiles(sessions, run.demos, roots, { uid, from: Date.parse(run.started) || now, to: now, left: kept, problems });
+    const removed = [];
+    for (const file of files) {
+      const { reason, stat } = fileReason(file, run.demos, roots[file.provider], uid);
+      if (reason) {
+        kept.push({ ...file, reason });
+        continue;
+      }
+      if (dryRun) {
+        removed.push({ ...file, size: stat.size });
+        continue;
+      }
+      try {
+        removeFile(file.path, stat);
+        removed.push({ ...file, size: stat.size });
+      } catch (error) {
+        kept.push({ ...file, reason: `not removed: ${why(error)}` });
+      }
     }
-    const { manifest, stat } = read;
-    if (manifest.demos.map(dirname).some((work) => present(work) !== false)) {
-      log(`the agent sessions of ${manifest.work} stay: the directory is still there`);
-      return nobody();
+    if (!dryRun) {
+      for (const project of new Set(removed.filter(({ provider }) => provider === "claude").map((file) => dirname(file.path)))) {
+        tidyProject(project, uid);
+      }
     }
-    const { removed, kept, problems } = removeSealed(manifest, sealed.path, stat, { uid, dryRun });
     if (removed.length) log(`${dryRun ? "would remove" : "removed"} the agent sessions of this run: ${describeSessions(removed)}`);
     if (kept.length) log(`left ${kept.length} agent session(s) of this run: ${reasons(kept)}`);
-    if (problems.length) log(problems.join("; "));
+    if (problems.length) log(`agent sessions not looked at: ${[...new Set(problems)].join("; ")}`);
     return { removed, kept };
   } catch (error) {
     log(`the agent sessions of this run not cleaned up: ${why(error)}`);
@@ -781,110 +534,8 @@ export function removeRunSessions(sealed, { log = () => {}, dryRun = false, root
   }
 }
 
-/** A working directory as listed (`/proc/<pid>/cwd`), without the " (deleted)" of a removed one. */
-const listedCwd = (cwd) => (typeof cwd === "string" && cwd.endsWith(" (deleted)") ? cwd.slice(0, -" (deleted)".length) : cwd);
-
-/**
- * Before a run: removes the files that earlier runs' manifests seal, once
- * that run is gone (its pid with its start time), its directory is gone by
- * each of its names, no process uses it (in an argument, as its working
- * directory, removed or not, or by carrying its RUN_ENV mark), and the
- * manifest is unchanged for `staleMs`. When the processes cannot be
- * listed, none goes. A session no manifest names is never looked at. Never
- * throws; returns `{ removed, kept, waiting }`.
- */
-export function sweepSessions(options = {}) {
-  try {
-    const {
-      env = process.env,
-      now = Date.now(),
-      staleMs = STALE_MS,
-      processes = listProcesses,
-      environ = environOf,
-      runs = runsNow,
-      log = () => {},
-      dryRun = false,
-      roots = tempRoots(),
-    } = options;
-    const uid = process.getuid?.();
-    if (uid === undefined) return nobody();
-    const home = options.home ?? homedir();
-    let dir;
-    try {
-      dir = plainPath(manifestDir(env, home));
-      ownDir(dir, uid);
-    } catch (error) {
-      if (error?.code !== "ENOENT") log(`agent sessions of earlier runs not looked at: ${why(error)}`);
-      return nobody();
-    }
-    const problems = [];
-    const waiting = [];
-    const candidates = [];
-    for (const name of readdirSync(dir).filter((entry) => MANIFEST_NAME.test(entry))) {
-      const path = join(dir, name);
-      const read = readManifest(path, uid, roots);
-      if (!read) {
-        if (read === false) problems.push(`${name} is no manifest of the live check`);
-        continue;
-      }
-      const { manifest, stat } = read;
-      const aliases = manifest.demos.map(dirname);
-      const there = aliases.map(present);
-      const reason = runs(manifest.pid, manifest.pidStart)
-        ? "its run is still alive"
-        : there.includes(true)
-          ? "its run's directory is still there"
-          : there.includes(null)
-            ? "whether its run's directory is still there cannot be told"
-            : !(now - stat.mtimeMs >= staleMs)
-              ? `its run ended less than ${ago(staleMs)} ago`
-              : null;
-      if (reason) waiting.push({ reason });
-      else candidates.push({ path, manifest, stat, aliases });
-    }
-    let listed = null;
-    if (candidates.length) {
-      try {
-        listed = processes();
-      } catch {}
-    }
-    const processesNow = listed?.map((item) => ({ ...item, cwd: listedCwd(item.cwd) }));
-    const marks = new Map();
-    for (const { pid } of processesNow ?? []) {
-      const mark = environ(pid)?.find((entry) => entry.startsWith(`${RUN_ENV}=`));
-      if (mark) marks.set(pid, mark.slice(RUN_ENV.length + 1));
-    }
-    const removed = [];
-    const kept = [];
-    for (const { path, manifest, stat, aliases } of candidates) {
-      if (!processesNow) {
-        waiting.push({ reason: "the processes that might use its run's directory cannot be listed" });
-        continue;
-      }
-      const users = usersOf(processesNow, aliases[0], aliases.slice(1));
-      for (const [pid, marked] of marks) if (aliases.includes(marked) && !users.includes(pid)) users.push(pid);
-      if (users.length) {
-        waiting.push({ reason: `its run's directory is in use by pid ${users.join(", ")}` });
-        continue;
-      }
-      const result = removeSealed(manifest, path, stat, { uid, dryRun });
-      removed.push(...result.removed);
-      kept.push(...result.kept);
-      problems.push(...result.problems);
-    }
-    if (removed.length) log(`${dryRun ? "would remove" : "removed"} the agent sessions of earlier runs: ${describeSessions(removed)}`);
-    if (kept.length) log(`left ${kept.length} agent session(s) of earlier runs: ${reasons(kept)}`);
-    if (waiting.length) log(`left the agent sessions of ${waiting.length} earlier run(s) for now: ${reasons(waiting)}`);
-    if (problems.length) log(`agent sessions not looked at: ${[...new Set(problems)].join("; ")}`);
-    return { removed, kept, waiting };
-  } catch (error) {
-    options.log?.(`no sweep of earlier runs' agent sessions: ${why(error)}`);
-    return nobody();
-  }
-}
-
-/** `bb-app-<version>` in the cache, as `findBbApp` installs it. */
-const APP_DIR = new RegExp(`^bb-app-(${BB_VERSION.source.slice(1, -1)})$`);
+/** `bb-app-<x.y.z>` in the cache, as `findBbApp` installs it. */
+const APP_DIR = /^bb-app-(\d+\.\d+\.\d+)$/;
 /** What `npm install --prefix` puts in such a directory, and what each is. */
 const APP_ENTRIES = { node_modules: "dir", "package.json": "file", "package-lock.json": "file" };
 
@@ -899,8 +550,8 @@ export function parseWorktrees(output) {
 /**
  * The bb versions of dict/source/meta.json (`bbApp`) in the checkouts
  * `paths`. One that is gone, or has no meta.json, counts for none; null
- * when one cannot be read otherwise (then which versions are in use is
- * unknown).
+ * when one cannot be read otherwise, or names no x.y.z version (then which
+ * versions are in use is unknown).
  */
 export function metaVersions(paths, read = (path) => readFileSync(path, "utf8")) {
   const versions = new Set();
@@ -914,7 +565,8 @@ export function metaVersions(paths, read = (path) => readFileSync(path, "utf8"))
     }
     try {
       const { bbApp } = JSON.parse(text);
-      if (typeof bbApp === "string") versions.add(bbApp);
+      if (typeof bbApp !== "string" || !BB_VERSION.test(bbApp)) return null;
+      versions.add(bbApp);
     } catch {
       return null;
     }
@@ -935,8 +587,9 @@ export function worktreeVersions(root, paths, read) {
 }
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+const lockPath = (root, version) => join(root, `.bb-app-${version}.lock`);
 
-/** The holder a lock file of `withAppLock` names; null when it names none this check wrote. */
+/** The holder a lock file of the check names; null when it names none this check wrote. */
 function holderOf(path, uid) {
   try {
     const { text } = readOwn(path, uid, { limit: 4096 });
@@ -947,35 +600,53 @@ function holderOf(path, uid) {
   }
 }
 
+/** Takes the lock file of `version` in `root` if no one has it: its token, or null. */
+function tryLock(root, version) {
+  if (typeof version !== "string" || !BB_VERSION.test(version)) throw refusal(`invalid bb version: ${version}`);
+  const token = randomBytes(8).toString("hex");
+  try {
+    writeFileSync(lockPath(root, version), `${JSON.stringify({ tool: TOOL, pid: process.pid, start: startOf(process.pid), token })}\n`, {
+      flag: "wx",
+      mode: 0o600,
+    });
+    return token;
+  } catch (error) {
+    if (error?.code === "EEXIST") return null;
+    throw error;
+  }
+}
+
+/** Lets the lock of `version` go, if it is still the one of `token`. */
+function unlock(root, version, token) {
+  const lock = lockPath(root, version);
+  if (holderOf(lock, process.getuid?.())?.token === token) unlinkSync(lock);
+}
+
 /**
- * Runs `action` under the lock of `bb-app-<version>` in `root`: the file
+ * Runs `action` under the lock of `bb-app-<version>` in `root` when it
+ * installs or marks that cache (`findBbApp`, `markAppUsed`): the file
  * `.bb-app-<version>.lock`, made exclusively, naming its holder. Waits
  * until `deadline` (ms since the epoch) while another holds it, then
- * throws (EHELD). A lock is taken over only when it names a holder of this
- * check whose process is gone (its pid with its start time), under a
- * second lock file, and only while it is still that one; anything else
- * there (a link, a directory, another file, a holder that cannot be told)
- * is never touched, and keeps the lock held.
+ * throws (EHELD). One that names a holder of this check whose process is
+ * gone (its pid with its start time) is taken over, under a second lock
+ * file and only while it is still that one: an install that was killed.
+ * Anything else there (a link, a directory, another file, a holder that
+ * cannot be told) is never touched, and keeps the lock held. Removing a
+ * cache never takes a lock over (`pruneBbApps`).
  */
 export async function withAppLock(root, version, deadline, action, { runs = runsNow } = {}) {
-  if (typeof version !== "string" || !BB_VERSION.test(version)) throw refusal(`invalid bb version: ${version}`);
   const uid = process.getuid?.();
-  const lock = join(root, `.bb-app-${version}.lock`);
+  const lock = lockPath(root, version);
   const takeover = `${lock}.takeover`;
-  const token = randomBytes(8).toString("hex");
-  const mine = `${JSON.stringify({ tool: TOOL, pid: process.pid, start: startOf(process.pid), token })}\n`;
+  let token;
   for (;;) {
-    try {
-      writeFileSync(lock, mine, { flag: "wx", mode: 0o600 });
-      break;
-    } catch (error) {
-      if (error?.code !== "EEXIST") throw error;
-    }
+    token = tryLock(root, version);
+    if (token) break;
     const holder = holderOf(lock, uid);
     if (holder && !runs(holder.pid, holder.start ?? null)) {
       let taking = false;
       try {
-        writeFileSync(takeover, mine, { flag: "wx", mode: 0o600 });
+        writeFileSync(takeover, `${process.pid}\n`, { flag: "wx", mode: 0o600 });
         taking = true;
         // Still the one found stale: then it goes, and the lock is taken anew.
         if (holderOf(lock, uid)?.token === holder.token) unlinkSync(lock);
@@ -991,7 +662,7 @@ export async function withAppLock(root, version, deadline, action, { runs = runs
   try {
     return await action();
   } finally {
-    if (holderOf(lock, uid)?.token === token) unlinkSync(lock);
+    unlock(root, version, token);
   }
 }
 
@@ -1048,11 +719,13 @@ function appReason(path, version, { uid, now, staleMs, listed, protect, names = 
   }
   const { bytes, newest } = treeStats(path, uid);
   if (!(now - newest >= staleMs)) return { reason: `used or changed ${ago(now - newest)} ago` };
-  if (!listed) return { reason: "the processes that might use it cannot be listed" };
   const users = usersOf(listed, all[0], all.slice(1));
   if (users.length) return { reason: `in use by pid ${users.join(", ")}` };
   return { reason: null, bytes };
 }
+
+/** A working directory as listed (`/proc/<pid>/cwd`), without the " (deleted)" of a removed one. */
+const listedCwd = (cwd) => (typeof cwd === "string" && cwd.endsWith(" (deleted)") ? cwd.slice(0, -" (deleted)".length) : cwd);
 
 /**
  * The processes as `usersOf` takes them, each argument that is a path (or
@@ -1073,20 +746,20 @@ function withRealArgs(processes) {
 }
 
 /**
- * Removes the bb-app caches `bb-app-<version>` in `cache` that no checkout
+ * Removes the bb-app caches `bb-app-<x.y.z>` in `cache` that no checkout
  * uses any more (`appReason`): `keep` the versions of meta.json in the
  * worktrees and the one this run checks (null: unknown, all stay);
- * `keepPaths` what this run uses (--bb-app, by each name). Each under the
- * lock of its version (`withAppLock`; one another run holds stays), moved
- * aside and checked again there before it goes; with `dryRun` no lock is
- * taken and nothing moves. Never throws; returns `{ removed: [{ path,
- * version, bytes }], kept: [{ path, version, reason }] }`.
+ * `keepPaths` what this run uses (--bb-app, by each name). One whose lock
+ * is there is skipped; else it is moved aside under its lock, and checked
+ * again there before it goes. With `dryRun` no lock is taken and nothing
+ * moves. Never throws; returns `{ removed: [{ path, version, bytes }],
+ * kept: [{ path, version, reason }] }`.
  */
 export async function pruneBbApps(options = {}) {
   const result = { removed: [], kept: [] };
   const { log = () => {} } = options;
   try {
-    const { keep, keepPaths = [], now = Date.now(), staleMs = STALE_MS, processes = listProcesses, dryRun = false, runs = runsNow } = options;
+    const { keep, keepPaths = [], now = Date.now(), staleMs = APP_STALE_MS, processes = listProcesses, dryRun = false } = options;
     const uid = process.getuid?.();
     if (uid === undefined) return result;
     let root;
@@ -1108,50 +781,57 @@ export async function pruneBbApps(options = {}) {
     }
     if (!candidates.length) return result;
     if (!keep) {
-      log(`kept the bb-app caches: the worktrees of this repository cannot be listed, so which bb versions they check is unknown`);
+      log("kept the bb-app caches: the worktrees of this repository cannot be listed, so which bb versions they check is unknown");
       return result;
     }
     let listed = null;
     try {
       listed = processes();
     } catch {}
-    if (listed) listed = withRealArgs(listed);
+    if (!listed) {
+      log("kept the bb-app caches: the processes that might use them cannot be listed");
+      return result;
+    }
+    listed = withRealArgs(listed);
     const protect = [...new Set(keepPaths.flatMap((path) => [resolve(path), realOr(resolve(path))]))];
     const check = (path, version, names) => appReason(path, version, { uid, now, staleMs, listed, protect, names });
     for (const { name, path, version } of candidates) {
       let reason = null;
       let bytes = 0;
       let retired = null;
+      let token = null;
       try {
-        if (dryRun) {
+        if (present(lockPath(root, version)) !== false) {
+          reason = "a lock of its version is there";
+        } else if (dryRun) {
           ({ reason, bytes = 0 } = check(path, version));
+        } else if (!(token = tryLock(root, version))) {
+          reason = "a lock of its version is there";
         } else {
-          // No wait: a lock another run holds means it is in use.
-          await withAppLock(
-            root,
-            version,
-            Date.now(),
-            async () => {
-              ({ reason, bytes = 0 } = check(path, version));
-              if (reason) return;
-              const aside = join(root, `.${name}.removing-${randomBytes(4).toString("hex")}`);
-              renameSync(path, aside);
-              // Once more where it is now: nothing changed it in between.
-              const again = check(aside, version, [path, aside]);
-              if (again.reason) {
-                try {
-                  renameSync(aside, path);
-                } catch {}
-                reason = `not removed: ${again.reason}`;
-                return;
-              }
+          ({ reason, bytes = 0 } = check(path, version));
+          if (!reason) {
+            const aside = join(root, `.${name}.removing-${randomBytes(4).toString("hex")}`);
+            renameSync(path, aside);
+            // Once more where it is now: nothing changed it in between.
+            const again = check(aside, version, [path, aside]);
+            if (again.reason) {
+              try {
+                renameSync(aside, path);
+              } catch {}
+              reason = `not removed: ${again.reason}`;
+            } else {
               retired = aside;
-            },
-            { runs },
-          );
+            }
+          }
         }
       } catch (error) {
-        reason = error?.code === "EHELD" ? "another run holds its lock" : `not removed: ${why(error)}`;
+        reason = `not removed: ${why(error)}`;
+      } finally {
+        if (token) {
+          try {
+            unlock(root, version, token);
+          } catch {}
+        }
       }
       if (reason) {
         result.kept.push({ path, version, reason });
@@ -1165,9 +845,11 @@ export async function pruneBbApps(options = {}) {
         }
       }
       result.removed.push({ path, version, bytes });
-      log(`${dryRun ? "would remove" : "removed"} the bb-app cache of bb ${version} (${(bytes / 1e6).toFixed(0)} MB): no worktree checks it, nothing used it for a day`);
+      log(
+        `${dryRun ? "would remove" : "removed"} the bb-app cache of bb ${version} (${(bytes / 1e6).toFixed(0)} MB): no worktree checks it, nothing used it for ${ago(staleMs)}`,
+      );
     }
-    const left = result.kept.filter(({ reason }) => /^not removed|cannot|another run/.test(reason));
+    const left = result.kept.filter(({ reason }) => /^not removed|lock/.test(reason));
     if (left.length) log(`left ${left.length} bb-app cache(s): ${left.map(({ version, reason }) => `${version} (${reason})`).join(", ")}`);
     return result;
   } catch (error) {
@@ -1177,9 +859,9 @@ export async function pruneBbApps(options = {}) {
 }
 
 /**
- * Marks the cache `bb-app-<version>` that `path` (a bb-app package given
- * with --bb-app) is in as used, under its lock: a later run keeps it for a
- * day. False when `path` is not in the cache, or it cannot. Never throws.
+ * Marks the cache `bb-app-<x.y.z>` that `path` (a bb-app package given with
+ * --bb-app) is in as used, under its lock: a later run keeps it for 7
+ * days. False when `path` is not in the cache, or it cannot. Never throws.
  */
 export async function markAppUsed(path, { env = process.env, home, cache, deadline = Date.now() + 600000, runs = runsNow } = {}) {
   try {

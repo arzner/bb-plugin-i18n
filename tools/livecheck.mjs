@@ -138,16 +138,14 @@
  *
  * The demo agents keep their sessions in the home directory (Claude Code in
  * ~/.claude/projects, Codex in ~/.codex/sessions; CLAUDE_CONFIG_DIR and
- * CODEX_HOME move them). The run writes the ids of its agent threads'
- * sessions, as bb names them, into its manifest in
- * ~/.cache/bb-plugin-i18n/sessions/ and seals it when it ends. Once the
- * run's directory is gone, those sessions go too, each only while it is as
- * the seal says and records nothing but the run's demo repository; before a
- * run, those of earlier runs' manifests whose directory is gone, that
- * nothing uses and whose manifest is unchanged for a day. A session no
- * manifest names is never touched. Before a run, the bb-app caches of
- * versions that no worktree of this repository checks, unused for a day, go
- * as well (tools/livecheck-home.mjs).
+ * CODEX_HOME move them). Before it stops its bb, a run reads the session
+ * ids bb names for the agent threads it created, and keeps them in memory;
+ * once its bb has stopped and its directory is gone, the files of those
+ * sessions go, each only while it records that session and the run's demo
+ * repository alone. Nothing goes with --keep or --base, after a signal, or
+ * when the session of a thread is not known; no run looks at another's.
+ * Before a run, the bb-app caches of versions that no worktree of this
+ * repository checks, unused for 7 days, go as well (tools/livecheck-home.mjs).
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
@@ -353,8 +351,6 @@ import {
   parseWorktrees,
   pruneBbApps,
   removeRunSessions,
-  sealRun,
-  sweepSessions,
   threadSessions,
   withAppLock,
   worktreeVersions,
@@ -642,7 +638,7 @@ async function findBbApp(version) {
         { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
       );
     }
-    // Used now: a later run keeps it for a day, whichever version its checkout is on.
+    // Used now: a later run keeps it for 7 days, whichever version its checkout is on.
     try {
       utimesSync(dir, new Date(), new Date());
     } catch {}
@@ -728,15 +724,14 @@ function parseEvents(output) {
 }
 
 /**
- * Seals the manifest of this run's agent sessions as the run ends, while
- * its bb still runs (tools/livecheck-home.mjs `sealRun`): each agent
- * thread's events (`bb thread log`, together at most 20 s) name its
- * sessions and every turn in it; only a thread with the one turn the run
- * asked for counts. A session that changes after this stays. Never throws;
- * the result of `sealRun`, or null without agent threads.
+ * The sessions of this run's agent threads as the run ends, while its bb
+ * still runs: each thread's events (`bb thread log`, together at most 20 s)
+ * name them (tools/livecheck-home.mjs `threadSessions`). Kept in memory
+ * only, for `removeRunSessions`; a thread whose events cannot be read in
+ * time has an `error`, and then nothing of the run goes. Never throws.
  */
-function sealSessions() {
-  if (!agentThreads.size || !work) return null;
+function runSessions() {
+  if (!agentThreads.size || !work) return { work, demos: workDemos, started: thisRun.started, threads: [] };
   const until = Date.now() + 20000;
   const threads = [];
   for (const [id, provider] of agentThreads) {
@@ -747,14 +742,14 @@ function sealSessions() {
     }
     try {
       const events = parseEvents(bbCli(["thread", "log", id, "--all", "--json"], { timeout: Math.min(10000, left) }));
-      threads.push({ provider, ...threadSessions(events, id) });
+      threads.push({ provider, ids: threadSessions(events, id) });
     } catch (error) {
       threads.push({ provider, error: failureOf(error).slice(0, 80) });
     }
   }
-  const sealed = sealRun({ work, demos: workDemos, ...thisRun }, threads, { log });
-  if (sealed.manifest) log(`sealed ${sealed.sealed.length} agent session file(s) of this run in ${sealed.path}`);
-  return sealed;
+  const named = threads.reduce((sum, thread) => sum + (thread.ids?.size ?? 0), 0);
+  log(`bb named ${named} agent session(s) of this run's ${threads.length} agent thread(s)`);
+  return { work, demos: workDemos, started: thisRun.started, threads };
 }
 
 /**
@@ -1007,8 +1002,16 @@ function finish() {
         await Promise.race([preparation.catch(() => {}), sleep(15000)]);
       }
       // While bb still runs, its events name the sessions of every agent
-      // thread (#341): sealed now, whatever comes next.
-      const sealed = sealSessions();
+      // thread (#341). Only a normal run's end removes them, below.
+      const sessions = external || values.keep || signalled !== null ? null : runSessions();
+      const stay = external
+        ? `its bb (--base ${base}) is not the check's`
+        : values.keep
+          ? "--keep"
+          : signalled !== null
+            ? "the run was interrupted"
+            : null;
+      if (stay) removeRunSessions({ threads: [...agentThreads.values()].map((provider) => ({ provider })) }, { stay, log });
       if (external) {
         if (!work) return;
         if (demoAsked) {
@@ -1044,6 +1047,7 @@ function finish() {
                 : null;
       if (why) {
         log(`${work} stays: ${why}; a later run removes it once nothing uses it`);
+        if (sessions) removeRunSessions(sessions, { stay: "its directory stays", log });
         return;
       }
       if (values.keep) {
@@ -1053,8 +1057,8 @@ function finish() {
       removeDir(work);
       log(`removed ${work}`);
       // What its demo agents left in the home directory (#341): the
-      // sessions of its manifest, as sealed. Never throws.
-      if (sealed?.manifest) removeRunSessions(sealed, { log });
+      // sessions bb named for them, once the directory is gone. Never throws.
+      if (sessions) removeRunSessions(sessions, { stay: signalled === null ? null : "the run was interrupted", log });
     } catch (error) {
       log(`${work ?? "the throwaway bb"} not cleaned up: ${String(error?.message ?? error).split("\n")[0]}`);
     }
@@ -3273,12 +3277,9 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
 
 // What earlier runs left in the temp directory (killed, or kept with --keep).
 await sweep({ prefix: WORK_PREFIX, log }).catch((error) => log(`no sweep of earlier runs: ${error}`));
-// And in the home directory (#341): the sessions of their demo agents that
-// their manifests name, once their directory is gone, and the bb-app caches
-// no worktree checks any more. Neither ever throws.
-sweepSessions({ log });
-// A cache of the check's own given with --bb-app is used from now on, also
-// for another run's sweep running meanwhile.
+// And in the cache (#341): the bb-app caches no worktree checks any more.
+// Never throws. A cache of the check's own given with --bb-app is used from
+// now on, also for another run's pruning meanwhile.
 if (values["bb-app"]) await markAppUsed(values["bb-app"]);
 await pruneBbApps({
   keep: (() => {

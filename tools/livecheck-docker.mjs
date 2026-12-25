@@ -44,6 +44,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { BUILD_PREFIX, removeDir, startOf, sweep, writeMarker } from "./livecheck-cleanup.mjs";
+import { BB_VERSION } from "./livecheck-home.mjs";
 import { LIVE_PORTS } from "./livecheck-report.mjs";
 
 export const IMAGE = "bb-plugin-i18n-livecheck";
@@ -81,7 +82,8 @@ export function plan(argv, { cwd = process.cwd(), meta } = {}) {
     }
   }
   const bbVersion = values["bb-version"] ?? meta?.bbApp;
-  if (!bbVersion || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(bbVersion)) {
+  // Before any path or image tag is made of it (#341).
+  if (typeof bbVersion !== "string" || !BB_VERSION.test(bbVersion)) {
     throw new Error(`invalid bb version: ${bbVersion}`);
   }
   const mounts = [];

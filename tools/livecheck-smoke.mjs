@@ -51,11 +51,12 @@
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
  * directories of LEFTOVERS next to it; its run must sweep the two that may
  * go and leave the four that may not. It also plants the agent sessions of
- * SESSIONS, with the manifests of their runs, in a Claude Code, a Codex and
- * a cache directory of its own (CLAUDE_CONFIG_DIR, CODEX_HOME and
- * XDG_CACHE_HOME of that run, tools/livecheck-home.mjs), and an old bb-app
- * cache: the run must remove the sessions of the two runs that are over and
- * leave every other file as it was.
+ * SESSIONS in a Claude Code, a Codex and a cache directory of its own
+ * (CLAUDE_CONFIG_DIR, CODEX_HOME and XDG_CACHE_HOME of that run,
+ * tools/livecheck-home.mjs), and an old bb-app cache: the run must leave
+ * every planted file as it was. Then the planted run ends as the check ends
+ * one (`endErrors`): with --keep nothing goes, at a normal end its own two
+ * sessions do, and nothing else.
  *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
@@ -94,9 +95,9 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { STALE_MS, TOOL, WORK_PREFIX, madeBy, removeDir, writeMarker } from "./livecheck-cleanup.mjs";
+import { STALE_MS, WORK_PREFIX, madeBy, removeDir, writeMarker } from "./livecheck-cleanup.mjs";
 import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
-import { claudeProject, manifestPath } from "./livecheck-home.mjs";
+import { claudeProject, removeRunSessions } from "./livecheck-home.mjs";
 import { LAYOUTS, PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -161,56 +162,84 @@ export const LEFTOVERS = {
 
 /**
  * Agent sessions the smoke plants for `screen` (#341), each a Claude Code
- * transcript and a Codex rollout of a run, named in that run's manifest
- * (`manifest`: false, none: a session of a run from before the manifest,
- * or no run's at all), and whether that run removes them. `of`: the
- * planted leftover of LEFTOVERS that is the run's directory (`stale` is
- * swept in the same run, `fresh` stays), or none: a directory that is
- * gone; `age`: how long ago the run was last seen (its manifest's time);
- * `sealed`: the run ended and sealed its manifest, or was killed;
- * `changed`: the transcript changed after the seal (it stays, the rest
- * goes); `stranger`: a transcript in the same project directory that no
- * manifest names; `child`: a Codex rollout whose parent is the run's
- * session (a guardian's).
+ * transcript and a Codex rollout in the demo repository of a run of the
+ * check whose directory is gone. `own`: the run whose sessions bb named
+ * (`plantSessions` gives that run as the check's end takes it); beside its
+ * transcript `stranger`, a person's session in the same demo repository,
+ * and beside its rollout `child`, a Codex rollout whose parent is its
+ * session (a guardian's). `earlier`: an earlier run's, which no run
+ * removes.
  */
 export const SESSIONS = {
-  swept: { of: "stale", age: 2 * STALE_MS, sealed: true, stranger: true, child: true, removed: true },
-  killed: { age: 2 * STALE_MS, sealed: false, removed: true },
-  changed: { age: 2 * STALE_MS, sealed: true, changed: true, removed: true },
-  fresh: { of: "fresh", age: 2 * STALE_MS, sealed: true, removed: false },
-  young: { age: STALE_MS / 24, sealed: true, removed: false },
-  legacy: { age: 2 * STALE_MS, manifest: false, removed: false },
+  own: { own: true, stranger: true, child: true },
+  earlier: {},
 };
 
 /**
- * Whether a planted file of SESSIONS `name` is removed: `kind` "claude",
- * "codex" or "child" (a session), "stranger" (no manifest names it),
- * "manifest" (it goes once none of its sessions is left) or "project" (a
- * Claude Code project directory: it goes once nothing is left in it).
+ * Whether a planted file of SESSIONS `name` is removed: `kind` "claude" or
+ * "codex" (a session of the run), "stranger" or "child" (another's),
+ * "project" or "memory" (a Claude Code project directory and its empty
+ * memory/: they go once nothing else is left in it) or "cache" (an old
+ * bb-app cache). `ended`: after a normal end of the `own` run; before it,
+ * and with --keep, nothing is.
  */
-export function sessionRemoved(name, kind) {
-  const { removed, changed, stranger } = SESSIONS[name];
-  if (kind === "stranger") return false;
-  if (kind === "claude" || kind === "manifest") return removed && !changed;
-  if (kind === "project") return removed && !changed && !stranger;
-  return removed;
+export function sessionRemoved(name, kind, { ended = false } = {}) {
+  const spec = SESSIONS[name];
+  if (!ended || !spec?.own) return false;
+  if (kind === "claude" || kind === "codex") return true;
+  if (kind === "project" || kind === "memory") return !spec.stranger;
+  return false;
 }
 
 /**
- * What is wrong with the planted SESSIONS after `screen`: `planted`
- * their files and directories (`{ name, kind, path, content }`, `content`
- * null for a directory), `read` a file's text or a directory's "" (null
- * when it is not there). A file that stays must be as it was planted.
+ * What is wrong with the planted SESSIONS: `planted` their files and
+ * directories (`{ name, kind, path, content }`, `content` null for a
+ * directory), `read` a file's text or a directory's "" (null when it is not
+ * there; it throws when that cannot be told), `ended` as `sessionRemoved`
+ * takes it. A file that stays must be as it was planted.
  */
-export function sessionErrors(planted, read) {
+export function sessionErrors(planted, read, { ended = false } = {}) {
   const errors = [];
   for (const { name, kind, path, content } of planted) {
-    const now = read(path);
+    let now;
+    try {
+      now = read(path);
+    } catch (error) {
+      errors.push(`the planted ${kind} of "${name}" could not be read (${error?.code ?? error?.message ?? error}): ${path}`);
+      continue;
+    }
     const removed = now === null;
-    const expected = kind === "cache" ? false : sessionRemoved(name, kind);
+    const expected = sessionRemoved(name, kind, { ended });
     if (removed !== expected) errors.push(`the planted ${kind} of "${name}" was ${removed ? "removed" : "not removed"}: ${path}`);
     else if (!removed && content !== null && now !== content) errors.push(`the planted ${kind} of "${name}" changed: ${path}`);
   }
+  return errors;
+}
+
+/**
+ * The end of the planted `own` run, as the check's `finish()` ends one
+ * (tools/livecheck-home.mjs `removeRunSessions`): with --keep, which must
+ * leave every planted file as it was, then a normal end, which must remove
+ * the run's two sessions and nothing else. The check itself names the
+ * sessions of agent threads only, which the container has none of (no
+ * logins). `sessions`: what `plantSessions` returned. Returns what is
+ * wrong.
+ */
+export function endErrors(sessions, remove = removeRunSessions) {
+  const errors = [];
+  const end = (stay) => {
+    const lines = [];
+    remove(sessions.own, { env: sessions.env, stay, log: (line) => lines.push(line) });
+    return lines;
+  };
+  const kept = end("--keep");
+  if (kept.join("\n") !== "the agent sessions of this run stay: --keep") errors.push(`with --keep the run logged ${JSON.stringify(kept)}`);
+  errors.push(...sessionErrors(sessions.planted, sessions.read).map((error) => `with --keep ${error}`));
+  const ended = end(null);
+  if (!ended.some((line) => line.startsWith("removed the agent sessions of this run: 1 of Claude Code and 1 of Codex"))) {
+    errors.push(`at the end the run logged ${JSON.stringify(ended)}`);
+  }
+  errors.push(...sessionErrors(sessions.planted, sessions.read, { ended: true }).map((error) => `at the end ${error}`));
   return errors;
 }
 
@@ -931,15 +960,15 @@ const jsonl = (entries) => entries.map((entry) => `${JSON.stringify(entry)}\n`).
 /**
  * Plants SESSIONS into a directory of its own (`env`: CLAUDE_CONFIG_DIR,
  * CODEX_HOME and XDG_CACHE_HOME for the run), as Claude Code and Codex
- * write them and the live check notes them: a transcript whose entries
- * record the session and working directory, a rollout whose session_meta
- * and turn do, and the run's manifest. Also an old bb-app cache, which
- * stays: the smoke's copy of the checkout has no git, so which versions its
- * worktrees check is unknown. `leftovers`: the paths of LEFTOVERS by name.
- * Returns what it planted (`sessionErrors`), the environment, a reader
- * and a function that takes it all away again.
+ * write them: a transcript whose entries record the session and the
+ * working directory, a rollout whose session_meta and turn do. Also an old
+ * bb-app cache, which stays: the smoke's copy of the checkout has no git,
+ * so which versions its worktrees check is unknown. Returns what it planted
+ * (`sessionErrors`), the environment, the `own` run as the check's end
+ * takes it (`endErrors`), a reader and a function that takes it all away
+ * again.
  */
-export function plantSessions(leftovers) {
+export function plantSessions() {
   const home = mkdtempSync(join(tmpdir(), "smoke-sessions-"));
   const env = {
     CLAUDE_CONFIG_DIR: join(home, "claude"),
@@ -947,103 +976,96 @@ export function plantSessions(leftovers) {
     XDG_CACHE_HOME: join(home, "cache"),
   };
   const planted = [];
+  let own = null;
   const remove = () => rmSync(home, { recursive: true, force: true });
+  // Only a file that is not there counts as removed: anything else that
+  // keeps it from being read is an error of the smoke's own.
   const read = (path) => {
     try {
       return lstatSync(path).isDirectory() ? "" : readFileSync(path, "utf8");
-    } catch {
-      return null;
+    } catch (error) {
+      if (error?.code === "ENOENT") return null;
+      throw error;
     }
   };
   const set = (path, ms) => utimesSync(path, new Date(ms), new Date(ms));
   try {
-    const manifests = join(env.XDG_CACHE_HOME, "bb-plugin-i18n", "sessions");
-    mkdirSync(manifests, { recursive: true, mode: 0o700 });
     const now = Date.now();
     for (const [name, spec] of Object.entries(SESSIONS)) {
-      const work = of(spec, leftovers);
+      const work = goneWork();
       const demo = join(work, "demo");
-      const seen = now - spec.age;
-      const written = seen - 10 * 60000;
-      const files = [];
+      const written = now - (spec.own ? 10 * 60000 : 2 * STALE_MS);
       const plant = (kind, path, content) => {
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, content);
         set(path, written);
-        files.push({ name, kind, path, content });
+        planted.push({ name, kind, path, content });
       };
+      const prompt = (id, text) => ({ type: "user", cwd: demo, sessionId: id, entrypoint: "sdk-cli", message: { content: text } });
       const claude = uuid();
       const project = join(env.CLAUDE_CONFIG_DIR, "projects", claudeProject(demo));
       plant("claude", join(project, `${claude}.jsonl`), jsonl([
-        { type: "user", cwd: demo, sessionId: claude, entrypoint: "sdk-cli", message: { content: "Plan a CONTRIBUTING.md" } },
+        prompt(claude, "Plan a CONTRIBUTING.md"),
         { type: "assistant", cwd: demo, sessionId: claude, entrypoint: "sdk-cli", message: { content: "Done." } },
       ]));
       if (spec.stranger) {
         const other = uuid();
-        plant("stranger", join(project, `${other}.jsonl`), jsonl([{ type: "user", cwd: demo, sessionId: other, message: { content: "Mine." } }]));
+        plant("stranger", join(project, `${other}.jsonl`), jsonl([prompt(other, "Mine.")]));
       }
-      mkdirSync(join(project, "memory"));
       const date = new Date(written);
-      const day = join(env.CODEX_HOME, "sessions", String(date.getUTCFullYear()), String(date.getUTCMonth() + 1).padStart(2, "0"), String(date.getUTCDate()).padStart(2, "0"));
+      const two = (n) => String(n).padStart(2, "0");
+      const day = join(env.CODEX_HOME, "sessions", String(date.getUTCFullYear()), two(date.getUTCMonth() + 1), two(date.getUTCDate()));
       const stamp = date.toISOString().slice(0, 19).replaceAll(":", "-");
       const codex = uuid();
       const rollout = (kind, id, parent) =>
         plant(kind, join(day, `rollout-${stamp}-${id}.jsonl`), jsonl([
-          { type: "session_meta", payload: { id, cwd: demo, originator: "bb", ...(parent ? { parent_thread_id: parent, source: { subagent: { other: "guardian" } } } : {}) } },
+          { type: "session_meta", payload: { id, cwd: demo, originator: "bb", source: "vscode", ...(parent ? { parent_thread_id: parent, source: { subagent: { other: "guardian" } } } : {}) } },
+          { type: "response_item", payload: { type: "message", role: "user", content: [{ type: "input_text", text: "Plan a CONTRIBUTING.md" }] } },
           { type: "turn_context", payload: { cwd: demo } },
-          { type: "response_item", payload: { type: "message", content: [{ type: "input_text", text: "Plan a CONTRIBUTING.md" }] } },
         ]));
       rollout("codex", codex);
       if (spec.child) rollout("child", uuid(), codex);
+      mkdirSync(join(project, "memory"));
       for (const dir of [join(project, "memory"), project]) set(dir, written);
-      files.push({ name, kind: "project", path: project, content: null });
-      if (spec.manifest !== false) {
-        const sessions = [{ provider: "claude", id: claude }, { provider: "codex", id: codex }];
-        const sealed = spec.sealed
-          ? {
-              at: new Date(seen).toISOString(),
-              files: files
-                .filter(({ kind }) => ["claude", "codex", "child"].includes(kind))
-                .map(({ path }) => {
-                  const { size, mtimeMs, dev, ino } = lstatSync(path);
-                  return { path, size, mtimeMs, dev, ino };
-                }),
-            }
-          : null;
-        const manifest = { tool: TOOL, work, demos: [demo], pid: GONE_PID, pidStart: null, started: new Date(written - 3600000).toISOString(), sessions, sealed };
-        const path = manifestPath(manifests, work);
-        writeFileSync(path, `${JSON.stringify(manifest)}\n`, { mode: 0o600 });
-        set(path, seen);
-        files.push({ name, kind: "manifest", path, content: readFileSync(path, "utf8") });
+      planted.push({ name, kind: "memory", path: join(project, "memory"), content: null }, { name, kind: "project", path: project, content: null });
+      if (spec.own) {
+        own = {
+          work,
+          demos: [demo],
+          started: new Date(written - 600000).toISOString(),
+          threads: [
+            { provider: "claude", ids: new Set([claude]) },
+            { provider: "codex", ids: new Set([codex]) },
+          ],
+        };
       }
-      if (spec.changed) {
-        const transcript = files.find(({ kind }) => kind === "claude");
-        transcript.content += jsonl([{ type: "user", cwd: demo, sessionId: claude, entrypoint: "sdk-cli", message: { content: "Resumed." } }]);
-        writeFileSync(transcript.path, transcript.content);
-        set(transcript.path, written);
-      }
-      planted.push(...files);
     }
     // An old bb-app cache, as findBbApp installs one.
     const cache = join(env.XDG_CACHE_HOME, "bb-plugin-i18n", "bb-app-0.0.1");
     const pkg = `${JSON.stringify({ name: "bb-app", version: "0.0.1" })}\n`;
-    mkdirSync(join(cache, "node_modules", "bb-app"), { recursive: true });
-    writeFileSync(join(cache, "node_modules", "bb-app", "package.json"), pkg);
-    writeFileSync(join(cache, "package.json"), "{}\n");
-    for (const path of [join(cache, "node_modules", "bb-app", "package.json"), join(cache, "node_modules", "bb-app"), join(cache, "node_modules"), join(cache, "package.json"), cache]) {
-      set(path, now - 2 * STALE_MS);
+    const cached = [
+      [join(cache, "node_modules", "bb-app", "package.json"), pkg],
+      [join(cache, "package.json"), `${JSON.stringify({ dependencies: { "bb-app": "0.0.1" } })}\n`],
+      [join(cache, "package-lock.json"), "{}\n"],
+    ];
+    for (const [path, content] of cached) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content);
+      planted.push({ name: "bb-app-0.0.1", kind: "cache", path, content });
     }
-    planted.push({ name: "bb-app-0.0.1", kind: "cache", path: join(cache, "node_modules", "bb-app", "package.json"), content: pkg });
+    for (const path of [...cached.map(([path]) => path), join(cache, "node_modules", "bb-app"), join(cache, "node_modules"), cache]) {
+      set(path, now - 30 * STALE_MS);
+    }
+    planted.push({ name: "bb-app-0.0.1", kind: "cache", path: cache, content: null });
   } catch (error) {
     remove();
     throw error;
   }
-  return { planted, env, read, remove };
+  return { planted, env, own, read, remove };
 }
 
-/** The run's directory of a SESSIONS entry: its leftover, or one of the check's names that is not there. */
-function of({ of: leftover }, leftovers) {
-  if (leftover) return leftovers[leftover];
+/** One of the check's names for a run's directory that is not there. */
+function goneWork() {
   for (;;) {
     const dir = join(tmpdir(), `${WORK_PREFIX}${suffix()}`);
     if (!existsSync(dir)) return dir;
@@ -1175,10 +1197,15 @@ async function inContainer(values) {
         const { planted, remove } = await plantLeftovers();
         let sessions = null;
         try {
-          sessions = plantSessions(planted);
+          sessions = plantSessions();
           const run = await runCheck(out, "screen", [...common, SCREEN], 600000, sessions.env);
-          // `left` before the planted directories go again.
-          const errors = [...screenErrors(run, { locale, bbApp }), ...sessionErrors(sessions.planted, sessions.read)];
+          // `left` before the planted directories go again. The run touched
+          // none of the planted sessions; then the planted run ends.
+          const errors = [
+            ...screenErrors(run, { locale, bbApp }),
+            ...sessionErrors(sessions.planted, sessions.read),
+            ...endErrors(sessions),
+          ];
           return { run, errors, planted, left: workDirs() };
         } finally {
           sessions?.remove();
