@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "86d726e760d24455f59045affa2c887d7b5aa056",
- "run": 51716932872,
- "date": "2026-12-25T03:47:24.229Z",
+ "commit": "149d0f83f2722210a7aef83065d104d70575e735",
+ "run": 51727676393,
+ "date": "2026-12-25T05:14:32.289Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
@@ -150,11 +150,11 @@
    },
    "es": {
     "coverage": 92.4,
-    "translatedNodes": 232,
+    "translatedNodes": 231,
     "englishNodes": 19,
-    "screens": 75,
+    "screens": 74,
     "clipped": 0,
-    "opened": 75
+    "opened": 74
    },
    "ja": {
     "coverage": 94.4,
@@ -295,9 +295,9 @@
   "de": [
    "GitHub",
    "Skills",
+   "Account Pooler",
    "Plugins",
    "Threads",
-   "Account Pooler",
    "bb account",
    "BB guide",
    "Git",
@@ -329,8 +329,8 @@
   "es": [
    "GitHub",
    "Account Pooler",
-   "Experimental",
    "Plugins",
+   "Experimental",
    "bb account",
    "BB guide",
    "bb connect",
@@ -343,11 +343,11 @@
    "Open {name}",
    "Plugin Guide",
    "Auto",
-   "Listed",
    "Plan",
    "Plugin",
    "Claude Code",
    "Codex",
+   "Listed",
    "Panel"
   ],
   "ja": [
@@ -377,30 +377,30 @@
    "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
-   "Listed",
    "Claude Code",
-   "Codex"
+   "Codex",
+   "Listed"
   ],
   "pt-BR": [
    "GitHub",
-   "Plugins",
    "Account Pooler",
-   "bb account",
+   "Plugins",
    "Experimental",
+   "bb account",
    "BB guide",
    "bb connect",
    "bb harness",
    "Git",
    "Worktree",
    "BB Official",
-   "bb cloud AI",
    "Menu",
+   "bb cloud AI",
    "Open {name}",
    "Plugin Guide",
    "Auto",
-   "GitHub Copilot",
    "Listed",
    "Plugin",
+   "Claude",
    "Claude Code",
    "Codex",
    "Status"
@@ -418,8 +418,7 @@
    "Open {name}",
    "Plugin Guide",
    "Claude Code",
-   "Codex",
-   "GitHub Copilot"
+   "Codex"
   ],
   "uk": [
    "GitHub",
@@ -455,18 +454,18 @@
   "zh-TW": [
    "GitHub",
    "Account Pooler",
-   "BB guide",
    "bb account",
+   "BB guide",
    "bb connect",
    "bb harness",
    "Git",
-   "bb cloud AI",
    "BB Official",
-   "Plugin Guide",
+   "bb cloud AI",
    "Open {name}",
+   "Plugin Guide",
+   "Listed",
    "Claude Code",
-   "Codex",
-   "Listed"
+   "Codex"
   ]
  }
 }
