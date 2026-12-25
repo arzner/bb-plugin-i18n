@@ -6,15 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Machines and configuration | 机器与配置 |  | `src/bb-0.51-03.json` |
-| Machines cannot reach this bb yet | 机器还无法访问此 bb | root-compose (text, title) | `src/bb-0.51-08.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接，失效时切换到下一条。启用后可以添加本地网络路由。在每台机器下次连接时生效。 |  | `src/bb-0.51-12.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接。新增“设置 → 设备”，可在其中登录其他浏览器、手机和电脑，并要求登录（本地网络路由需要此项）。关闭此项也会关闭“要求登录”。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | 机器离线 | sidebar-update-preferences (text) | `src/bb-0.51-06.json` |
-| macOS or Linux | macOS 或 Linux | AddMachineDialog (label) | `src/bb-0.51-05.json` |
-| Main | 主要 | plugin-frontend (aria-label) | `src/bb-0.51-08.json` |
-| Make bb yours | 打造属于你的 bb | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
-| Make default | 设为默认 | plugin bb-harness (text) | `src/bb-0.51-03.json` |
 | Make prompt box larger | 放大输入框 |  | `src/bb-0.51-03.json` |
 | Make prompt box smaller | 缩小输入框 |  | `src/bb-0.51-03.json` |
 | Make sure no agent is still working in them. This can’t be undone. | 请确保没有智能体仍在其中工作。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -156,7 +147,6 @@
 | Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
 | Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
 | Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model refused the request | 模型拒绝了请求 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
@@ -203,7 +193,6 @@
 | Most first | 最多的在前 | ToolsView (desc) | `src/bb-0.51-14.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | 在长时间线和展开的时间线详情中只挂载附近的行。 |  | `src/bb-0.51-03.json` |
 | Move | 移动 | workspace-route (text) | `src/bb-0.51-15.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | 在智能体和机器之间双向迁移会话 — 将 bb 对话交接给其他提供商（也可以交接到另一台已注册的机器，并带上未提交的工作），或将外部的 Claude Code / Codex / Gemini CLI / OpenCode 会话（本地或远程）接管为 bb 对话。 |  | `src/bb-0.51-03.json` |
 | Move an archived thread to cold storage: write it to a file and remove it from bb's database | 将已归档的对话移入冷存储：写入文件并从 bb 的数据库中删除 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
 | Move archived threads to cold storage | 将已归档的对话移入冷存储 | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51-10.json` |
 | Move bottom | 移到底部 | workspace-route (label) | `src/bb-0.51-15.json` |
@@ -876,7 +865,6 @@
 | Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | 粘贴 .env 文件的内容。同名的已有变量会被替换；保存此部分之前不会保存任何内容。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Paste the key; bb sends it as Bearer | 粘贴密钥；bb 会以 Bearer 方式发送 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Path not found | 未找到路径 |  | `src/bb-0.51-03.json` |
-| Pattern-matched security warnings for code the agent writes. | 针对智能体所写代码的模式匹配安全警告。 |  | `src/bb-0.51-03.json` |
 | Pause automation | 暂停自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
 | Pause company logos | 暂停公司 Logo 动画 |  | `src/bb-0.51-03.json` |
 | Paused | 已暂停 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-07.json` |
@@ -884,7 +872,6 @@
 | Pay as you go | 按量付费 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
 | PDF preview | PDF 预览 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | PDF viewer | PDF 查看器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees. | 为新的 bb 工作树提供按仓库的初始化脚本、日志和 Git 钩子接入。 |  | `src/bb-0.51-03.json` |
 | Per-run agent concurrency | 每次运行的智能体并发数 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Performance | 性能 |  | `src/bb-0.51-03.json` |
 | Permanently delete a thread in cold storage | 永久删除冷存储中的对话 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
@@ -1018,5 +1005,18 @@
 | Plugins | 插件 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 | Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | 插件可为 bb 添加界面、命令、服务、计划和技能。安装官方插件，或描述你自己的插件并通过提示词构建它。 |  | `src/bb-0.51-03.json` |
 | Plugins options | 插件选项 |  | `src/bb-0.51-03.json` |
+| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 插件以完全受信任的代码运行，可以访问你的计算机。请只从你信任的来源安装。 | plugin-ui (text) | `src/bb-0.51-08.json` |
+| Plugins that ship with bb. | bb 自带的插件。 | marketplace (description) | `src/bb-0.51-07.json` |
+| Plugins → connect | 插件 → connect |  | `src/bb-0.51-03.json` |
+| Point localhost links at this host. | 将 localhost 链接指向此主机。 |  | `src/bb-0.51-03.json` |
+| Port | 端口 | plugin connect (placeholder) | `src/bb-0.51-03.json` |
+| Port module to TS | 将模块移植到 TS |  | `src/bb-0.51-03.json` |
+| Port must be an integer between 1 and 65535 | 端口必须是 1 到 65535 之间的整数 | plugin connect (text) | `src/bb-0.51-03.json` |
+| Port the settings panel | 移植设置面板 |  | `src/bb-0.51-03.json` |
+| Port to share | 要共享的端口 | plugin connect (aria-label) | `src/bb-0.51-03.json` |
+| Post front matter is not closed | 文章的 front matter 未闭合 |  | `src/bb-0.51-03.json` |
+| Post must start with --- front matter | 文章必须以 --- front matter 开头 |  | `src/bb-0.51-03.json` |
+| Posting… | 正在发布… | plugin github (text) | `src/bb-0.51-09.json` |
+| PR review | PR 审阅 | plugin skills (label) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -252,6 +252,9 @@ import {
   menuItems,
   readSelect,
   spellingsOf,
+  strayDescriptions,
+  thirdPartyScript,
+  thirdPartyTexts,
   unclippedIn,
   coveringOverlay,
   overlaysFor,
@@ -400,6 +403,8 @@ const { USAGE_LEFT_TEXTS, USAGE_NAME_TEXTS } = await import(pathToFileURL(join(r
 const { compileTitles, TITLE_PATTERN_OPTIONS } = await import(pathToFileURL(join(root, "src", "titles.ts")).href);
 // bb's strings, which tell a template's leading label (src/engine.ts `patternsFor`).
 const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionaries", "bb-strings.ts")).href);
+// What a third party's plugin is, as the plugin reads it (#391).
+const { thirdPartyDescriptions } = await import(pathToFileURL(join(root, "src", "plugin-names.ts")).href);
 const engine = engineSource(root);
 /** bb's English strings: a popover is named by its trigger's label only when it is one (`publicLabel`). */
 const BB_LABELS = new Set(BB_STRINGS);
@@ -1410,9 +1415,52 @@ async function createThreads() {
 // ---------------------------------------------------------------------------
 
 /** Sets the language and gives the page what it needs to tell translated text. */
+/**
+ * The descriptions of third-party plugins on the check's bb (#391,
+ * `thirdPartyTexts`): its screens do not score them. Read before each
+ * language, so a catalog bb fetched late still counts; each read adds to
+ * the list. Empty with --base: the check asks no bb of yours.
+ */
+const thirdParty = new Set();
+/** The entries that came back, each reported once. */
+const straysReported = new Set();
+let bbAppStrings = null;
+
+function readThirdParty() {
+  if (!bb) return;
+  bbAppStrings ??= new Set(
+    readFileSync(join(root, "dict", "source", "bb-app.jsonl"), "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line).en.replace(/\s+/g, " ").trim()),
+  );
+  let texts;
+  try {
+    texts = thirdPartyTexts(
+      bbJson(["plugin", "list"]),
+      bbJson(["plugin", "search", ""]),
+      thirdPartyDescriptions,
+      bbAppStrings,
+    );
+  } catch (error) {
+    problem(`third-party plugins' descriptions not read, they count on the screens: ${failureOf(error)}`);
+    return;
+  }
+  const before = thirdParty.size;
+  for (const text of texts) thirdParty.add(text);
+  if (thirdParty.size !== before) log(`third-party plugins' descriptions not counted: ${thirdParty.size}`);
+  // A dictionary entry for one of them came back (#391, docs/RELEASE.md).
+  for (const { code, text } of strayDescriptions(dictionaries, [...thirdParty], bbAppStrings)) {
+    if (straysReported.has(`${code}\n${text}`)) continue;
+    straysReported.add(`${code}\n${text}`);
+    problem(`dictionary ${code} translates a third-party plugin's description, drop the entry (#391): ${JSON.stringify(text)}`);
+  }
+}
+
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   await context.addInitScript({ content: pageScript(inputs[code]) });
+  await context.addInitScript({ content: thirdPartyScript([...thirdParty]) });
   // bb's English of each label the plugin writes over, for the popover pass's skip list (#132).
   if (POPOVERS) await context.addInitScript({ content: `window.__livecheckLabels = (${recordLabels})();` });
 }
@@ -3153,7 +3201,10 @@ try {
   for (const [id, texts] of agentWords) {
     if (texts.length) log(`thread ${id}: ${texts.length} text(s) of the agent not counted: ${texts.map((text) => JSON.stringify(text)).join(", ")}`);
   }
-  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread, agentWords, queue);
+  for (const code of locales) {
+    readThirdParty();
+    results[code] = await checkLocale(browser, code, threads, menuThread, agentWords, queue);
+  }
   if (values.shots) await marketplaceShots(browser, threads);
   // The dialogs come after every screen and screenshot: what they need never
   // shows on one.

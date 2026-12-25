@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Select OpenAI Codex login method: | Вибери спосіб входу в OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select the next higher supported reasoning effort, wrapping after the highest. | Вибрати наступний вищий підтримуваний рівень міркування, після найвищого — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | Вибрати наступний нижчий підтримуваний рівень міркування, перед найнижчим — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next model of the composer's provider, wrapping at the end. | Вибрати наступну модель провайдера поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next provider for the composer, wrapping at the end. | Вибрати наступного провайдера для поля введення, у кінці — по колу. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -874,7 +872,6 @@
 | Tools | Інструменти | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Верхній рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Верхній список | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | На головній — треди для тебе: помилки, очікування введення, непрочитані готові ходи. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Порядок верхнього рівня, коли список упорядковано за машинами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Порядок верхнього рівня, коли список упорядковано за проєктами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Порядок верхнього рівня, коли список упорядковано хронологічно. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1014,5 +1011,8 @@
 | Update now | Оновити зараз | SettingsView (label) | `src/bb-0.51-07.json` |
 | Update or reinstall bb. | Онови або перевстанови bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update outside the version range | Оновлення поза діапазоном версій | ToolsView (aria-label) | `src/bb-0.51-07.json` |
+| Update preferences | Налаштування оновлень | SettingsView (title) | `src/bb-0.51-07.json` |
+| Update project path | Оновити шлях до проєкту | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
+| Update retry failed | Не вдалося повторити оновлення | SettingsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

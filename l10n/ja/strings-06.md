@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Unassign me | 自分の割り当てを解除 | plugin github (text) | `src/bb-0.51-09.json` |
-| Unassigned | 未割り当て | SettingsView (text) | `src/bb-0.51-06.json` |
-| unassigned | 割り当て解除 |  | `core.json` |
 | Unattributed | 分類なし |  | `src/claude-code-context.json` |
 | Unavailable | 利用不可 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-06.json` |
 | Unavailable for this version of BB. | このバージョンの BB では利用できません。 | ToolsView (text) | `src/bb-0.51-06.json` |

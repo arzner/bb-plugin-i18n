@@ -572,6 +572,7 @@ describe("collecting switched from the settings section", () => {
 
 describe("names of third-party plugins", () => {
   const PLUGIN_NAMES_KEY = "bb-plugin-i18n:plugin-names";
+  const DESCRIPTIONS_KEY = "bb-plugin-i18n:plugin-descriptions";
   const DESCRIPTION = "Keeps a list of fonts for every thread you open.";
 
   /** A plain label `locale` translates, without context entries. */
@@ -587,9 +588,9 @@ describe("names of third-party plugins", () => {
     return key;
   }
 
-  /** The server: `names` answers `pluginNames`, behind `gate` when set. */
-  function namesServer(names: unknown[]) {
-    const server = { names, gate: null as Promise<void> | null, reads: 0, fail: false };
+  /** The server: `names` and `descriptions` answer `pluginNames`, behind `gate` when set. */
+  function namesServer(names: unknown[], descriptions?: unknown) {
+    const server = { names, descriptions, gate: null as Promise<void> | null, reads: 0, fail: false };
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) => {
@@ -597,9 +598,15 @@ describe("names of third-party plugins", () => {
         if (method === "pluginNames") {
           server.reads += 1;
           const answer = server.names;
+          const described = server.descriptions;
           await server.gate;
           if (server.fail) return { json: async () => ({ ok: false, error: "bb has not listed its plugins yet" }) };
-          return { json: async () => ({ ok: true, result: { names: answer } }) };
+          return {
+            json: async () => ({
+              ok: true,
+              result: described === undefined ? { names: answer } : { names: answer, descriptions: described },
+            }),
+          };
         }
         return { json: async () => ({ ok: true, result: { collecting: false, missingCount: 0, userDictionary: "" } }) };
       }),
@@ -661,6 +668,41 @@ describe("names of third-party plugins", () => {
       expect(server.reads).toBeGreaterThan(0);
       expect(text("name")).toBe(name);
       expect(JSON.parse(window.localStorage.getItem(PLUGIN_NAMES_KEY) ?? "null")).toEqual([entry]);
+    });
+
+    it("keeps a third-party description as written once the server sends it, and from the cache after (#391)", async () => {
+      const description = "Sign in to bb with your authentik account.";
+      const card = `<div><span id="description">${description}</span></div>`;
+      const read = translateValue(dictionaryFor(locale), description, patternsFor(locale));
+      expect(read).not.toBeNull();
+      namesServer([], [description]);
+      document.body.innerHTML = card;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      let runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await vi.waitFor(() => expect(text("description")).toBe(description));
+      expect(JSON.parse(window.localStorage.getItem(DESCRIPTIONS_KEY) ?? "null")).toEqual([description]);
+      unmount();
+      unmount = null;
+
+      // A new window: the cache from the first pass, while the server is slow.
+      const server = namesServer([], [description]);
+      server.gate = new Promise(() => undefined);
+      document.body.innerHTML = card;
+      runtime = await loadRuntime();
+      unmount = runtime.mount();
+      expect(text("description")).toBe(description);
+    });
+
+    it("translates as before with a server that sends no descriptions", async () => {
+      const description = "Sign in to bb with your authentik account.";
+      namesServer([]);
+      document.body.innerHTML = `<div><span id="description">${description}</span></div>`;
+      window.localStorage.setItem(PREFERENCE_KEY, locale);
+      const runtime = await loadRuntime();
+      unmount = runtime.mount();
+      await settle();
+      expect(text("description")).toBe(translateValue(dictionaryFor(locale), description, patternsFor(locale)));
     });
 
     it("ignores a broken cache and a broken answer", async () => {

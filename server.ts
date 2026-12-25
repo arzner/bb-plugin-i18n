@@ -34,6 +34,7 @@ import {
   MAX_DESCRIPTIONS_PER_NAME,
   MAX_IDS_PER_NAME,
   MAX_NAME_LENGTH,
+  MAX_PLUGIN_DESCRIPTIONS,
   MAX_PLUGIN_NAMES,
   PLUGIN_NAMES_CHANNEL,
 } from "./src/plugin-names.js";
@@ -173,11 +174,18 @@ export const rpcContract = defineRpcContract({
   /**
    * Names of third-party plugins in this bb that a dictionary would
    * translate, with the ids and descriptions that show where a label is
-   * such a plugin's name (src/plugin-names.ts).
+   * such a plugin's name, and the descriptions of third-party plugins that
+   * a language would translate in part, kept as written
+   * (src/plugin-names.ts).
    */
   pluginNames: {
     input: z.null(),
-    output: z.object({ names: z.array(pluginNameEntry).max(MAX_PLUGIN_NAMES) }).strict(),
+    output: z
+      .object({
+        names: z.array(pluginNameEntry).max(MAX_PLUGIN_NAMES),
+        descriptions: z.array(z.string().max(MAX_DESCRIPTION_LENGTH)).max(MAX_PLUGIN_DESCRIPTIONS),
+      })
+      .strict(),
   },
 });
 
@@ -646,9 +654,10 @@ export default async function plugin(bb: BbPluginApi) {
       return { removed: clear(input?.locale) };
     },
     async pluginNames() {
-      const names = await pluginNames.names();
+      const { names, descriptions } = await pluginNames.texts();
       return {
         names: names.map(({ name, ids, descriptions }) => ({ name, ids: [...ids], descriptions: [...descriptions] })),
+        descriptions: [...descriptions],
       };
     },
   });
@@ -676,8 +685,8 @@ export default async function plugin(bb: BbPluginApi) {
     const parsed = parseUserDictionary(await readUserDictionary());
     const userDictionaryIgnored = parsed.problems.length > 0;
     // bb not answering yet leaves the plugin-name line out, not the answer.
-    const names = await pluginNames.names().catch(() => []);
-    const explanation = explain(code, text, overridesFor(parsed.overrides, code), names);
+    const { names, descriptions } = await pluginNames.texts().catch(() => ({ names: [], descriptions: [] }));
+    const explanation = explain(code, text, overridesFor(parsed.overrides, code), names, descriptions);
     const active = localeRaw === undefined;
     if (json) {
       return {

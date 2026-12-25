@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6466 |
+| translated | 6447 |
 | kept in English on purpose | 46 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close Hand off |
-| [2](strings-02.md) | Close image preview | failed |
-| [3](strings-03.md) | Failed automation | Local UTF-8 file containing the complete… |
-| [4](strings-04.md) | Login session was not found. Start again… | Plan |
-| [5](strings-05.md) | Plan and track work in BB, delegate task… | Select a machine |
-| [6](strings-06.md) | Select a model. | Threads actions |
-| [7](strings-07.md) | Threads archived | 🧠 Extended |
+| [1](strings-01.md) | % left | Close pane |
+| [2](strings-02.md) | Close panel tab | Failed to archive some threads |
+| [3](strings-03.md) | Failed to archive thread | Lower numbers come first in the failover… |
+| [4](strings-04.md) | Lowercase letters, numbers, and dashes o… | Please try again. |
+| [5](strings-05.md) | Please try opening the link again. | Select elements in a Browser tab, commen… |
+| [6](strings-06.md) | Select Existing worktree to load worktre… | Timeline windowing |
+| [7](strings-07.md) | Tint browser tabs to tell instances apar… | 🧠 Extended |
 
 ## Templates
 

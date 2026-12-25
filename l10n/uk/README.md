@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5240 |
+| translated | 5237 |
 | kept in English on purpose | 68 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy commit SHA |
-| [2](strings-02.md) | Copy CSV | has label |
-| [3](strings-03.md) | Have a pairing code? | Open folder in… |
-| [4](strings-04.md) | Open getbb.app | Select model |
-| [5](strings-05.md) | Select OpenAI Codex login method: | Update outside the version range |
-| [6](strings-06.md) | Update preferences | ⚡ agent |
+| [1](strings-01.md) | % left | Copy dev data path |
+| [2](strings-02.md) | Copy directory | Header |
+| [3](strings-03.md) | Headers | Open in |
+| [4](strings-04.md) | Open in browser | Select the next higher supported reasoni… |
+| [5](strings-05.md) | Select the next lower supported reasonin… | Update retry failed |
+| [6](strings-06.md) | Update the bb app | ⚡ agent |
 
 ## Templates
 

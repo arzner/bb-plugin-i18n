@@ -6,24 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Threads archived | Threads archiviert | index (text) | `src/bb-0.50-04.json` |
-| threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | Threads laden die Daten und die Laufzeit des Eingabefelds zusammen mit der Seite statt danach, und Code, den nur manche Plugins nutzen, verzögert Eingabefeld und Seitenleiste nicht mehr. Nach einem Neuladen wird das Plugin des geöffneten Tabs zuerst geladen. |  | `src/bb-0.50-14.json` |
-| Threads in this section will move back to Threads. | Threads in diesem Abschnitt werden zurück nach „Threads“ verschoben. | plugin thread-list (description) | `src/bb-0.50-35.json` |
-| Threads in this section will move back to Unorganized. | Threads in diesem Abschnitt kommen zurück nach „Nicht zugeordnet“. |  | `src/bb-0.50-14.json` |
-| Threads that use its models will say so and wait until someone signs in again. | Threads, die seine Modelle nutzen, weisen darauf hin und warten, bis sich jemand wieder anmeldet. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
-| Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
-| Threads · Archived | Threads · Archiviert | index (text) | `src/bb-0.50-04.json` |
-| Threads — contains a thread open in split | Threads — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
-| Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
-| throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
-| Tick at least one model | Hake mindestens ein Modell an |  | `src/bb-0.50-14.json` |
-| Tier | Stufe | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Tightening the type so | Der Typ wird verschärft, damit |  | `src/bb-0.50-14.json` |
-| Time | Uhrzeit | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
-| Timed out | Zeitüberschreitung | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Timeline image preview | Bildvorschau im Verlauf | thread-detail (title) | `src/bb-0.50-23.json` |
-| Timeline windowing | Fensterung des Verlaufs |  | `src/bb-0.50-14.json` |
 | Tint browser tabs to tell instances apart. | Browser-Tabs einfärben, um Instanzen zu unterscheiden. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.50-22.json` |
 | Title | Titel | plugin github (text, placeholder) | `src/bb-0.50-31.json` |
 | Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Zeilen mit Bash-Befehlen mit Claudes Kurzbeschreibung des Befehls statt mit dem Befehl selbst betiteln. Freigabeabfragen zeigen weiterhin den Befehl. Gilt ab der nächsten Nachricht des jeweiligen Threads; bestehende Zeilen behalten ihre Titel. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
@@ -60,7 +42,6 @@
 | Top level | Oberste Ebene | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Top list | Liste oben | plugin navigation (title) | `src/bb-0.50-31.json` |
 | Top list (built-in) | Obere Liste (integriert) |  | `src/bb-0.50-14.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Startseite: Threads, die dich brauchen – Fehler, offene Eingaben, ungelesene fertige Runden. |  | `src/bb-0.50-14.json` |
 | Top-level order when organized by machine. | Reihenfolge der obersten Ebene bei Ordnung nach Rechner. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Top-level order when organized by project. | Reihenfolge der obersten Ebene bei Ordnung nach Projekt. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Top-level order when organized chronologically. | Reihenfolge der obersten Ebene bei chronologischer Ordnung. | plugin thread-list (text) | `src/bb-0.50-35.json` |

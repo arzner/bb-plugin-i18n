@@ -233,6 +233,14 @@ plugin names"), so they need no entry. This plugin is one of them, and its
 own name, "Interface Language", has no entry at all: it stays English
 everywhere, also inside a sentence or a notice of bb's.
 
+Their descriptions have no entry either, in any file (#391): a
+third-party plugin's description is its author's text, fetched from its
+marketplace and rewritten with each release of the plugin, and bb shows it
+as written, in every language. Do not translate one that the collected
+strings list; the live check reports an entry for one as a problem. Two
+kinds stay: an entry whose English is also one of bb's own strings, and
+this plugin's own description.
+
 | English | Japanese |
 |---|---|
 | ACP providers | ACP プロバイダー |

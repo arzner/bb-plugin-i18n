@@ -6,17 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Pair again… | Повторить сопряжение… |  | `src/wave2-06.json` |
-| Pair the bb mobile app over bb connect: shows Add mobile device under Remote access and enables bb connect machine-code. | Связать мобильное приложение bb через bb connect: показывает «Добавить мобильное устройство» в разделе «Удалённый доступ» и включает bb connect machine-code. |  | `src/wave3.json` |
-| Pair the new bb | Подключить новый bb |  | `src/wave2-10.json` |
-| Pair your phone | Сопрячь телефон | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Pairing code | Код сопряжения | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.50-plugins.json` |
-| Palette | Палитра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `core.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палитры меняют цвета bb, включая цвета подсветки синтаксиса в диффах и предпросмотрах файлов. Выбери встроенную палитру или создай свою по промпту. | SettingsView, plugin theme-preview (text) | `src/wave3.json` |
-| Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
-| Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
-| Panel | Панель | thread-detail, workspace-route (label, text) | `src/wave2-06.json` |
-| panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
 | Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
 | Parent | Родитель | ThreadInfoEntries, thread-detail (label, verb) | `src/batch3.json` |
 | parent | родительский тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
@@ -43,7 +32,6 @@
 | path:\<directory\> | *same as English* |  | `src/wave2-12.json` |
 | pathSuggestions.suggestions .filter(isFilePathSuggestion) .map(toFileSearchSuggestion), \[pathSuggestions.suggestions\], ); const suggestions = useMemo | *same as English* |  | `src/wave2-12.json` |
 | Patrick Lee | *kept in English on purpose* |  | `src/wave2-03.json` |
-| Pattern-matched security warnings for code the agent writes. | Предупреждения безопасности по шаблонам для кода, создаваемого агентом. |  | `src/wave4-plugins.json` |
 | Pause automation | Приостановить автоматизацию | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Pause company logos | Приостановить показ логотипов |  | `src/wave2-10.json` |
 | Paused | Приостановлено | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.50.json` |
@@ -52,7 +40,6 @@
 | PDF preview | Предпросмотр PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
 | PDF viewer | Просмотр PDF | plugin pdf-preview (title) | `src/bb-0.50-plugins.json` |
 | pendingSkillIds.has(skill.id) ? ( | *same as English* |  | `src/wave2-12.json` |
-| Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees. | Скрипты инициализации для каждого репозитория, логи и настройка git-хуков для новых рабочих деревьев bb. |  | `src/wave4-plugins.json` |
 | Per-run agent concurrency | Параллельность агентов на запуск | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Performance | Производительность |  | `src/wave5.json` |
 | Permanently delete a thread in cold storage | Безвозвратно удалить тред из холодного хранилища | plugin storage-retention (summary) | `src/bb-0.51.json` |
@@ -384,7 +371,6 @@
 | Pull requests | Пул-реквесты | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-plugins.json` |
 | Purple | Фиолетовый | SettingsView, plugin tasks (label, purple) | `core.json` |
 | Push notifications | Пуш-уведомления | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/wave6.json` |
-| Push to your phone via ntfy.sh when a thread needs your attention. | Отправляет push-уведомления на телефон через ntfy.sh, когда тред требует внимания. |  | `src/wave4-plugins.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | Отправлены защита и уточнение. Набор тестов перезапускается. |  | `src/wave3.json` |
 | Pushed timeline updates | Проталкиваемые обновления ленты |  | `src/wave5.json` |
 | Put the numbers your team actually checks on the bb homepage. | Вынеси на главную bb те цифры, которые команда правда смотрит. | thread-detail (hook) | `src/wave2-10.json` |
@@ -938,7 +924,6 @@
 | Run bb threads with Claude Code. | Ведёт треды bb на Claude Code. | marketplace, plugin provider-claude-code (description, manifest.description) | `core.json` |
 | Run bb threads with Codex. | Ведёт треды bb на Codex. | marketplace, plugin provider-codex (description, manifest.description) | `core.json` |
 | Run bb threads with Pi. | Ведёт треды bb на Pi. | marketplace, plugin provider-pi (description, manifest.description) | `core.json` |
-| Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring. | Запускает CLIProxyAPI как постоянную службу macOS или Linux с аккаунтами OAuth, провайдерами, расходом и подключением агентов. |  | `src/wave4-plugins.json` |
 | Run details | Подробности запуска | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Run durable, provider-independent agent workflows. | Запускает устойчивые воркфлоу агентов, не зависящие от провайдера. | marketplace, plugin workflows (description, manifest.description) | `core.json` |
 | Run in PowerShell | Выполнить в PowerShell | AddMachineDialog (text) | `src/bb-0.50.json` |
@@ -1008,5 +993,20 @@
 | Save Prompt | Сохранить промпт | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Save settings | Сохранить настройки |  | `src/wave2-07.json` |
 | Save title | Сохранить название | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
+| Save variables | Сохранить переменные | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Saved | Сохранено | plugin concurrency-limit, plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
+| Saved as | Сохранится как |  | `src/pi-gateways.json` |
+| Saved drafts, browser annotations, and live browser previews | Сохранённые черновики, аннотации браузера и живые превью в браузере | SettingsView (headline) | `src/wave5.json` |
+| Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
+| Saved secret · enter to replace | Секрет сохранён · введи, чтобы заменить | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
+| Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
+| Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
+| Saving the filesystem before terminating compute. | Сохранение файловой системы перед остановкой вычислительного ресурса. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Saving… | Сохранение… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `core.json` |
+| Sawyer Hood | *kept in English on purpose* |  | `src/wave2-01.json` |
+| Sawyer’s Hermes | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Sawyer’s MacBook Air | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Sawyer’s MacBook Pro | *kept in English on purpose* |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

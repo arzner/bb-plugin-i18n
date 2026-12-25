@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Clear shortcut for New window | Очистить горячую клавишу для «Новое окно» |  | `src/wave2-05.json` |
-| Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
-| Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
-| Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
 | Clear shortcut for Open settings | Очистить горячую клавишу для «Открыть настройки» |  | `src/wave2-05.json` |
 | Clear shortcut for Open terminal | Очистить горячую клавишу для «Открыть терминал» |  | `src/wave2-05.json` |
 | Clear shortcut for Previous thread | Очистить горячую клавишу для «Предыдущий тред» |  | `src/wave2-05.json` |
@@ -180,7 +176,6 @@
 | Community | Сообщество | SettingsView (title) | `src/batch1.json` |
 | Compact a resting thread above this many tokens | Сжимать простаивающий тред свыше стольких токенов | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Сжимать перед возобновлением протухших сессий | SettingsView (label) | `src/wave5.json` |
-| Compact Codex and Claude usage limits in the sidebar footer. | Компактное отображение лимитов расхода Codex и Claude в нижней части боковой панели. |  | `src/wave4-plugins.json` |
 | Compact context | Сжать контекст | server (description) | `src/wave5.json` |
 | Compact first | Сначала сжать | thread-detail (label) | `src/bb-0.50.json` |
 | Compacted context | Контекст сжат | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-plugins.json` |
@@ -259,7 +254,6 @@
 | Consulting advisor | Консультация с советником… |  | `src/wave2-05.json` |
 | Contact | Контакты |  | `src/wave2-08.json` |
 | Context | Контекст | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.50-plugins.json` |
-| Context budget monitoring — token headroom for BB agent threads. | Мониторинг бюджета контекста — запас токенов для тредов агентов BB. |  | `src/wave4-plugins.json` |
 | Context clear interrupted | Очистка контекста прервана |  | `src/wave2-08.json` |
 | Context cleared | Контекст очищен |  | `src/wave2-02.json` |
 | Context compacted | Контекст сжат |  | `src/wave2-01.json` |
@@ -1017,5 +1011,11 @@
 | Exit Full Screen | Выйти из полноэкранного режима | workspace-route (label, text) | `src/batch3.json` |
 | Exit handoff | Выйти из передачи | thread-and-compose, thread-detail (aria-label) | `src/bb-0.50.json` |
 | Exit plan mode | Выйти из режима плана | thread-detail (label) | `src/batch1.json` |
+| Expand | Развернуть | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.50.json` |
+| Expand all files | Развернуть все файлы | plugin git (text) | `src/wave2-08.json` |
+| Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
+| Expand context | Развернуть контекст | TimelineFileDiffBlock, plugin git (text) | `src/wave2-01.json` |
+| Expand Personal section | Развернуть раздел «Личное» |  | `core.json` |
+| Expand Pinned section | Развернуть раздел «Закреплённые» |  | `core.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

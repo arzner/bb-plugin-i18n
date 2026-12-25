@@ -6,25 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Try reloading it. | 请尝试重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Turn bb into … | 把 bb 变成 … |  | `src/bb-0.51-05.json` |
-| Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Turn finished — reply needed | 轮次已结束 — 需要回复 |  | `src/bb-0.51-05.json` |
-| Turn is not steerable | 此轮次无法引导 |  | `src/bb-0.51-05.json` |
-| Turn off | 关闭 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
-| Turn off plugin safe mode | 关闭插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Turn off remote access? | 关闭远程访问？ | plugin connect (text) | `src/bb-0.51-05.json` |
-| Turn on | 开启 | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |
-| Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Turn on remote access with bb connect on | 使用 bb connect on 开启远程访问 | plugin connect (message) | `src/bb-0.52-popovers.json` |
-| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | 在“设置 → 设备”中开启“要求登录”（或运行 \`bb access require-sign-in on\`），让 bb 只向此网络中已登录的设备开放 | server (message) | `src/bb-0.52-popovers.json` |
-| Turn on tools | 开启工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
-| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turning off keeps this bb signed in to your bb account. | 关闭后，此 bb 仍保持登录你的 bb 账号。 | plugin connect (note) | `src/bb-0.51-05.json` |
 | Turning off… | 正在关闭… | plugin connect (text) | `src/bb-0.51-05.json` |
 | turns merged PRs into concise customer-facing release notes with links and risk notes | 将已合并的 PR 整理成简洁的面向客户的发布说明，附带链接和风险提示 | plugin skills (description) | `src/bb-0.51-14.json` |

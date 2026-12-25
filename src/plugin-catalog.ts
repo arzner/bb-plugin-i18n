@@ -11,47 +11,39 @@
  * "Plugin names" section of every glossary). This plugin is listed by
  * bb-community, so its own name is discovered like any other.
  *
+ * The same reading gives the descriptions of third-party plugins that a
+ * language would translate in part (`translatableDescriptions`): their
+ * authors' words, kept as written (#391).
+ *
  * Server only.
  */
 
-import { contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
+import { bbStrings, contextFor, dictionaryFor, patternsFor, REGISTRY } from "./engine.js";
 import {
   MAX_DESCRIPTION_LENGTH,
   MAX_DESCRIPTIONS_PER_NAME,
   MAX_IDS_PER_NAME,
   MAX_NAME_LENGTH,
   MAX_PLUGIN_NAMES,
+  MAX_PLUGIN_DESCRIPTIONS,
   MIN_DESCRIPTION_LENGTH,
+  isBbListing,
+  isBbPlugin,
+  thirdPartyDescriptions,
+  type CatalogEntry,
+  type InstalledPlugin,
   type PluginNameEntry,
 } from "./plugin-names.js";
-import { normalizeKey, translateValue } from "./translate.js";
+import { normalizeKey, resolveValue, translateValue } from "./translate.js";
 
-/** bb's own marketplace: the plugins bb ships or publishes itself. */
-export const BB_MARKETPLACE = "bb-official";
-
-/** The fields of an installed plugin (`bb.sdk.plugins.list()`) read here. */
-export interface InstalledPlugin {
-  readonly id: string;
-  readonly name?: string | null;
-  readonly description?: string | null;
-  readonly provenance?: string;
-  readonly catalogMarketplaceName?: string;
-  readonly catalogEntryId?: string;
-  readonly source?: string;
-}
-
-/** The fields of a catalog entry (`bb.sdk.plugins.catalog.search()`) read here. */
-export interface CatalogEntry {
-  readonly pluginId: string;
-  readonly entryId?: string;
-  readonly displayName: string;
-  readonly description?: string | null;
-  readonly marketplace: string;
-  readonly source?: string;
-  readonly listings?: readonly { readonly marketplace: string }[];
-}
-
-const builtin = (source: string | undefined): boolean => source?.startsWith("builtin:") === true;
+export {
+  BB_MARKETPLACE,
+  isBbListing,
+  isBbPlugin,
+  thirdPartyDescriptions,
+  type CatalogEntry,
+  type InstalledPlugin,
+} from "./plugin-names.js";
 
 /**
  * A plugin's id with its marketplace: bb's address of a catalog entry whose
@@ -61,24 +53,6 @@ const qualified = (marketplace: string | undefined, id: string | undefined): str
   marketplace === undefined || id === undefined || marketplace.length === 0 || id.length === 0
     ? undefined
     : `${marketplace}/${id}`;
-
-/** Whether an installed plugin is bb's own: built in, or from bb's marketplace. */
-export function isBbPlugin(plugin: InstalledPlugin): boolean {
-  return (
-    plugin.provenance === "builtin" ||
-    plugin.catalogMarketplaceName === BB_MARKETPLACE ||
-    builtin(plugin.source)
-  );
-}
-
-/** Whether a catalog entry is bb's own: listed by bb's marketplace, or built in. */
-export function isBbListing(entry: CatalogEntry): boolean {
-  return (
-    entry.marketplace === BB_MARKETPLACE ||
-    builtin(entry.source) ||
-    (entry.listings ?? []).some((listing) => listing.marketplace === BB_MARKETPLACE)
-  );
-}
 
 /**
  * A name with a trailing tag ("Qwen CLI [Experimental]"): bb's cards show
@@ -158,6 +132,40 @@ export function translatableNames(entries: readonly PluginNameEntry[]): PluginNa
     .slice(0, MAX_PLUGIN_NAMES);
 }
 
+/**
+ * The third-party descriptions (`thirdPartyDescriptions`) that a language
+ * of the registry would translate in part: by a template, or by an entry
+ * of the text without its trailing mark. One a dictionary holds whole is
+ * one of bb's own strings, or this plugin's own description (both kept on
+ * purpose, `src/third-party-descriptions.test.ts`), and stays translated;
+ * one no language reads stays English anyway.
+ */
+export function translatableDescriptions(descriptions: readonly string[]): string[] {
+  const engines = REGISTRY.map((locale) => ({ dictionary: dictionaryFor(locale), templates: patternsFor(locale) }));
+  return descriptions
+    .filter((text) =>
+      engines.some(({ dictionary, templates }) => {
+        const { output, via } = resolveValue(dictionary, text, templates);
+        return output !== null && (via === "template" || via === "punctuation");
+      }),
+    )
+    .slice(0, MAX_PLUGIN_DESCRIPTIONS);
+}
+
+let bbKeys: ReadonlySet<string> | null = null;
+
+/** bb's strings normalized like keys: a description that is one stays bb's (#391). */
+function bbStringKeys(): ReadonlySet<string> {
+  bbKeys ??= new Set([...bbStrings()].map(normalizeKey));
+  return bbKeys;
+}
+
+/** The names and descriptions the window keeps as written. */
+export interface ThirdPartyTexts {
+  readonly names: readonly PluginNameEntry[];
+  readonly descriptions: readonly string[];
+}
+
 /** What the catalog reads from bb; each may fail on its own. */
 export interface PluginSource {
   listInstalled(): Promise<readonly InstalledPlugin[]>;
@@ -182,16 +190,16 @@ export const PLUGIN_NAMES_MAX_AGE_MS = 10 * 60 * 1000;
 export const PLUGIN_NAMES_RETRY_MS = 60 * 1000;
 
 /**
- * The discovered names, read from bb on first use, again when bb reports a
- * change of its plugins (`refresh`), and when the list is older than
- * `maxAgeMs`, or `retryMs` after a source failed. A source that fails keeps
- * its last good answer, so a catalog that cannot be read for a moment does
- * not drop the names it gave before.
+ * The discovered names and descriptions (`ThirdPartyTexts`), read from bb
+ * on first use, again when bb reports a change of its plugins (`refresh`),
+ * and when the list is older than `maxAgeMs`, or `retryMs` after a source
+ * failed. A source that fails keeps its last good answer, so a catalog that
+ * cannot be read for a moment does not drop the names it gave before.
  */
 export class PluginNameCatalog {
   private installed: readonly InstalledPlugin[] | null = null;
   private catalog: readonly CatalogEntry[] | null = null;
-  private current: readonly PluginNameEntry[] | null = null;
+  private current: ThirdPartyTexts | null = null;
   private serialized = "";
   private staleAt = Number.NEGATIVE_INFINITY;
   private running: Promise<void> | null = null;
@@ -208,10 +216,17 @@ export class PluginNameCatalog {
    * third-party plugins" and replace what a window has kept.
    */
   async names(): Promise<readonly PluginNameEntry[]> {
+    return (await this.texts()).names;
+  }
+
+  /** The names with the descriptions (`translatableDescriptions`), read as `names` reads them. */
+  async texts(): Promise<ThirdPartyTexts> {
     const now = this.options.now ?? Date.now;
-    if (now() > this.staleAt) await this.refresh();
+    // A read already under way answers this call too: concurrent calls on a
+    // stale list cost one read, not one more after it.
+    if (now() > this.staleAt) await (this.running ?? this.refresh());
     if (this.installed === null && this.catalog === null) throw new Error("bb has not listed its plugins yet");
-    return this.current ?? [];
+    return this.current ?? { names: [], descriptions: [] };
   }
 
   /**
@@ -255,7 +270,12 @@ export class PluginNameCatalog {
     // Nothing read yet: no list, rather than an empty one.
     if (this.installed === null && this.catalog === null) return;
 
-    const next = translatableNames(collectPluginNames(this.installed ?? [], this.catalog ?? []));
+    const plugins = this.installed ?? [];
+    const entries = this.catalog ?? [];
+    const next: ThirdPartyTexts = {
+      names: translatableNames(collectPluginNames(plugins, entries)),
+      descriptions: translatableDescriptions(thirdPartyDescriptions(plugins, entries, bbStringKeys())),
+    };
     const serialized = JSON.stringify(next);
     const first = this.current === null;
     this.current = next;

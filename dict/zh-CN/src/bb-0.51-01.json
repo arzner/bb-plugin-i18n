@@ -148,16 +148,8 @@
   "zh-CN": "更改后的服务 URL 必须先测试才能保存。"
  },
  {
-  "en": "A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal.",
-  "zh-CN": "一套适用于 bb 的深色 Monokai 系配色：每种色相一种含义、单一文本层级，并配有相应的终端配色。"
- },
- {
   "en": "A new machine has to reach this server over the network. Choose the address it should use.",
   "zh-CN": "新机器需要通过网络访问此服务器。请选择它应使用的地址。"
- },
- {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "zh-CN": "为 bb 编程对话提供的常驻第二模型审阅者。"
  },
  {
   "en": "A persistent telemetry opt-out is available in settings.",
@@ -772,10 +764,6 @@
   "zh-CN": "日历"
  },
  {
-  "en": "Calm, configurable sounds for AI turns and attention events.",
-  "zh-CN": "为 AI 轮次和需要关注的事件提供平和、可配置的提示音。"
- },
- {
   "en": "can't be null at the call site.",
   "zh-CN": "在调用处不能为 null。"
  },
@@ -946,10 +934,6 @@
  {
   "en": "Choose how your devices reach this bb server.",
   "zh-CN": "选择你的设备如何访问此 bb 服务器。"
- },
- {
-  "en": "Choose local fonts and tune typography independently of your BB theme.",
-  "zh-CN": "选择本地字体，并独立于 BB 主题调整排版。"
  },
  {
   "en": "Choose models",
@@ -1292,10 +1276,6 @@
   "zh-CN": "已提交的更改"
  },
  {
-  "en": "Compact Codex and Claude usage limits in the sidebar footer.",
-  "zh-CN": "在侧边栏页脚紧凑显示 Codex 和 Claude 的用量限额。"
- },
- {
   "en": "Compact context",
   "zh-CN": "压缩上下文"
  },
@@ -1390,10 +1370,6 @@
  {
   "en": "Contact",
   "zh-CN": "联系方式"
- },
- {
-  "en": "Context budget monitoring — token headroom for BB agent threads.",
-  "zh-CN": "上下文预算监控 — BB 智能体对话的 token 余量。"
  },
  {
   "en": "Context clear interrupted",

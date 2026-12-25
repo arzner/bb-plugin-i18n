@@ -2411,6 +2411,53 @@ export function titleVerdict(history, rules, english, thread = null, now = null)
   return { state: "english", title: shown.title, covered: translation !== null && translation !== shown.title };
 }
 
+/** The plugin's own id: its description is translated on purpose, and scored. */
+export const OWN_PLUGIN_ID = "i18n";
+
+/**
+ * The descriptions of third-party plugins on the check's bb (#391), from
+ * `bb plugin list --json` (`installed`) and `bb plugin search "" --json`
+ * (`catalog`, every entry), each as bb prints it: a list, or an object
+ * that holds one.
+ * `thirdPartyDescriptions` is src/plugin-names.ts's, the plugin's own rule
+ * of what is bb's and what is a third party's. The plugin's own
+ * description is left out: its dictionaries translate it on purpose. So is
+ * one of bb's strings (`bbStrings`, normalized): bb's own label of the same
+ * words still counts.
+ */
+export function thirdPartyTexts(installed, catalog, thirdPartyDescriptions, bbStrings = new Set()) {
+  const listOf = (value, key) => (Array.isArray(value) ? value : Array.isArray(value?.[key]) ? value[key] : []);
+  const plugins = listOf(installed, "plugins").filter((plugin) => plugin?.id !== OWN_PLUGIN_ID);
+  const entries = listOf(catalog, "results")
+    .filter((entry) => entry !== null && typeof entry === "object")
+    .map((entry) => ({ ...entry, pluginId: entry.pluginId ?? entry.id }))
+    .filter((entry) => entry.pluginId !== OWN_PLUGIN_ID);
+  return thirdPartyDescriptions(plugins, entries, bbStrings);
+}
+
+/**
+ * The page's list of third-party descriptions (`thirdPartyTexts`), which
+ * `scanPage` does not score: their authors' words, shown as written in
+ * every language, whatever the catalog lists that day.
+ */
+export const thirdPartyScript = (texts) => `window.__livecheckThirdParty = new Set(${JSON.stringify(texts)});`;
+
+/**
+ * The entries of the dictionaries (`{ <code>: { <English>: <translation> } }`)
+ * whose English is a third-party plugin's description (`texts`) and none of
+ * bb's own strings (`bbStrings`, dict/source/bb-app.jsonl): an entry that
+ * came back (#391). `[{ code, text }]`, sorted.
+ */
+export function strayDescriptions(dictionaries, texts, bbStrings) {
+  const strays = [];
+  for (const [code, dictionary] of Object.entries(dictionaries)) {
+    for (const text of texts) {
+      if (Object.prototype.hasOwnProperty.call(dictionary, text) && !bbStrings.has(text)) strays.push({ code, text });
+    }
+  }
+  return strays.sort((a, b) => (a.code === b.code ? (a.text < b.text ? -1 : 1) : a.code < b.code ? -1 : 1));
+}
+
 /**
  * In the page: whether a visible text that is not a translation counts as an
  * English string left. Translations may be one character ("关", "是");
@@ -2717,6 +2764,7 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     translationOff(element) ||
     Boolean(window.__i18nUsageName?.(element));
   const agent = window.__livecheckAgentText;
+  const thirdParty = window.__livecheckThirdParty;
   const body = member(Document.prototype, "body")(document);
   const roots = scope ? [...member(Document.prototype, "querySelectorAll")(document, scope)] : [body];
   const rectsOf = member(Element.prototype, "getClientRects");
@@ -2747,6 +2795,9 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (!parent || agent?.has(node) || unscored(parent)) continue;
       if (!shown(parent)) continue;
       const text = node.data.replace(/\s+/g, " ").trim();
+      // A third-party plugin's description, its author's words as written
+      // (#391, `thirdPartyTexts`): neither translated nor English left.
+      if (thirdParty?.has(text)) continue;
       // A translation, or what the plugin wrote over bb's English as its
       // translation there: the plugin's own engine says so for a text of a
       // place, which no list holds ("Install «<plugin>»", #452).

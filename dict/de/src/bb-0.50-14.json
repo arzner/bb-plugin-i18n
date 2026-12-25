@@ -144,10 +144,6 @@
   "de": "Der Reviewer-Thread für dieses Review ist nicht mehr verfügbar."
  },
  {
-  "en": "The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a `bb ayu` colour lookup.",
-  "de": "Die drei ayu-Themes – Light, Dark, Mirage – mit einem Bereich zum Erkunden der Palette und einer Farbsuche per `bb ayu`."
- },
- {
   "en": "The timeline stays at the bottom:",
   "de": "Der Verlauf bleibt unten:"
  },
@@ -290,10 +286,6 @@
  {
   "en": "Top list (built-in)",
   "de": "Obere Liste (integriert)"
- },
- {
-  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-  "de": "Startseite: Threads, die dich brauchen – Fehler, offene Eingaben, ungelesene fertige Runden."
  },
  {
   "en": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",

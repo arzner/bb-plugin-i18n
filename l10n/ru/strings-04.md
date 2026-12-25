@@ -6,15 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading file preview | Загрузка превью файла | workspace-route (aria-label) | `src/bb-0.50.json` |
-| Loading files... | Загрузка файлов... |  | `src/wave2-09.json` |
-| Loading files… | Загрузка файлов… | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
-| Loading folders… | Загрузка папок… | root-compose (message) | `src/bb-0.50.json` |
-| Loading footer customization | Загрузка настроек подвала | index (aria-label) | `src/wave6.json` |
-| Loading grilling | Загрузка grilling |  | `src/wave2-03.json` |
-| Loading handoff | Загрузка handoff |  | `src/wave2-03.json` |
-| Loading hosts… | Загрузка хостов… | plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
-| Loading image | Загрузка изображения | plugin-sdk-thread-members (aria-label) | `src/bb-0.50.json` |
 | Loading image… | Загрузка изображения… | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 | Loading implement | Загрузка implement |  | `src/wave2-06.json` |
 | Loading latest messages… | Загрузка последних сообщений… | thread-detail (text) | `src/wave5.json` |
@@ -293,7 +284,6 @@
 | Model | Модель | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `core.json` |
 | Model fallback | Резервная модель | thread-detail (ariaLabel, text) | `src/batch3.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID модели, который принимает провайдер; по умолчанию от вызывающего треда, проекта или провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
-| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Запас лимитов моделей: Claude, Codex, OpenCode Go и OpenRouter в одном месте. |  | `src/wave4-plugins.json` |
 | Model providers | Провайдеры моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model refused the request | Модель отказалась выполнить запрос | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Вход к провайдерам моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
@@ -342,7 +332,6 @@
 | Most first | Сначала больше | ToolsView (desc) | `src/bb-0.50.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | Подгружать только соседние строки в длинных лентах и развёрнутых деталях ленты. |  | `src/wave2-06.json` |
 | Move | Переместить | workspace-route (text) | `src/batch3.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Переносит сессию между агентами и машинами в обе стороны: отдаёт тред bb другому провайдеру (и при желании на другую подключённую машину, вместе с незакоммиченной работой) либо принимает внешнюю сессию Claude Code / Codex / Gemini CLI / OpenCode, локальную или удалённую, как тред bb. |  | `core.json` |
 | Move an archived thread to cold storage: write it to a file and remove it from bb's database | Перенести архивный тред в холодное хранилище: записать в файл и убрать из базы данных bb | plugin storage-retention (summary) | `src/bb-0.51.json` |
 | Move archived threads to cold storage | Переносить архивные треды в холодное хранилище | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
 | Move bottom | Вниз | workspace-route (label) | `src/batch3.json` |
@@ -1018,5 +1007,16 @@
 | Pair | Сопрячь | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.50-plugins.json` |
 | Pair a machine to run projects and threads on it. | Подключи машину, чтобы запускать на ней проекты и треды. |  | `src/wave2-10.json` |
 | Pair again | Повторить сопряжение |  | `src/wave2-10.json` |
+| Pair again… | Повторить сопряжение… |  | `src/wave2-06.json` |
+| Pair the bb mobile app over bb connect: shows Add mobile device under Remote access and enables bb connect machine-code. | Связать мобильное приложение bb через bb connect: показывает «Добавить мобильное устройство» в разделе «Удалённый доступ» и включает bb connect machine-code. |  | `src/wave3.json` |
+| Pair the new bb | Подключить новый bb |  | `src/wave2-10.json` |
+| Pair your phone | Сопрячь телефон | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Pairing code | Код сопряжения | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.50-plugins.json` |
+| Palette | Палитра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `core.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палитры меняют цвета bb, включая цвета подсветки синтаксиса в диффах и предпросмотрах файлов. Выбери встроенную палитру или создай свою по промпту. | SettingsView, plugin theme-preview (text) | `src/wave3.json` |
+| Pane arrangement | Расположение областей | workspace-route (aria-label) | `src/batch2.json` |
+| Pane IDs must be unique | Идентификаторы областей должны быть уникальными | index (message) | `src/wave2-06.json` |
+| Panel | Панель | thread-detail, workspace-route (label, text) | `src/wave2-06.json` |
+| panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

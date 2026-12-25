@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Have a pairing code? | Маєш код сполучення? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Header | Заголовок | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | Заголовки | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Headers supplied by a command cannot be imported. | Заголовки, які задає команда, імпортувати не можна. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Заголовок | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1022,5 +1020,7 @@
 | Open file in tab | Відкрити файл у вкладці | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | Відкрити теку | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
 | Open folder in… | Відкрити теку в… | thread-detail (label) | `src/bb-0.52-01.json` |
+| Open getbb.app | Відкрити getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Open in | Відкрити в | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

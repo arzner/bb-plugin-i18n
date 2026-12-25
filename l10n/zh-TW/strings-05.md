@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Select Existing worktree to load worktrees. | 選擇「現有工作樹」以載入工作樹。 | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
-| Select model | 選擇模型 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Select OpenAI Codex login method: | 選擇 OpenAI Codex 登入方式： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select the next higher supported reasoning effort, wrapping after the highest. | 選擇下一個更高的受支援推理強度，到最高後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | 選擇下一個更低的受支援推理強度，到最低後循環。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -880,7 +878,6 @@
 | Tools | 工具 | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 頂層 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | 頂部清單 | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | 在首頁上顯示最需要你處理的對話：錯誤、待輸入、未讀的已完成回合。 |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | 依機器整理時的頂層順序。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | 依專案整理時的頂層順序。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | 依時間順序整理時的頂層順序。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1013,5 +1010,8 @@
 | Update didn't finish | 更新未完成 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update failed | 更新失敗 | ToolsView (aria-label, text, label) | `src/bb-0.51-07.json` |
 | Update in terminal | 在終端機中更新 | update-state (label) | `src/bb-0.51-07.json` |
+| Update it to keep using bb when sign-in is required. | 更新後，在要求登入時也能繼續使用 bb。 | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | 更新記錄已複製 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
+| Update needed | 需要更新 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

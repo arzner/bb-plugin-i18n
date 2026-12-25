@@ -136,10 +136,6 @@
   "zh-CN": "顶部列表（内置）"
  },
  {
-  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-  "zh-CN": "在主页上显示最需要你处理的对话：错误、待输入、未读的已完成轮次。"
- },
- {
   "en": "Translates the bb interface into Russian and German with curated offline dictionaries. Messages, code and input fields stay untouched.",
   "zh-CN": "使用精心整理的离线词典将 bb 界面翻译为俄语和德语。消息、代码和输入框保持不变。"
  },

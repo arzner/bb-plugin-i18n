@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Close image preview | Bildvorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
-| Close issue | Issue schließen | plugin github (text) | `src/bb-0.50-31.json` |
-| Close other tabs | Andere Tabs schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
-| Close pane | Bereich schließen | thread-detail, workspace-route (aria-label) | `src/bb-0.50-24.json` |
 | Close panel tab | Tab im Seitenbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Close popup | Popup schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Close search | Suche schließen | ThreadInfoEntries, plugin docs (aria-label) | `src/bb-0.50-18.json` |
@@ -141,7 +137,6 @@
 | Community | *same as English* | SettingsView (title) | `src/bb-0.50-22.json` |
 | Compact a resting thread above this many tokens | Ruhenden Thread ab so vielen Tokens komprimieren | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Vor dem Fortsetzen abgelaufener Sitzungen komprimieren | SettingsView (label) | `src/bb-0.50-20.json` |
-| Compact Codex and Claude usage limits in the sidebar footer. | Kompakte Anzeige der Nutzungslimits von Codex und Claude in der Fußzeile der Seitenleiste. |  | `src/bb-0.50-07.json` |
 | Compact context | Kontext komprimieren | server (description) | `src/bb-0.50-07.json` |
 | Compact first | Zuerst komprimieren | thread-detail (label) | `src/bb-0.50-22.json` |
 | Compacted context | Kontext komprimiert | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-35.json` |
@@ -218,7 +213,6 @@
 | Consulting advisor | Advisor wird befragt |  | `src/bb-0.50-07.json` |
 | Contact | Kontakt |  | `src/bb-0.50-07.json` |
 | Context | Kontext | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.50-27.json` |
-| Context budget monitoring — token headroom for BB agent threads. | Überwachung des Kontextbudgets – Token-Spielraum für BB-Agent-Threads. |  | `src/bb-0.50-07.json` |
 | Context clear interrupted | Leeren des Kontexts unterbrochen |  | `src/bb-0.50-07.json` |
 | Context cleared | Kontext geleert |  | `src/bb-0.50-07.json` |
 | Context compacted | Kontext komprimiert |  | `src/bb-0.50-07.json` |
@@ -967,7 +961,6 @@
 | Exit handoff | Übergabe verlassen | thread-and-compose, thread-detail (aria-label) | `src/bb-0.50-17.json` |
 | Exit plan mode | Planmodus verlassen | thread-detail (label) | `src/bb-0.50-22.json` |
 | Expand | Aufklappen | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.50-24.json` |
-| Expand a one-liner and route it to the right project as a new thread. | Einen Einzeiler ausarbeiten und als neuen Thread an das richtige Projekt leiten. |  | `src/bb-0.50-08.json` |
 | Expand all files | Alle Dateien aufklappen | plugin git (text) | `src/bb-0.50-30.json` |
 | Expand browser preview | Browser-Vorschau vergrößern | plugin browser-automation (aria-label) | `src/bb-0.50-28.json` |
 | Expand context | Kontext erweitern | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.50-24.json` |
@@ -1017,5 +1010,12 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Einen Workflow nach dieser Gesamtdauer in Millisekunden fehlschlagen lassen (60000–604800000). | plugin workflows (description) | `src/bb-0.50-37.json` |
 | Failed | Fehlgeschlagen | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.50-19.json` |
 | failed | fehlgeschlagen |  | `core.json` |
+| Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
+| Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
+| Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden |  | `src/bb-0.50-16.json` |
+| Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to archive some threads | Einige Threads konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

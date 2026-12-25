@@ -6,13 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Expand | Развернуть | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.50.json` |
-| Expand a one-liner and route it to the right project as a new thread. | Развернуть краткое описание и направить в нужный проект как новый тред. |  | `src/wave3.json` |
-| Expand all files | Развернуть все файлы | plugin git (text) | `src/wave2-08.json` |
-| Expand browser preview | Развернуть превью браузера | plugin browser-automation (aria-label) | `src/bb-0.50-plugins.json` |
-| Expand context | Развернуть контекст | TimelineFileDiffBlock, plugin git (text) | `src/wave2-01.json` |
-| Expand Personal section | Развернуть раздел «Личное» |  | `core.json` |
-| Expand Pinned section | Развернуть раздел «Закреплённые» |  | `core.json` |
 | Expand queued messages | Развернуть сообщения в очереди |  | `src/wave2-01.json` |
 | Expand the right panel over the conversation, or restore the conversation. | Развернуть правую панель поверх переписки или вернуть переписку. | app-command-metadata (text) | `src/wave5.json` |
 | Expand Threads section | Развернуть раздел «Треды» |  | `core.json` |
@@ -694,7 +687,6 @@
 | Included with BB | Входит в BB | ToolsView (text) | `src/bb-0.50.json` |
 | Included with BB; disable this plugin instead. | Входит в состав BB; вместо этого отключи этот плагин. | ToolsView (text) | `src/wave2-05.json` |
 | Incompatible | Несовместимо | ToolsView (label) | `src/wave2-09.json` |
-| Independent expert help and phase-bounded perspective synthesis for bb agents. | Независимая экспертная помощь и синтез перспектив по фазам для агентов bb. |  | `src/wave3.json` |
 | Indigo | Индиго | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Info | Информация | index, plugin theme-preview, thread-detail (text, title) | `src/batch1.json` |
 | Infra › CI | Инфраструктура › CI |  | `src/wave2-05.json` |
@@ -874,7 +866,6 @@
 | Keeping and deleting data | Хранение и удаление данных |  | `src/wave2-09.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Не даёт выбранным хостам macOS и Windows засыпать, пока работает bb. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Keeps selected macOS hosts awake while bb is running. | Не даёт выбранным хостам macOS уснуть, пока работает bb. |  | `core.json` |
-| Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window. | Держит треды в комфортной зоне: считает контекст относительно заданного тобой предела, а не полного окна провайдера. |  | `core.json` |
 | Kept because a program is still running in this folder | Сохранено, потому что в этой папке всё ещё работает программа | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Сохранено, потому что BB на этой машине пока не умеет проверять запущенные программы; обнови BB на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Key | Ключ | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
@@ -1016,5 +1007,14 @@
 | Loading earlier activity... | Загрузка более ранней активности... | thread-detail (text) | `src/bb-0.50.json` |
 | Loading embedded HTML | Загрузка встроенного HTML | thread-detail (aria-label) | `src/bb-0.50.json` |
 | Loading environments | Загрузка окружений | root-compose (text, label) | `src/bb-0.50.json` |
+| Loading file preview | Загрузка превью файла | workspace-route (aria-label) | `src/bb-0.50.json` |
+| Loading files... | Загрузка файлов... |  | `src/wave2-09.json` |
+| Loading files… | Загрузка файлов… | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Loading folders… | Загрузка папок… | root-compose (message) | `src/bb-0.50.json` |
+| Loading footer customization | Загрузка настроек подвала | index (aria-label) | `src/wave6.json` |
+| Loading grilling | Загрузка grilling |  | `src/wave2-03.json` |
+| Loading handoff | Загрузка handoff |  | `src/wave2-03.json` |
+| Loading hosts… | Загрузка хостов… | plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
+| Loading image | Загрузка изображения | plugin-sdk-thread-members (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

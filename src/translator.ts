@@ -3782,13 +3782,29 @@ export class Translator {
     if (note && !((resolution.via === "exact" || resolution.via === "context") && resolution.entry === resolution.key)) {
       return { output: null, known: false };
     }
-    const output =
-      resolution.output !== null &&
-      this.pluginNames?.userEntry(resolution.entry) === false &&
-      this.showsPlugin(resolution.key, node, parent)
-        ? null
-        : resolution.output;
+    const output = this.keptThirdParty(resolution, node, parent) ? null : resolution.output;
     return { output, known: resolution.via !== undefined };
+  }
+
+  /**
+   * Whether a translated text or hint stays as written because it is a
+   * third party's: a discovered plugin name where bb shows it as the
+   * plugin's (`showsPlugin`, #373), or a third-party plugin's description
+   * read in part (#391, `describes` of plugin-names.ts): by a template, or
+   * by the entry of the text without its trailing mark. An exact or context
+   * entry of a whole description is one of bb's strings and translates it.
+   * The user's own entry wins over both. Nothing is looked at for an
+   * untranslated text; otherwise a set or two, and the DOM only for a name.
+   */
+  private keptThirdParty(resolution: Resolution, self: Node, element: Element | null): boolean {
+    const rules = this.pluginNames;
+    if (rules === null || resolution.output === null) return false;
+    const described =
+      (resolution.via === "template" || resolution.via === "punctuation") && rules.describes(resolution.key);
+    const plugin = described || rules.size === 0 ? undefined : rules.get(resolution.key);
+    if (!described && plugin === undefined) return false;
+    if (rules.userEntry(resolution.entry)) return false;
+    return described || this.showsPlugin(resolution.key, self, element, plugin);
   }
 
   /**
@@ -3979,12 +3995,9 @@ export class Translator {
             ? status.output
             : waiting !== undefined
               ? waiting
-              : named ||
-                (resolution.output !== null &&
-                  this.pluginNames?.userEntry(resolution.entry) === false &&
-                  this.showsPlugin(resolution.key, element, element))
-              ? null
-              : resolution.output;
+              : named || this.keptThirdParty(resolution, element, element)
+                ? null
+                : resolution.output;
         // A hint of ours that is kept as bb wrote it goes back and is bb's
         // again: moved where it is a label, it is translated anew.
         if (named && ours) {
@@ -9094,8 +9107,12 @@ export class Translator {
    *
    * The DOM is read only for a key that is a discovered name.
    */
-  private showsPlugin(key: string, self: Node, element: Element | null): boolean {
-    const plugin = this.pluginNames?.get(key);
+  private showsPlugin(
+    key: string,
+    self: Node,
+    element: Element | null,
+    plugin: PluginIdentity | undefined = this.pluginNames?.get(key),
+  ): boolean {
     if (plugin === undefined || element === null) return false;
     const chain: Element[] = [];
     for (

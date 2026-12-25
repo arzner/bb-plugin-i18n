@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Select Existing worktree to load worktrees. | 워크트리를 불러오려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
-| Select model | 모델 선택 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Select OpenAI Codex login method: | OpenAI Codex 로그인 방법 선택: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select the next higher supported reasoning effort, wrapping after the highest. | 지원되는 다음으로 높은 추론 수준을 선택하며, 가장 높은 수준 다음에는 처음으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | 지원되는 다음으로 낮은 추론 수준을 선택하며, 가장 낮은 수준 다음에는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -880,7 +878,6 @@
 | Tools | 도구 | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 최상위 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | 상단 목록 | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | 확인이 필요한 주요 스레드를 홈페이지에 표시합니다: 오류, 대기 중인 입력, 읽지 않은 완료된 턴. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | 머신별로 구성할 때 최상위 순서입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | 프로젝트별로 구성할 때 최상위 순서입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | 시간순으로 구성할 때 최상위 순서입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1013,5 +1010,8 @@
 | Update didn't finish | 업데이트가 끝나지 않음 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update failed | 업데이트 실패 | ToolsView (aria-label, text, label) | `src/bb-0.51-07.json` |
 | Update in terminal | 터미널에서 업데이트 | update-state (label) | `src/bb-0.51-07.json` |
+| Update it to keep using bb when sign-in is required. | 로그인이 필수일 때도 bb를 계속 사용하려면 앱을 업데이트하세요. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | 업데이트 로그 복사됨 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
+| Update needed | 업데이트 필요 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
