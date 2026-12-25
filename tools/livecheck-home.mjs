@@ -90,12 +90,12 @@ import {
   rmSync,
   unlinkSync,
   utimesSync,
-  writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-import { TOOL, ago, listProcesses, runs as runsNow, startOf, usersOf } from "./livecheck-cleanup.mjs";
+import { ago, listProcesses, runs as runsNow, usersOf } from "./livecheck-cleanup.mjs";
+import { tryLock, unlock, withFileLock } from "./livecheck-lock.mjs";
 
 /** Claude Code's settings and sessions (CLAUDE_CONFIG_DIR moves them). */
 export const claudeDir = (env = process.env, home = homedir()) => env.CLAUDE_CONFIG_DIR || join(home, ".claude");
@@ -590,40 +590,12 @@ export function worktreeVersions(root, paths, read) {
   return metaVersions(paths, read);
 }
 
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const lockPath = (root, version) => join(root, `.bb-app-${version}.lock`);
 
-/** The holder a lock file of the check names; null when it names none this check wrote. */
-function holderOf(path, uid) {
-  try {
-    const { text } = readOwn(path, uid, { limit: 4096 });
-    const holder = JSON.parse(text);
-    return holder?.tool === TOOL && Number.isInteger(holder.pid) && holder.pid > 0 && typeof holder.token === "string" ? holder : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Takes the lock file of `version` in `root` if no one has it: its token, or null. */
-function tryLock(root, version) {
+/** The lock path of `version` in `root`, a version checked first (no path of it). */
+function lockOf(root, version) {
   if (typeof version !== "string" || !BB_VERSION.test(version)) throw refusal(`invalid bb version: ${version}`);
-  const token = randomBytes(8).toString("hex");
-  try {
-    writeFileSync(lockPath(root, version), `${JSON.stringify({ tool: TOOL, pid: process.pid, start: startOf(process.pid), token })}\n`, {
-      flag: "wx",
-      mode: 0o600,
-    });
-    return token;
-  } catch (error) {
-    if (error?.code === "EEXIST") return null;
-    throw error;
-  }
-}
-
-/** Lets the lock of `version` go, if it is still the one of `token`. */
-function unlock(root, version, token) {
-  const lock = lockPath(root, version);
-  if (holderOf(lock, process.getuid?.())?.token === token) unlinkSync(lock);
+  return lockPath(root, version);
 }
 
 /**
@@ -639,35 +611,7 @@ function unlock(root, version, token) {
  * cache never takes a lock over (`pruneBbApps`).
  */
 export async function withAppLock(root, version, deadline, action, { runs = runsNow } = {}) {
-  const uid = process.getuid?.();
-  const lock = lockPath(root, version);
-  const takeover = `${lock}.takeover`;
-  let token;
-  for (;;) {
-    token = tryLock(root, version);
-    if (token) break;
-    const holder = holderOf(lock, uid);
-    if (holder && !runs(holder.pid, holder.start ?? null)) {
-      let taking = false;
-      try {
-        writeFileSync(takeover, `${process.pid}\n`, { flag: "wx", mode: 0o600 });
-        taking = true;
-        // Still the one found stale: then it goes, and the lock is taken anew.
-        if (holderOf(lock, uid)?.token === holder.token) unlinkSync(lock);
-      } catch {
-      } finally {
-        if (taking) unlinkSync(takeover);
-      }
-      if (taking) continue;
-    }
-    if (Date.now() >= deadline) throw refusal(`another run holds ${lock}`, "EHELD");
-    await sleep(500);
-  }
-  try {
-    return await action();
-  } finally {
-    unlock(root, version, token);
-  }
+  return withFileLock(lockOf(root, version), deadline, action, { runs });
 }
 
 /**
@@ -809,7 +753,7 @@ export async function pruneBbApps(options = {}) {
           reason = "a lock of its version is there";
         } else if (dryRun) {
           ({ reason, bytes = 0 } = check(path, version));
-        } else if (!(token = tryLock(root, version))) {
+        } else if (!(token = tryLock(lockOf(root, version)))) {
           reason = "a lock of its version is there";
         } else {
           ({ reason, bytes = 0 } = check(path, version));
@@ -833,7 +777,7 @@ export async function pruneBbApps(options = {}) {
       } finally {
         if (token) {
           try {
-            unlock(root, version, token);
+            unlock(lockOf(root, version), token);
           } catch {}
         }
       }

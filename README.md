@@ -3354,8 +3354,12 @@ say why. The check of a toolchain also reads bb's marker as bb does (this
 bb's pins) and wants each pinned package inside the toolchain itself; the
 copy in the data directory is checked again where bb reads it, and taken
 away when it fails, so the seed never leaves bb a directory it would
-refuse. Two runs never repair one cached toolchain at once (a lock of its
-own), the install has six minutes for all its tries (`--budget` of the
+refuse. Two runs never repair one cached toolchain at once (a lock file of
+its own, `.toolchain-<versions>.lock` in the cache, as the bb-app caches
+have one: taken over only from a run of the check whose process is gone,
+never removed when it is anything else, such as a link or a directory; such
+an entry keeps the lock held until the install's time runs out, and the run
+downloads its toolchain as before), the install has six minutes for all its tries (`--budget` of the
 script; CI's action gives it seven), and `LIVECHECK_TOOLCHAIN_SEED=off`
 turns the seed off (CI's action sets it when the install failed).
 

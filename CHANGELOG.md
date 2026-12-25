@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.138 (bb 0.52.0)
+
+- The live check's toolchain lock (`~/.cache/bb-plugin-i18n/.toolchain-<versions>.lock`)
+  is a lock file like the bb-app caches' (#487): made with `wx`, naming the
+  check, its pid with the pid's start time and a token, and shared code
+  (`tools/livecheck-lock.mjs`, which the Docker image copies too). It is
+  taken over only from a run of the check whose process is gone. Anything
+  else at its path (a dangling link, a directory, the directory lock of
+  earlier releases, another file, a takeover left behind) is never removed
+  and keeps the lock held; the deadline is checked on every turn, so a link
+  there no longer makes a run spin at full CPU before its bb starts. Such an
+  entry ends the wait with an error that names it, and the run downloads
+  its toolchain as before. A holder that still runs is waited for however
+  old its lock is (no 30-minute takeover any more).
+
 ## 0.12.137 (bb 0.52.0)
 
 - The live check removes the sessions its demo agent threads leave in the
