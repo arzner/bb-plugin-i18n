@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "149d0f83f2722210a7aef83065d104d70575e735",
- "run": 51727676393,
- "date": "2026-12-25T05:14:32.289Z",
+ "commit": "afee88a9c9d31a79d2482f2762e7d7f6bd47103e",
+ "run": 51734975052,
+ "date": "2026-12-25T06:12:35.616Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
@@ -150,11 +150,11 @@
    },
    "es": {
     "coverage": 92.4,
-    "translatedNodes": 231,
+    "translatedNodes": 232,
     "englishNodes": 19,
-    "screens": 74,
+    "screens": 75,
     "clipped": 0,
-    "opened": 74
+    "opened": 75
    },
    "ja": {
     "coverage": 94.4,
@@ -294,27 +294,27 @@
  "collected": {
   "de": [
    "GitHub",
-   "Skills",
    "Account Pooler",
+   "Skills",
    "Plugins",
    "Threads",
    "bb account",
    "BB guide",
-   "Git",
    "bb connect",
    "bb harness",
+   "Git",
    "Workflows",
    "Worktree",
    "Browser",
    "Updates",
    "BB Official",
    "bb cloud AI",
+   "Auto",
    "Code & Reviews",
    "Navigation",
    "Open {name}",
    "Plugin Guide",
    "Secrets",
-   "Auto",
    "Details",
    "Orange",
    "Pink",
@@ -329,8 +329,8 @@
   "es": [
    "GitHub",
    "Account Pooler",
-   "Plugins",
    "Experimental",
+   "Plugins",
    "bb account",
    "BB guide",
    "bb connect",
@@ -343,11 +343,12 @@
    "Open {name}",
    "Plugin Guide",
    "Auto",
+   "Listed",
    "Plan",
    "Plugin",
    "Claude Code",
    "Codex",
-   "Listed",
+   "GitHub Copilot",
    "Panel"
   ],
   "ja": [
@@ -393,16 +394,15 @@
    "Git",
    "Worktree",
    "BB Official",
-   "Menu",
    "bb cloud AI",
+   "Menu",
    "Open {name}",
    "Plugin Guide",
    "Auto",
-   "Listed",
    "Plugin",
-   "Claude",
    "Claude Code",
    "Codex",
+   "Listed",
    "Status"
   ],
   "ru": [
