@@ -49,8 +49,10 @@
  * its databases (`state_5.sqlite` has a row per thread with the rollout's
  * path) and its emptied day directories.
  *
- * A person who types into the run's own throwaway bb while it runs adds to
- * the run's sessions, and that goes with them: an accepted limit.
+ * Accepted limits: a person who continues one of the run's sessions while
+ * the run goes on, in its throwaway bb or with the CLI (`claude --resume
+ * <id>`, `codex resume <id>` in its demo repository), adds to that session,
+ * and what they add goes with it at the run's end.
  *
  * The bb-app caches (`pruneBbApps`): `findBbApp` installs each bb version
  * into `<XDG_CACHE_HOME, else ~/.cache>/bb-plugin-i18n/bb-app-<x.y.z>` and
@@ -65,7 +67,9 @@
  * or changed it for 7 days. It is moved aside under its lock first and
  * checked again there. When the worktrees or the processes cannot be
  * listed, all stay; a cache moved aside that did not go, `toolchain-*` and
- * everything else in the cache always do.
+ * everything else in the cache always do. Only the top of a cache is
+ * checked against npm's shape: a file a person puts deeper into the check's
+ * own cache (`node_modules/bb-app/…`) goes with it, an accepted limit.
  *
  * Every function here logs at most a few lines and never throws: a cleanup
  * that fails never fails the run.

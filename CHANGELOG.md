@@ -17,14 +17,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   not known, and no run looks at another run's sessions, so those of
   killed runs and of runs from before this release stay. `CLAUDE_CONFIG_DIR`
   and `CODEX_HOME` are followed, no link is, and the CLIs' shared files and
-  databases are not edited (`tools/livecheck-home.mjs`).
+  databases are not edited (`tools/livecheck-home.mjs`). What a person adds
+  to one of the run's sessions while it goes on (in its bb, or with
+  `claude --resume` or `codex resume`) goes with it: an accepted limit.
 - The bb-app caches of old bb versions go too: a run removes
   `~/.cache/bb-plugin-i18n/bb-app-<x.y.z>` (some 240 MB each) only when it
   is an install of that version and nothing more, no worktree of the
   repository is on that version (`dict/source/meta.json`), the run does not
   check it, no process uses it, no lock of its version is there, and
   nothing marked or changed it for 7 days. Without git, or when the
-  processes cannot be listed, all stay, and `toolchain-*` always does.
+  processes cannot be listed, all stay, and `toolchain-*` always does. A
+  file put deep inside such a cache goes with it: an accepted limit.
   `--bb-version` and `meta.json` must name an x.y.z version before the check
   or `livecheck:docker` makes a path or an image tag of it.
 - `npm run livecheck:smoke` plants agent sessions for its `screen` run in a
