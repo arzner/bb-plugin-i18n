@@ -136,10 +136,6 @@
   "de": "Eine Arbeit anhand einer Spezifikation oder einer Reihe von Tickets umsetzen."
  },
  {
-  "en": "Independent expert help and phase-bounded perspective synthesis for bb agents.",
-  "de": "Unabhängige Expertenhilfe und phasenweise Synthese von Perspektiven für bb-Agents."
- },
- {
   "en": "Infra › CI",
   "de": "Infra › CI"
  },
@@ -342,10 +338,6 @@
  {
   "en": "Keeps selected macOS hosts awake while bb is running.",
   "de": "Hält ausgewählte macOS-Hosts wach, solange bb läuft."
- },
- {
-  "en": "Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window.",
-  "de": "Hält Threads im grünen Bereich, indem der Kontext gegen ein von dir gesetztes Limit statt gegen das volle Fenster des Anbieters gemessen wird."
  },
  {
   "en": "key found automatically",

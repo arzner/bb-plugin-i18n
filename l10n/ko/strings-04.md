@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Open folder in… | 폴더 열기 앱… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | getbb.app 열기 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Open GitHub details | GitHub 세부 정보 열기 |  | `src/bb-0.52-04.json` |
 | Open in | 다음에서 열기 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 브라우저에서 열기 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
@@ -1008,5 +1006,7 @@
 | Select Anthropic login method: | Anthropic 로그인 방법 선택: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | 브랜치 선택 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
 | Select elements in a Browser tab, comment on them, and add them to the prompt. | 브라우저 탭에서 요소를 선택하고, 주석을 달고, 프롬프트에 추가합니다. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.51-10.json` |
+| Select Existing worktree to load worktrees. | 워크트리를 불러오려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Select model | 모델 선택 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

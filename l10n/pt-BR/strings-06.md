@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Update it to keep using bb when sign-in is required. | Atualize para continuar usando o bb quando o login for exigido. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | Log da atualização copiado | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
-| Update needed | Atualização necessária | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
 | Update needs attention | A atualização precisa de atenção | ToolsView (aria-label) | `src/bb-0.51-07.json` |
 | Update now | Atualizar agora | SettingsView (label) | `src/bb-0.51-07.json` |
 | Update or reinstall bb. | Atualize ou reinstale o bb. | ToolsView (text) | `src/bb-0.51-07.json` |

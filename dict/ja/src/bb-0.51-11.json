@@ -288,18 +288,6 @@
   "ja": "1ページ"
  },
  {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "ja": "bb のコーディングスレッドを常駐の別モデルがレビューします。"
- },
- {
-  "en": "Calm, configurable sounds for AI turns and attention events.",
-  "ja": "AI のターンや対応が必要なイベントを、落ち着いた設定可能なサウンドで知らせます。"
- },
- {
-  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-  "ja": "対応が必要なスレッドをホームに表示します：エラー、入力待ち、未読の完了したターン。"
- },
- {
   "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
   "ja": "プロジェクトやフォルダーをまたいで、スケジュールされた bb の作業を管理します。オートメーションは、手動でプロンプトを送らなくても定期または1回限りのタスクを実行します。"
  },

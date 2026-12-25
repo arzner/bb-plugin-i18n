@@ -8,8 +8,11 @@ import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import {
   compilePluginNames,
   isPluginCaption,
+  MAX_DESCRIPTION_LENGTH,
+  MAX_PLUGIN_DESCRIPTIONS,
   MAX_PLUGIN_NAMES,
   MIN_DESCRIPTION_LENGTH,
+  parsePluginDescriptions,
   parsePluginNames,
   pluginIdOfHref,
   PLUGIN_CAPTIONS,
@@ -172,5 +175,21 @@ describe("a list of names from the server or the cache", () => {
     ["a name too long", [entry("x".repeat(201), [])]],
   ])("gives [] for %s", (_case, value) => {
     expect(parsePluginNames(value)).toEqual([]);
+  });
+});
+
+describe("a list of descriptions from the server or the cache (#391)", () => {
+  it("passes a valid list through", () => {
+    expect(parsePluginDescriptions([DESCRIPTION])).toEqual([DESCRIPTION]);
+  });
+
+  it.each([
+    ["missing (an older server)", undefined],
+    ["not a list", { descriptions: [] }],
+    ["an item that is not a string", [DESCRIPTION, 1]],
+    ["too many", Array.from({ length: MAX_PLUGIN_DESCRIPTIONS + 1 }, () => DESCRIPTION)],
+    ["one too long", ["x".repeat(MAX_DESCRIPTION_LENGTH + 1)]],
+  ])("gives [] for %s", (_case, value) => {
+    expect(parsePluginDescriptions(value)).toEqual([]);
   });
 });

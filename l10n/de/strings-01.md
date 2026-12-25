@@ -82,7 +82,6 @@
 | A bb mcp-gateway command run in this thread asks. | Ein in diesem Thread ausgeführter Befehl bb mcp-gateway fragt. |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | Eine geänderte Dienst-URL muss getestet werden, bevor sie gespeichert werden kann. |  | `src/bb-0.50-05.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Kurzname oder ID einer Verbindung aus \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Eine dunkle Palette der Monokai-Familie für bb: eine Bedeutung pro Farbton, eine einzige Textabstufung und ein passendes Terminal. |  | `src/bb-0.50-05.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Ein auf bb abgestimmter Harness auf Basis von pi-durable: ein Agent, der im bb-Server läuft, ohne eigenen Rechner. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Ein Header, der mit jeder Anfrage gesendet wird, als "Name: value". Für mehrere wiederholen. Für ein Token besser --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | Ein Limit hält neue Runden in der Warteschlange, bis ein laufender Thread untätig wird. Das automatische Host-Limit ist ein Thread pro verfügbarem Prozessor. | plugin concurrency-limit (description) | `src/bb-0.50-35.json` |
@@ -94,7 +93,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Ein neuer Rechner muss diesen Server über das Netzwerk erreichen. Richte mindestens eine Route dafür ein. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | A newer version is required. | Eine neuere Version ist erforderlich. | root-compose (text) | `src/bb-0.50-19.json` |
 | A one-time code, valid for 10 minutes. | Ein Einmalcode, 10 Minuten gültig. | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | Ein dauerhafter Reviewer mit einem zweiten Modell für Coding-Threads in bb. |  | `src/bb-0.50-05.json` |
 | A persistent telemetry opt-out is available in settings. | In den Einstellungen kannst du Telemetrie dauerhaft deaktivieren. |  | `src/bb-0.50-05.json` |
 | A picture was not shown to the model | Ein Bild wurde dem Modell nicht gezeigt |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Ein Ort, an dem dein Agent Dinge ablegt, die nicht ins Repository gehören, etwa Pläne, Berichte und Notizdateien, die du nicht committen willst. Leeren entfernt diese Dateien endgültig. Dein Unterhaltungsverlauf und hochgeladene Anhänge werden getrennt aufbewahrt. | plugin storage-retention (text) | `src/bb-0.50-32.json` |
@@ -702,7 +700,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | Ruft ein Tool einer der MCP-Verbindungen von bb über seinen vollständigen Namen auf (\<connection\>\_\_\<tool\>, wie bb\_mcp\_search\_tools ihn liefert). Stellt der Server dem Nutzer eine Frage, zeigt bb sie dem Nutzer, und das Ergebnis kommt später als Nachricht. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | MCP-Tool aufgerufen | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | Rufe MCP-Tool auf | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | Ruhige, konfigurierbare Klänge für KI-Runden und Ereignisse, die Aufmerksamkeit erfordern. |  | `src/bb-0.50-06.json` |
 | Can draw the sidebar navigation; configured in Appearance. | Kann die Navigation der Seitenleiste darstellen; wird unter Darstellung konfiguriert. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Can replace the sidebar thread list; configured in Appearance. | Kann die Thread-Liste der Seitenleiste ersetzen; wird unter Darstellung konfiguriert. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Can replace the thread composer; configured in Appearance. | Kann das Eingabefeld des Threads ersetzen; wird unter Darstellung konfiguriert. | ToolsView (text) | `src/bb-0.50-25.json` |
@@ -874,7 +871,6 @@
 | Choose how code blocks and directives are rendered in Markdown. | Wähle, wie Codeblöcke und Direktiven in Markdown dargestellt werden. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | Choose how your devices reach this bb server. | Wähle, wie deine Geräte diesen bb-Server erreichen. |  | `src/bb-0.50-01.json` |
 | Choose individual Macs below. | Wähle unten einzelne Macs aus. | plugin keep-awake (description) | `src/bb-0.50-31.json` |
-| Choose local fonts and tune typography independently of your BB theme. | Lokale Schriften wählen und die Typografie unabhängig vom BB-Theme abstimmen. |  | `src/bb-0.50-06.json` |
 | Choose local Git repos used in the last 30 days. | Wähle lokale Git-Repositorys, die in den letzten 30 Tagen verwendet wurden. | OnboardingFirstRun (description) | `src/bb-0.50-02.json` |
 | Choose models | Modelle wählen |  | `src/bb-0.50-06.json` |
 | Choose one of the offered options. | Wähle eine der angebotenen Optionen. | plugin-frontend (text) | `src/bb-0.50-32.json` |
@@ -1018,5 +1014,9 @@
 | Close find bar | Suchleiste schließen | BrowserTabDeck (label) | `src/bb-0.50-01.json` |
 | Close focused chat pane | Fokussierten Chatbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Close Hand off | Übergabe schließen |  | `src/bb-0.50-07.json` |
+| Close image preview | Bildvorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
+| Close issue | Issue schließen | plugin github (text) | `src/bb-0.50-31.json` |
+| Close other tabs | Andere Tabs schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
+| Close pane | Bereich schließen | thread-detail, workspace-route (aria-label) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -236,18 +236,6 @@
   "zh-TW": "單頁"
  },
  {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "zh-TW": "為 bb 程式設計對話提供的常駐第二模型審閱者。"
- },
- {
-  "en": "Calm, configurable sounds for AI turns and attention events.",
-  "zh-TW": "為 AI 回合和需要注意的事件提供平和、可設定的提示音。"
- },
- {
-  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-  "zh-TW": "在首頁上顯示最需要你處理的對話：錯誤、待輸入、未讀的已完成回合。"
- },
- {
   "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
   "zh-TW": "跨專案和資料夾管理已排程的 bb 工作。自動化無需手動輸入提示詞即可執行週期性或一次性任務。"
  },

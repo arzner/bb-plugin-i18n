@@ -87,7 +87,6 @@
 | A bb mcp-gateway command run in this thread asks. | 此对话中运行的 bb mcp-gateway 命令发起了请求。 |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | 更改后的服务 URL 必须先测试才能保存。 |  | `src/bb-0.51-01.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 连接的短名称或 ID，来自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | 一套适用于 bb 的深色 Monokai 系配色：每种色相一种含义、单一文本层级，并配有相应的终端配色。 |  | `src/bb-0.51-01.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | 为 bb 调校的运行框架，基于 pi-durable：在 bb 服务器内运行的智能体，没有自己的机器。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | 随每个请求发送的请求头，格式为 "Name: value"。可重复以添加多个。令牌建议使用 --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | 设置上限后，新的轮次会排队等待，直到某个正在运行的对话空闲下来。自动主机上限为每个可用处理器一个对话。 | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
@@ -99,7 +98,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 新机器需要通过网络访问此服务器。请为它至少设置一条路由。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | A newer version is required. | 需要更新的版本。 | root-compose (text) | `src/bb-0.51-12.json` |
 | A one-time code, valid for 10 minutes. | 一次性代码，10 分钟内有效。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | 为 bb 编程对话提供的常驻第二模型审阅者。 |  | `src/bb-0.51-01.json` |
 | A persistent telemetry opt-out is available in settings. | 可在设置中永久关闭遥测。 |  | `src/bb-0.51-01.json` |
 | A picture was not shown to the model | 一张图片未展示给模型 |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | 供智能体存放不属于仓库内容的地方，例如计划、报告以及你不想提交的草稿文件。清空会永久删除这些文件。对话历史和上传的附件单独保存。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -692,7 +690,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | 按完整名称（\<connection\>\_\_\<tool\>，即 bb\_mcp\_search\_tools 返回的形式）调用 bb 的某个 MCP 连接的工具。如果服务器向用户提问，bb 会将问题显示给用户，结果稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | 已调用 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | 正在调用 MCP 工具 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | 为 AI 轮次和需要关注的事件提供平和、可配置的提示音。 |  | `src/bb-0.51-01.json` |
 | Can draw the sidebar navigation; configured in Appearance. | 可以绘制侧边栏导航；在“外观”中配置。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Can replace the sidebar thread list; configured in Appearance. | 可以替换侧边栏对话列表；在“外观”中配置。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Can replace the thread composer; configured in Appearance. | 可以替换对话输入框；在“外观”中配置。 | ToolsView (text) | `src/bb-0.51-14.json` |
@@ -865,7 +862,6 @@
 | Choose how code blocks and directives are rendered in Markdown. | 选择 Markdown 中代码块和指令块的呈现方式。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
 | Choose how your devices reach this bb server. | 选择你的设备如何访问此 bb 服务器。 |  | `src/bb-0.51-01.json` |
 | Choose individual Macs below. | 在下方选择具体的 Mac。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
-| Choose local fonts and tune typography independently of your BB theme. | 选择本地字体，并独立于 BB 主题调整排版。 |  | `src/bb-0.51-01.json` |
 | Choose local Git repos used in the last 30 days. | 选择过去 30 天内使用过的本地 Git 仓库。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
 | Choose models | 选择模型 |  | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | 选择提供的选项之一。 | plugin-frontend (text) | `src/bb-0.51-07.json` |
@@ -1022,5 +1018,13 @@
 | Close the focused chat pane when more than one is open. | 当打开多个聊天窗格时，关闭当前聚焦的窗格。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Close toast | 关闭通知 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Close video preview | 关闭视频预览 | plugin-sdk-thread-members (text) | `src/bb-0.51-07.json` |
+| Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
+| CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
+| Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
+| closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | 已关闭<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
+| Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

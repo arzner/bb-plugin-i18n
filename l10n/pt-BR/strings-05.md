@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Select Existing worktree to load worktrees. | Selecione Worktree existente para carregar os worktrees. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
-| Select model | Selecionar modelo | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Select OpenAI Codex login method: | Escolha o método de login do OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select the next higher supported reasoning effort, wrapping after the highest. | Selecionar o próximo esforço de raciocínio suportado acima, voltando ao início depois do mais alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | Selecionar o próximo esforço de raciocínio suportado abaixo, voltando ao fim antes do mais baixo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -880,7 +878,6 @@
 | Tools | Ferramentas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nível superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista no topo | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | No Início, conversas que precisam de você: erros, respostas pendentes, turnos acabados não lidos. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Ordem de nível superior quando organizado por máquina. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Ordem de nível superior quando organizado por projeto. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Ordem de nível superior quando organizado cronologicamente. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1013,5 +1010,8 @@
 | Update didn't finish | A atualização não terminou | SettingsView (text) | `src/bb-0.51-07.json` |
 | Update failed | Falha na atualização | ToolsView (aria-label, text, label) | `src/bb-0.51-07.json` |
 | Update in terminal | Atualizar no terminal | update-state (label) | `src/bb-0.51-07.json` |
+| Update it to keep using bb when sign-in is required. | Atualize para continuar usando o bb quando o login for exigido. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | Log da atualização copiado | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
+| Update needed | Atualização necessária | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

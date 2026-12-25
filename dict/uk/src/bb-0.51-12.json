@@ -236,18 +236,6 @@
   "uk": "Одна сторінка"
  },
  {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "uk": "Постійний рецензент на основі другої моделі для тредів bb із кодом."
- },
- {
-  "en": "Calm, configurable sounds for AI turns and attention events.",
-  "uk": "Спокійні налаштовувані звуки для ходів ШІ та подій, що потребують уваги."
- },
- {
-  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-  "uk": "На головній — треди для тебе: помилки, очікування введення, непрочитані готові ходи."
- },
- {
   "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
   "uk": "Керуй запланованою роботою bb у проєктах і теках. Автоматизації виконують повторювані або одноразові завдання без ручних промптів."
  },

@@ -75,7 +75,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 新機器需要透過網路連線到此伺服器。請為它至少設定一條路由。 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | 需要較新的版本。 | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 一次性代碼，10 分鐘內有效。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | 為 bb 程式設計對話提供的常駐第二模型審閱者。 |  | `src/bb-0.51-12.json` |
 | A picture was not shown to the model | 一張圖片未顯示給模型 |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | 供代理程式存放不屬於存放庫內容的地方，例如計畫、報告以及你不想提交的草稿檔案。清空會永久移除這些檔案。對話歷史和上傳的附件單獨儲存。 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | 為你的 bb 伺服器提供一個私人網址（例如 me.getbb.app），讓你在任何瀏覽器或手機上使用 bb。專案和檔案仍保留在你的機器上。 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -575,7 +574,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | 依完整名稱（\<connection\>\_\_\<tool\>，即 bb\_mcp\_search\_tools 傳回的形式）呼叫 bb 某個 MCP 連線的工具。如果伺服器向使用者提問，bb 會將問題顯示給使用者，結果稍後會以訊息送達。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | 已呼叫 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | 正在呼叫 MCP 工具 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | 為 AI 回合和需要注意的事件提供平和、可設定的提示音。 |  | `src/bb-0.51-12.json` |
 | Can draw the sidebar navigation; configured in Appearance. | 可以繪製側邊欄導覽；在「外觀」中設定。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the sidebar thread list; configured in Appearance. | 可以取代側邊欄對話清單；在「外觀」中設定。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the thread composer; configured in Appearance. | 可以取代對話輸入框；在「外觀」中設定。 | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -1027,5 +1025,7 @@
 | Copy code login (headless) | 複製代碼登入（無介面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Copy Codex authorization URL | 複製 Codex 授權 URL |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | 複製 Codex 登入代碼 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Copy command | 複製命令 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
+| Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

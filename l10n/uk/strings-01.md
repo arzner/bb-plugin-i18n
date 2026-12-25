@@ -68,7 +68,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Нова машина має дістатися до цього сервера мережею. Налаштуй принаймні один маршрут, яким вона сюди потрапить. | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | Потрібна новіша версія. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | Одноразовий код, дійсний 10 хвилин. | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | Постійний рецензент на основі другої моделі для тредів bb із кодом. |  | `src/bb-0.51-12.json` |
 | A picture was not shown to the model | Зображення не показано моделі |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Місце, де агент може зберігати те, чому не місце в репозиторії: плани, звіти й чернеткові файли, які не хочеться комітити. Очищення назавжди видаляє ці файли. Історія розмови й вивантажені вкладення зберігаються окремо. | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Приватна вебадреса твого сервера bb, як-от me.getbb.app, щоб користуватися bb з будь-якого браузера або телефона. Твої проєкти й файли залишаються на твоїх машинах. | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -574,7 +573,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | Викликає інструмент одного з MCP-підключень bb за повною назвою (\<connection\>\_\_\<tool\>, як її повертає bb\_mcp\_search\_tools). Якщо сервер ставить користувачеві запитання, bb показує його користувачеві, а результат надійде пізніше повідомленням. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | Викликано інструмент MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | Виклик інструмента MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | Спокійні налаштовувані звуки для ходів ШІ та подій, що потребують уваги. |  | `src/bb-0.51-12.json` |
 | Can draw the sidebar navigation; configured in Appearance. | Може малювати навігацію бічної панелі; налаштовується у «Вигляді». | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the sidebar thread list; configured in Appearance. | Може замінити список тредів на бічній панелі; налаштовується у «Вигляді». | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the thread composer; configured in Appearance. | Може замінити поле введення треду; налаштовується у «Вигляді». | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -1027,5 +1025,7 @@
 | Copy Codex sign-in code | Копіювати код входу Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | Копіювати команду | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | Копіювати SHA коміту | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy CSV | Копіювати CSV | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy dev data path | Копіювати шлях до даних розробки | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

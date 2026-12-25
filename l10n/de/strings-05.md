@@ -6,19 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
-| Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
-| Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
-| Plan mode controls | Steuerung des Planmodus |  | `src/bb-0.50-11.json` |
-| Plan ready for review | Plan bereit zum Review | thread-detail (text) | `src/bb-0.50-23.json` |
-| Plan review | Plan-Review | thread-detail (label) | `src/bb-0.50-23.json` |
-| Plan usage | Nutzung im Tarif | plugin provider-acp (label) | `src/bb-0.50-36.json` |
-| Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
-| Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
-| Please retry the thread to continue. | Wiederhole den Thread, um fortzufahren. |  | `src/bb-0.52-notices.json` |
-| Please try again | Bitte versuche es erneut | index (description) | `src/bb-0.50-03.json` |
-| Please try again. | Bitte versuche es erneut. | thread-and-compose (description) | `src/bb-0.50-22.json` |
 | Please try opening the link again. | Versuche bitte, den Link erneut zu öffnen. | thread-detail (description) | `src/bb-0.50-23.json` |
 | Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.50-26.json` |
 | Plugin action failed | Plugin-Aktion fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-17.json` |
@@ -259,7 +246,6 @@
 | Pull requests | Pull Requests | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-31.json` |
 | Purple | Lila | SettingsView, plugin tasks (label, purple) | `src/bb-0.50-21.json` |
 | Push notifications | Push-Benachrichtigungen | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Push to your phone via ntfy.sh when a thread needs your attention. | Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht. |  | `src/bb-0.50-11.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
 | Pushed timeline updates | Gepushte Verlaufs-Updates |  | `src/bb-0.50-11.json` |
 | Put the numbers your team actually checks on the bb homepage. | Bring die Zahlen, die dein Team wirklich prüft, auf die bb-Startseite. | thread-detail (hook) | `src/bb-0.50-25.json` |
@@ -801,7 +787,6 @@
 | Run bb threads with Claude Code. | Führt bb-Threads mit Claude Code aus. | marketplace, plugin provider-claude-code (description, manifest.description) | `src/bb-0.50-27.json` |
 | Run bb threads with Codex. | Führt bb-Threads mit Codex aus. | marketplace, plugin provider-codex (description, manifest.description) | `src/bb-0.50-27.json` |
 | Run bb threads with Pi. | Führt bb-Threads mit Pi aus. | marketplace, plugin provider-pi (description, manifest.description) | `src/bb-0.50-27.json` |
-| Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring. | CLIProxyAPI als dauerhaften Dienst unter macOS oder Linux betreiben, mit OAuth-Konten, Anbietern, Nutzung und Agent-Anbindung. |  | `src/bb-0.50-12.json` |
 | Run details | Details des Laufs | plugin workflows (text) | `src/bb-0.50-35.json` |
 | Run durable, provider-independent agent workflows. | Führt dauerhafte, anbieterunabhängige Agent-Workflows aus. | marketplace, plugin workflows (description, manifest.description) | `src/bb-0.50-27.json` |
 | Run in PowerShell | In PowerShell ausführen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -1003,9 +988,24 @@
 | Security Guidance plugin details | Details zum Plugin Security Guidance |  | `src/bb-0.50-13.json` |
 | Security Guidance settings | Einstellungen von Security Guidance |  | `src/bb-0.50-13.json` |
 | See all | Alle ansehen |  | `src/bb-0.50-13.json` |
-| See what's taking up disk space on the bb server host, with drill-down by directory. | Zeigt, was auf dem Host des bb-Servers Speicherplatz belegt, mit Aufschlüsselung nach Verzeichnis. |  | `src/bb-0.50-13.json` |
 | See what’s taking up space | Sieh dir an, was Platz belegt | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Select | Auswählen | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.50-17.json` |
 | Select a machine | Wähle einen Rechner | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
+| Select a model. | Wähle ein Modell. | root-compose (message) | `src/bb-0.50-17.json` |
+| Select a note or HTML page. | Wähle eine Notiz oder HTML-Seite. | plugin docs (text) | `src/bb-0.50-29.json` |
+| Select a project… | Projekt auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
+| Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
+| Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Select all archived threads | Alle archivierten Threads auswählen |  | `src/bb-0.52-templates.json` |
+| Select all free | Alle kostenlosen auswählen |  | `src/bb-0.50-13.json` |
+| Select all linked threads | Alle verknüpften Threads auswählen |  | `src/bb-0.52-templates.json` |
+| Select all listed | Alle aufgeführten auswählen |  | `src/bb-0.50-13.json` |
+| Select all other instances | Alle anderen Instanzen auswählen |  | `src/bb-0.52-templates.json` |
+| Select all projects | Alle Projekte auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Select all unidentified sources | Alle nicht erkannten Quellen auswählen |  | `src/bb-0.52-templates.json` |
+| Select an environment. | Wähle eine Umgebung. | root-compose (text) | `src/bb-0.50-17.json` |
+| Select Anthropic login method: | Anmeldemethode für Anthropic wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select branch | Branch auswählen | PluginBranchPicker, plugin git (text) | `src/bb-0.50-17.json` |
+| Select elements in a Browser tab, comment on them, and add them to the prompt. | Wähle Elemente in einem Browser-Tab aus, kommentiere sie und füge sie dem Prompt hinzu. | marketplace, plugin agent-annotations (description, manifest.description) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5308 |
+| translated | 5305 |
 | kept in English on purpose | 68 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Context compacted |
-| [2](strings-02.md) | Context compaction failed | Give agents extra instructions and conte… |
-| [3](strings-03.md) | Give BB Full Disk Access in System Setti… | Only available in the bb desktop app. |
-| [4](strings-04.md) | Only failures, interruptions, and blocke… | Search prompts |
-| [5](strings-05.md) | Search results | Unarchiving... |
-| [6](strings-06.md) | Unassign me | ⚡ agent |
+| [1](strings-01.md) | % left | Context compaction interrupted |
+| [2](strings-02.md) | Context compaction skipped | Give Claude Code its Artifact tools to r… |
+| [3](strings-03.md) | Give every thread without a project its… | Only from a thread: a header whose value… |
+| [4](strings-04.md) | Only from a thread: propose it for this… | Search scope |
+| [5](strings-05.md) | Search settings | unassigned |
+| [6](strings-06.md) | Unattributed | ⚡ agent |
 
 ## Templates
 

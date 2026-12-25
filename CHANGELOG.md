@@ -31,6 +31,35 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   seal, those of a run whose directory stays or that was seen in the last
   day, an old bb-app cache) must stay as it was.
 
+## 0.12.136 (bb 0.52.0)
+
+- Third-party plugins' descriptions read as their authors wrote them, in
+  every language (#391). ru, de and zh-CN held 19 such descriptions, and
+  the six other languages three of them (Advisor, Chime, Needs
+  Attention): 81 entries in all, every copy (ru held six twice,
+  CLIProxyAPI's among them). Four are older wordings the catalog has
+  since rewritten (Handoff, Ayu, Usage Tracker, Worktree Setup): they go
+  stale with each release of the plugin. A third
+  party's copy of bb's GitHub plugin's description is one of bb's strings
+  and stays translated, as does this plugin's own description.
+- A description that a language still reads in part stays as written:
+  bb-community's authentik-login, "Sign in to bb with your authentik
+  account.", read «Войти в bb with your authentik account.» by bb's
+  template "Sign in to {name}". The server finds such descriptions in bb's
+  catalog, as it finds the plugin names, and sends them with the names
+  (`pluginNames`, cached like them); the window keeps a whole text or hint
+  that is one of them as written, where a template or the entry of the
+  text without its trailing mark would read it, however short. None that
+  is one of bb's strings is sent: a plugin described as "Sign in to Codex"
+  leaves bb's own button translated. bb's markup does not tell a third
+  party's card from one of bb's plugins; the catalog does. `bb i18n
+  translate` says so ("plugin description:").
+- The live check reads the third-party descriptions from its bb's catalog
+  and does not count them, as it does a plugin's overview, and reports a
+  dictionary entry for one as a problem. The glossaries and
+  docs/RELEASE.md say so; `src/third-party-descriptions.test.ts` keeps the
+  dropped ones out.
+
 ## 0.12.135 (bb 0.52.0)
 
 - Checked on native bb for Windows (#482): a new workflow, `Windows`,

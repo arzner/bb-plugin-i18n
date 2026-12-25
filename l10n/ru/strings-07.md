@@ -6,24 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| This browser does not expose microphone devices. | Этот браузер не предоставляет доступ к микрофонам. | SettingsView (text) | `src/wave2-11.json` |
-| This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here. | Этот браузер выполнил вход по HTTPS, поэтому не может использовать этот вход на адресе с обычным HTTP. Открой адрес HTTPS или войди здесь заново. | PairingScreen (text) | `src/bb-0.52-01.json` |
-| This build includes changes since | Эта сборка включает изменения начиная с | SettingsView (text) | `src/bb-0.50.json` |
-| This code works once. | Этот код срабатывает один раз. | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| This code works once. Revoke a device below to sign it out. | Этот код работает один раз. Отзови устройство ниже, чтобы выполнить на нём выход. | SettingsView (text) | `src/bb-0.52-01.json` |
-| This composer can't submit right now. | Это поле ввода сейчас не может отправить сообщение. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer cannot submit programmatically. | Это поле ввода не поддерживает программную отправку. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer has no pickers to set. | В этом поле ввода нет параметров для выбора. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer is no longer available. | Это поле ввода больше недоступно. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This composer is not ready to submit yet. | Это поле ввода ещё не готово к отправке. | root-compose (text) | `src/bb-0.50.json` |
-| This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
-| This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
-| This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| This computer has no private local network address | У этого компьютера нет частного адреса в локальной сети | server (message) | `src/bb-0.52-popovers.json` |
-| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
-| This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
-| This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | This device | Это устройство | SettingsSidebar, SettingsView (text, label) | `src/wave5.json` |
 | This diff was truncated for display. | Этот дифф сокращён для отображения. | plugin git (text) | `core.json` |
 | This document changed elsewhere while you were editing. | Этот документ изменили в другом месте, пока ты его редактировал. | plugin docs (text) | `src/bb-0.50-plugins.json` |
@@ -234,7 +216,6 @@
 | Top level | Верхний уровень | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Top list | Верхний список | plugin navigation (title) | `src/bb-0.50-plugins.json` |
 | Top list (built-in) | Верхний список (встроенный) |  | `src/wave5.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | На главной — треды, где нужен ты: ошибки, ожидание ввода, непрочитанные готовые ходы. |  | `core.json` |
 | Top-level order when organized by machine. | Порядок верхнего уровня при организации по машинам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Top-level order when organized by project. | Порядок верхнего уровня при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Top-level order when organized chronologically. | Порядок верхнего уровня при хронологической организации. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |

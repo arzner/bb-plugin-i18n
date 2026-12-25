@@ -236,18 +236,6 @@
   "es": "Una página"
  },
  {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "es": "Un revisor persistente con un segundo modelo para los hilos de programación de bb."
- },
- {
-  "en": "Calm, configurable sounds for AI turns and attention events.",
-  "es": "Sonidos tranquilos y configurables para los turnos de IA y los avisos de atención."
- },
- {
-  "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-  "es": "En el inicio, los hilos que te necesitan: errores, respuestas pendientes, turnos acabados sin leer."
- },
- {
   "en": "Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.",
   "es": "Gestiona el trabajo programado de bb en proyectos y carpetas. Las automatizaciones ejecutan tareas recurrentes o puntuales sin prompts manuales."
  },

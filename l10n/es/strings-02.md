@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Copy CSV | Copiar CSV | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy dev data path | Copiar ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy directory | Copiar directorio | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | Copiar todas las definiciones importables | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | Copiar contenido del archivo | FilePreview (text) | `src/bb-0.51-02.json` |
@@ -1016,5 +1014,7 @@
 | Handoff to new thread | Traspaso a un hilo nuevo | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
 | has label | con etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | ¿Tienes un código de vinculación? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Header | Encabezado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Headers | Encabezados | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

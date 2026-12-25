@@ -75,11 +75,6 @@
   "context": "routes/index.tsx"
  },
  {
-  "en": "A persistent second-model reviewer for bb coding threads.",
-  "ru": "Постоянный ревьюер на базе второй модели для тредов кодинга bb.",
-  "context": "видно в интерфейсе (замер покрытия)"
- },
- {
   "en": "Adds rich-text behavior while composing a message.",
   "ru": "Добавляет форматирование текста при наборе сообщения.",
   "context": "components/tools/PluginCapabilities.tsx"
@@ -185,11 +180,6 @@
   "context": "видно в интерфейсе (замер покрытия)"
  },
  {
-  "en": "Expand a one-liner and route it to the right project as a new thread.",
-  "ru": "Развернуть краткое описание и направить в нужный проект как новый тред.",
-  "context": "видно в интерфейсе (замер покрытия)"
- },
- {
   "en": "Focus chat pane 1",
   "ru": "Фокус на области чата 1",
   "context": "видно в интерфейсе (замер покрытия)"
@@ -277,11 +267,6 @@
  {
   "en": "Htop",
   "ru": "Htop",
-  "context": "видно в интерфейсе (замер покрытия)"
- },
- {
-  "en": "Independent expert help and phase-bounded perspective synthesis for bb agents.",
-  "ru": "Независимая экспертная помощь и синтез перспектив по фазам для агентов bb.",
   "context": "видно в интерфейсе (замер покрытия)"
  },
  {
@@ -473,11 +458,6 @@
   "en": "Singleton context-management group has no message",
   "ru": "В синглтон-группе управления контекстом нет сообщения",
   "context": "completed-turn-grouping.ts"
- },
- {
-  "en": "Smart skill index compaction — usage-ranked, budget-capped skill lists.",
-  "ru": "Умное сжатие индекса навыков — списки навыков с ранжированием по частоте использования и ограничением бюджета.",
-  "context": "видно в интерфейсе (замер покрытия)"
  },
  {
   "en": "The access tokens that keep you signed in to GitHub, and your bb sign-in sessions. A session record includes the IP address and the browser user agent that created it.",

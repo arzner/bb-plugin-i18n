@@ -29,7 +29,7 @@ import {
   type LanguagePreference,
   type Locale,
 } from "./locale.js";
-import { compilePluginNames, parsePluginNames, type PluginNameEntry } from "./plugin-names.js";
+import { compilePluginNames, parsePluginDescriptions, parsePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { SettingsSearch } from "./settings-search-ui.js";
 import { Translator, type TranslatorStats } from "./translator.js";
 import { overridesFor, parseUserDictionary, type ParsedUserDictionary } from "./user-dictionary.js";
@@ -47,6 +47,8 @@ const RPC_BASE = "/api/v1/plugins/i18n/rpc";
  * so a new window keeps them English from the first pass.
  */
 const PLUGIN_NAMES_KEY = "bb-plugin-i18n:plugin-names";
+/** The same for the descriptions of third-party plugins kept as written (#391). */
+const PLUGIN_DESCRIPTIONS_KEY = "bb-plugin-i18n:plugin-descriptions";
 
 let mounted = false;
 let translator: Translator | null = null;
@@ -68,6 +70,7 @@ let userDictionary: ParsedUserDictionary = parseUserDictionary("");
 /** The discovered plugin names as JSON, to tell a change from a repeat. */
 let pluginNamesText = "";
 let pluginNames: readonly PluginNameEntry[] = [];
+let pluginDescriptions: readonly string[] = [];
 /** Plugin name reads started, and the newest one applied: older answers are dropped. */
 let pluginNameReads = 0;
 let pluginNamesApplied = 0;
@@ -191,7 +194,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
     const overrides = overridesFor(userDictionary.overrides, locale);
     // One list for the page and the window title: a third-party plugin's
     // name stays English on its page and in the title of that page.
-    const names = compilePluginNames(pluginNames, overrides);
+    const names = compilePluginNames(pluginNames, overrides, pluginDescriptions);
     translator = new Translator({
       dictionary,
       templates: patternsFor(locale),
@@ -373,43 +376,47 @@ export async function refreshStatus(): Promise<void> {
   }
 }
 
-function readCachedPluginNames(): string {
+function readCached(key: string): string {
   try {
-    return window.localStorage.getItem(PLUGIN_NAMES_KEY) ?? "";
+    return window.localStorage.getItem(key) ?? "";
   } catch {
     return "";
   }
 }
 
-function cachePluginNames(text: string): void {
+function cacheList(key: string, text: string): void {
   try {
-    if (text === "[]") window.localStorage.removeItem(PLUGIN_NAMES_KEY);
-    else window.localStorage.setItem(PLUGIN_NAMES_KEY, text);
+    if (text === "[]") window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, text);
   } catch {
     // Without localStorage a new window waits for the server's answer.
   }
 }
 
-/** The names from a JSON text (the cache, or the server's answer). */
-function parsePluginNamesText(text: string): readonly PluginNameEntry[] {
+/** A list from a JSON text (the cache, or the server's answer), checked by `parse`. */
+function parseListText<T>(text: string, parse: (value: unknown) => T[]): readonly T[] {
   if (text.length === 0) return [];
   try {
-    return parsePluginNames(JSON.parse(text));
+    return parse(JSON.parse(text));
   } catch {
     return [];
   }
 }
 
 /**
- * Takes the server's list of plugin names. A list that differs rebuilds the
- * translator in place, like a change of the user dictionary.
+ * Takes the server's lists of plugin names and descriptions. Lists that
+ * differ rebuild the translator in place, like a change of the user
+ * dictionary.
  */
-function applyPluginNames(names: readonly PluginNameEntry[]): void {
-  const text = JSON.stringify(names);
-  if (text === pluginNamesText) return;
-  pluginNamesText = text;
+function applyPluginNames(names: readonly PluginNameEntry[], descriptions: readonly string[]): void {
+  const namesText = JSON.stringify(names);
+  const descriptionsText = JSON.stringify(descriptions);
+  if (namesText === pluginNamesText && descriptionsText === JSON.stringify(pluginDescriptions)) return;
+  pluginNamesText = namesText;
   pluginNames = names;
-  cachePluginNames(text);
+  pluginDescriptions = descriptions;
+  cacheList(PLUGIN_NAMES_KEY, namesText);
+  cacheList(PLUGIN_DESCRIPTIONS_KEY, descriptionsText);
   if (mounted && activeLocale !== null) switchTo(activeLocale, true, true);
 }
 
@@ -420,10 +427,10 @@ function applyPluginNames(names: readonly PluginNameEntry[]): void {
  */
 export async function refreshPluginNames(): Promise<void> {
   const read = ++pluginNameReads;
-  const result = await callRpc<{ names: unknown }>("pluginNames", null);
+  const result = await callRpc<{ names: unknown; descriptions?: unknown }>("pluginNames", null);
   if (result === null || read < pluginNamesApplied) return;
   pluginNamesApplied = read;
-  applyPluginNames(parsePluginNames(result.names));
+  applyPluginNames(parsePluginNames(result.names), parsePluginDescriptions(result.descriptions));
 }
 
 /** Another window or tab may have saved meanwhile. */
@@ -443,7 +450,8 @@ export function mount(): () => void {
     userDictionary = parseUserDictionary(cached);
   }
   if (pluginNamesText.length === 0) {
-    pluginNames = parsePluginNamesText(readCachedPluginNames());
+    pluginNames = parseListText(readCached(PLUGIN_NAMES_KEY), parsePluginNames);
+    pluginDescriptions = parseListText(readCached(PLUGIN_DESCRIPTIONS_KEY), parsePluginDescriptions);
     pluginNamesText = JSON.stringify(pluginNames);
   }
 

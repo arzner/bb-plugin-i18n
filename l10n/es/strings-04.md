@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Open in | Abrir en | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | Abrir en el navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
 | Open in Docs | Abrir en «Documentos» | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | Abrir en el editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | Abrir en un navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
@@ -1010,5 +1008,7 @@
 | Select Existing worktree to load worktrees. | Elige Worktree existente para cargar los worktrees. | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
 | Select model | Elegir modelo | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | Select OpenAI Codex login method: | Elige el método de inicio de sesión de OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select the next higher supported reasoning effort, wrapping after the highest. | Elige el siguiente esfuerzo de razonamiento admitido más alto, volviendo al principio tras el más alto. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select the next lower supported reasoning effort, wrapping before the lowest. | Elige el siguiente esfuerzo de razonamiento admitido más bajo, volviendo al final tras el más bajo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

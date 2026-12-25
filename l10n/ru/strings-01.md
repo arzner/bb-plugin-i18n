@@ -84,7 +84,6 @@
 | A bb mcp-gateway command run in this thread asks. | Просит команда bb mcp-gateway, запущенная в этом треде. |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | Изменённый адрес сервиса нужно проверить, прежде чем сохранять. |  | `src/pi-gateways.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Короткое имя или ID подключения из \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Тёмная палитра семейства Monokai для bb: один смысл на оттенок, единая шкала текста и подходящий терминал. |  | `core.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Среда агента для bb на основе pi-durable: агент работает внутри сервера bb, без своей машины. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Заголовок, отправляемый с каждым запросом, в виде "Name: value". Повтори для нескольких. Для токена лучше --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | a kanban board | канбан-доска<br>*not used: sentence fragment* | thread-detail (noun) | `core.json` |
@@ -98,7 +97,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Новая машина должна достучаться до этого сервера по сети. Настрой хотя бы один маршрут к нему. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | A newer version is required. | Нужна более новая версия. | root-compose (text) | `src/bb-0.50.json` |
 | A one-time code, valid for 10 minutes. | Одноразовый код, действует 10 минут. | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | Постоянный ревьюер на базе второй модели для тредов кодинга bb. |  | `src/wave3.json` |
 | A persistent telemetry opt-out is available in settings. | В настройках доступно постоянное отключение телеметрии. |  | `src/wave6.json` |
 | A picture was not shown to the model | Изображение не показано модели |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Место, где агент хранит то, чему не место в репозитории: планы, отчёты и черновые файлы, которые не нужно коммитить. Очистка удаляет эти файлы навсегда. История разговора и загруженные вложения хранятся отдельно. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -738,7 +736,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | Вызывает инструмент одного из MCP-подключений bb по полному имени (\<connection\>\_\_\<tool\>, как его возвращает bb\_mcp\_search\_tools). Если сервер задаёт пользователю вопрос, bb показывает его пользователю, а результат придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | Вызван инструмент MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | Вызов инструмента MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | Спокойные настраиваемые звуки для ходов агента и событий, требующих внимания. |  | `core.json` |
 | Can draw the sidebar navigation; configured in Appearance. | Может рисовать навигацию в боковой панели; настраивается во «Внешнем виде». | ToolsView (text) | `src/bb-0.50-plugins.json` |
 | Can replace the sidebar thread list; configured in Appearance. | Может заменять список тредов боковой панели; настраивается во «Внешнем виде». | ToolsView (text) | `src/wave2-07.json` |
 | Can replace the thread composer; configured in Appearance. | Может заменять поле ввода треда; настраивается во «Внешнем виде». | ToolsView (text) | `src/bb-0.50-plugins.json` |
@@ -913,7 +910,6 @@
 | Choose how code blocks and directives are rendered in Markdown. | Выбери, как отображаются блоки кода и директивы в Markdown. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | Choose how your devices reach this bb server. | Выбери, как твои устройства подключаются к этому серверу bb. |  | `src/wave5.json` |
 | Choose individual Macs below. | Выбери отдельные Mac ниже. | plugin keep-awake (description) | `src/bb-0.50-plugins.json` |
-| Choose local fonts and tune typography independently of your BB theme. | Выбирает локальные шрифты и настраивает типографику независимо от темы BB. |  | `core.json` |
 | Choose local Git repos used in the last 30 days. | Выбери локальные Git-репозитории, которые использовались за последние 30 дней. | OnboardingFirstRun (description) | `src/bb-0.50.json` |
 | Choose models | Выбрать модели |  | `src/pi-gateways.json` |
 | Choose one of the offered options. | Выбери один из предложенных вариантов. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
@@ -1022,5 +1018,9 @@
 | Clear shortcut for Focus previous chat pane | Очистить горячую клавишу для «Фокус на предыдущей области чата» |  | `src/wave2-05.json` |
 | Clear shortcut for New panel tab | Очистить горячую клавишу для «Новая вкладка панели» |  | `src/wave2-05.json` |
 | Clear shortcut for New thread | Очистить горячую клавишу для «Новый тред» |  | `src/wave2-05.json` |
+| Clear shortcut for New window | Очистить горячую клавишу для «Новое окно» |  | `src/wave2-05.json` |
+| Clear shortcut for Next thread | Очистить горячую клавишу для «Следующий тред» |  | `src/wave2-05.json` |
+| Clear shortcut for Open in preferred app | Очистить горячую клавишу для «Открыть в предпочитаемом приложении» |  | `src/wave2-05.json` |
+| Clear shortcut for Open server settings | Очистить горячую клавишу для «Открыть настройки сервера» |  | `src/wave2-05.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

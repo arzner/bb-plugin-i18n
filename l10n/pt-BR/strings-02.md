@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Copy command | Copiar comando | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
-| Copy commit SHA | Copiar SHA do commit | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy CSV | Copiar CSV | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy dev data path | Copiar caminho dos dados de dev | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy directory | Copiar diretório | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
@@ -1015,5 +1013,8 @@
 | Haiku 7 day | Haiku 7 dias | plugin account-pool (haiku) | `src/bb-0.52-04.json` |
 | Hand off to a new thread | Transferir para uma nova conversa | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | Transferir para nova conversa | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
+| Handoff to new thread | Transferir para nova conversa | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
+| Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

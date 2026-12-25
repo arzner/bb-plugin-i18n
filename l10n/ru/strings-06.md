@@ -6,21 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Save variables | Сохранить переменные | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
-| Saved | Сохранено | plugin concurrency-limit, plugin keep-awake (text) | `src/bb-0.50-plugins.json` |
-| Saved as | Сохранится как |  | `src/pi-gateways.json` |
-| Saved drafts, browser annotations, and live browser previews | Сохранённые черновики, аннотации браузера и живые превью в браузере | SettingsView (headline) | `src/wave5.json` |
-| Saved prompt | Сохранённый промпт | plugin automations (aria-label) | `src/batch2.json` |
-| Saved secret · enter to replace | Секрет сохранён · введи, чтобы заменить | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
-| Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
-| Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
-| Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
-| Saving the filesystem before terminating compute. | Сохранение файловой системы перед остановкой вычислительного ресурса. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Saving… | Сохранение… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `core.json` |
-| Sawyer Hood | *kept in English on purpose* |  | `src/wave2-01.json` |
-| Sawyer’s Hermes | *kept in English on purpose* |  | `src/wave2-10.json` |
-| Sawyer’s MacBook Air | *kept in English on purpose* |  | `src/wave2-10.json` |
-| Sawyer’s MacBook Pro | *kept in English on purpose* |  | `src/wave2-10.json` |
 | Scan | Сканировать | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan again | Сканировать снова | OnboardingFirstRun (text) | `src/bb-0.50.json` |
 | Scan all | Сканировать все | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -150,7 +135,6 @@
 | Security Guidance plugin details | Сведения о плагине Security Guidance |  | `src/wave2-02.json` |
 | Security Guidance settings | Настройки рекомендаций по безопасности |  | `src/wave6.json` |
 | See all | Смотреть все |  | `src/batch4.json` |
-| See what's taking up disk space on the bb server host, with drill-down by directory. | Показывает, что занимает место на диске хоста сервера bb, с разбором по каталогам. |  | `core.json` |
 | See what’s taking up space | Посмотри, что занимает место | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | segment.rawThreadId !== null ? ( | *same as English* |  | `src/wave2-12.json` |
 | Select | Выбрать | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.50.json` |
@@ -511,7 +495,6 @@
 | Skipped until a newer version | Пропущено до более новой версии | SettingsView (text) | `src/bb-0.50.json` |
 | slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | списки слэш-команд и навыков приходят из кэша вместо ожидания машины для каждого нового треда. |  | `src/wave5.json` |
 | slot.isMe \&\& slot.isFocused, ); return ( | *same as English* |  | `src/wave2-12.json` |
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | Умное сжатие индекса навыков — списки навыков с ранжированием по частоте использования и ограничением бюджета. |  | `src/wave3.json` |
 | Snappier UI: | Более отзывчивый интерфейс: |  | `src/wave5.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Делать снимок и останавливать простаивающую песочницу через это время. 0 — не останавливать до 24-часового лимита песочниц Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.50-plugins.json` |
 | Snapshotting the filesystem… | Создание снимка файловой системы… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -969,7 +952,6 @@
 | The thread title at the top of a thread. | Название треда в его верхней части. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | The thread to switch it for | Тред, для которого переключить | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The thread's name, renamed in place. | Название треда, переименование на месте. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| The three ayu themes — Light, Dark, Mirage — with a palette explorer panel and a \`bb ayu\` colour lookup. | Три темы ayu — Light, Dark и Mirage — с панелью обзора палитры и поиском цвета через \`bb ayu\`. |  | `core.json` |
 | The timeline stays at the bottom: | Лента остаётся внизу: |  | `src/wave5.json` |
 | The token id half of a Modal API token (modal token new writes one to \~/.modal.toml). | ID — половина API-токена Modal (modal token new записывает его в \~/.modal.toml). | plugin environment-modal-sandbox (description) | `src/bb-0.50-plugins.json` |
 | The token secret half of the same Modal API token. | Секрет — вторая половина того же API-токена Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.50-plugins.json` |
@@ -1011,5 +993,23 @@
 | This becomes your bb’s permanent URL. Lowercase letters, numbers, and dashes. | Это станет постоянным URL твоего bb. Только строчные буквы, цифры и дефисы. |  | `src/wave2-11.json` |
 | This browser | Этот браузер | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | This browser can't use a mic. | Этот браузер не может использовать микрофон. | MicrophonePreferences (text) | `src/bb-0.50.json` |
+| This browser does not expose microphone devices. | Этот браузер не предоставляет доступ к микрофонам. | SettingsView (text) | `src/wave2-11.json` |
+| This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here. | Этот браузер выполнил вход по HTTPS, поэтому не может использовать этот вход на адресе с обычным HTTP. Открой адрес HTTPS или войди здесь заново. | PairingScreen (text) | `src/bb-0.52-01.json` |
+| This build includes changes since | Эта сборка включает изменения начиная с | SettingsView (text) | `src/bb-0.50.json` |
+| This code works once. | Этот код срабатывает один раз. | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| This code works once. Revoke a device below to sign it out. | Этот код работает один раз. Отзови устройство ниже, чтобы выполнить на нём выход. | SettingsView (text) | `src/bb-0.52-01.json` |
+| This composer can't submit right now. | Это поле ввода сейчас не может отправить сообщение. | plugin-frontend (text) | `src/bb-0.50.json` |
+| This composer cannot submit programmatically. | Это поле ввода не поддерживает программную отправку. | plugin-frontend (text) | `src/bb-0.50.json` |
+| This composer has no pickers to set. | В этом поле ввода нет параметров для выбора. | plugin-frontend (text) | `src/bb-0.50.json` |
+| This composer is no longer available. | Это поле ввода больше недоступно. | plugin-frontend (text) | `src/bb-0.50.json` |
+| This composer is not ready to submit yet. | Это поле ввода ещё не готово к отправке. | root-compose (text) | `src/bb-0.50.json` |
+| This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
+| This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
+| This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| This computer has no private local network address | У этого компьютера нет частного адреса в локальной сети | server (message) | `src/bb-0.52-popovers.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
+| This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
+| This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

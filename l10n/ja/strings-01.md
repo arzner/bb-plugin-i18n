@@ -74,7 +74,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 新しいマシンはネットワーク経由でこのサーバーに到達する必要があります。到達するためのルートを少なくとも1つ設定してください。 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | より新しいバージョンが必要です。 | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 1回限りのコードで、10分間有効です。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | bb のコーディングスレッドを常駐の別モデルがレビューします。 |  | `src/bb-0.51-11.json` |
 | A picture was not shown to the model | 画像はモデルに表示されませんでした |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | リポジトリに入れないもの（プラン、レポート、コミットしたくない作業用ファイルなど）をエージェントが置いておく場所です。クリアすると、これらのファイルは完全に削除されます。会話の履歴とアップロードした添付ファイルは別に保存されています。 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | bb サーバー用のプライベートな Web アドレス（me.getbb.app など）で、どのブラウザーやスマートフォンからでも bb を使えます。プロジェクトとファイルはマシンに残ります。 | plugin connect (text) | `src/bb-0.52-03.json` |
@@ -574,7 +573,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | bb の MCP 接続のツールを完全な名前（\<connection\>\_\_\<tool\>、bb\_mcp\_search\_tools が返す形式）で呼び出します。サーバーがユーザーに質問した場合、bb がそれをユーザーに表示し、結果は後でメッセージとして届きます。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | MCP ツールを呼び出しました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | MCP ツールを呼び出し中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | AI のターンや対応が必要なイベントを、落ち着いた設定可能なサウンドで知らせます。 |  | `src/bb-0.51-11.json` |
 | Can draw the sidebar navigation; configured in Appearance. | サイドバーのナビゲーションを描画できます。「外観」で設定します。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the sidebar thread list; configured in Appearance. | サイドバーのスレッド一覧を置き換えられます。「外観」で設定します。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the thread composer; configured in Appearance. | スレッドの入力欄を置き換えられます。「外観」で設定します。 | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -1026,5 +1024,7 @@
 | Context clear interrupted | コンテキストのクリアが中断されました |  | `src/bb-0.52-04.json` |
 | Context cleared | コンテキストをクリアしました |  | `src/bb-0.52-04.json` |
 | Context compacted | コンテキストを圧縮しました |  | `src/bb-0.52-04.json` |
+| Context compaction failed | コンテキストの圧縮に失敗しました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
+| Context compaction interrupted | コンテキストの圧縮が中断されました | plugin provider-acp, plugin provider-pi (message) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

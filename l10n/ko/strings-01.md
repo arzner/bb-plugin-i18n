@@ -69,7 +69,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 새 머신은 네트워크를 통해 이 서버에 접속할 수 있어야 합니다. 머신이 접속할 경로를 하나 이상 설정하세요. | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | 더 새로운 버전이 필요합니다. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 10분 동안 유효한 일회용 코드입니다. | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | bb 코딩 스레드를 위한 상주형 두 번째 모델 검토자입니다. |  | `src/bb-0.51-12.json` |
 | A picture was not shown to the model | 이미지가 모델에 표시되지 않음 |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | 계획, 보고서, 커밋하고 싶지 않은 임시 파일처럼 리포지토리에 넣지 않을 것들을 에이전트가 보관하는 곳입니다. 지우면 해당 파일이 영구적으로 삭제됩니다. 대화 기록과 업로드한 첨부 파일은 별도로 보관됩니다. | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | 어떤 브라우저나 휴대폰에서든 bb를 사용할 수 있는 bb 서버용 비공개 웹 주소(예: me.getbb.app)입니다. 프로젝트와 파일은 머신에 그대로 남습니다. | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -570,7 +569,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | bb의 MCP 연결에 있는 도구를 전체 이름(\<connection\>\_\_\<tool\>, bb\_mcp\_search\_tools가 반환하는 형식)으로 호출합니다. 서버가 사용자에게 질문하면 bb가 사용자에게 질문을 표시하며, 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | MCP 도구 호출함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | MCP 도구 호출 중 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | AI 턴과 확인이 필요한 이벤트를 위한 차분하고 설정 가능한 소리입니다. |  | `src/bb-0.51-12.json` |
 | Can draw the sidebar navigation; configured in Appearance. | 사이드바 탐색을 그릴 수 있습니다. 모양에서 설정합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the sidebar thread list; configured in Appearance. | 사이드바 스레드 목록을 대체할 수 있습니다. 모양에서 설정합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the thread composer; configured in Appearance. | 스레드 입력창을 대체할 수 있습니다. 모양에서 설정합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -1021,5 +1019,7 @@
 | Copy code login (headless) | 코드 복사 로그인(헤드리스) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Copy Codex authorization URL | Codex 인증 URL 복사 |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Codex 로그인 코드 복사 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Copy command | 명령 복사 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
+| Copy commit SHA | 커밋 SHA 복사 | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

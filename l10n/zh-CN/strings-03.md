@@ -6,13 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to copy file contents | 无法复制文件内容 | FilePreview (errorMessage) | `src/bb-0.51-05.json` |
-| Failed to copy file name | 无法复制文件名 | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.51-05.json` |
-| Failed to copy file path | 无法复制文件路径 | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.51-05.json` |
-| Failed to copy marketplace link. | 无法复制插件市场链接。 | ToolsView (errorMessage) | `src/bb-0.51-14.json` |
-| Failed to copy message link | 无法复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Failed to copy path. | 无法复制路径。 | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.51-14.json` |
-| Failed to copy selection | 无法复制所选内容 | ThreadTerminalView (errorMessage) | `src/bb-0.51-14.json` |
 | Failed to copy thread link | 无法复制对话链接 | index (text) | `src/bb-0.51-06.json` |
 | Failed to copy value | 无法复制值 | plugin git, thread-detail (errorMessage) | `src/bb-0.51-09.json` |
 | Failed to create | 创建失败 |  | `core.json` |
@@ -584,7 +577,6 @@
 | Included with BB | 随 BB 提供 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Included with BB; disable this plugin instead. | 随 BB 提供；请改为停用此插件。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Incompatible | 不兼容 | ToolsView (label) | `src/bb-0.51-06.json` |
-| Independent expert help and phase-bounded perspective synthesis for bb agents. | 为 bb 智能体提供独立的专家帮助和按阶段划分的视角综合。 |  | `src/bb-0.51-02.json` |
 | Indigo | 靛蓝 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Info | 信息 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Infra › CI | *same as English* |  | `src/bb-0.51-02.json` |
@@ -754,7 +746,6 @@
 | Keeping and deleting data | 保留和删除数据 |  | `src/bb-0.51-02.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | 在 bb 运行期间使所选的 macOS 和 Windows 主机保持唤醒。 | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-07.json` |
 | Keeps selected macOS hosts awake while bb is running. | 在 bb 运行期间使所选的 macOS 主机保持唤醒。 |  | `src/bb-0.51-02.json` |
-| Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window. | 根据你设置的上限（而不是提供商的完整窗口）跟踪上下文，让对话保持在最佳区间。 |  | `src/bb-0.51-02.json` |
 | Kept because a program is still running in this folder | 已保留，因为此文件夹中仍有程序在运行 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | 已保留，因为这台机器上的 BB 还无法检查运行中的程序；请更新这台机器上的 BB | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Key | 密钥 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
@@ -1017,5 +1008,14 @@
 | Machine: No machines | 机器：没有机器 |  | `core.json` |
 | Machines | 机器 | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.51-07.json` |
 | Machines and apps use this address to reach the server on | 机器和应用通过此地址访问服务器，所在机器： | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Machines and configuration | 机器与配置 |  | `src/bb-0.51-03.json` |
+| Machines cannot reach this bb yet | 机器还无法访问此 bb | root-compose (text, title) | `src/bb-0.51-08.json` |
+| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接，失效时切换到下一条。启用后可以添加本地网络路由。在每台机器下次连接时生效。 |  | `src/bb-0.51-12.json` |
+| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | 机器会获取“设置 → 机器”中的每条路由（例如 bb connect、Tailscale、本地网络或你自己的地址），并按你设定的顺序通过第一条有响应的路由连接。新增“设置 → 设备”，可在其中登录其他浏览器、手机和电脑，并要求登录（本地网络路由需要此项）。关闭此项也会关闭“要求登录”。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| Machines offline | 机器离线 | sidebar-update-preferences (text) | `src/bb-0.51-06.json` |
+| macOS or Linux | macOS 或 Linux | AddMachineDialog (label) | `src/bb-0.51-05.json` |
+| Main | 主要 | plugin-frontend (aria-label) | `src/bb-0.51-08.json` |
+| Make bb yours | 打造属于你的 bb | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
+| Make default | 设为默认 | plugin bb-harness (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

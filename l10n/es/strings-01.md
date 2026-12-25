@@ -68,7 +68,6 @@
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Una máquina nueva tiene que llegar a este servidor por la red. Configura al menos una ruta para que llegue. | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | Se requiere una versión más reciente. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | Un código de un solo uso, válido durante 10 minutos. | SettingsView (description) | `src/bb-0.52-01.json` |
-| A persistent second-model reviewer for bb coding threads. | Un revisor persistente con un segundo modelo para los hilos de programación de bb. |  | `src/bb-0.51-12.json` |
 | A picture was not shown to the model | Una imagen no se mostró al modelo |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Un lugar para que tu agente guarde lo que no pertenece al repo, como planes, informes y archivos temporales que no quieres incluir en un commit. Al vaciarlo, esos archivos se eliminan para siempre. El historial de la conversación y los adjuntos subidos se guardan por separado. | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Una dirección web privada para tu servidor de bb, como me.getbb.app, para usar bb desde cualquier navegador o tu teléfono. Tus proyectos y archivos se quedan en tus máquinas. | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -574,7 +573,6 @@
 | Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | Llama a una herramienta de una de las conexiones MCP de bb por su nombre completo (\<connection\>\_\_\<tool\>, tal como lo devuelve bb\_mcp\_search\_tools). Si el servidor le hace una pregunta al usuario, bb se la muestra y el resultado llega más tarde como un mensaje. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | Herramienta MCP llamada | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | Llamando a una herramienta MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Calm, configurable sounds for AI turns and attention events. | Sonidos tranquilos y configurables para los turnos de IA y los avisos de atención. |  | `src/bb-0.51-12.json` |
 | Can draw the sidebar navigation; configured in Appearance. | Puede dibujar la navegación de la barra lateral; se configura en Apariencia. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the sidebar thread list; configured in Appearance. | Puede reemplazar la lista de hilos de la barra lateral; se configura en Apariencia. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can replace the thread composer; configured in Appearance. | Puede reemplazar el cuadro de mensaje del hilo; se configura en Apariencia. | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -1027,5 +1025,7 @@
 | Copy Codex sign-in code | Copiar el código de inicio de sesión de Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | Copiar comando | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | Copiar SHA del commit | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy CSV | Copiar CSV | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy dev data path | Copiar ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Search results | 検索結果 | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
-| Search scope | 検索範囲 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Search settings | 設定を検索 | SettingsSidebar, app-command-metadata (aria-label, text) | `src/bb-0.51-05.json` |
 | Search shortcuts | ショートカットを検索 | SettingsView (placeholder) | `src/bb-0.51-05.json` |
 | Search skills | スキルを検索 | plugin skills (searchPlaceholder) | `src/bb-0.51-05.json` |
@@ -941,7 +939,6 @@
 | Tools | ツール | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | 最上位 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Top list | トップリスト | plugin navigation (title) | `src/bb-0.51-09.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | 対応が必要なスレッドをホームに表示します：エラー、入力待ち、未読の完了したターン。 |  | `src/bb-0.51-11.json` |
 | Top-level order when organized by machine. | マシン別に整理するときの最上位の順序。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Top-level order when organized by project. | プロジェクト別に整理するときの最上位の順序。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Top-level order when organized chronologically. | 時系列で整理するときの最上位の順序。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -1014,5 +1011,8 @@
 | Unarchive the thread first. | 先にスレッドのアーカイブを解除してください。 | index (body) | `src/bb-0.51-06.json` |
 | Unarchive thread | スレッドのアーカイブを解除 | thread-unarchive-button (aria-label) | `src/bb-0.51-06.json` |
 | Unarchiving... | アーカイブを解除中… | thread-detail (pendingLabel) | `src/bb-0.51-06.json` |
+| Unassign me | 自分の割り当てを解除 | plugin github (text) | `src/bb-0.51-09.json` |
+| Unassigned | 未割り当て | SettingsView (text) | `src/bb-0.51-06.json` |
+| unassigned | 割り当て解除 |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

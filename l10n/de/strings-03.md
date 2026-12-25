@@ -6,13 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
-| Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
-| Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden |  | `src/bb-0.50-16.json` |
-| Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to archive some threads | Einige Threads konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to archive thread | Thread konnte nicht archiviert werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to archive thread and children | Thread und Unterelemente konnten nicht archiviert werden |  | `src/bb-0.50-08.json` |
 | Failed to archive thread and children. | Thread und Unter-Threads konnten nicht archiviert werden. |  | `src/bb-0.50-08.json` |
@@ -617,7 +610,6 @@
 | Included with BB | In BB enthalten | ToolsView (text) | `src/bb-0.50-25.json` |
 | Included with BB; disable this plugin instead. | In BB enthalten; deaktiviere stattdessen dieses Plugin. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Incompatible | Inkompatibel | ToolsView (label) | `src/bb-0.50-03.json` |
-| Independent expert help and phase-bounded perspective synthesis for bb agents. | Unabhängige Expertenhilfe und phasenweise Synthese von Perspektiven für bb-Agents. |  | `src/bb-0.50-09.json` |
 | Indigo | *same as English* | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.50-05.json` |
 | Infra › CI | *same as English* |  | `src/bb-0.50-09.json` |
@@ -790,7 +782,6 @@
 | Keeping and deleting data | Daten aufbewahren und löschen |  | `src/bb-0.50-09.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Hält ausgewählte macOS- und Windows-Hosts wach, solange bb läuft. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.50-27.json` |
 | Keeps selected macOS hosts awake while bb is running. | Hält ausgewählte macOS-Hosts wach, solange bb läuft. |  | `src/bb-0.50-09.json` |
-| Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window. | Hält Threads im grünen Bereich, indem der Kontext gegen ein von dir gesetztes Limit statt gegen das volle Fenster des Anbieters gemessen wird. |  | `src/bb-0.50-09.json` |
 | Kept because a program is still running in this folder | Behalten, weil in diesem Ordner noch ein Programm läuft | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Behalten, weil BB auf diesem Rechner noch nicht nach laufenden Programmen suchen kann; aktualisiere BB auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Key | Schlüssel | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
@@ -1016,5 +1007,14 @@
 | Local host daemon is unavailable. | Der lokale Host-Daemon ist nicht verfügbar. | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Local network | Lokales Netzwerk | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Lokale UTF-8-Datei mit dem vollständigen vorgeschlagenen Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
+| Login session was not found. Start again. | Anmeldesitzung nicht gefunden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
+| Looked for MCP servers to import | Nach importierbaren MCP-Servern gesucht | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
+| Looking for git repos you've touched recently… | Suche nach Git-Repos, an denen du kürzlich gearbeitet hast… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Looking for MCP servers to import | Suche nach importierbaren MCP-Servern | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
+| Looking for servers… | Suche nach Servern… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Low | Niedrig | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `src/bb-0.50-17.json` |
+| Lower agent CPU priority | Niedrigere CPU-Priorität für Agents |  | `src/bb-0.50-20.json` |
+| Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Weniger CPU, schnellerer Start und stabilere Runden – dazu bb harness, MCP-Verbindungen, Geräteanmeldung und Sammelantwort | SettingsView (headline) | `src/bb-0.52-01.json` |
+| Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Kleinere Zahlen kommen in der Failover-Reihenfolge zuerst. Bei Gleichstand gilt die Reihenfolge, in der die Konten hinzugefügt wurden. Bestehende Unterhaltungen bleiben angeheftet. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

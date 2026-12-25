@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Update project path | Actualizar ruta del proyecto | ProjectPathDialog (text) | `src/bb-0.51-07.json` |
-| Update retry failed | Falló el reintento de actualización | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update the bb app | Actualizar la app de bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Actualiza la app de escritorio de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | Actualiza la app móvil de BB para abrir enlaces de apps. | index (text) | `src/bb-0.51-07.json` |
 | Update this app to reconnect | Actualiza esta app para reconectar | SettingsView (text) | `src/bb-0.51-07.json` |

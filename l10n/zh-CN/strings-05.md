@@ -6,19 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 插件以完全受信任的代码运行，可以访问你的计算机。请只从你信任的来源安装。 | plugin-ui (text) | `src/bb-0.51-08.json` |
-| Plugins that ship with bb. | bb 自带的插件。 | marketplace (description) | `src/bb-0.51-07.json` |
-| Plugins → connect | 插件 → connect |  | `src/bb-0.51-03.json` |
-| Point localhost links at this host. | 将 localhost 链接指向此主机。 |  | `src/bb-0.51-03.json` |
-| Port | 端口 | plugin connect (placeholder) | `src/bb-0.51-03.json` |
-| Port module to TS | 将模块移植到 TS |  | `src/bb-0.51-03.json` |
-| Port must be an integer between 1 and 65535 | 端口必须是 1 到 65535 之间的整数 | plugin connect (text) | `src/bb-0.51-03.json` |
-| Port the settings panel | 移植设置面板 |  | `src/bb-0.51-03.json` |
-| Port to share | 要共享的端口 | plugin connect (aria-label) | `src/bb-0.51-03.json` |
-| Post front matter is not closed | 文章的 front matter 未闭合 |  | `src/bb-0.51-03.json` |
-| Post must start with --- front matter | 文章必须以 --- front matter 开头 |  | `src/bb-0.51-03.json` |
-| Posting… | 正在发布… | plugin github (text) | `src/bb-0.51-09.json` |
-| PR review | PR 审阅 | plugin skills (label) | `src/bb-0.51-14.json` |
 | PR unavailable | PR 不可用 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | 优先使用低于此配额比例的账号。高于此比例的账号在提供商接受时仍会继续使用。 |  | `src/bb-0.51-03.json` |
 | Preferences and drafts | 偏好设置和草稿 |  | `src/bb-0.51-03.json` |
@@ -194,7 +181,6 @@
 | Pull requests | Pull Request | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.51-09.json` |
 | Purple | 紫色 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-12.json` |
 | Push notifications | 推送通知 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Push to your phone via ntfy.sh when a thread needs your attention. | 当对话需要你关注时，通过 ntfy.sh 推送到你的手机。 |  | `src/bb-0.51-03.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | 已推送防护代码和一个追问，正在重新运行测试套件。 |  | `src/bb-0.51-03.json` |
 | Pushed timeline updates | 推送的时间线更新 |  | `src/bb-0.51-03.json` |
 | Put the numbers your team actually checks on the bb homepage. | 把团队真正关注的数据放到 bb 主页上。 | thread-detail (hook) | `src/bb-0.51-14.json` |
@@ -734,7 +720,6 @@
 | Run bb threads with Claude Code. | 使用 Claude Code 运行 bb 对话。 | marketplace, plugin provider-claude-code (description, manifest.description) | `src/bb-0.51-07.json` |
 | Run bb threads with Codex. | 使用 Codex 运行 bb 对话。 | marketplace, plugin provider-codex (description, manifest.description) | `src/bb-0.51-07.json` |
 | Run bb threads with Pi. | 使用 Pi 运行 bb 对话。 | marketplace, plugin provider-pi (description, manifest.description) | `src/bb-0.51-07.json` |
-| Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring. | 将 CLIProxyAPI 作为常驻的 macOS 或 Linux 服务运行，包含 OAuth 账号、提供商、用量和智能体接入。 |  | `src/bb-0.51-04.json` |
 | Run details | 运行详情 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Run durable, provider-independent agent workflows. | 运行持久、与提供商无关的智能体工作流。 | marketplace, plugin workflows (description, manifest.description) | `src/bb-0.51-07.json` |
 | Run in PowerShell | 在 PowerShell 中运行 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
@@ -935,7 +920,6 @@
 | Security Guidance plugin details | Security Guidance 插件详情 |  | `src/bb-0.51-04.json` |
 | Security Guidance settings | Security Guidance 设置 |  | `src/bb-0.51-04.json` |
 | See all | 查看全部 |  | `src/bb-0.51-04.json` |
-| See what's taking up disk space on the bb server host, with drill-down by directory. | 查看 bb 服务器主机上占用磁盘空间的内容，可按目录逐层查看。 |  | `src/bb-0.51-04.json` |
 | See what’s taking up space | 查看占用空间的内容 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Select | 选择 | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.51-08.json` |
 | Select a machine | 选择机器 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
@@ -1006,5 +990,21 @@
 | Sent to Agent | 已发送给智能体 |  | `src/bb-0.51-04.json` |
 | Sent to main thread | 已发送到主对话 | plugin side-chat (text) | `src/bb-0.51-10.json` |
 | Sent to the agent just now | 刚刚发送给智能体 |  | `src/bb-0.51-04.json` |
+| Sentry triage is re-running tests; LIN-482 is verifying. | Sentry 分诊正在重新运行测试；LIN-482 正在验证。 |  | `src/bb-0.51-04.json` |
+| Serve ports are in use | Serve 端口已被占用 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Server | 服务器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-07.json` |
+| Server (detected) | 服务器（自动检测） |  | `src/bb-0.52-02.json` |
+| Server address | 服务器地址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
+| Server machine | 服务器所在机器 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Server move | 服务器迁移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
+| Server move abandoned | 已放弃服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
+| Server move cancelled | 已取消服务器迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
+| Server move stopped | 服务器迁移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
+| Server not reachable | 无法访问服务器 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Server performance diagnostics | 服务器性能诊断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
+| Server profiles | 服务器配置 |  | `src/bb-0.51-04.json` |
+| Server Switcher | 服务器切换器 |  | `src/bb-0.51-04.json` |
+| Server switcher | 服务器切换器 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Servers | 服务器 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

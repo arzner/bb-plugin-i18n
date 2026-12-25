@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Only failures, interruptions, and blockers | 失敗、中断、ブロッカーのみ | ThreadInfoEntries (description) | `src/bb-0.51-04.json` |
-| Only from a thread: a header whose value the person types into a masked card, as "Name" or "Name=what it is" | スレッドからのみ：ユーザーがマスクされたカードに値を入力するヘッダー（"Name" または "Name=説明" 形式） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only from a thread: propose it for this thread only. The person can change it on the card | スレッドからのみ：このスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only from a thread: propose the copies for this thread only. The person can change it on the card | スレッドからのみ：コピーをこのスレッド専用として提案します。ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only plugins included with bb are running. | bb に同梱のプラグインだけが実行中です。 | index (description) | `src/bb-0.51-04.json` |
@@ -1014,5 +1012,7 @@
 | Search previous prompts, star favorites, and insert them into the composer. | 以前のプロンプトを検索し、お気に入りにスターを付けて、入力欄に挿入します。 | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.51-09.json` |
 | Search projects | プロジェクトを検索 | root-compose (aria-label, label, placeholder) | `src/bb-0.51-05.json` |
 | Search prompts | プロンプトを検索 | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.51-09.json` |
+| Search results | 検索結果 | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
+| Search scope | 検索範囲 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

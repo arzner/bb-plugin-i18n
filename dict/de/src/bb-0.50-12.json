@@ -550,9 +550,5 @@
  {
   "en": "Run bb threads with agy, the Antigravity CLI.",
   "de": "bb-Threads mit agy ausführen, der Antigravity-CLI."
- },
- {
-  "en": "Run CLIProxyAPI as a persistent macOS or Linux service with OAuth accounts, providers, usage, and agent wiring.",
-  "de": "CLIProxyAPI als dauerhaften Dienst unter macOS oder Linux betreiben, mit OAuth-Konten, Anbietern, Nutzung und Agent-Anbindung."
  }
 ]

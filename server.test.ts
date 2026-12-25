@@ -874,6 +874,40 @@ describe.each(REGISTRY)("names of third-party plugins, with a label of %s", (loc
   });
 });
 
+/** bb-community's authentik-login (December 2026): every language's "Sign in to {name}" reads it in part. */
+const READ_IN_PART = "Sign in to bb with your authentik account.";
+/** A third-party copy of bb's GitHub plugin's description: one of bb's strings, held whole by every dictionary. */
+const BB_WORDS = "Browse GitHub issues and pull requests in BB, then send them to agents.";
+
+describe("descriptions of third-party plugins (#391)", () => {
+  const catalog = [
+    community("authentik-login", "authentik Login", READ_IN_PART),
+    community("github-aa", "GitHub AA", BB_WORDS),
+    community("unknown", "Zorblax", "Frobnicates the quarbles of every zorblax you keep."),
+    { ...community("official", "Official", "Sign in to bb with your official account."), marketplace: "bb-official" },
+  ];
+
+  it("sends those a language reads in part, not bb's own words nor bb's plugins'", async () => {
+    const { harness } = await loadWithPlugins({ installed: [], catalog });
+    const result = (await harness.behavior.callRpc("pluginNames", null)) as Names & { descriptions: string[] };
+    expect(result.descriptions).toEqual([READ_IN_PART]);
+  });
+
+  it.each(REGISTRY)("says in bb i18n translate that %s shows one as written", async (locale) => {
+    const { harness } = await loadWithPlugins({ installed: [], catalog });
+    const text = await harness.behavior.runCli(["translate", "--locale", locale, READ_IN_PART]);
+    expect(text.stdout).toContain("plugin description: a third-party plugin's description, shown as its author wrote it");
+    expect(text.stdout).toContain("translation: none, a third-party plugin's description reads as written");
+    // The template's value is not its key: nothing "keeps it English" but the rule.
+    expect(text.stdout).not.toContain("value equals key");
+    const json = JSON.parse((await harness.behavior.runCli(["translate", "--locale", locale, READ_IN_PART, "--json"])).stdout ?? "");
+    expect(json).toMatchObject({ translation: null, pluginDescription: true, keptEnglish: false });
+    const words = JSON.parse((await harness.behavior.runCli(["translate", "--locale", locale, BB_WORDS, "--json"])).stdout ?? "");
+    expect(words.translation).not.toBeNull();
+    expect(words).not.toHaveProperty("pluginDescription");
+  });
+});
+
 describe("refreshing the names of third-party plugins", () => {
   const label = translatedLabel(REGISTRY[0]!);
 
@@ -881,7 +915,7 @@ describe("refreshing the names of third-party plugins", () => {
     const bbPlugins = { installed: [] as unknown[], catalog: [] as unknown[] };
     const { harness, changes } = await loadWithPlugins(bbPlugins);
     expect(changes).toHaveLength(1);
-    expect(await harness.behavior.callRpc("pluginNames", null)).toEqual({ names: [] });
+    expect(await harness.behavior.callRpc("pluginNames", null)).toEqual({ names: [], descriptions: [] });
 
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
