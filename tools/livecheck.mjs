@@ -763,6 +763,7 @@ function noteSessions(budgetMs = 60000) {
   try {
     const path = writeManifest(manifestDir(), next);
     sessionManifest = next;
+    log(`noted ${next.sessions.length} agent session(s) of this run in ${path}`);
     heartbeat ??= setInterval(() => touchManifest(path), HEARTBEAT_MS);
     heartbeat.unref?.();
   } catch (error) {
@@ -1550,10 +1551,12 @@ async function createThreads() {
       problem(`thread "${thread.title}" (${thread.provider}) not created: ${failureOf(error)}`);
     }
   }
+  // Their sessions in the home directory are the run's (#341): noted as
+  // soon as bb names them, and again once they are done.
+  noteSessions();
   // A thread that asks a question stays active until the timeout: that is fine,
   // its screen is what we want to see. A failed thread is a problem.
   await waitThreads(threads.map(({ id }) => id), "280s");
-  // Their sessions in the home directory are the run's (#341).
   noteSessions();
   for (const thread of threads) {
     thread.state = threadState(thread.id);
