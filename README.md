@@ -3326,35 +3326,59 @@ gone. A `--base` run that fails before it asks for the project removes it at
 once.
 
 The demo agent threads leave their sessions in the home directory, among
-the user's own (#341): Claude Code a project directory per working
-directory (`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo`, some 600 KB),
-Codex a rollout per session (`~/.codex/sessions/YYYY/MM/DD/`);
-`CLAUDE_CONFIG_DIR` and `CODEX_HOME` move them. Once a run's directory is
-gone, the sessions of exactly its demo repository go too; not with `--keep`,
-nor while the directory stays. Before a run, those of earlier runs go once
-their run's directory is gone, nothing uses it (no process names it, works
-in it or carries the run's mark) and they are unchanged for a day
-(`tools/livecheck-home.mjs`). A session goes only when every working
-directory it records (Claude Code: each entry's `cwd`; Codex: its
-`session_meta` and each `turn_context`) is one run's demo repository; the
-directory name alone tells nothing, and a worker's or a reviewer's session
-that only mentions such a path stays. Whatever cannot be read, is a link or
-another user's, or holds something else (a line that is no JSON, an entry
-Claude Code does not make) stays too, and each file goes only while it is
-still the one that was read. The CLIs' shared files are not edited: Claude
-Code's `session-env/<uuid>/` and `file-history/<uuid>/` (a few bytes each),
-Codex's `session_index.jsonl`, its databases (`state_5.sqlite` keeps a row
-per thread with the rollout's path) and its emptied day directories stay.
+the user's own (#341): Claude Code a transcript per session in a project
+directory per working directory
+(`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo/<uuid>.jsonl`), Codex
+a rollout per session (`~/.codex/sessions/YYYY/MM/DD/rollout-…-<uuid>.jsonl`);
+`CLAUDE_CONFIG_DIR` and `CODEX_HOME` move them. Which are the run's only
+the run knows: bb names the provider session of each of its threads in the
+thread's events (`providerThreadId`), and the run writes those of its agent
+threads into its manifest,
+`~/.cache/bb-plugin-i18n/sessions/bb-livecheck-XXXXXX.json`. It touches the
+manifest every minute while it lives and seals it when it ends: the size,
+time and inode of each session file once bb has stopped. A session no
+manifest names is never touched: not one a person or another agent started
+in a demo repository, nor one of a run from before the manifest (those stay
+where they are). A Codex subagent's rollout (a guardian) whose
+`session_meta` names one of the run's sessions as its parent counts as the
+run's.
+
+Once a run's directory is gone, the sessions of its manifest go; not with
+`--keep`, nor while the directory stays. Before a run, those of earlier
+runs' manifests go once that run is gone (its pid and start time), its
+directory is gone by each of its names, nothing uses it (no process names it,
+works in it or carries the run's mark) and the manifest is unchanged for a
+day (`tools/livecheck-home.mjs`). Each session file goes only when it is as
+the seal says (a killed run's, without a seal: changed last before the run
+was last seen), every working directory it records (Claude Code: each
+entry's `cwd`; Codex: its `session_meta` and each `turn_context`) is that
+one demo repository, every session id it records is its own, and a Claude
+Code transcript was written from one entry point only (a session resumed by
+hand adds another). Whatever cannot be read, is a link or another user's,
+has a line that is no JSON, or (Claude Code) a directory of its own beside
+it (subagents, tool results) stays; every directory on the way is reached
+without a link, and a file is moved aside first and removed only while it is
+still the one that was read, else put back. A project directory goes only
+when nothing but an empty `memory/` is left in it, and a manifest once none
+of its sessions is left. The CLIs' shared files are not edited and keep their
+entries of a removed session: Claude Code's `session-env/<uuid>/` and
+`file-history/<uuid>/` (a few bytes each), Codex's `session_index.jsonl`,
+its databases (`state_5.sqlite` keeps a row per thread with the rollout's
+path) and its emptied day directories.
 
 `findBbApp` installs each bb version it checks into
 `~/.cache/bb-plugin-i18n/bb-app-<version>` (some 240 MB, `XDG_CACHE_HOME`
-moves it) and marks it as used on each run. Before a run, the caches go
-whose version is in no worktree's `dict/source/meta.json` (a release thread
-on the next bb keeps its own) and is not the one the run checks, that no
-process uses and nothing used or changed for a day. When the worktrees
-cannot be listed (no git), all stay; so does everything else in the cache,
-`toolchain-*` included. None of these cleanups ever fails the run: one that
-cannot do its work logs a line.
+moves it) and marks it as used on each run, under a lock of that version
+(`--bb-app` in such a cache marks that one). Before a run, a cache goes, under
+the same lock and moved aside first, only when it is an install of bb-app at
+its version (its `package.json` says so, and it holds nothing npm does not put
+there, all of this user's), the version is in no worktree's
+`dict/source/meta.json` (a release thread on the next bb keeps its own) and
+is not the one the run checks, `--bb-app` is not in it, no process uses it,
+and nothing in it was used or changed for a day. When the worktrees cannot be
+listed (no git, or a copy of the checkout), all stay; so does everything else
+in the cache, `toolchain-*` and the manifests included. None of these
+cleanups ever fails the run: one that cannot do its work logs a line.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google

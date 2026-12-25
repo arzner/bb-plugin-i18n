@@ -749,9 +749,10 @@ not even through a redirect. The report goes to
 `livecheck-report/` in the worktree (ignored by git), and the throwaway bb's
 directory goes at the end of the run; with `--keep` it stays, and the run
 prints how to stop the bb and remove the directory: do both when you are done
-with it. The demo threads' sessions in `~/.claude` and `~/.codex` go with the
-directory, or with a later run's sweep once it is gone; the bb-app cache of
-`$PREV` stays while a worktree is on it (README, "Development").
+with it. The demo threads' sessions in `~/.claude` and `~/.codex`, which the
+run notes in its manifest, go with the directory, or with a later run's sweep
+once it is gone; the bb-app cache of `$PREV` stays while a worktree is on it
+(README, "Development").
 
 For zh-CN and ja Chrome needs a CJK font; without one, Han characters and
 kana render as boxes. Coverage is still right, but the screenshots are

@@ -6,27 +6,30 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 ## 0.12.135 (bb 0.52.0)
 
 - The live check cleans up what its demo agent threads leave in the home
-  directory (#341). Claude Code keeps a project directory per working
-  directory (`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo`) and Codex
-  a rollout per session (`~/.codex/sessions/YYYY/MM/DD/`), some 230 MB on
-  the dev host after a few hundred runs. Once a run's directory is gone,
-  the sessions of exactly its demo repository go; before a run, those of
-  earlier runs whose directory is gone, that nothing uses and that are
-  unchanged for a day. A session goes only when every working directory it
-  records (each entry's `cwd`; Codex's `session_meta` and `turn_context`)
-  is that one demo repository: a worker's or a reviewer's session that
-  only names one stays, and so does anything unreadable, a link, another
-  user's file, or a directory with an entry Claude Code does not make.
-  `CLAUDE_CONFIG_DIR` and `CODEX_HOME` are followed; the CLIs' shared files
-  and databases are not edited (`tools/livecheck-home.mjs`).
+  directory (#341): Claude Code's transcripts
+  (`~/.claude/projects/-tmp-bb-livecheck-XXXXXX-demo/`) and Codex's
+  rollouts (`~/.codex/sessions/YYYY/MM/DD/`), some 230 MB on the dev host
+  after a few hundred runs. A run writes the provider session ids that bb
+  names for its agent threads into a manifest
+  (`~/.cache/bb-plugin-i18n/sessions/`) and seals it when it ends; only
+  those sessions go, once the run's directory is gone, and each only while
+  it is as sealed and records nothing but that run's demo repository and
+  its own session id. A session no manifest names is never touched, so the
+  sessions of runs from before this release stay. `CLAUDE_CONFIG_DIR` and
+  `CODEX_HOME` are followed, no link is, and the CLIs' shared files and
+  databases are not edited (`tools/livecheck-home.mjs`).
 - The bb-app caches of old bb versions go too: a run removes
   `~/.cache/bb-plugin-i18n/bb-app-<version>` (some 240 MB each) unless a
   worktree of the repository is on that version (`dict/source/meta.json`),
-  the run checks it, a process uses it, or a run used it in the last day.
-  Without git all stay, and `toolchain-*` always does.
-- `npm run livecheck:smoke` plants agent sessions for its `screen` run in
-  a Claude Code and a Codex directory of its own: the two of gone runs must
-  go, the three others stay.
+  the run checks it, a process uses it, or a run used it in the last day;
+  installing and removing one take a lock of its version. Without git all
+  stay, and `toolchain-*` always does.
+- `npm run livecheck:smoke` plants agent sessions and their runs'
+  manifests for its `screen` run in a Claude Code, a Codex and a cache
+  directory of its own: the sessions of the runs that are over must go, and
+  every other planted file (one no manifest names, one changed after its
+  seal, those of a run whose directory stays or that was seen in the last
+  day, an old bb-app cache) must stay as it was.
 
 ## 0.12.134 (bb 0.52.0)
 

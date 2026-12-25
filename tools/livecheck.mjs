@@ -138,13 +138,16 @@
  *
  * The demo agents keep their sessions in the home directory (Claude Code in
  * ~/.claude/projects, Codex in ~/.codex/sessions; CLAUDE_CONFIG_DIR and
- * CODEX_HOME move them). Once the run's directory is gone, those of exactly
- * its demo repository go too; before a run, those of earlier runs whose
- * directory is gone, that nothing uses and that are unchanged for a day.
- * Only a session whose every recorded working directory is a run's demo
- * repository goes. Before a run, the bb-app caches of versions that no
- * worktree of this repository checks, unused for a day, go as well
- * (tools/livecheck-home.mjs).
+ * CODEX_HOME move them). The run writes the ids of its agent threads'
+ * sessions, as bb names them, into its manifest in
+ * ~/.cache/bb-plugin-i18n/sessions/ and seals it when it ends. Once the
+ * run's directory is gone, those sessions go too, each only while it is as
+ * the seal says and records nothing but the run's demo repository; before a
+ * run, those of earlier runs' manifests whose directory is gone, that
+ * nothing uses and whose manifest is unchanged for a day. A session no
+ * manifest names is never touched. Before a run, the bb-app caches of
+ * versions that no worktree of this repository checks, unused for a day, go
+ * as well (tools/livecheck-home.mjs).
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
@@ -202,6 +205,7 @@ import {
   groupAlive,
   listProcesses,
   removeDir,
+  TOOL,
   shellQuote,
   signalsHandled,
   startOf,
@@ -340,15 +344,22 @@ import {
   verifyStandIns,
 } from "./livecheck-github.mjs";
 import {
+  HEARTBEAT_MS,
   appCache,
   demoDirs,
-  metaVersions,
+  manifestDir,
+  markAppUsed,
   parseWorktrees,
   pruneBbApps,
   removeRunSessions,
+  sealManifest,
+  sessionIdsOf,
   sweepSessions,
+  touchManifest,
+  worktreeVersions,
+  writeManifest,
 } from "./livecheck-home.mjs";
-import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
+import { downloadedItself, seed as seedToolchain, withLock } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
@@ -594,8 +605,12 @@ const dialogProblem = (text) => {
 // A throwaway bb
 // ---------------------------------------------------------------------------
 
-function findBbApp(version) {
-  if (values["bb-app"]) return values["bb-app"];
+async function findBbApp(version) {
+  if (values["bb-app"]) {
+    // One of the check's caches, given by hand: used now too (#341).
+    await markAppUsed(values["bb-app"], { cache: appCache() });
+    return values["bb-app"];
+  }
   try {
     const global = join(
       execFileSync("npm", ["root", "-g"], { encoding: "utf8", env: guardEnv(process.env, GUARDED) }).trim(),
@@ -605,40 +620,46 @@ function findBbApp(version) {
       return global;
     }
   } catch {}
-  const dir = join(appCache(), `bb-app-${version}`);
+  const cache = appCache();
+  const name = `bb-app-${version}`;
+  const dir = join(cache, name);
   const pkg = join(dir, "node_modules", "bb-app");
-  if (!existsSync(join(pkg, "package.json"))) {
-    log(`installing bb-app@${version} into ${dir}`);
-    mkdirSync(dir, { recursive: true });
-    execFileSync(
-      "npm",
-      ["install", "--prefix", dir, `bb-app@${version}`, "--no-audit", "--no-fund", "--loglevel=error"],
-      // npm is a Node program of the run too (#346).
-      { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
-    );
-  }
-  // Used now: a later run keeps it for a day, whichever version its checkout is on (#341).
-  try {
-    utimesSync(dir, new Date(), new Date());
-  } catch {}
+  // Under the lock of its version, which a run that removes old caches
+  // takes too (#341): none goes while it is installed or marked as used.
+  await withLock(cache, name, Date.now() + 10 * 60000, async () => {
+    if (!existsSync(join(pkg, "package.json"))) {
+      log(`installing bb-app@${version} into ${dir}`);
+      mkdirSync(dir, { recursive: true });
+      execFileSync(
+        "npm",
+        ["install", "--prefix", dir, `bb-app@${version}`, "--no-audit", "--no-fund", "--loglevel=error"],
+        // npm is a Node program of the run too (#346).
+        { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
+      );
+    }
+    // Used now: a later run keeps it for a day, whichever version its checkout is on.
+    try {
+      utimesSync(dir, new Date(), new Date());
+    } catch {}
+  });
   return pkg;
 }
 
 /**
  * The bb versions of dict/source/meta.json in every worktree of this
  * repository (a release thread's is on the next bb), this checkout's
- * included; null when they cannot be listed (no git, a copy of the
- * checkout): then no bb-app cache goes (#341).
+ * included; null when they cannot be listed (no git) or this checkout is
+ * not among them (a copy inside another repository): then no bb-app cache
+ * goes (#341).
  */
-function worktreeVersions() {
+function checkoutVersions() {
   try {
     const output = execFileSync("git", ["worktree", "list", "--porcelain", "-z"], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
-    const paths = parseWorktrees(output);
-    return paths.length ? metaVersions([root, ...paths]) : null;
+    return worktreeVersions(root, parseWorktrees(output));
   } catch {
     return null;
   }
@@ -678,6 +699,86 @@ function makeWork(extra) {
   workId = dirId(work);
   workDemos = demoDirs(work);
   return writeMarker(work, { ...thisRun, ...extra });
+}
+
+/**
+ * The agent threads of this run (Claude Code, Codex), id → provider: the
+ * sessions they keep in the home directory are the run's (#341).
+ */
+const agentThreads = new Map();
+/**
+ * This run's manifest of those sessions (tools/livecheck-home.mjs
+ * `writeManifest`), from the first one bb names; sealed when the run ends.
+ */
+let sessionManifest = null;
+/** Touches the manifest every HEARTBEAT_MS while the run lives: a killed run's sessions changed last before that. */
+let heartbeat = null;
+/** Whether the manifest could not be written (said once). */
+let manifestFailed = false;
+
+/** A thread of this run, noted when its provider keeps sessions in the home directory. */
+function noteThread(id, provider) {
+  const name = { "claude-code": "claude", codex: "codex" }[provider];
+  if (name) agentThreads.set(id, name);
+}
+
+/** The events of `bb thread log --json`: the array, without a hint after it. */
+function parseEvents(output) {
+  try {
+    return JSON.parse(output);
+  } catch {
+    return JSON.parse(output.slice(0, output.lastIndexOf("\n]") + 2));
+  }
+}
+
+/**
+ * Writes the sessions that bb names for this run's agent threads
+ * (`providerThreadId` in their events) into the run's manifest: only
+ * those go at its end or in a later run's sweep. A thread whose events
+ * cannot be read within 10 s adds none this time; `budgetMs` bounds all
+ * of them. Never throws.
+ */
+function noteSessions(budgetMs = 60000) {
+  if (!agentThreads.size || !work) return;
+  const until = Date.now() + budgetMs;
+  const sessions = new Map((sessionManifest?.sessions ?? []).map((item) => [`${item.provider} ${item.id}`, item]));
+  for (const [id, provider] of agentThreads) {
+    if (Date.now() > until) break;
+    try {
+      const events = parseEvents(bbCli(["thread", "log", id, "--all", "--json"], { timeout: 10000 }));
+      for (const session of sessionIdsOf(events, id)) sessions.set(`${provider} ${session}`, { provider, id: session });
+    } catch {}
+  }
+  if (!sessions.size || sessions.size === sessionManifest?.sessions.length) return;
+  const next = {
+    tool: TOOL,
+    work,
+    demos: workDemos,
+    pid: thisRun.pid,
+    pidStart: thisRun.pidStart,
+    started: thisRun.started,
+    sessions: [...sessions.values()],
+    sealed: null,
+  };
+  try {
+    const path = writeManifest(manifestDir(), next);
+    sessionManifest = next;
+    heartbeat ??= setInterval(() => touchManifest(path), HEARTBEAT_MS);
+    heartbeat.unref?.();
+  } catch (error) {
+    if (!manifestFailed) log(`the agent sessions of this run not noted, they stay: ${String(error?.message ?? error).split("\n")[0]}`);
+    manifestFailed = true;
+  }
+}
+
+/** Seals the manifest as the run ends: a session that changes after this stays. The sealed manifest, or null. */
+function sealSessions() {
+  clearInterval(heartbeat);
+  heartbeat = null;
+  if (!sessionManifest) return null;
+  const sealed = sealManifest(sessionManifest, { log });
+  if (sealed) sessionManifest = sealed;
+  return sealed;
 }
 
 /**
@@ -770,7 +871,7 @@ let preparation = null;
 async function startBb() {
   base = `http://127.0.0.1:${port}`;
   await portsFree();
-  const app = findBbApp(bbVersion);
+  const app = await findBbApp(bbVersion);
   // Which run made it: a later run's sweep leaves it while this one lives.
   makeWork({ base });
   const dataDir = join(work, "data");
@@ -929,7 +1030,11 @@ function finish() {
       if (preparation) {
         await Promise.race([preparation.catch(() => {}), sleep(15000)]);
       }
+      // While bb still runs, its events name the sessions of every agent
+      // thread (#341). At most 20 s.
+      noteSessions(20000);
       if (external) {
+        sealSessions();
         if (!work) return;
         if (demoAsked) {
           log(`the demo repository of ${base} stays in ${work}: its project "demo" points there; a later run removes it once nothing answers at ${base}`);
@@ -942,6 +1047,7 @@ function finish() {
         return;
       }
       if (values.keep && signalled === null) {
+        sealSessions();
         const running = Boolean(bb) && groupLeft();
         if (running) log(`bb is still running on ${base}; stop it with: ${stopCommand()}`);
         if (work) log(`kept ${work}; once ${running ? "bb is stopped and " : ""}nothing uses it any more, remove it with: ${removeCommand()}`);
@@ -951,6 +1057,8 @@ function finish() {
       if (!work) return;
       // Also when bb's group did not stop: its workers in sessions of their own may.
       const rest = await stopRun(work, { family, log });
+      // The agents stopped with bb: what their sessions are now is what may go.
+      const sealed = sealSessions();
       const why = !stopped
         ? `bb's processes (group ${bb.pid}) did not stop`
         : !rest
@@ -972,13 +1080,9 @@ function finish() {
       }
       removeDir(work);
       log(`removed ${work}`);
-      // What its demo agents left in the home directory (#341): their
-      // sessions of exactly its demo repository. Never throws.
-      removeRunSessions(work, workDemos, {
-        since: Date.parse(thisRun.started),
-        expect: demoAsked && !values["no-threads"],
-        log,
-      });
+      // What its demo agents left in the home directory (#341): the
+      // sessions of its manifest, as sealed. Never throws.
+      if (sealed) removeRunSessions(sealed, { log });
     } catch (error) {
       log(`${work ?? "the throwaway bb"} not cleaned up: ${String(error?.message ?? error).split("\n")[0]}`);
     }
@@ -1440,6 +1544,7 @@ async function createThreads() {
         "--prompt", thread.prompt,
       ]);
       threads.push({ id: created.id, ...thread });
+      noteThread(created.id, thread.provider);
       log(`thread ${created.id}: ${thread.provider} "${thread.title}"`);
     } catch (error) {
       problem(`thread "${thread.title}" (${thread.provider}) not created: ${failureOf(error)}`);
@@ -1448,6 +1553,8 @@ async function createThreads() {
   // A thread that asks a question stays active until the timeout: that is fine,
   // its screen is what we want to see. A failed thread is a problem.
   await waitThreads(threads.map(({ id }) => id), "280s");
+  // Their sessions in the home directory are the run's (#341).
+  noteSessions();
   for (const thread of threads) {
     thread.state = threadState(thread.id);
     log(`thread ${thread.id}: ${thread.state}`);
@@ -2957,6 +3064,7 @@ async function prepareDialogs(threads) {
     ]);
     const thread = { id: created.id, ...spec };
     helpers.push(thread);
+    noteThread(thread.id, spec.provider);
     log(`dialogs: thread ${thread.id}: ${spec.provider} "${spec.title}"`);
     // Until it waits for the approval, or ends without asking (then it cannot be checked).
     for (let second = 0; second < 240 && !approval; second += 3) {
@@ -2965,6 +3073,7 @@ async function prepareDialogs(threads) {
       else await sleep(3000);
     }
     thread.state = threadState(thread.id);
+    noteSessions();
     if (!approval) dialogProblem(`dialogs: thread "${spec.title}" did not wait for an approval (${thread.state})`);
   } catch (error) {
     dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${failureOf(error)}`);
@@ -3152,13 +3261,13 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
 
 // What earlier runs left in the temp directory (killed, or kept with --keep).
 await sweep({ prefix: WORK_PREFIX, log }).catch((error) => log(`no sweep of earlier runs: ${error}`));
-// And in the home directory (#341): the sessions their demo agents left once
-// their directory is gone, and the bb-app caches no worktree checks any
-// more. Neither ever throws.
+// And in the home directory (#341): the sessions of their demo agents that
+// their manifests name, once their directory is gone, and the bb-app caches
+// no worktree checks any more. Neither ever throws.
 sweepSessions({ log });
-pruneBbApps({
+await pruneBbApps({
   keep: (() => {
-    const versions = worktreeVersions();
+    const versions = checkoutVersions();
     return versions && new Set([...versions, bbVersion]);
   })(),
   keepPaths: values["bb-app"] ? [resolve(values["bb-app"])] : [],

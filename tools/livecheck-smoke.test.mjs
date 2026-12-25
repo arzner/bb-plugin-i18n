@@ -36,6 +36,7 @@ import {
   TOOLCHAIN_INSTALL,
   screenErrors,
   sessionErrors,
+  sessionRemoved,
   shapeErrors,
 } from "./livecheck-smoke.mjs";
 
@@ -614,29 +615,47 @@ describe("leftovers of the check", () => {
 });
 
 describe("agent sessions of the check (#341)", () => {
-  const planted = Object.fromEntries(Object.keys(SESSIONS).map((name) => [name, [`/c/${name}`, `/x/${name}.jsonl`]]));
-  const there = (removed) => (path) => !removed.some((name) => planted[name].includes(path));
-
   it("plants what the run must remove and what it must leave", () => {
-    // Removed: a gone run's, one of them of a leftover the same run sweeps.
-    expect(Object.entries(SESSIONS).filter(([, { removed }]) => removed).map(([name]) => name)).toEqual(["swept", "gone"]);
+    // Removed: those of the runs that are over, one of them a run whose directory the same run sweeps.
+    expect(Object.entries(SESSIONS).filter(([, { removed }]) => removed).map(([name]) => name)).toEqual(["swept", "killed", "changed"]);
     expect(LEFTOVERS[SESSIONS.swept.of].removed).toBe(true);
-    expect(LEFTOVERS[SESSIONS.kept.of].removed).toBe(false);
+    expect(LEFTOVERS[SESSIONS.fresh.of].removed).toBe(false);
     expect(SESSIONS.young.age).toBeLessThan(STALE_MS);
-    for (const { age, removed, mentions } of Object.values(SESSIONS)) {
-      if (removed) expect(age >= STALE_MS && !mentions).toBe(true);
+    expect(SESSIONS.legacy.manifest).toBe(false);
+    for (const { age, removed, manifest } of Object.values(SESSIONS)) {
+      if (removed) expect(age >= STALE_MS && manifest !== false).toBe(true);
     }
   });
 
-  it("passes when exactly those went, and names each that went wrong", () => {
-    expect(sessionErrors(planted, there(["swept", "gone"]))).toEqual([]);
-    expect(sessionErrors(planted, there(["swept", "gone", "worker"]))).toEqual([
-      'the planted agent session "worker" was removed: /c/worker',
-      'the planted agent session "worker" was removed: /x/worker.jsonl',
+  it("knows which planted file goes: never a stranger's, a changed transcript or its manifest, nor a project directory with something left", () => {
+    expect(["claude", "codex", "child", "stranger", "manifest", "project"].map((kind) => sessionRemoved("swept", kind))).toEqual([
+      true, true, true, false, true, false,
     ]);
-    expect(sessionErrors(planted, there(["swept"]))).toEqual([
-      'the planted agent session "gone" was not removed: /c/gone',
-      'the planted agent session "gone" was not removed: /x/gone.jsonl',
+    expect(["claude", "codex", "manifest", "project"].map((kind) => sessionRemoved("killed", kind))).toEqual([true, true, true, true]);
+    expect(["claude", "codex", "manifest", "project"].map((kind) => sessionRemoved("changed", kind))).toEqual([false, true, false, false]);
+    for (const name of ["fresh", "young", "legacy"]) {
+      for (const kind of ["claude", "codex", "manifest", "project"]) expect(sessionRemoved(name, kind)).toBe(false);
+    }
+  });
+
+  it("passes when exactly those went and the rest is as planted, and names each that went wrong", () => {
+    const planted = [
+      { name: "killed", kind: "claude", path: "/c/killed.jsonl", content: "a" },
+      { name: "killed", kind: "project", path: "/c", content: null },
+      { name: "swept", kind: "stranger", path: "/c/stranger.jsonl", content: "b" },
+      { name: "fresh", kind: "codex", path: "/x/fresh.jsonl", content: "c" },
+      { name: "bb-app-0.0.1", kind: "cache", path: "/k/package.json", content: "d" },
+    ];
+    const as = (files) => (path) => (path in files ? files[path] : null);
+    const kept = { "/c/stranger.jsonl": "b", "/x/fresh.jsonl": "c", "/k/package.json": "d" };
+    expect(sessionErrors(planted, as(kept))).toEqual([]);
+    expect(sessionErrors(planted, as({ ...kept, "/c": "", "/x/fresh.jsonl": "changed" }))).toEqual([
+      'the planted project of "killed" was not removed: /c',
+      'the planted codex of "fresh" changed: /x/fresh.jsonl',
+    ]);
+    expect(sessionErrors(planted, as({ "/x/fresh.jsonl": "c" }))).toEqual([
+      'the planted stranger of "swept" was removed: /c/stranger.jsonl',
+      'the planted cache of "bb-app-0.0.1" was removed: /k/package.json',
     ]);
   });
 });
